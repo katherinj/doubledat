@@ -5,6 +5,7 @@
 .env
 .env.*
 !.env.example
+!.env.example.json
 *.pem
 *.p8
 *.p12
@@ -20,3 +21,23 @@ GoogleService-Info.plist
 # Supabase local state (supabase/.gitignore covers the rest)
 supabase/.temp/
 supabase/.branches/
+
+# Flutter / Dart
+.dart_tool/
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+/coverage/
+.swiftpm/
+*.iml
+*.ipr
+*.iws
+**/ios/Flutter/.last_build_id
+app.*.symbols
+app.*.map.json
+/android/app/debug
+/android/app/profile
+/android/app/release
+.widget_preview/
+migrate_working_dir/

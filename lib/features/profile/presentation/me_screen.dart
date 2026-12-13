@@ -1,0 +1,79 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../../core/theme/dd_colors.dart';
+import '../../../core/theme/dd_spacing.dart';
+import '../../../core/theme/dd_typography.dart';
+import '../../../l10n/app_localizations.dart';
+import '../../auth/data/auth_repository.dart';
+import '../data/profile_repository.dart';
+import '../domain/profile.dart';
+
+/// The signed-in home for now: a read-only summary of your profile and sign out.
+/// Grows into D14 Me and settings.
+class MeScreen extends ConsumerWidget {
+  const MeScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final profile = ref.watch(myProfileProvider).value;
+    return Scaffold(
+      body: SafeArea(
+        child: ListView(
+          padding: const EdgeInsets.symmetric(horizontal: DdSpace.s5, vertical: DdSpace.s4),
+          children: [
+            Semantics(header: true, child: Text(l10n.meTitle, style: DdText.h2)),
+            const SizedBox(height: DdSpace.s5),
+            if (profile != null) _ProfileCard(profile: profile),
+            const SizedBox(height: DdSpace.s6),
+            OutlinedButton(onPressed: () => ref.read(authRepositoryProvider).signOut(), child: Text(l10n.meSignOut)),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ProfileCard extends StatelessWidget {
+  const _ProfileCard({required this.profile});
+
+  final Profile profile;
+
+  String _gender(AppLocalizations l10n, String key, {required bool dating}) => switch (key) {
+    GenderKeys.woman => dating ? l10n.datingWomen : l10n.genderWoman,
+    GenderKeys.man => dating ? l10n.datingMen : l10n.genderMan,
+    GenderKeys.nonbinary => dating ? l10n.datingNonbinary : l10n.genderNonbinary,
+    _ => key,
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final identity = profile.genderIdentity.map((g) => _gender(l10n, g, dating: false)).join(', ');
+    final interested = profile.interestedIn.map((g) => _gender(l10n, g, dating: true)).join(', ');
+    return Container(
+      padding: const EdgeInsets.all(DdSpace.s5),
+      decoration: BoxDecoration(
+        color: DdColors.surface,
+        borderRadius: BorderRadius.circular(DdRadius.lg),
+        boxShadow: DdElevation.card,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(profile.firstName, style: DdText.h3),
+          if (profile.pronouns.isNotEmpty) Text(profile.pronouns.join(', '), style: DdText.caption),
+          if (identity.isNotEmpty) ...[const SizedBox(height: DdSpace.s3), Text(identity, style: DdText.bodyText)],
+          if (interested.isNotEmpty) ...[
+            const SizedBox(height: DdSpace.s3),
+            Text(l10n.meInterestedIn, style: DdText.label),
+            Text(interested, style: DdText.bodyText),
+          ],
+          const SizedBox(height: DdSpace.s3),
+          Text(l10n.meAgeRange(profile.ageMin, profile.ageMax), style: DdText.bodyText),
+        ],
+      ),
+    );
+  }
+}

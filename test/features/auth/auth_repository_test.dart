@@ -1,0 +1,34 @@
+import 'package:double_dat/core/errors/failure.dart';
+import 'package:double_dat/features/auth/data/auth_repository.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+void main() {
+  group('mapAuthException', () {
+    test('rate limits become too-many-requests', () {
+      expect(
+        mapAuthException(const AuthException('slow down', code: 'over_email_send_rate_limit'), isVerify: false),
+        isA<TooManyRequestsFailure>(),
+      );
+      expect(
+        mapAuthException(const AuthException('slow down', statusCode: '429'), isVerify: true),
+        isA<TooManyRequestsFailure>(),
+      );
+    });
+
+    test('an expired or wrong code becomes invalid-code when verifying', () {
+      expect(
+        mapAuthException(const AuthException('expired', code: 'otp_expired', statusCode: '403'), isVerify: true),
+        isA<InvalidCodeFailure>(),
+      );
+    });
+
+    test('other errors become unknown and never expose the raw message', () {
+      expect(
+        mapAuthException(const AuthException('db exploded', statusCode: '500'), isVerify: false),
+        isA<UnknownFailure>(),
+      );
+      expect(mapAuthException(const AuthException('bad', statusCode: '403'), isVerify: false), isA<UnknownFailure>());
+    });
+  });
+}
