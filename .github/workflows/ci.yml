@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [dev, main]
+  push:
+    branches: [dev, main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  database:
+    name: Database (migrations, pgTAP, lint)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 3.6.0
+
+      # Starts only Postgres, then applies every migration and the seed from scratch.
+      - name: Start database and apply migrations
+        run: supabase db start --agent no
+
+      - name: Reset database (migrations + seed apply cleanly)
+        run: supabase db reset --agent no
+
+      - name: Run pgTAP tests
+        run: supabase test db --agent no
+
+      - name: Lint project schemas
+        run: supabase db lint --agent no --schema public,private --level warning --fail-on warning
+
+  secrets:
+    name: Secret scan (gitleaks)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

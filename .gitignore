@@ -1,0 +1,22 @@
+# macOS
+.DS_Store
+
+# Secrets: never commit these
+.env
+.env.*
+!.env.example
+*.pem
+*.p8
+*.p12
+*.keystore
+*.jks
+google-services.json
+GoogleService-Info.plist
+
+# Editors
+.idea/
+.vscode/
+
+# Supabase local state (supabase/.gitignore covers the rest)
+supabase/.temp/
+supabase/.branches/
