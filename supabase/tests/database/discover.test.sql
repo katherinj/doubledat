@@ -34,6 +34,10 @@ select plan(31);
 \set as_anon 'reset role; set local role anon;'
 \set as_owner 'reset role;'
 
+-- These tests count exact cards, so hide whatever the local seed added: paused duos never show in
+-- Discover. Rolled back with everything else at the end.
+update public.duos set status = 'paused' where status = 'active';
+
 insert into auth.users (id, email)
 select id, 'discover-' || n || '@example.test'
 from unnest(array[:ana, :ben, :cal, :dee, :eve, :fay, :gus, :hal, :ivy, :jay]::uuid[]) with ordinality as t(id, n);
