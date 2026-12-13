@@ -1,12 +1,12 @@
 # Double Dat — Backend Infrastructure & Security Design
 
-Dec 12, 2026 · @Katherin
+Dec 13, 2026 · @Katherin
 
 | Field | Value |
 | --- | --- |
 | Document ID | DD-TDD-001 |
 | Document type | Technical design document (backend and security) |
-| Version | 1.1 |
+| Version | 1.2 |
 | Status | Draft, in review |
 | Owner | Katherin, founding engineer |
 | Reviewers | Security reviewer (to be named), mobile engineer (to be named) |
@@ -17,6 +17,7 @@ Dec 12, 2026 · @Katherin
 
 | Version | Date | Author | Changes |
 | --- | --- | --- | --- |
+| 1.2 | 2026-12-13 | Katherin | Mixed colors (DD-UXD-001 v2.1): new `colors` reference table with all 22 colors, matches unlock their mix for all four members, background enforced by foreign key + `set_background()` |
 | 1.1 | 2026-12-12 | Katherin | Restructured to standard technical design format: requirements, STRIDE threat model, alternatives considered, risk register, approvals, glossary |
 | 1.0 | 2026-12-12 | Katherin | Initial draft |
 
@@ -65,7 +66,7 @@ Non-goals for v1: multi-region failover, end-to-end encrypted chat, a custom bac
 | FR-01 | Users sign in with Apple, Google or an email code | Must |
 | FR-02 | Users keep one personal profile: photos, pronouns, gender identity, who they date, age range | Must |
 | FR-03 | A user forms a duo with a friend through a single-use invite; at most 3 active duos per user | Must |
-| FR-04 | Creating a duo unlocks its color; the app background is white or any unlocked color | Must |
+| FR-04 | Creating a duo unlocks its color; a match between two different-colored duos unlocks their named mix for all four members; the app background is white or any unlocked color | Must |
 | FR-05 | Discover shows only duos where at least one pairing of the four people is mutually compatible | Must |
 | FR-06 | One member's like becomes the duo's like unless the partner vetoes within 24 hours | Must |
 | FR-07 | Mutual duo likes create a match and a four-person chat in the two duos' mixed color | Must |
@@ -127,19 +128,20 @@ Rules: no production data ever copied to staging; schema changes go local → st
 
 ## 5. Data model
 
-Eighteen tables in two schemas: `public` (reachable from the app through RLS) and `private` (no API access at all; only database functions read it). Sensitive personal fields live in `private.profile_sensitive`, so a misconfigured policy on a public table can never expose them.
+Nineteen tables in two schemas: `public` (reachable from the app through RLS) and `private` (no API access at all; only database functions read it). Sensitive personal fields live in `private.profile_sensitive`, so a misconfigured policy on a public table can never expose them.
 
 | Table | Schema | Holds | Key rules |
 | --- | --- | --- | --- |
-| `profiles` | public | Name, pronouns, gender identity, who they're interested in, age range, bio, city, background color | One row per auth user |
+| `profiles` | public | Name, pronouns, gender identity, who they're interested in, age range, bio, city, background color | One row per auth user; background changes only through `set_background()` |
+| `colors` | public | All 22 colors: white, 6 duo colors, 15 named mixes (key, name, kind, hex, background tint, the two parent colors for a mix) | Read-only reference data, seeded by migration |
 | `profile_sensitive` | private | Birthdate, orientation, exact location (PostGIS point), verification status | Never exposed; age and distance computed server-side |
 | `photos` | public | Storage path, position, moderation status | Only `approved` photos visible to others |
 | `duos` | public | Two members, name, color, status, group-hang flag | `member_a < member_b`; unique pair; max 3 active per user |
 | `duo_invites` | public | Hashed invite code, inviter, expiry, result | 7-day expiry, single use |
-| `unlocked_colors` | public | User, color, which duo unlocked it | Written only by `create_duo()` |
+| `unlocked_colors` | public | User, color, the duo or match that unlocked it | One row per user and color; written only by `accept_invite()` and match creation |
 | `duo_likes` | public | From duo, to duo, who liked, veto deadline, status | One per duo pair |
 | `passes` | public | From duo, to duo | Hides a duo for 90 days |
-| `matches` | public | The two duos, mixed chat color, status | Unique unordered pair |
+| `matches` | public | The two duos, mixed chat color (a `colors` key), status | Unique unordered pair |
 | `messages` | public | Match, sender, body, type, timestamps | 2,000 character limit; soft delete |
 | `plans`, `plan_options`, `plan_votes` | public | Date ideas, times, budgets, votes | Only the 4 members can read or write |
 | `blocks` | public | Blocker user, blocked user | Applies to every duo either person is in |
@@ -155,6 +157,23 @@ create extension if not exists postgis;
 create extension if not exists pg_cron;
 create schema if not exists private;
 
+-- reference data: white, 6 duo colors, 15 named mixes (names and hex from DD-UXD-001 sections 6.2 and 6.4)
+create type color_kind as enum ('base', 'duo', 'mix');
+create table public.colors (
+  key text primary key,                       -- 'white', 'pink', ..., 'cotton_candy', 'oat_milk'
+  name text not null unique,                  -- 'Cotton candy'
+  kind color_kind not null,
+  hex text not null check (hex ~ '^#[0-9A-F]{6}$'),
+  tint_hex text not null check (tint_hex ~ '^#[0-9A-F]{6}$'),
+  parent_low text references public.colors(key),   -- mixes only: the two duo colors,
+  parent_high text references public.colors(key),  -- stored in sorted order
+  check ((kind = 'mix') = (parent_low is not null and parent_high is not null)),
+  check (parent_low < parent_high),
+  unique (parent_low, parent_high)
+);
+-- example rows: ('pink','Pink','duo','#F8C8DC','#FDE7EF',null,null),
+--               ('cotton_candy','Cotton candy','mix','#DCD3E9','#F0EDF6','blue','pink')
+
 create table public.profiles (
   id uuid primary key references auth.users(id) on delete cascade,
   first_name text not null check (char_length(first_name) between 1 and 40),
@@ -165,7 +184,7 @@ create table public.profiles (
   age_max int not null default 99 check (age_max >= age_min),
   bio text check (char_length(bio) <= 300),
   city text,
-  background_color text not null default 'white',
+  background_color text not null default 'white' references public.colors(key),
   show_orientation boolean not null default false,
   created_at timestamptz not null default now(),
   deleted_at timestamptz
@@ -210,11 +229,20 @@ create table public.matches (
   id uuid primary key default gen_random_uuid(),
   duo_low uuid not null references public.duos(id),
   duo_high uuid not null references public.duos(id),
-  mix_color text not null,
+  mix_color text not null references public.colors(key),
   status text not null default 'active',
   created_at timestamptz not null default now(),
   check (duo_low < duo_high),
   unique (duo_low, duo_high)
+);
+
+create table public.unlocked_colors (
+  user_id uuid not null references public.profiles(id) on delete cascade,
+  color text not null references public.colors(key),
+  source_duo uuid references public.duos(id) on delete set null,
+  source_match uuid references public.matches(id) on delete set null,
+  unlocked_at timestamptz not null default now(),
+  primary key (user_id, color)
 );
 
 create table public.messages (
@@ -245,7 +273,14 @@ Three flows carry the product: forming a duo, liking with a veto window, and sho
 2. Kat shares the link (`doubledat.app/i/<code>`) by text; the link opens the app or the store.
 3. Maya signs up, then calls `accept_invite(code, color, name)`.
 4. In one transaction the function checks the hash, expiry and that neither person already has 3 active duos or a block with the other, creates the duo, marks the invite used, and inserts the duo color into `unlocked_colors` for both members.
-5. Both phones get a realtime event and show the "Color unlocked!" screen. Choosing a background updates `profiles.background_color`, which a check constraint limits to `white` or a color in that user's `unlocked_colors`.
+5. Both phones get a realtime event and show the "Color unlocked!" screen. Choosing a background calls `set_background(color)`, which accepts only `white` or a color in that user's `unlocked_colors`. Direct updates to `profiles.background_color` are revoked; a check constraint can't enforce this because it can't read another table. A foreign key to `colors` rejects unknown values.
+
+### Unlocking a mixed color on a match
+
+1. When the match job creates a match, it looks up the mix in `colors` by the two duo colors (sorted, so pink + blue and blue + pink find the same row, Cotton candy). If both duos share a color, `mix_color` is that duo color and nothing is unlocked.
+2. In the same transaction it inserts the mix into `unlocked_colors` for all four members with `source_match` set, using `on conflict do nothing` so a person who already has the mix keeps their original unlock.
+3. The match push and realtime event carry a `new_color` flag per person, so D08 can show "New color unlocked" only to people who didn't have it.
+4. Unmatching, leaving a duo or dissolving a duo never removes an unlocked color (`source_match` and `source_duo` are set to null). Whether a block should revoke a mix is an open decision (section 17).
 
 ### Like, veto, match
 
@@ -253,7 +288,7 @@ Three flows carry the product: forming a duo, liking with a veto window, and sho
 
 - `like_duo(from_duo, to_duo)` inserts a `pending_veto` like and pushes "Maya liked Jess & Priya. Veto?" to the other member.
 - `veto_like(like_id)` works only for the duo's other member and only before `veto_deadline`; `approve_like(like_id)` ends the window early.
-- A `pg_cron` job runs every minute: likes past their deadline become `active`, then the job checks for an active like in the opposite direction and, if found, inserts the match with the averaged color and sends four pushes. A unique index on the duo pair stops a double match if both sides activate in the same minute.
+- A `pg_cron` job runs every minute: likes past their deadline become `active`, then the job checks for an active like in the opposite direction and, if found, inserts the match with the named mix color, unlocks the mix for all four members (see above) and sends four pushes. A unique index on the duo pair stops a double match if both sides activate in the same minute.
 - Active likes with no reply expire after 30 days; passes hide a duo for 90 days.
 
 ### Showing only compatible duos
@@ -299,13 +334,13 @@ The app gets plain reads through PostgREST under RLS; every write that touches m
 | `complete_profile(...)` | Saves profile and private birthdate, orientation, location | Age 18+; location rounded to \~100 m before storing |
 | `create_invite()` | Returns a one-time duo invite code | 5 open invites per user; 20 per day |
 | `accept_invite(code, color, name)` | Creates the duo, unlocks the color for both | Hash match, not expired, under 3 active duos, no block |
-| `set_background(color)` | Changes app background | Must be `white` or an unlocked color |
-| `leave_duo(duo_id)` | Dissolves the duo, closes its chats | Member only; colors stay unlocked |
+| `set_background(color)` | Changes app background | Must be `white` or a duo color or mix in the caller's `unlocked_colors` |
+| `leave_duo(duo_id)` | Dissolves the duo, closes its chats | Member only; duo colors and mixes stay unlocked |
 | `discover_duos(duo_id, limit)` | Returns compatible duo cards with rounded distance | Member of `duo_id`; max 50 per call; 300 cards per day |
 | `like_duo(from_duo, to_duo)` / `pass_duo(...)` | Records a like or pass | Member of `from_duo`; 200 likes per duo per day |
 | `veto_like(like_id)` / `approve_like(like_id)` | Partner decision | Other member only; before deadline |
 | `send_message(match_id, body)` | Inserts a message | One of the 4 members; 30 messages per minute; not blocked |
-| `unmatch(match_id)` | Ends a match for everyone | Any of the 4 members |
+| `unmatch(match_id)` | Ends a match for everyone | Any of the 4 members; the mix stays unlocked |
 | `block_user(user_id)` | Blocks across all duos, ends shared matches | Self only |
 | `report(target_type, target_id, reason, details)` | Files a report into `private.reports` | 10 per day; details 1,000 characters |
 | `create_plan`, `add_plan_option`, `vote_plan` | Planning screen | Match members only |
@@ -436,7 +471,7 @@ The highest risks for a dating app are people, not servers: stalkers, catfish, h
 | T-05 | Spoofing | Minor signs up claiming to be 18+ | Medium | High | Birthdate check, verification age match, moderation "likely minor" flag, immediate hold and review |
 | T-06 | Spoofing | Account takeover via stolen email or SIM swap | Low | High | No passwords, refresh-token rotation with reuse detection, new-device email, re-auth for sensitive actions |
 | T-07 | Spoofing / Tampering | Forged billing webhook grants a free subscription | Low | Medium | Signature check, idempotency keys, entitlement re-check against RevenueCat |
-| T-08 | Tampering | Modified app writes rows directly (fake match, unearned color unlock) | Medium | Medium | Direct writes revoked; all state changes only through guarded RPCs |
+| T-08 | Tampering | Modified app writes rows directly (fake match, unearned color or mix unlock, background set to a locked color) | Medium | Medium | Direct writes revoked; all state changes only through guarded RPCs; `set_background()` checks `unlocked_colors` |
 | T-09 | Repudiation | User denies sending an abusive message under review | Medium | Medium | Messages immutable to senders except soft delete; reported content kept until the case closes; `audit_log` of safety actions |
 | T-10 | Denial of service | Flood of RPC calls or sign-ups | Medium | Medium | Per-user rate limits, auth rate limits, Cloudflare on the invite domain, attestation on sign-up |
 | T-11 | Elevation of privilege | Reading another match's chat by guessing IDs | Low | High | RLS on every table, UUIDs, membership checks in RPCs, pgTAP tests in CI |
@@ -483,9 +518,9 @@ Logs never contain message bodies, locations, orientation, tokens or full email 
 Every change ships through GitHub Actions; nothing reaches production by hand except emergency key rotation.
 
 1. **Pull request:** lint (`dart analyze`, `deno lint`), unit tests, `gitleaks`, and `supabase db lint`.
-2. **Database tests:** spin up local Supabase in CI, apply all migrations, run pgTAP tests. Every RLS policy has tests proving a stranger, a duo partner and a match member each see exactly what they should, and every RPC has a test for each guard.
+2. **Database tests:** spin up local Supabase in CI, apply all migrations, run pgTAP tests. Every RLS policy has tests proving a stranger, a duo partner and a match member each see exactly what they should, and every RPC has a test for each guard. The `colors` seed is tested against the averaging rule: every mix's hex must equal the rounded channel average of its two parents.
 3. **Integration tests:** Edge Functions tested with mocked vendors; webhook tests include bad signatures and replayed events.
-4. **End-to-end:** Flutter integration tests (Patrol) run the main path on Android emulator and iOS simulator against staging: sign up → invite → duo → color unlock → like → veto → match → message.
+4. **End-to-end:** Flutter integration tests (Patrol) run the main path on Android emulator and iOS simulator against staging: sign up → invite → duo → color unlock → like → veto → match → mix unlock → message.
 5. **Merge to main:** migrations and functions deploy to staging; TestFlight and Play internal builds via Fastlane.
 6. **Release tag:** manual approval, then migrations and functions deploy to production; app store submission.
 
@@ -557,14 +592,15 @@ Five decisions are still open; the build order below puts the security foundatio
 - [ ] Verification timing: at sign-up (safer) or at first like (cheaper)?
 - [ ] Verification vendor: Persona vs Veriff, after pricing quotes.
 - [ ] Does a dissolved duo's color stay unlocked? (Recommended: yes.)
+- [ ] Should a block or report soon after a match revoke the mix it unlocked? (Current design: no; revoking would discourage matching just to collect colors.)
 - [ ] Group-hang matching: require both duos to opt in, or either one?
 - [ ] Subscription: billed to one friend and shared with the duo, or split between both?
 
 Build order (about 10 weeks part-time):
 
 1. **Weeks 1–2:** Supabase projects, migrations for profiles, duos, invites, colors; RLS + pgTAP tests; auth with Apple, Google, email.
-2. **Weeks 3–4:** profile setup, photo upload + moderation, invite links, color unlock and background picker.
-3. **Weeks 5–6:** Discover RPC with compatibility rules, likes, veto inbox, cron job, matches.
+2. **Weeks 3–4:** profile setup, photo upload + moderation, invite links, `colors` reference table, color unlock and background picker.
+3. **Weeks 5–6:** Discover RPC with compatibility rules, likes, veto inbox, cron job, matches and mix unlocks.
 4. **Weeks 7–8:** chat, push outbox, report, block, leave duo, account deletion and export.
 5. **Week 9:** verification, App Attest / Play Integrity, rate limits, Sentry and PostHog.
 6. **Week 10:** planning screen, RevenueCat, security review against this document, TestFlight beta at one campus.
@@ -592,8 +628,8 @@ Build order (about 10 weeks part-time):
 | Duo | Two friends who date together as a pair in the app |
 | Match | Two duos who both liked each other |
 | Veto window | The 24 hours a duo partner has to block a like their friend made |
-| Unlocked color | A background color a user earns by creating a duo in that color |
-| Mixed color | The average of two duo colors, used for the match's group chat |
+| Unlocked color | A background color a user earns by creating a duo in that color, or a mix earned by matching |
+| Mixed color (mix) | The average of two duo colors, with a fixed name such as Cotton candy; the match's group chat color, unlocked as a background for all four members |
 | RLS | Row Level Security: Postgres rules that decide which rows each signed-in user can read or write |
 | RPC | A database function the app calls by name, used for every multi-row or cross-user write |
 | Edge Function | Server-side TypeScript function on Supabase that holds secret keys |

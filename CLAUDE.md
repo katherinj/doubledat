@@ -8,7 +8,7 @@ This folder holds the design and planning work for **Double Dat**, done in a cla
 - **One personal profile per person** (photos, pronouns, gender identity, who they date, age range). A person can be in **up to 3 active duos**, each with a different friend.
 - **Matching rule:** show duo B to duo A only if at least one way of pairing the four people (a1–b1 & a2–b2, or a1–b2 & a2–b1) is mutually compatible on gender interest and age range. Never tell users who is "paired" with whom. Duos that both allow group hangs skip the check.
 - **Like + veto:** either friend can like for the duo; the other friend has a **24-hour veto window**. A like becomes a match only when the other duo also likes back.
-- **Color unlock mechanic:** the app starts **white** (navy `#2B2D42` buttons). Creating a duo unlocks the color picked for it (pink, blue, mint, peach, lavender, butter). The user's app background can be White or any unlocked color. When two duos match, their group chat uses the **average of the two duo colors** (pink + blue ≈ `#DCD3E9`, "Cotton candy").
+- **Color unlock mechanic:** the app starts **white** (navy `#2B2D42` buttons). Creating a duo unlocks the color picked for it (pink, blue, mint, peach, lavender, butter). The user's app background can be White or any unlocked color. When two duos match, their group chat uses the **average of the two duo colors**, and that **mix unlocks as a background for all four people** (if the duos' colors differ). All 15 mixes have fixed names and hex values in design doc section 6.4 (pink + blue = `#DCD3E9`, "Cotton candy"); names come from that table (the `public.colors` reference table in code), never generated. Up to 22 backgrounds: White, 6 duo colors, 15 mixes. Colors and mixes stay unlocked after an unmatch or a dissolved duo.
 - Look: baby-shower pastels on white, Fredoka (headings/buttons) + Nunito (body), rounded, no emoji in UI.
 - v1 was "couples meeting couples as friends." That is now a possible later mode, not the main product.
 
@@ -16,8 +16,8 @@ This folder holds the design and planning work for **Double Dat**, done in a cla
 
 | File | What it is |
 | --- | --- |
-| `docs/DD-UXD-001 Design Document.md` | UX/UI spec v2.0: requirements, user stories, flow, screens D01–D16, color system incl. unlock rules, type, spacing, components, motion, accessibility (WCAG 2.2 AA), copy, Flutter/CSS tokens |
-| `docs/DD-TDD-001 Backend and Security Design.md` | Technical design v1.1: Supabase architecture, schema SQL, RLS policies, RPCs and Edge Functions, like/veto/match flow, STRIDE threat model, privacy, CI/CD, cost, build order |
+| `docs/DD-UXD-001 Design Document.md` | UX/UI spec v2.1: requirements, user stories, flow, screens D01–D16, color system incl. unlock rules, type, spacing, components, motion, accessibility (WCAG 2.2 AA), copy, Flutter/CSS tokens |
+| `docs/DD-TDD-001 Backend and Security Design.md` | Technical design v1.2: Supabase architecture, schema SQL, RLS policies, RPCs and Edge Functions, like/veto/match flow, STRIDE threat model, privacy, CI/CD, cost, build order |
 
 Diagrams in the docs were interactive widgets and appear as placeholders in these markdown exports; the live versions are at the links below.
 
@@ -48,6 +48,8 @@ Live versions (claude.ai, owner access):
 - Verification at sign-up vs at first like.
 - Verification vendor (Persona vs Veriff).
 - Does a dissolved duo's color stay unlocked? (Docs assume yes.)
+- Should a block or report soon after a match revoke the mix it unlocked? (Docs say no.)
+- Keep or retune the two near-gray mixes, Rose quartz (pink + mint) and Morning mist (blue + peach)?
 - Group-hang matching: both duos opt in (current SQL) or either?
 - Subscription billed to one friend vs split.
 - Final name "Double Dat" vs "Double Date" — trademark check needed (a competitor called "Doubble" exists).
