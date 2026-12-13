@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/router/routes.dart';
 import '../../../core/theme/dd_colors.dart';
 import '../../../core/theme/dd_spacing.dart';
 import '../../../core/theme/dd_typography.dart';
@@ -26,6 +28,15 @@ class MeScreen extends ConsumerWidget {
             Semantics(header: true, child: Text(l10n.meTitle, style: DdText.h2)),
             const SizedBox(height: DdSpace.s5),
             if (profile != null) _ProfileCard(profile: profile),
+            const SizedBox(height: DdSpace.s4),
+            ListTile(
+              tileColor: DdColors.surface,
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(DdRadius.md)),
+              minTileHeight: DdSize.minTouch,
+              title: Text(l10n.meAppBackground, style: DdText.title),
+              trailing: const Icon(Icons.chevron_right, color: DdColors.ink),
+              onTap: () => context.pushNamed(RouteNames.background),
+            ),
             const SizedBox(height: DdSpace.s6),
             OutlinedButton(onPressed: () => ref.read(authRepositoryProvider).signOut(), child: Text(l10n.meSignOut)),
           ],

@@ -1,0 +1,48 @@
+import 'package:double_dat/app.dart';
+import 'package:double_dat/core/router/app_router.dart';
+import 'package:double_dat/features/profile/domain/profile.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import 'fakes.dart';
+import 'pump_app.dart';
+
+/// A signed-in person with a profile, used by most duo tests.
+const kat = Profile(id: FakeAuthRepository.userIdForEmail, firstName: 'Kat');
+
+/// Pumps the whole app on fakes and, if given, opens [location] (signed in as Kat by default).
+/// Returns the fakes so tests can inspect and change them.
+Future<({FakeAuthRepository auth, FakeProfileRepository profiles, FakeDuosRepository duos})> pumpRouted(
+  WidgetTester tester, {
+  String? location,
+  FakeAuthRepository? auth,
+  FakeProfileRepository? profiles,
+  FakeDuosRepository? duos,
+  bool settle = true,
+}) async {
+  final authFake = auth ?? FakeAuthRepository(signedInAs: FakeAuthRepository.userIdForEmail);
+  final profilesFake = profiles ?? FakeProfileRepository(profile: kat);
+  final duosFake = duos ?? FakeDuosRepository(profiles: profilesFake);
+  await tester.pumpWidget(
+    ProviderScope(
+      retry: (_, _) => null,
+      overrides: fakeOverrides(auth: authFake, profiles: profilesFake, duos: duosFake),
+      child: const DoubleDatApp(),
+    ),
+  );
+  if (settle) {
+    await tester.pumpAndSettle();
+  } else {
+    await tester.pump();
+    await tester.pump();
+  }
+  if (location != null) {
+    ProviderScope.containerOf(tester.element(find.byType(DoubleDatApp))).read(appRouterProvider).go(location);
+    if (settle) {
+      await tester.pumpAndSettle();
+    } else {
+      await tester.pump();
+    }
+  }
+  return (auth: authFake, profiles: profilesFake, duos: duosFake);
+}

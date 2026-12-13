@@ -4,9 +4,25 @@ abstract final class Routes {
   static const signIn = '/sign-in';
   static const loading = '/loading';
   static const profileSetup = '/profile/setup';
+  static const join = '/join';
+  static const duos = '/duos';
+  static const makeDuo = '/make-duo';
+  static const duoUnlocked = '/duo-unlocked/:duoId';
   static const me = '/me';
+  static const background = '/background';
+
+  /// Query parameter on [makeDuo]: the pending duo to set up.
+  static const duoIdParam = 'duo';
+
+  static String duoUnlockedFor(String duoId) => '/duo-unlocked/$duoId';
 
   static const signedOutOnly = {welcome, signIn};
+
+  /// Screens anyone can open, signed in or not.
+  static const open = {join};
+
+  /// Onboarding screens a signed-in person with a profile never stays on.
+  static const onboarding = {welcome, signIn, loading, profileSetup};
 }
 
 abstract final class RouteNames {
@@ -14,5 +30,10 @@ abstract final class RouteNames {
   static const signIn = 'signIn';
   static const loading = 'loading';
   static const profileSetup = 'profileSetup';
+  static const join = 'join';
+  static const duos = 'duos';
+  static const makeDuo = 'makeDuo';
+  static const duoUnlocked = 'duoUnlocked';
   static const me = 'me';
+  static const background = 'background';
 }

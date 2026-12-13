@@ -14,7 +14,13 @@
   "signInSendCode": "Send my code",
   "signInCodeTitle": "Check your email",
   "signInCodeSubtitle": "Enter the 6-digit code we sent to {email}.",
-  "@signInCodeSubtitle": {"placeholders": {"email": {"type": "String"}}},
+  "@signInCodeSubtitle": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
   "signInCodeLabel": "Code",
   "signInVerify": "Continue",
   "signInUseDifferentEmail": "Use a different email",
@@ -32,7 +38,16 @@
   "profileInterestedIn": "Interested in dating",
   "profileAgeRange": "Age range",
   "profileAgeRangeValue": "{min}–{max}",
-  "@profileAgeRangeValue": {"placeholders": {"min": {"type": "int"}, "max": {"type": "int"}}},
+  "@profileAgeRangeValue": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
   "profileAdd": "+ Add",
   "profileSelfDescribe": "+ Self-describe",
   "profileAddPronounsTitle": "Add your pronouns",
@@ -53,7 +68,16 @@
   "meSignOut": "Sign out",
   "meInterestedIn": "Interested in",
   "meAgeRange": "Looking for ages {min}–{max}",
-  "@meAgeRange": {"placeholders": {"min": {"type": "int"}, "max": {"type": "int"}}},
+  "@meAgeRange": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
   "loading": "Loading",
   "tryAgain": "Try again",
   "errorNetwork": "We couldn't reach Double Dat. Check your connection and try again.",
@@ -66,5 +90,201 @@
   "errorLabel": "Keep it between 1 and 40 characters.",
   "errorAgeRange": "Pick an age range between 18 and 99.",
   "errorNotSignedIn": "You've been signed out. Sign in again to continue.",
-  "errorUnknown": "Something went wrong on our side. Try again."
+  "errorUnknown": "Something went wrong on our side. Try again.",
+  "welcomeInvited": "A friend invited me",
+  "tabDuos": "Duos",
+  "tabMe": "Me",
+  "duosTitle": "Your duos",
+  "duosCount": "{count} of 3",
+  "@duosCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "duosEmptyTitle": "Make your first duo",
+  "duosEmptyBody": "Pick a friend to go on double dates with. Each duo gets its own color, and making one unlocks it for your whole app.",
+  "duosMakeDuo": "Make a duo",
+  "duosHaveCode": "Have a code? Join a friend's duo",
+  "duosPairName": "You & {name}",
+  "@duosPairName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "duosYourFriend": "your friend",
+  "duosBackgroundBadge": "Background",
+  "duosGroupHangTag": "Group hang",
+  "duosPendingNeedsYou": "{name} joined. Name your duo and pick its color.",
+  "@duosPendingNeedsYou": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "duosPendingWaiting": "Waiting for {name} to name your duo and pick its color.",
+  "@duosPendingWaiting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "duosSetUp": "Set up duo",
+  "duosMoreSlotTitle": "Make another duo",
+  "duosMoreSlotBody": "Invite a friend to unlock one more color.",
+  "makeDuoTitle": "Make a duo",
+  "makeDuoInviteTitle": "Invite a friend",
+  "makeDuoInviteBody": "Get a code and send it to your friend. When they join with it, you'll name your duo and pick its color.",
+  "makeDuoGetCode": "Get an invite code",
+  "makeDuoCodeLabel": "Your invite code",
+  "makeDuoCopy": "Copy code",
+  "makeDuoCopied": "Code copied",
+  "makeDuoExpires": "Works once. Expires {date}.",
+  "@makeDuoExpires": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "makeDuoWaiting": "Waiting for your friend to join",
+  "makeDuoCheckAgain": "Check again",
+  "makeDuoNotYet": "Not yet. We'll check again when you come back to the app.",
+  "makeDuoExpired": "This code expired.",
+  "makeDuoNewCode": "Get a new code",
+  "makeDuoLimitTitle": "You have 3 duos",
+  "makeDuoLimitBody": "That's the most you can have. Leave one to make room for a new friend.",
+  "makeDuoFriendJoined": "Joined",
+  "makeDuoNameLabel": "Duo name",
+  "makeDuoNameHint": "Optional, like The Taco Twins",
+  "makeDuoColorLabel": "Pick your duo color",
+  "makeDuoColorHelp": "This becomes your duo page's color and unlocks it as a background for your whole app.",
+  "makeDuoColorInUse": "{color}, already used by another of your duos",
+  "@makeDuoColorInUse": {
+    "placeholders": {
+      "color": {
+        "type": "String"
+      }
+    }
+  },
+  "makeDuoPreview": "{name} · preview",
+  "@makeDuoPreview": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "makeDuoCreate": "Create duo + unlock {color}",
+  "@makeDuoCreate": {
+    "placeholders": {
+      "color": {
+        "type": "String"
+      }
+    }
+  },
+  "makeDuoPickColor": "Pick a color first",
+  "joinTitle": "Join a duo",
+  "joinBody": "Enter the code your friend sent you.",
+  "joinCodeLabel": "Invite code",
+  "joinCodeHint": "10 letters and numbers",
+  "joinSubmit": "Join duo",
+  "joinContinue": "Continue",
+  "joinSignedOutHelp": "We'll keep your code while you sign up.",
+  "joinNotNow": "Not now",
+  "joinJoined": "You're in! {name} will name your duo and pick its color.",
+  "@joinJoined": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "joinCodeInvalidFormat": "Codes are 10 letters and numbers.",
+  "unlockedOverline": "NEW COLOR",
+  "unlockedTitle": "{color} unlocked!",
+  "@unlockedTitle": {
+    "placeholders": {
+      "color": {
+        "type": "String"
+      }
+    }
+  },
+  "unlockedBody": "You and {name} now have your own {color} page. Want {color} across your whole app?",
+  "@unlockedBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "color": {
+        "type": "String"
+      }
+    }
+  },
+  "unlockedCount": "{count} of 3 duo colors unlocked",
+  "@unlockedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "unlockedMakeBackground": "Make {color} my background",
+  "@unlockedMakeBackground": {
+    "placeholders": {
+      "color": {
+        "type": "String"
+      }
+    }
+  },
+  "unlockedKeep": "Keep my background",
+  "unlockedChangeLater": "Change it anytime in Me > App background.",
+  "backgroundTitle": "App background",
+  "backgroundBody": "Pick white or any color you've unlocked. Each duo you make unlocks its color, and each match unlocks a mix.",
+  "backgroundFromStart": "Always yours",
+  "backgroundFromDuo": "Unlocked by you & {name}",
+  "@backgroundFromDuo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "backgroundFromMatch": "Unlocked by a match",
+  "backgroundStillToDiscover": "STILL TO DISCOVER",
+  "backgroundLockedDuo": "Make a duo in this color to unlock it",
+  "backgroundLockedMix": "Match a {a} duo with a {b} duo to unlock it",
+  "@backgroundLockedMix": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
+  "backgroundLocked": "Locked",
+  "backgroundSelected": "Selected",
+  "meAppBackground": "App background",
+  "errorYouHaveThreeDuos": "You already have 3 duos. Leave one to make a new one.",
+  "errorFriendHasThreeDuos": "Your friend already has 3 duos, so they can't join another.",
+  "errorTooManyOpenInvites": "You have 5 codes waiting. Use one or wait for them to expire.",
+  "errorDailyInviteLimit": "That's enough codes for today. Try again tomorrow.",
+  "errorInviteInvalid": "That code doesn't work. Check it with your friend.",
+  "errorInviteUsed": "That code was already used. Ask your friend for a new one.",
+  "errorInviteExpired": "That code expired. Ask your friend for a new one.",
+  "errorOwnInvite": "That's your own code. Send it to a friend instead.",
+  "errorAlreadyADuo": "You two are already a duo.",
+  "errorDuoNotFound": "We couldn't find that duo.",
+  "errorOnlyInviterCanSetUp": "Your friend sent the invite, so they name the duo.",
+  "errorAlreadySetUp": "This duo is already set up.",
+  "errorDuoNameTooLong": "Keep the duo name to 40 characters or fewer.",
+  "errorColorTaken": "One of you already has a duo in this color. Pick another.",
+  "errorColorLocked": "That color isn't unlocked yet."
 }
