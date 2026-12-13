@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/theme/dd_colors.dart';
 import '../../../../core/theme/dd_spacing.dart';
 import '../../../../core/theme/dd_typography.dart';
+import '../../../../core/widgets/dd_round_icon_button.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../duos/presentation/widgets/avatar_pair.dart';
 
@@ -18,6 +19,7 @@ class ChatHeader extends StatelessWidget {
     required this.title,
     required this.subtitle,
     required this.onBack,
+    required this.onMore,
   });
 
   final Color mix;
@@ -25,6 +27,9 @@ class ChatHeader extends StatelessWidget {
   final String title;
   final String subtitle;
   final VoidCallback onBack;
+
+  /// Opens the chat's actions: report or block, unmatch.
+  final VoidCallback onMore;
 
   @override
   Widget build(BuildContext context) {
@@ -40,23 +45,7 @@ class ChatHeader extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(DdSpace.s4, DdSpace.s2, DdSpace.s4, DdSpace.s4 - 2),
           child: Row(
             children: [
-              Semantics(
-                button: true,
-                label: l10n.back,
-                excludeSemantics: true,
-                child: Material(
-                  color: DdColors.surface.withValues(alpha: 0.7),
-                  shape: const CircleBorder(),
-                  child: InkWell(
-                    customBorder: const CircleBorder(),
-                    onTap: onBack,
-                    child: const SizedBox.square(
-                      dimension: DdSize.minTouch,
-                      child: Icon(Icons.arrow_back, color: DdColors.ink, size: DdSize.iconMedium),
-                    ),
-                  ),
-                ),
-              ),
+              DdRoundIconButton(label: l10n.back, icon: Icons.arrow_back, onTap: onBack),
               const SizedBox(width: DdSpace.s3),
               _Avatars(people: people),
               const SizedBox(width: DdSpace.s3),
@@ -72,6 +61,8 @@ class ChatHeader extends StatelessWidget {
                   ],
                 ),
               ),
+              const SizedBox(width: DdSpace.s2),
+              DdRoundIconButton(label: l10n.moreOptions, icon: Icons.more_horiz, onTap: onMore),
             ],
           ),
         ),

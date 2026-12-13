@@ -10,6 +10,8 @@ import 'package:double_dat/features/matching/data/matching_repository.dart';
 import 'package:double_dat/features/matching/domain/matching.dart';
 import 'package:double_dat/features/profile/data/profile_repository.dart';
 import 'package:double_dat/features/profile/domain/profile.dart';
+import 'package:double_dat/features/safety/data/safety_repository.dart';
+import 'package:double_dat/features/safety/domain/safety.dart';
 
 /// In-memory auth. Tests set [nextFailure] to make the next call fail.
 class FakeAuthRepository implements AuthRepository {
@@ -340,5 +342,52 @@ class FakeChatRepository implements ChatRepository {
   Future<List<ChatSummary>> fetchChats() async {
     if (fetchFailure case final failure?) throw failure;
     return List.of(chats);
+  }
+}
+
+/// In-memory reports, unmatches and leaving. When given the other fakes, it changes them the way the server
+/// would: an unmatch or a block removes the match, leaving removes the duo.
+class FakeSafetyRepository implements SafetyRepository {
+  FakeSafetyRepository({this.matching, this.duos});
+
+  final FakeMatchingRepository? matching;
+  final FakeDuosRepository? duos;
+
+  final reports = <({ReportTarget target, ReportReason reason, bool block})>[];
+  final unmatched = <String>[];
+  final left = <String>[];
+
+  /// Thrown once by the next call.
+  Failure? nextFailure;
+
+  void _failIfSet() {
+    final failure = nextFailure;
+    nextFailure = null;
+    if (failure != null) throw failure;
+  }
+
+  @override
+  Future<void> report(ReportTarget target, ReportReason reason, {String? details, bool block = false}) async {
+    _failIfSet();
+    reports.add((target: target, reason: reason, block: block));
+    if (target case DuoReport(:final duoId) when block) matching?.matches.removeWhere((m) => m.theirDuo.id == duoId);
+  }
+
+  @override
+  Future<void> unmatch(String matchId) async {
+    _failIfSet();
+    unmatched.add(matchId);
+    matching?.matches.removeWhere((m) => m.id == matchId);
+  }
+
+  @override
+  Future<void> leaveDuo(String duoId) async {
+    _failIfSet();
+    left.add(duoId);
+    duos?.duos = [
+      for (final d in duos?.duos ?? const <MyDuo>[])
+        if (d.duo.id != duoId) d,
+    ];
+    matching?.matches.removeWhere((m) => m.myDuo.duo.id == duoId);
   }
 }

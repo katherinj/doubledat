@@ -19,6 +19,7 @@ Future<
     FakeDuosRepository duos,
     FakeMatchingRepository matching,
     FakeChatRepository chat,
+    FakeSafetyRepository safety,
   })
 >
 pumpRouted(
@@ -29,6 +30,7 @@ pumpRouted(
   FakeDuosRepository? duos,
   FakeMatchingRepository? matching,
   FakeChatRepository? chat,
+  FakeSafetyRepository? safety,
   bool settle = true,
 }) async {
   final authFake = auth ?? FakeAuthRepository(signedInAs: FakeAuthRepository.userIdForEmail);
@@ -36,6 +38,7 @@ pumpRouted(
   final duosFake = duos ?? FakeDuosRepository(profiles: profilesFake);
   final matchingFake = matching ?? FakeMatchingRepository();
   final chatFake = chat ?? FakeChatRepository();
+  final safetyFake = safety ?? FakeSafetyRepository(matching: matchingFake, duos: duosFake);
   await tester.pumpWidget(
     ProviderScope(
       retry: (_, _) => null,
@@ -45,6 +48,7 @@ pumpRouted(
         duos: duosFake,
         matching: matchingFake,
         chat: chatFake,
+        safety: safetyFake,
       ),
       child: const DoubleDatApp(),
     ),
@@ -63,5 +67,12 @@ pumpRouted(
       await tester.pump();
     }
   }
-  return (auth: authFake, profiles: profilesFake, duos: duosFake, matching: matchingFake, chat: chatFake);
+  return (
+    auth: authFake,
+    profiles: profilesFake,
+    duos: duosFake,
+    matching: matchingFake,
+    chat: chatFake,
+    safety: safetyFake,
+  );
 }

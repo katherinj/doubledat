@@ -19,6 +19,9 @@ abstract final class DdRadius {
 
   /// The small corner of a chat bubble, on the sender's side (DD-UXD-001 section 9, Chat bubble).
   static const bubbleTail = 6.0;
+
+  /// The top corners of a bottom sheet (DD-UXD-001 D12).
+  static const sheet = 28.0;
 }
 
 abstract final class DdSize {
@@ -53,6 +56,11 @@ abstract final class DdSize {
 
   /// A chat bubble's widest share of the screen.
   static const bubbleMaxWidthFactor = 0.72;
+
+  /// Report sheet (D12): a reason row and its radio circle and dot.
+  static const radioRow = 52.0;
+  static const radio = 22.0;
+  static const radioDot = 10.0;
 }
 
 abstract final class DdElevation {

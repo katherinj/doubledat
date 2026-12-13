@@ -92,6 +92,23 @@ final class ChatFailure extends Failure {
   final ChatProblem problem;
 }
 
+/// Something about a report, unmatch or leaving a duo the server refused (slice 8 RPC guards).
+enum SafetyProblem {
+  /// The duo, person, message or match is gone, or was never visible to me.
+  notFound,
+
+  /// An unknown reason, or details over 1,000 characters (`22023`).
+  invalidReport,
+
+  /// More than 10 reports in a day (`54000`).
+  dailyLimit,
+}
+
+final class SafetyFailure extends Failure {
+  const SafetyFailure(this.problem);
+  final SafetyProblem problem;
+}
+
 final class UnknownFailure extends Failure {
   const UnknownFailure();
 }

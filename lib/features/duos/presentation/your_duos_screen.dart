@@ -11,6 +11,7 @@ import '../../../core/theme/dd_typography.dart';
 import '../../../core/widgets/dd_primary_button.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../profile/data/profile_repository.dart';
+import '../../safety/presentation/leave_duo.dart';
 import '../data/duos_repository.dart';
 import '../domain/duo.dart';
 import 'widgets/duo_card.dart';
@@ -92,6 +93,7 @@ class _DuoList extends ConsumerWidget {
             myName: profile?.firstName ?? '',
             isBackground: myDuo.duo.color != null && myDuo.duo.color == profile?.backgroundColor,
             onSetUp: () => context.pushNamed(RouteNames.makeDuo, queryParameters: {Routes.duoIdParam: myDuo.duo.id}),
+            onMore: () => openDuoMenu(context, ref, myDuo),
           ),
           const SizedBox(height: DdSpace.s4),
         ],

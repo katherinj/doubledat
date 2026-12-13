@@ -45,5 +45,10 @@ String failureMessage(AppLocalizations l10n, Failure failure) => switch (failure
     ChatProblem.invalidMessage => l10n.errorMessageLength,
     ChatProblem.slowDown => l10n.errorChatSlowDown,
   },
+  SafetyFailure(:final problem) => switch (problem) {
+    SafetyProblem.notFound => l10n.errorSafetyGone,
+    SafetyProblem.invalidReport => l10n.errorReportInvalid,
+    SafetyProblem.dailyLimit => l10n.errorReportLimit,
+  },
   UnknownFailure() => l10n.errorUnknown,
 };

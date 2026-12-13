@@ -14,6 +14,7 @@ import '../../matching/domain/matching.dart';
 import '../../matching/presentation/duo_names.dart';
 import '../../profile/data/profile_repository.dart';
 import '../domain/chat.dart';
+import 'chat_actions.dart';
 import 'chat_controller.dart';
 import 'widgets/chat_composer.dart';
 import 'widgets/chat_header.dart';
@@ -144,6 +145,7 @@ class _ChatState extends ConsumerState<_Chat> {
       (name: friend, color: myColor.color),
       for (final name in theirNames) (name: name, color: theirColor.color),
     ];
+    final title = duoDisplayName(l10n, match.theirDuo.name, theirNames);
     final subtitle = switch (theirNames) {
       [final a, final b, ...] => l10n.chatFourNames(myName, friend, a, b),
       _ => [myName, friend, ...theirNames].join(', '),
@@ -156,9 +158,10 @@ class _ChatState extends ConsumerState<_Chat> {
           ChatHeader(
             mix: mix.color,
             people: people,
-            title: duoDisplayName(l10n, match.theirDuo.name, theirNames),
+            title: title,
             subtitle: subtitle,
             onBack: _back,
+            onMore: () => openChatMenu(context, ref, match: match, title: title),
           ),
           Expanded(
             child: switch (thread) {
@@ -173,8 +176,9 @@ class _ChatState extends ConsumerState<_Chat> {
                   ],
                   bubble: (message) {
                     final sender = senders[message.senderId];
+                    final name = sender?.name ?? l10n.chatDeletedUser;
                     return MessageBubble(
-                      name: sender?.name ?? l10n.chatDeletedUser,
+                      name: name,
                       body: message.body,
                       color: switch (sender) {
                         (mine: true, name: _) => myColor.color,
@@ -182,6 +186,15 @@ class _ChatState extends ConsumerState<_Chat> {
                         null => DdColors.surface,
                       },
                       mine: sender?.mine ?? false,
+                      onLongPress: sender?.mine == true
+                          ? null
+                          : () => reportMessage(
+                              context,
+                              ref,
+                              messageId: message.id,
+                              senderName: name,
+                              body: message.body,
+                            ),
                     );
                   },
                 ),

@@ -12,6 +12,8 @@ import '../../../core/widgets/dd_primary_button.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../duos/data/duos_repository.dart';
 import '../../duos/domain/duo.dart';
+import '../../safety/domain/safety.dart';
+import '../../safety/presentation/report_sheet.dart';
 import '../data/matching_repository.dart';
 import '../domain/matching.dart';
 import 'discover_controller.dart';
@@ -105,6 +107,14 @@ class _DeckState extends ConsumerState<_Deck> {
     if (direction == SwipeDirection.like && failure == null) ref.invalidate(myLikesProvider);
   }
 
+  /// D12 from the card's ⋯. A reported duo leaves the deck either way; blocked ones never come back.
+  Future<void> _report(DiscoverDuo card) async {
+    final l10n = AppLocalizations.of(context);
+    final name = duoDisplayName(l10n, card.duoName, [for (final m in card.members) m.firstName]);
+    final sent = await showReportSheet(context, DuoReport(duoId: card.duoId, name: name));
+    if (sent != null && mounted) ref.read(_deck.notifier).dismiss(card);
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -119,7 +129,7 @@ class _DeckState extends ConsumerState<_Deck> {
             key: ValueKey(card.duoId),
             enabled: !_busy,
             onSwipe: (direction) => _decide(card, direction),
-            child: DiscoverCard(card: card),
+            child: DiscoverCard(card: card, onMore: () => _report(card)),
           ),
           const SizedBox(height: DdSpace.s5),
           DiscoverActions(

@@ -467,4 +467,23 @@ join public.duos as db on db.id = m.duo_high
 cross join lateral unnest(array[da.member_a, da.member_b, db.member_a, db.member_b]) as u (user_id)
 where m.status = 'active' and exists (select 1 from public.messages where match_id = m.id);
 
+-- The ended match ended badly: a rude message, then an unmatch and an open report about that message. The open
+-- report keeps this chat past the 30-day purge (safety slice), so the safety team can still read it.
+insert into public.messages (match_id, sender_id, body, created_at)
+select m.id, x.sender, x.body, m.ended_at - x.before
+from public.matches as m
+join public.duos as da on da.id = m.duo_low
+join public.duos as db on db.id = m.duo_high
+cross join lateral (
+  values (da.member_a, 'Hi! Love your photos', interval '3 hours'),
+         (db.member_b, 'Honestly your duo is a joke', interval '2 hours')
+) as x (sender, body, before)
+where m.status = 'ended';
+
+insert into private.reports (reporter, target_type, target_user, target_message, message_body, match_id, reason, created_at)
+select m.ended_by, 'message', msg.sender_id, msg.id, msg.body, m.id, 'harassment', m.ended_at
+from public.matches as m
+join public.messages as msg on msg.match_id = m.id and msg.body = 'Honestly your duo is a joke'
+where m.status = 'ended';
+
 drop table seed_people, seed_duos, seed_likes, seed_kat, seed_chat_lines;

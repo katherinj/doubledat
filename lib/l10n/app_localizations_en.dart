@@ -772,4 +772,124 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get chatLoadOlderFailed => 'Couldn\'t load older messages. Scroll up to try again.';
+
+  @override
+  String get moreOptions => 'More options';
+
+  @override
+  String reportTitle(String name) {
+    return 'Report $name';
+  }
+
+  @override
+  String get reportMessageTitle => 'Report this message';
+
+  @override
+  String reportMessageFrom(String name, String body) {
+    return 'From $name: \"$body\"';
+  }
+
+  @override
+  String get reportBody => 'They won\'t know you reported them. Our team reviews every report within 24 hours.';
+
+  @override
+  String get reportReasonsLabel => 'Why are you reporting?';
+
+  @override
+  String get reportReasonFakeProfile => 'Fake profile';
+
+  @override
+  String get reportReasonHarassment => 'Harassment or hate';
+
+  @override
+  String get reportReasonInappropriate => 'Inappropriate content';
+
+  @override
+  String get reportReasonSafety => 'Safety concern';
+
+  @override
+  String get reportReasonOther => 'Something else';
+
+  @override
+  String get reportDetailsHint => 'Anything else we should know? (optional)';
+
+  @override
+  String get reportBlockDuo => 'Also block this duo';
+
+  @override
+  String reportBlockPerson(String name) {
+    return 'Also block $name';
+  }
+
+  @override
+  String get reportBlockHint => 'Hides you from each other everywhere';
+
+  @override
+  String get reportSend => 'Send report';
+
+  @override
+  String get reportCancel => 'Cancel';
+
+  @override
+  String get reportSentTitle => 'Thanks for telling us';
+
+  @override
+  String get reportSentBody =>
+      'We\'ll review it within 24 hours. If you\'re ever in danger, contact local emergency services.';
+
+  @override
+  String get reportSentBlocked =>
+      'You\'ve blocked them, so you won\'t see each other again. We\'ll review your report within 24 hours.';
+
+  @override
+  String get reportDone => 'Done';
+
+  @override
+  String get chatMenuReport => 'Report or block';
+
+  @override
+  String get chatMenuUnmatch => 'Unmatch';
+
+  @override
+  String unmatchTitle(String name) {
+    return 'Unmatch $name?';
+  }
+
+  @override
+  String get unmatchBody => 'The chat closes for all four of you. Your chat color stays unlocked.';
+
+  @override
+  String get unmatchConfirm => 'Unmatch';
+
+  @override
+  String get messageReportHint => 'Report message';
+
+  @override
+  String get leaveDuoMenu => 'Leave duo';
+
+  @override
+  String leaveDuoTitle(String name) {
+    return 'Leave your duo with $name?';
+  }
+
+  @override
+  String get leaveDuoBody =>
+      'This ends the duo for both of you, along with its matches and likes. Your colors stay unlocked.';
+
+  @override
+  String get leaveDuoConfirm => 'Leave duo';
+
+  @override
+  String get keepIt => 'Keep it';
+
+  @override
+  String get errorSafetyGone => 'We couldn\'t find that anymore. It may have already been removed.';
+
+  @override
+  String get errorReportInvalid =>
+      'That report didn\'t go through. Pick a reason and keep details under 1,000 characters.';
+
+  @override
+  String get errorReportLimit =>
+      'You\'ve sent a lot of reports today. Try again tomorrow. If you\'re in danger, contact local emergency services.';
 }

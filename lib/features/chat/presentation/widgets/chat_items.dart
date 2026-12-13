@@ -121,12 +121,22 @@ class _DashedBorder extends CustomPainter {
 /// One message: the sender's first name above a bubble in their duo's color. My duo's messages sit on the
 /// right with the small corner bottom right; the other duo's on the left (DD-UXD-001 D09, S09).
 class MessageBubble extends StatelessWidget {
-  const MessageBubble({super.key, required this.name, required this.body, required this.color, required this.mine});
+  const MessageBubble({
+    super.key,
+    required this.name,
+    required this.body,
+    required this.color,
+    required this.mine,
+    this.onLongPress,
+  });
 
   final String name;
   final String body;
   final Color color;
   final bool mine;
+
+  /// Reports the message (DD-UXD-001 section 11: long-press a bubble). Null for my duo's own messages.
+  final VoidCallback? onLongPress;
 
   @override
   Widget build(BuildContext context) {
@@ -143,31 +153,36 @@ class MessageBubble extends StatelessWidget {
           container: true,
           label: l10n.chatBubbleLabel(name, body),
           excludeSemantics: true,
-          child: Column(
-            crossAxisAlignment: mine ? CrossAxisAlignment.end : CrossAxisAlignment.start,
-            children: [
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: DdSpace.s1 + 2),
-                child: Text(
-                  name,
-                  style: DdText.caption.copyWith(color: DdColors.inkMuted, fontWeight: FontWeight.w700),
-                ),
-              ),
-              const SizedBox(height: DdSpace.s1),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: DdSpace.s4 - 2, vertical: DdSpace.s2 + 2),
-                decoration: BoxDecoration(
-                  color: color,
-                  borderRadius: BorderRadius.only(
-                    topLeft: round,
-                    topRight: round,
-                    bottomLeft: mine ? round : tail,
-                    bottomRight: mine ? tail : round,
+          onLongPress: onLongPress,
+          onLongPressHint: onLongPress == null ? null : l10n.messageReportHint,
+          child: GestureDetector(
+            onLongPress: onLongPress,
+            child: Column(
+              crossAxisAlignment: mine ? CrossAxisAlignment.end : CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: DdSpace.s1 + 2),
+                  child: Text(
+                    name,
+                    style: DdText.caption.copyWith(color: DdColors.inkMuted, fontWeight: FontWeight.w700),
                   ),
                 ),
-                child: Text(body, style: DdText.bodyText),
-              ),
-            ],
+                const SizedBox(height: DdSpace.s1),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: DdSpace.s4 - 2, vertical: DdSpace.s2 + 2),
+                  decoration: BoxDecoration(
+                    color: color,
+                    borderRadius: BorderRadius.only(
+                      topLeft: round,
+                      topRight: round,
+                      bottomLeft: mine ? round : tail,
+                      bottomRight: mine ? tail : round,
+                    ),
+                  ),
+                  child: Text(body, style: DdText.bodyText),
+                ),
+              ],
+            ),
           ),
         ),
       ),
