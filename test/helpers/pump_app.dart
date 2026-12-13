@@ -1,5 +1,6 @@
 import 'package:double_dat/core/theme/dd_theme.dart';
 import 'package:double_dat/features/auth/data/auth_repository.dart';
+import 'package:double_dat/features/chat/data/chat_repository.dart';
 import 'package:double_dat/features/duos/data/duos_repository.dart';
 import 'package:double_dat/features/matching/data/matching_repository.dart';
 import 'package:double_dat/features/profile/data/profile_repository.dart';
@@ -18,11 +19,13 @@ List<Override> fakeOverrides({
   required FakeProfileRepository profiles,
   FakeDuosRepository? duos,
   FakeMatchingRepository? matching,
+  FakeChatRepository? chat,
 }) => [
   authRepositoryProvider.overrideWith((ref) => auth),
   profileRepositoryProvider.overrideWith((ref) => profiles),
   duosRepositoryProvider.overrideWith((ref) => duos ?? FakeDuosRepository(profiles: profiles)),
   matchingRepositoryProvider.overrideWith((ref) => matching ?? FakeMatchingRepository()),
+  chatRepositoryProvider.overrideWith((ref) => chat ?? FakeChatRepository()),
 ];
 
 /// Pumps a single screen with the app theme, localization and fake repositories.
@@ -33,6 +36,7 @@ Future<void> pumpScreen(
   FakeProfileRepository? profiles,
   FakeDuosRepository? duos,
   FakeMatchingRepository? matching,
+  FakeChatRepository? chat,
   List<Override> extraOverrides = const [],
 }) async {
   await tester.pumpWidget(
@@ -44,6 +48,7 @@ Future<void> pumpScreen(
           profiles: profiles ?? FakeProfileRepository(),
           duos: duos,
           matching: matching,
+          chat: chat,
         ),
         ...extraOverrides,
       ],

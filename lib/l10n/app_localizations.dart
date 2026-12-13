@@ -1320,6 +1320,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{mine} matched with {theirs}'**
   String matchLabel(String mine, String theirs);
+
+  /// No description provided for @errorChatGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This chat isn\'t available anymore.'**
+  String get errorChatGone;
+
+  /// No description provided for @errorMessageLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages can be 1 to 2,000 characters.'**
+  String get errorMessageLength;
+
+  /// No description provided for @errorChatSlowDown.
+  ///
+  /// In en, this message translates to:
+  /// **'That\'s a lot of messages at once. Try again in a minute.'**
+  String get errorChatSlowDown;
+
+  /// No description provided for @matchOpenChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Open your group chat'**
+  String get matchOpenChat;
+
+  /// The four people in a group chat, under its title.
+  ///
+  /// In en, this message translates to:
+  /// **'{a}, {b}, {c} & {d}'**
+  String chatFourNames(String a, String b, String c, String d);
+
+  /// After two color dots (my duo's + their duo's).
+  ///
+  /// In en, this message translates to:
+  /// **'= your chat color, {mix}'**
+  String chatColorPill(String mix);
+
+  /// Screen reader text for the color pill.
+  ///
+  /// In en, this message translates to:
+  /// **'Your chat color is {mix}'**
+  String chatColorPillLabel(String mix);
+
+  /// No description provided for @chatIcebreaker.
+  ///
+  /// In en, this message translates to:
+  /// **'ICEBREAKER'**
+  String get chatIcebreaker;
+
+  /// No description provided for @chatIcebreaker1.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s the best date you\'ve ever been on?'**
+  String get chatIcebreaker1;
+
+  /// No description provided for @chatIcebreaker2.
+  ///
+  /// In en, this message translates to:
+  /// **'Trivia, karaoke or mini golf?'**
+  String get chatIcebreaker2;
+
+  /// No description provided for @chatIcebreaker3.
+  ///
+  /// In en, this message translates to:
+  /// **'What does a perfect Saturday night look like?'**
+  String get chatIcebreaker3;
+
+  /// No description provided for @chatIcebreaker4.
+  ///
+  /// In en, this message translates to:
+  /// **'Which of you two is the better dancer?'**
+  String get chatIcebreaker4;
+
+  /// No description provided for @chatIcebreaker5.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s your go-to order at a taco truck?'**
+  String get chatIcebreaker5;
+
+  /// No description provided for @chatIcebreaker6.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s the most fun thing you\'ve done in town lately?'**
+  String get chatIcebreaker6;
+
+  /// No description provided for @chatMessageHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get chatMessageHint;
+
+  /// No description provided for @chatSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get chatSend;
+
+  /// Screen reader text for one message.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {body}'**
+  String chatBubbleLabel(String name, String body);
+
+  /// The newest message under a chat row in the Inbox.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {body}'**
+  String inboxChatPreview(String name, String body);
+
+  /// No description provided for @inboxChatNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New match. Say hi!'**
+  String get inboxChatNew;
+
+  /// Screen reader text for the unread dot on a chat row.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 unread message} other{{count} unread messages}}'**
+  String inboxUnread(int count);
+
+  /// Sender name for a message whose sender deleted their account.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted user'**
+  String get chatDeletedUser;
+
+  /// No description provided for @chatLoadOlderFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load older messages. Scroll up to try again.'**
+  String get chatLoadOlderFailed;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

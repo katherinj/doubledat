@@ -688,4 +688,88 @@ class AppLocalizationsEn extends AppLocalizations {
   String matchLabel(String mine, String theirs) {
     return '$mine matched with $theirs';
   }
+
+  @override
+  String get errorChatGone => 'This chat isn\'t available anymore.';
+
+  @override
+  String get errorMessageLength => 'Messages can be 1 to 2,000 characters.';
+
+  @override
+  String get errorChatSlowDown => 'That\'s a lot of messages at once. Try again in a minute.';
+
+  @override
+  String get matchOpenChat => 'Open your group chat';
+
+  @override
+  String chatFourNames(String a, String b, String c, String d) {
+    return '$a, $b, $c & $d';
+  }
+
+  @override
+  String chatColorPill(String mix) {
+    return '= your chat color, $mix';
+  }
+
+  @override
+  String chatColorPillLabel(String mix) {
+    return 'Your chat color is $mix';
+  }
+
+  @override
+  String get chatIcebreaker => 'ICEBREAKER';
+
+  @override
+  String get chatIcebreaker1 => 'What\'s the best date you\'ve ever been on?';
+
+  @override
+  String get chatIcebreaker2 => 'Trivia, karaoke or mini golf?';
+
+  @override
+  String get chatIcebreaker3 => 'What does a perfect Saturday night look like?';
+
+  @override
+  String get chatIcebreaker4 => 'Which of you two is the better dancer?';
+
+  @override
+  String get chatIcebreaker5 => 'What\'s your go-to order at a taco truck?';
+
+  @override
+  String get chatIcebreaker6 => 'What\'s the most fun thing you\'ve done in town lately?';
+
+  @override
+  String get chatMessageHint => 'Message';
+
+  @override
+  String get chatSend => 'Send';
+
+  @override
+  String chatBubbleLabel(String name, String body) {
+    return '$name: $body';
+  }
+
+  @override
+  String inboxChatPreview(String name, String body) {
+    return '$name: $body';
+  }
+
+  @override
+  String get inboxChatNew => 'New match. Say hi!';
+
+  @override
+  String inboxUnread(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count unread messages',
+      one: '1 unread message',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get chatDeletedUser => 'Deleted user';
+
+  @override
+  String get chatLoadOlderFailed => 'Couldn\'t load older messages. Scroll up to try again.';
 }

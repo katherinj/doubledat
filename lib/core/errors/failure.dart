@@ -75,6 +75,23 @@ final class MatchingFailure extends Failure {
   final MatchingProblem problem;
 }
 
+/// Something about a group chat the server refused (slice 7 RPC guards).
+enum ChatProblem {
+  /// The match ended, or it was never mine (`42501` "match not found").
+  matchGone,
+
+  /// Empty or over 2,000 characters (`22023`).
+  invalidMessage,
+
+  /// More than 30 messages in a minute (`54000`).
+  slowDown,
+}
+
+final class ChatFailure extends Failure {
+  const ChatFailure(this.problem);
+  final ChatProblem problem;
+}
+
 final class UnknownFailure extends Failure {
   const UnknownFailure();
 }

@@ -10,6 +10,8 @@ import '../../../core/theme/dd_spacing.dart';
 import '../../../core/theme/dd_typography.dart';
 import '../../../core/widgets/dd_message_state.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../chat/data/chat_repository.dart';
+import '../../chat/domain/chat.dart';
 import '../../duos/data/duos_repository.dart';
 import '../../duos/domain/duo.dart';
 import '../../duos/presentation/widgets/avatar_pair.dart';
@@ -44,8 +46,15 @@ class _InboxScreenState extends ConsumerState<InboxScreen> {
   Future<void> _refresh() async {
     ref
       ..invalidate(myLikesProvider)
-      ..invalidate(myMatchesProvider);
+      ..invalidate(myMatchesProvider)
+      ..invalidate(myChatsProvider);
     await Future.wait([ref.read(myLikesProvider.future), ref.read(myMatchesProvider.future)]);
+  }
+
+  Future<void> _openChat(String matchId) async {
+    await context.pushNamed(RouteNames.chat, pathParameters: {'matchId': matchId});
+    // Reading the chat cleared its unread dot.
+    if (mounted) ref.invalidate(myChatsProvider);
   }
 
   Future<void> _decide(DuoLike like, {required bool approve}) async {
@@ -86,6 +95,8 @@ class _InboxScreenState extends ConsumerState<InboxScreen> {
     final matches = ref.watch(myMatchesProvider);
     final duos = ref.watch(myDuosProvider).value ?? const <MyDuo>[];
     final myName = ref.watch(myProfileProvider).value?.firstName ?? '';
+    // Chat previews are extra: without them the rows still show and open the chat.
+    final chats = {for (final c in ref.watch(myChatsProvider).value ?? const <ChatSummary>[]) c.matchId: c};
 
     return Scaffold(
       body: SafeArea(
@@ -101,7 +112,7 @@ class _InboxScreenState extends ConsumerState<InboxScreen> {
                   const SizedBox(height: DdSpace.s3),
                   DdMessageState(title: l10n.inboxEmptyTitle, body: l10n.inboxEmptyBody),
                 ],
-                (AsyncData(value: final l), AsyncData(value: final m)) => _sections(l10n, l, m, duos, myName),
+                (AsyncData(value: final l), AsyncData(value: final m)) => _sections(l10n, l, m, duos, myName, chats),
                 (AsyncError(:final error, isLoading: false), _) ||
                 (_, AsyncError(:final error, isLoading: false)) => [DdErrorState(error: error, onRetry: _refresh)],
                 _ => [const DdLoadingState()],
@@ -119,6 +130,7 @@ class _InboxScreenState extends ConsumerState<InboxScreen> {
     List<DuoMatch> matches,
     List<MyDuo> duos,
     String myName,
+    Map<String, ChatSummary> chats,
   ) {
     final now = widget.now?.call() ?? DateTime.now();
     final myId = duos.firstOrNull?.myId;
@@ -181,16 +193,39 @@ class _InboxScreenState extends ConsumerState<InboxScreen> {
           text: l10n.inboxLikedAs(theirName(like), myDuoDisplayName(l10n, mine, myName)),
         ),
       if (matches.isNotEmpty) InboxHeading(l10n.inboxMatches),
-      for (final match in matches)
+      for (final match in _byActivity(matches, chats))
         MatchRow(
           myInitials: initials([myName, partnerName(l10n, match.myDuo)]),
           theirInitials: initials([for (final p in match.theirMembers) p.firstName]),
           myColor: appColor(match.myDuo.duo.color),
           theirColor: appColor(match.theirDuo.color),
           title: duoDisplayName(l10n, match.theirDuo.name, [for (final p in match.theirMembers) p.firstName]),
+          preview: _preview(l10n, match, chats[match.id], myName),
           subtitle: l10n.inboxMatchedAs(myDuoDisplayName(l10n, match.myDuo, myName)),
-          onTap: () => context.pushNamed(RouteNames.match, pathParameters: {'matchId': match.id}),
+          unreadLabel: switch (chats[match.id]?.unreadCount) {
+            final count? when count > 0 => l10n.inboxUnread(count),
+            _ => null,
+          },
+          onTap: () => _openChat(match.id),
         ),
     ];
+  }
+
+  /// Chats with the newest activity first; a match with no messages counts from when it was made.
+  List<DuoMatch> _byActivity(List<DuoMatch> matches, Map<String, ChatSummary> chats) {
+    DateTime activity(DuoMatch m) => chats[m.id]?.lastAt ?? m.createdAt;
+    return [...matches]..sort((a, b) => activity(b).compareTo(activity(a)));
+  }
+
+  /// "Rio: Saturday works?" or, before anyone has written, "New match. Say hi!".
+  String _preview(AppLocalizations l10n, DuoMatch match, ChatSummary? chat, String myName) {
+    final body = chat?.lastBody;
+    if (chat == null || body == null) return l10n.inboxChatNew;
+    final sender = switch (chat.lastSenderId) {
+      final id when id == match.myDuo.myId => myName,
+      final id when id == match.myDuo.partnerId => partnerName(l10n, match.myDuo),
+      final id => match.theirMembers.where((p) => p.id == id).firstOrNull?.firstName ?? l10n.chatDeletedUser,
+    };
+    return l10n.inboxChatPreview(sender, body);
   }
 }

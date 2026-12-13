@@ -375,4 +375,96 @@ set background_color = (
 where p.id in (select id from seed_people where n % 2 = 0)
   and exists (select 1 from public.unlocked_colors as u where u.user_id = p.id);
 
-drop table seed_people, seed_duos, seed_likes, seed_kat;
+-- ===========================================================================
+-- Group chats: a short conversation in most active matches, oldest first so ids follow time.
+-- Kat's three Taco Twins matches show each Inbox state: the newest one has no messages yet (a new match),
+-- the oldest ends with two unread messages from the other duo, and the middle one ends with Kat.
+-- ===========================================================================
+create temporary table seed_chat_lines (n int, body text);
+insert into seed_chat_lines (n, body)
+select row_number() over (), body from unnest(array[
+  'Hey! Love that you two are trivia people too',
+  'Okay this match makes so much sense',
+  'Taco crawl this weekend? We have a route',
+  'We''re so in. Who picks the spot?',
+  'Saturday works for us! Sunday is iffy',
+  'Have you been to the new food truck park on East 6th?',
+  'Not yet but it''s on the list',
+  'Karaoke or bowling? Be honest',
+  'Karaoke, obviously. We have a duet ready',
+  'Ha, that''s a bold claim',
+  'Brunch Sunday at 11?',
+  'Perfect, we''ll grab a table',
+  'Is anyone vegetarian? Asking for planning reasons',
+  'One of us is! Anywhere with good tacos works',
+  'Mini golf then patio drinks?',
+  'That sounds like the perfect night',
+  'Running 10 min late, save us a spot',
+  'No rush, we just got here',
+  'That was so fun last night',
+  'Same time next week?',
+  'We found a trivia night on Thursdays',
+  'Count us in',
+  'Okay who''s bringing the board games',
+  'We have Codenames and too many opinions'
+]) as body;
+
+insert into public.messages (match_id, sender_id, body, created_at)
+select c.match_id, c.sender, l.body, c.sent_at
+from (
+  select
+    m.id as match_id,
+    (array[da.member_a, da.member_b, db.member_a, db.member_b])[1 + (i + ascii(right(m.id::text, 1))) % 4] as sender,
+    1 + (i + ascii(right(m.id::text, 2))) % 24 as line,
+    least(m.created_at + make_interval(mins => i * 47), now() - make_interval(mins => (12 - i) * 5)) as sent_at,
+    i
+  from public.matches as m
+  join public.duos as da on da.id = m.duo_low
+  join public.duos as db on db.id = m.duo_high
+  cross join lateral generate_series(1, 3 + ascii(right(m.id::text, 1)) % 8) as i
+  where m.status = 'active'
+    and m.id <> (
+      select id from public.matches where 'd0000000-0000-0000-0000-000000000001' in (duo_low, duo_high)
+      order by created_at desc, id limit 1
+    )
+) as c
+join seed_chat_lines as l on l.n = c.line
+order by c.sent_at, c.match_id, c.i;
+
+-- In the middle Taco Twins match, Kat has the last word.
+insert into public.messages (match_id, sender_id, body, created_at)
+select id, 'a0000000-0000-0000-0000-000000000001', 'See you all Saturday!', now() - interval '20 minutes'
+from public.matches where 'd0000000-0000-0000-0000-000000000001' in (duo_low, duo_high) and status = 'active'
+order by created_at desc, id offset 1 limit 1;
+
+-- In the oldest one, the other duo wrote twice since Kat last looked.
+insert into public.messages (match_id, sender_id, body, created_at)
+select m.id, o.member_a, x.body, now() - x.ago
+from (
+  select id, case when duo_low = 'd0000000-0000-0000-0000-000000000001' then duo_high else duo_low end as other
+  from public.matches where 'd0000000-0000-0000-0000-000000000001' in (duo_low, duo_high) and status = 'active'
+  order by created_at, id limit 1
+) as m
+join public.duos as o on o.id = m.other
+cross join (values ('Found a trivia night on Thursdays!', interval '9 minutes'), ('You two in?', interval '8 minutes')) as x (body, ago);
+
+-- Everyone has read their chats, except that a third of people are one message behind, and Kat hasn't seen
+-- the two newest messages in that oldest Taco Twins chat.
+insert into public.chat_reads (match_id, user_id, last_read_message_id)
+select m.id, u.user_id,
+  case
+    when u.user_id = 'a0000000-0000-0000-0000-000000000001' and m.id = (
+      select id from public.matches where 'd0000000-0000-0000-0000-000000000001' in (duo_low, duo_high)
+        and status = 'active' order by created_at, id limit 1
+    ) then (select max(id) from public.messages where match_id = m.id) - 2
+    when u.user_id <> 'a0000000-0000-0000-0000-000000000001' and ascii(right(u.user_id::text, 1)) % 3 = 0
+      then (select max(id) from public.messages where match_id = m.id) - 1
+    else (select max(id) from public.messages where match_id = m.id)
+  end
+from public.matches as m
+join public.duos as da on da.id = m.duo_low
+join public.duos as db on db.id = m.duo_high
+cross join lateral unnest(array[da.member_a, da.member_b, db.member_a, db.member_b]) as u (user_id)
+where m.status = 'active' and exists (select 1 from public.messages where match_id = m.id);
+
+drop table seed_people, seed_duos, seed_likes, seed_kat, seed_chat_lines;

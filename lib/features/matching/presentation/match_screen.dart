@@ -110,14 +110,11 @@ class _Celebration extends ConsumerWidget {
                 const SizedBox(height: DdSpace.s6),
                 FilledButton(
                   style: FilledButton.styleFrom(backgroundColor: mix.color, foregroundColor: DdColors.ink),
-                  onPressed: () => context.goNamed(RouteNames.discover),
-                  child: Text(l10n.matchKeepSwiping),
+                  onPressed: () => context.pushReplacementNamed(RouteNames.chat, pathParameters: {'matchId': match.id}),
+                  child: Text(l10n.matchOpenChat),
                 ),
                 const SizedBox(height: DdSpace.s2),
-                TextButton(
-                  onPressed: () => context.canPop() ? context.pop() : context.goNamed(RouteNames.inbox),
-                  child: Text(l10n.matchBackToInbox),
-                ),
+                TextButton(onPressed: () => context.goNamed(RouteNames.discover), child: Text(l10n.matchKeepSwiping)),
                 const SizedBox(height: DdSpace.s4),
               ],
             ),

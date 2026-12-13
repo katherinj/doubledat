@@ -453,5 +453,93 @@
         "type": "String"
       }
     }
-  }
+  },
+  "errorChatGone": "This chat isn't available anymore.",
+  "errorMessageLength": "Messages can be 1 to 2,000 characters.",
+  "errorChatSlowDown": "That's a lot of messages at once. Try again in a minute.",
+  "matchOpenChat": "Open your group chat",
+  "chatFourNames": "{a}, {b}, {c} & {d}",
+  "@chatFourNames": {
+    "description": "The four people in a group chat, under its title.",
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      },
+      "c": {
+        "type": "String"
+      },
+      "d": {
+        "type": "String"
+      }
+    }
+  },
+  "chatColorPill": "= your chat color, {mix}",
+  "@chatColorPill": {
+    "description": "After two color dots (my duo's + their duo's).",
+    "placeholders": {
+      "mix": {
+        "type": "String"
+      }
+    }
+  },
+  "chatColorPillLabel": "Your chat color is {mix}",
+  "@chatColorPillLabel": {
+    "description": "Screen reader text for the color pill.",
+    "placeholders": {
+      "mix": {
+        "type": "String"
+      }
+    }
+  },
+  "chatIcebreaker": "ICEBREAKER",
+  "chatIcebreaker1": "What's the best date you've ever been on?",
+  "chatIcebreaker2": "Trivia, karaoke or mini golf?",
+  "chatIcebreaker3": "What does a perfect Saturday night look like?",
+  "chatIcebreaker4": "Which of you two is the better dancer?",
+  "chatIcebreaker5": "What's your go-to order at a taco truck?",
+  "chatIcebreaker6": "What's the most fun thing you've done in town lately?",
+  "chatMessageHint": "Message",
+  "chatSend": "Send",
+  "chatBubbleLabel": "{name}: {body}",
+  "@chatBubbleLabel": {
+    "description": "Screen reader text for one message.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "body": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxChatPreview": "{name}: {body}",
+  "@inboxChatPreview": {
+    "description": "The newest message under a chat row in the Inbox.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "body": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxChatNew": "New match. Say hi!",
+  "inboxUnread": "{count, plural, =1{1 unread message} other{{count} unread messages}}",
+  "@inboxUnread": {
+    "description": "Screen reader text for the unread dot on a chat row.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatDeletedUser": "Deleted user",
+  "@chatDeletedUser": {
+    "description": "Sender name for a message whose sender deleted their account."
+  },
+  "chatLoadOlderFailed": "Couldn't load older messages. Scroll up to try again."
 }
