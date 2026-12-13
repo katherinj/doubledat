@@ -17,7 +17,7 @@ Dec 13, 2026 · @Katherin
 
 | Version | Date | Author | Changes |
 | --- | --- | --- | --- |
-| 1.2 | 2026-12-13 | Katherin | Mixed colors (DD-UXD-001 v2.1): new `colors` reference table with all 22 colors, matches unlock their mix for all four members, background enforced by foreign key + `set_background()` |
+| 1.2 | 2026-12-13 | Katherin | Duo flow matches the D03 design: `accept_invite(code)` creates a pending duo, then the inviter calls `create_duo(duo_id, name, color)`. Mixed colors (DD-UXD-001 v2.1): new `colors` reference table with all 22 colors, matches unlock their mix for all four members, background enforced by foreign key + `set_background()` |
 | 1.1 | 2026-12-12 | Katherin | Restructured to standard technical design format: requirements, STRIDE threat model, alternatives considered, risk register, approvals, glossary |
 | 1.0 | 2026-12-12 | Katherin | Initial draft |
 
@@ -138,7 +138,7 @@ Nineteen tables in two schemas: `public` (reachable from the app through RLS) an
 | `photos` | public | Storage path, position, moderation status | Only `approved` photos visible to others |
 | `duos` | public | Two members, name, color, status, group-hang flag | `member_a < member_b`; unique pair; max 3 active per user |
 | `duo_invites` | public | Hashed invite code, inviter, expiry, result | 7-day expiry, single use |
-| `unlocked_colors` | public | User, color, the duo or match that unlocked it | One row per user and color; written only by `accept_invite()` and match creation |
+| `unlocked_colors` | public | User, color, the duo or match that unlocked it | One row per user and color; written only by `create_duo()` and match creation |
 | `duo_likes` | public | From duo, to duo, who liked, veto deadline, status | One per duo pair |
 | `passes` | public | From duo, to duo | Hides a duo for 90 days |
 | `matches` | public | The two duos, mixed chat color (a `colors` key), status | Unique unordered pair |
@@ -205,7 +205,8 @@ create table public.duos (
   member_b uuid not null references public.profiles(id),
   name text check (char_length(name) <= 40),
   color text not null check (color in ('pink','blue','mint','peach','lavender','butter')),
-  status duo_status not null default 'active',
+  invited_by uuid not null references public.profiles(id),
+  status duo_status not null default 'pending',
   group_hang_ok boolean not null default false,
   created_at timestamptz not null default now(),
   check (member_a < member_b),
@@ -271,8 +272,8 @@ Three flows carry the product: forming a duo, liking with a veto window, and sho
 
 1. Kat calls `create_invite()`; it returns a random 10-character code and stores only its SHA-256 hash with a 7-day expiry.
 2. Kat shares the link (`doubledat.app/i/<code>`) by text; the link opens the app or the store.
-3. Maya signs up, then calls `accept_invite(code, color, name)`.
-4. In one transaction the function checks the hash, expiry and that neither person already has 3 active duos or a block with the other, creates the duo, marks the invite used, and inserts the duo color into `unlocked_colors` for both members.
+3. Maya signs up, then calls `accept_invite(code)`. In one transaction it checks the hash, expiry and single use, that Maya isn't the inviter, that the two aren't already a duo, that neither person already has 3 live duos (pending, active or paused) and that there is no block between them. It then creates a **pending** duo and marks the invite used.
+4. Kat's D03 screen shows "Maya accepted your invite". Kat names the duo and picks its color, then calls `create_duo(duo_id, name, color)`. Only the inviter can do this, only once, only with one of the 6 duo colors, and not with a color either friend already uses in another live duo. The duo becomes active and its color goes into `unlocked_colors` for both members.
 5. Both phones get a realtime event and show the "Color unlocked!" screen. Choosing a background calls `set_background(color)`, which accepts only `white` or a color in that user's `unlocked_colors`. Direct updates to `profiles.background_color` are revoked; a check constraint can't enforce this because it can't read another table. A foreign key to `colors` rejects unknown values.
 
 ### Unlocking a mixed color on a match
@@ -333,7 +334,8 @@ The app gets plain reads through PostgREST under RLS; every write that touches m
 | --- | --- | --- |
 | `complete_profile(...)` | Saves profile and private birthdate, orientation, location | Age 18+; location rounded to \~100 m before storing |
 | `create_invite()` | Returns a one-time duo invite code | 5 open invites per user; 20 per day |
-| `accept_invite(code, color, name)` | Creates the duo, unlocks the color for both | Hash match, not expired, under 3 active duos, no block |
+| `accept_invite(code)` | Creates a pending duo with the inviter | Hash match, not expired, not used, not your own, not already a duo, both under 3 live duos, no block |
+| `create_duo(duo_id, name, color)` | Inviter names the duo and picks its color; activates it and unlocks the color for both | Inviter only; duo pending; one of the 6 duo colors; color not in another live duo of either friend |
 | `set_background(color)` | Changes app background | Must be `white` or a duo color or mix in the caller's `unlocked_colors` |
 | `leave_duo(duo_id)` | Dissolves the duo, closes its chats | Member only; duo colors and mixes stay unlocked |
 | `discover_duos(duo_id, limit)` | Returns compatible duo cards with rounded distance | Member of `duo_id`; max 50 per call; 300 cards per day |
