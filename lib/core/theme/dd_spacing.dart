@@ -28,6 +28,20 @@ abstract final class DdSize {
   static const unlockSwatch = 140.0;
   static const iconSmall = 18.0;
   static const iconMedium = 20.0;
+
+  /// Discover card photo area (DD-UXD-001 section 9, Duo card (Discover)).
+  static const photoSlot = 260.0;
+
+  /// Discover pass button and heart button (section 9, Action button).
+  static const actionButton = 60.0;
+  static const heartButton = 76.0;
+
+  /// Duo switcher pill and its avatar (section 9, Duo switcher pill).
+  static const switcherPill = 40.0;
+  static const switcherAvatar = 28.0;
+
+  /// Two-button rows inside cards, like Veto / I'm in.
+  static const cardButtonHeight = 48.0;
 }
 
 abstract final class DdElevation {
