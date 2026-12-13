@@ -109,6 +109,20 @@ final class SafetyFailure extends Failure {
   final SafetyProblem problem;
 }
 
+/// Something about deleting or exporting an account the server refused (slice 9 RPC guards).
+enum AccountProblem {
+  /// The last sign-in is more than 10 minutes old (`42501` "recent sign-in required").
+  reauthRequired,
+
+  /// More than 3 exports in a day (`54000`).
+  dailyExportLimit,
+}
+
+final class AccountFailure extends Failure {
+  const AccountFailure(this.problem);
+  final AccountProblem problem;
+}
+
 final class UnknownFailure extends Failure {
   const UnknownFailure();
 }

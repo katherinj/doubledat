@@ -1,6 +1,9 @@
 import 'dart:async';
+import 'dart:ui' show Rect;
 
 import 'package:double_dat/core/errors/failure.dart';
+import 'package:double_dat/features/account/data/account_repository.dart';
+import 'package:double_dat/features/account/data/export_sharer.dart';
 import 'package:double_dat/features/auth/data/auth_repository.dart';
 import 'package:double_dat/features/chat/data/chat_repository.dart';
 import 'package:double_dat/features/chat/domain/chat.dart';
@@ -15,7 +18,10 @@ import 'package:double_dat/features/safety/domain/safety.dart';
 
 /// In-memory auth. Tests set [nextFailure] to make the next call fail.
 class FakeAuthRepository implements AuthRepository {
-  FakeAuthRepository({String? signedInAs}) : _userId = signedInAs;
+  FakeAuthRepository({String? signedInAs, this.currentEmail = 'kat@example.test'}) : _userId = signedInAs;
+
+  @override
+  String? currentEmail;
 
   final _changes = StreamController<String?>.broadcast();
   String? _userId;
@@ -390,4 +396,37 @@ class FakeSafetyRepository implements SafetyRepository {
     ];
     matching?.matches.removeWhere((m) => m.myDuo.duo.id == duoId);
   }
+}
+
+class FakeAccountRepository implements AccountRepository {
+  Failure? nextFailure;
+  int deletions = 0;
+  int exports = 0;
+  String exportJson = '{"format_version": 1}';
+
+  void _failIfSet() {
+    final failure = nextFailure;
+    nextFailure = null;
+    if (failure != null) throw failure;
+  }
+
+  @override
+  Future<void> deleteAccount() async {
+    _failIfSet();
+    deletions++;
+  }
+
+  @override
+  Future<String> exportData() async {
+    _failIfSet();
+    exports++;
+    return exportJson;
+  }
+}
+
+class FakeExportSharer implements ExportSharer {
+  final shared = <String>[];
+
+  @override
+  Future<void> share(String json, {required DateTime now, Rect? origin}) async => shared.add(json);
 }

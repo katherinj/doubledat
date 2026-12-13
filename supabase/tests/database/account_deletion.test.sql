@@ -1,0 +1,183 @@
+begin;
+create extension if not exists pgtap with schema extensions;
+
+select plan(42);
+
+-- ---------------------------------------------------------------------------
+-- Fixtures.
+--   Duo A (pink): Ana + Ben   matched with   Duo B (blue): Cal + Dee   -> match AB (open report on it)
+--   Duo A                     matched with   Duo C (mint): Eve + Fin   -> match AC
+--   Ana has sensitive data, an open invite, colors, a block on Zed, a report she filed and messages in both chats.
+-- ---------------------------------------------------------------------------
+\set ana '''70000000-0000-0000-0000-000000000001'''
+\set ben '''70000000-0000-0000-0000-000000000002'''
+\set cal '''70000000-0000-0000-0000-000000000003'''
+\set dee '''70000000-0000-0000-0000-000000000004'''
+\set eve '''70000000-0000-0000-0000-000000000005'''
+\set fin '''70000000-0000-0000-0000-000000000006'''
+\set zed '''70000000-0000-0000-0000-000000000009'''
+\set duo_a '''d7000000-0000-0000-0000-00000000000a'''
+\set duo_b '''d7000000-0000-0000-0000-00000000000b'''
+\set duo_c '''d7000000-0000-0000-0000-00000000000c'''
+\set match_ab '''e7000000-0000-0000-0000-0000000000ab'''
+\set match_ac '''e7000000-0000-0000-0000-0000000000ac'''
+
+-- Signed in just now, signed in 20 minutes ago, and a token with no sign-in time at all.
+\set as_ana_fresh 'reset role; select set_config(''request.jwt.claims'', json_build_object(''sub'', ''70000000-0000-0000-0000-000000000001'', ''amr'', json_build_array(json_build_object(''method'', ''otp'', ''timestamp'', extract(epoch from now())::bigint)))::text, true); set local role authenticated;'
+\set as_ana_stale 'reset role; select set_config(''request.jwt.claims'', json_build_object(''sub'', ''70000000-0000-0000-0000-000000000001'', ''amr'', json_build_array(json_build_object(''method'', ''otp'', ''timestamp'', extract(epoch from now() - interval ''20 minutes'')::bigint)))::text, true); set local role authenticated;'
+\set as_ana_no_amr 'reset role; select set_config(''request.jwt.claims'', ''{"sub":"70000000-0000-0000-0000-000000000001"}'', true); set local role authenticated;'
+\set as_dee 'reset role; select set_config(''request.jwt.claims'', ''{"sub":"70000000-0000-0000-0000-000000000004"}'', true); set local role authenticated;'
+\set as_anon 'reset role; select set_config(''request.jwt.claims'', null, true); set local role anon;'
+\set as_owner 'reset role;'
+
+insert into auth.users (id, email)
+select id, 'erase-' || n || '@example.test'
+from unnest(array[:ana, :ben, :cal, :dee, :eve, :fin, :zed]::uuid[]) with ordinality as t(id, n);
+
+insert into auth.identities (provider_id, user_id, identity_data, provider)
+values (:ana, :ana, jsonb_build_object('sub', :ana, 'email', 'erase-1@example.test'), 'email');
+
+insert into auth.sessions (id, user_id) values (gen_random_uuid(), :ana);
+
+insert into public.profiles (id, first_name, bio, city) values
+  (:ana, 'Ana', 'Loves karaoke', 'Austin'), (:ben, 'Ben', null, null), (:cal, 'Cal', null, null),
+  (:dee, 'Dee', null, null), (:eve, 'Eve', null, null), (:fin, 'Fin', null, null), (:zed, 'Zed', null, null);
+
+insert into private.profile_sensitive (user_id, birthdate, orientation) values
+  (:ana, '1998-04-01', '{queer}'), (:dee, '1996-02-03', null);
+
+insert into public.duos (id, member_a, member_b, invited_by, name, color, status, activated_at) values
+  (:duo_a, :ana, :ben, :ana, 'Duo A', 'pink', 'active', now()),
+  (:duo_b, :cal, :dee, :cal, 'Duo B', 'blue', 'active', now()),
+  (:duo_c, :eve, :fin, :eve, 'Duo C', 'mint', 'active', now());
+
+insert into public.matches (id, duo_low, duo_high, mix_color) values
+  (:match_ab, :duo_a, :duo_b, 'cotton_candy'),
+  (:match_ac, :duo_a, :duo_c, 'cotton_candy');
+
+insert into public.unlocked_colors (user_id, color, source_duo) values
+  (:ana, 'pink', :duo_a), (:ben, 'pink', :duo_a), (:ana, 'cotton_candy', null), (:ben, 'cotton_candy', null);
+
+insert into public.duo_invites (inviter, code_hash, expires_at) values (:ana, '\x01', now() + interval '1 day');
+
+insert into public.blocks (blocker, blocked) values (:ana, :zed);
+
+insert into public.messages (match_id, sender_id, body) values
+  (:match_ab, :ana, 'Ana in AB'), (:match_ac, :ana, 'Ana in AC'), (:match_ab, :dee, 'Dee in AB');
+
+insert into private.reports (reporter, target_type, target_message, message_body, match_id, reason)
+select :cal, 'message', id, body, match_id, 'harassment' from public.messages where body = 'Ana in AB';
+
+insert into private.reports (reporter, target_type, target_user, reason) values (:ana, 'person', :zed, 'fake_profile');
+
+-- ---------------------------------------------------------------------------
+-- Locks
+-- ---------------------------------------------------------------------------
+select ok((select relrowsecurity and relforcerowsecurity from pg_class where oid = 'private.audit_log'::regclass),
+  'audit_log has row level security enabled and forced');
+select ok((select relrowsecurity and relforcerowsecurity from pg_class where oid = 'private.account_deletions'::regclass),
+  'account_deletions has row level security enabled and forced');
+select ok(not has_table_privilege('authenticated', 'private.audit_log', 'select,insert,update,delete'),
+  'signed-in people have no access to the audit log');
+select ok(not has_table_privilege('authenticated', 'private.account_deletions', 'select,insert,update,delete'),
+  'signed-in people have no access to the deletion queue');
+select ok(not has_function_privilege('anon', 'public.request_account_deletion()', 'execute'),
+  'signed-out callers cannot delete an account');
+select ok(not has_function_privilege('anon', 'public.export_my_data()', 'execute'),
+  'signed-out callers cannot export data');
+select ok(not has_function_privilege('authenticated', 'private.erase_deleted_accounts(timestamptz)', 'execute'),
+  'nobody signed in can run the erase job');
+
+-- ---------------------------------------------------------------------------
+-- Deletion needs a recent sign-in
+-- ---------------------------------------------------------------------------
+:as_ana_no_amr
+select throws_ok('select public.request_account_deletion()', '42501', 'recent sign-in required',
+  'a token without a sign-in time cannot delete the account');
+
+:as_ana_stale
+select throws_ok('select public.request_account_deletion()', '42501', 'recent sign-in required',
+  'a sign-in from 20 minutes ago cannot delete the account');
+
+:as_owner
+select is((select deleted_at from public.profiles where id = :ana), null, 'a refused deletion changes nothing');
+
+-- ---------------------------------------------------------------------------
+-- Requesting deletion takes effect at once
+-- ---------------------------------------------------------------------------
+:as_ana_fresh
+select lives_ok('select public.request_account_deletion()', 'a person who just signed in can delete their account');
+
+:as_owner
+select isnt((select deleted_at from public.profiles where id = :ana), null, 'the profile is marked deleted');
+select is((select status::text from public.duos where id = :duo_a), 'dissolved', 'their duo dissolves');
+select is((select count(*)::int from public.duos where id in (:duo_b, :duo_c) and status = 'active'), 2,
+  'the duos they matched with stay active');
+select is((select count(*)::int from public.matches where duo_low = :duo_a and status = 'ended' and ended_by = :ana), 2,
+  'every match of their duo ends');
+select is((select count(*)::int from public.unlocked_colors where user_id = :ben), 2,
+  'their duo partner keeps every color');
+select is((select count(*)::int from public.messages where sender_id = :ana and deleted_at is null), 0,
+  'their messages are hidden from everyone');
+select is((select deleted_at from public.messages where body = 'Dee in AB'), null, 'other people''s messages are untouched');
+select is((select count(*)::int from private.profile_sensitive where user_id = :ana), 0,
+  'birthdate, orientation and location are deleted at once');
+select is((select count(*)::int from public.duo_invites where inviter = :ana), 0, 'their open invites stop working');
+select is((select count(*)::int from auth.sessions where user_id = :ana), 0, 'they are signed out everywhere');
+select ok((select isfinite(banned_until) and banned_until > now() + interval '99 years' from auth.users where id = :ana),
+  'they cannot sign back in, with a ban the auth server can read (it cannot read infinity)');
+select is((select action from private.audit_log where subject = :ana), 'account_deletion_requested',
+  'the request is written to the audit log');
+
+:as_ana_fresh
+select throws_ok('select public.request_account_deletion()', '42501', null, 'a deleted account cannot be deleted twice');
+select throws_ok('select public.export_my_data()', '42501', null, 'a deleted account cannot export data');
+
+-- ---------------------------------------------------------------------------
+-- The nightly erase job
+-- ---------------------------------------------------------------------------
+:as_owner
+select is(private.erase_deleted_accounts(), 1, 'the erase job erases one pending account');
+select is((select body from public.messages where sender_id = :ana), 'Ana in AB',
+  'only their message in a chat under open report is kept, until the case closes');
+select is((select count(*)::int from public.unlocked_colors where user_id = :ana), 0, 'their colors are erased');
+select is((select count(*)::int from public.unlocked_colors where user_id = :ben), 2, 'their partner still keeps every color');
+select is((select count(*)::int from public.blocks where blocker = :ana), 0, 'blocks they made are erased');
+select results_eq(
+  format('select first_name, bio, city, pronouns from public.profiles where id = %L', :ana),
+  $$values ('Deleted user', null::text, null::text, '{}'::text[])$$,
+  'the profile left behind holds no personal data'
+);
+select results_eq(
+  format('select email, raw_user_meta_data, deleted_at is not null from auth.users where id = %L', :ana),
+  $$values (null::varchar, '{}'::jsonb, true)$$,
+  'their email is erased from sign-in'
+);
+select is((select count(*)::int from auth.identities where user_id = :ana), 0, 'their sign-in identities are erased');
+select is((select reporter from private.reports where target_user = :zed), null,
+  'a report they filed stays for review without their name on it');
+select isnt((select erased_at from private.account_deletions where user_id = :ana), null, 'the deletion is marked done');
+select is((select count(*)::int from private.audit_log where subject = :ana and action = 'account_erased'), 1,
+  'the erasure is written to the audit log');
+select is(private.erase_deleted_accounts(), 0, 'running the job again erases nothing more');
+select throws_ok(format('update private.audit_log set action = %L', 'account_erased'), '42501', 'audit_log is append-only',
+  'the audit log cannot be changed');
+
+-- ---------------------------------------------------------------------------
+-- Download my data
+-- ---------------------------------------------------------------------------
+:as_dee
+select results_eq(
+  $$with e as (select public.export_my_data() as d)
+    select d -> 'profile' ->> 'first_name', d -> 'sensitive' ->> 'birthdate', d -> 'messages_sent' -> 0 ->> 'body',
+      d -> 'duos' -> 0 ->> 'partner', position('70000000-0000-0000-0000-000000000003' in d::text)
+    from e$$,
+  $$values ('Dee', '1996-02-03', 'Dee in AB', 'Cal', 0)$$,
+  'an export holds the profile, sensitive data, sent messages and duos, naming others only by first name'
+);
+select lives_ok('select public.export_my_data()', 'a second export the same day works');
+select lives_ok('select public.export_my_data()', 'a third export the same day works');
+select throws_ok('select public.export_my_data()', '54000', 'too many exports today', 'a fourth export the same day is refused');
+
+select * from finish();
+rollback;

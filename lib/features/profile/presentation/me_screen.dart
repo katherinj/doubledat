@@ -7,6 +7,7 @@ import '../../../core/theme/dd_colors.dart';
 import '../../../core/theme/dd_spacing.dart';
 import '../../../core/theme/dd_typography.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../account/presentation/widgets/account_section.dart';
 import '../../auth/data/auth_repository.dart';
 import '../data/profile_repository.dart';
 import '../domain/profile.dart';
@@ -37,6 +38,8 @@ class MeScreen extends ConsumerWidget {
               trailing: const Icon(Icons.chevron_right, color: DdColors.ink),
               onTap: () => context.pushNamed(RouteNames.background),
             ),
+            const SizedBox(height: DdSpace.s6),
+            const AccountSection(),
             const SizedBox(height: DdSpace.s6),
             OutlinedButton(onPressed: () => ref.read(authRepositoryProvider).signOut(), child: Text(l10n.meSignOut)),
           ],

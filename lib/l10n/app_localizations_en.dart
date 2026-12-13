@@ -892,4 +892,71 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get errorReportLimit =>
       'You\'ve sent a lot of reports today. Try again tomorrow. If you\'re in danger, contact local emergency services.';
+
+  @override
+  String get meAccountHeader => 'Account';
+
+  @override
+  String get meDownloadData => 'Download my data';
+
+  @override
+  String get meDownloadDataHint => 'A copy of everything we store about you';
+
+  @override
+  String get meDeleteAccount => 'Delete my account';
+
+  @override
+  String get exportReady => 'Your data is ready to save or send.';
+
+  @override
+  String get deleteTitle => 'Delete your account?';
+
+  @override
+  String get deleteBody => 'This can\'t be undone. Here\'s what happens:';
+
+  @override
+  String get deletePointProfile => 'Your profile, messages and colors are erased.';
+
+  @override
+  String get deletePointDuos => 'Your duos end, along with their matches and likes.';
+
+  @override
+  String get deletePointFriends => 'Your friends keep the colors you unlocked together.';
+
+  @override
+  String get deletePointTiming => 'You\'re signed out right away, and everything is gone within 30 days.';
+
+  @override
+  String get deleteSendCode => 'Email me a code';
+
+  @override
+  String deleteCodeExplain(String email) {
+    return 'To make sure it\'s you, we\'ll send a code to $email.';
+  }
+
+  @override
+  String get deleteCodeTitle => 'Enter your code';
+
+  @override
+  String deleteCodeSubtitle(String email) {
+    return 'We sent a 6-digit code to $email.';
+  }
+
+  @override
+  String get deleteConfirm => 'Delete my account';
+
+  @override
+  String get deleteCodeResent => 'We sent a new code.';
+
+  @override
+  String get deleteResend => 'Send a new code';
+
+  @override
+  String get deleteKeep => 'Keep my account';
+
+  @override
+  String get errorReauthRequired => 'That code is too old now. Send a new one to finish.';
+
+  @override
+  String get errorExportLimit => 'You can download your data 3 times a day. Try again tomorrow.';
 }

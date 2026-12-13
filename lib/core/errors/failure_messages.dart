@@ -50,5 +50,7 @@ String failureMessage(AppLocalizations l10n, Failure failure) => switch (failure
     SafetyProblem.invalidReport => l10n.errorReportInvalid,
     SafetyProblem.dailyLimit => l10n.errorReportLimit,
   },
+  AccountFailure(problem: AccountProblem.reauthRequired) => l10n.errorReauthRequired,
+  AccountFailure(problem: AccountProblem.dailyExportLimit) => l10n.errorExportLimit,
   UnknownFailure() => l10n.errorUnknown,
 };

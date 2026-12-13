@@ -11,6 +11,9 @@ part 'auth_repository.g.dart';
 abstract interface class AuthRepository {
   String? get currentUserId;
 
+  /// The signed-in person's email, used to send a fresh code before sensitive actions.
+  String? get currentEmail;
+
   /// Emits the signed-in user's id, or null when signed out.
   Stream<String?> userIdChanges();
 
@@ -29,6 +32,9 @@ class SupabaseAuthRepository implements AuthRepository {
 
   @override
   String? get currentUserId => _auth.currentUser?.id;
+
+  @override
+  String? get currentEmail => _auth.currentUser?.email;
 
   @override
   Stream<String?> userIdChanges() => _auth.onAuthStateChange.map((state) => state.session?.user.id);
