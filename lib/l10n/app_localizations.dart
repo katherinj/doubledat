@@ -474,6 +474,516 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Something went wrong on our side. Try again.'**
   String get errorUnknown;
+
+  /// No description provided for @welcomeInvited.
+  ///
+  /// In en, this message translates to:
+  /// **'A friend invited me'**
+  String get welcomeInvited;
+
+  /// No description provided for @tabDuos.
+  ///
+  /// In en, this message translates to:
+  /// **'Duos'**
+  String get tabDuos;
+
+  /// No description provided for @tabMe.
+  ///
+  /// In en, this message translates to:
+  /// **'Me'**
+  String get tabMe;
+
+  /// No description provided for @duosTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your duos'**
+  String get duosTitle;
+
+  /// No description provided for @duosCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of 3'**
+  String duosCount(int count);
+
+  /// No description provided for @duosEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Make your first duo'**
+  String get duosEmptyTitle;
+
+  /// No description provided for @duosEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a friend to go on double dates with. Each duo gets its own color, and making one unlocks it for your whole app.'**
+  String get duosEmptyBody;
+
+  /// No description provided for @duosMakeDuo.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a duo'**
+  String get duosMakeDuo;
+
+  /// No description provided for @duosHaveCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Have a code? Join a friend\'s duo'**
+  String get duosHaveCode;
+
+  /// No description provided for @duosPairName.
+  ///
+  /// In en, this message translates to:
+  /// **'You & {name}'**
+  String duosPairName(String name);
+
+  /// No description provided for @duosYourFriend.
+  ///
+  /// In en, this message translates to:
+  /// **'your friend'**
+  String get duosYourFriend;
+
+  /// No description provided for @duosBackgroundBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Background'**
+  String get duosBackgroundBadge;
+
+  /// No description provided for @duosGroupHangTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Group hang'**
+  String get duosGroupHangTag;
+
+  /// No description provided for @duosPendingNeedsYou.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} joined. Name your duo and pick its color.'**
+  String duosPendingNeedsYou(String name);
+
+  /// No description provided for @duosPendingWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for {name} to name your duo and pick its color.'**
+  String duosPendingWaiting(String name);
+
+  /// No description provided for @duosSetUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up duo'**
+  String get duosSetUp;
+
+  /// No description provided for @duosMoreSlotTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Make another duo'**
+  String get duosMoreSlotTitle;
+
+  /// No description provided for @duosMoreSlotBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite a friend to unlock one more color.'**
+  String get duosMoreSlotBody;
+
+  /// No description provided for @makeDuoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a duo'**
+  String get makeDuoTitle;
+
+  /// No description provided for @makeDuoInviteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite a friend'**
+  String get makeDuoInviteTitle;
+
+  /// No description provided for @makeDuoInviteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Get a code and send it to your friend. When they join with it, you\'ll name your duo and pick its color.'**
+  String get makeDuoInviteBody;
+
+  /// No description provided for @makeDuoGetCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Get an invite code'**
+  String get makeDuoGetCode;
+
+  /// No description provided for @makeDuoCodeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Your invite code'**
+  String get makeDuoCodeLabel;
+
+  /// No description provided for @makeDuoCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy code'**
+  String get makeDuoCopy;
+
+  /// No description provided for @makeDuoCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Code copied'**
+  String get makeDuoCopied;
+
+  /// No description provided for @makeDuoExpires.
+  ///
+  /// In en, this message translates to:
+  /// **'Works once. Expires {date}.'**
+  String makeDuoExpires(String date);
+
+  /// No description provided for @makeDuoWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for your friend to join'**
+  String get makeDuoWaiting;
+
+  /// No description provided for @makeDuoCheckAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Check again'**
+  String get makeDuoCheckAgain;
+
+  /// No description provided for @makeDuoNotYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet. We\'ll check again when you come back to the app.'**
+  String get makeDuoNotYet;
+
+  /// No description provided for @makeDuoExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'This code expired.'**
+  String get makeDuoExpired;
+
+  /// No description provided for @makeDuoNewCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Get a new code'**
+  String get makeDuoNewCode;
+
+  /// No description provided for @makeDuoLimitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You have 3 duos'**
+  String get makeDuoLimitTitle;
+
+  /// No description provided for @makeDuoLimitBody.
+  ///
+  /// In en, this message translates to:
+  /// **'That\'s the most you can have. Leave one to make room for a new friend.'**
+  String get makeDuoLimitBody;
+
+  /// No description provided for @makeDuoFriendJoined.
+  ///
+  /// In en, this message translates to:
+  /// **'Joined'**
+  String get makeDuoFriendJoined;
+
+  /// No description provided for @makeDuoNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Duo name'**
+  String get makeDuoNameLabel;
+
+  /// No description provided for @makeDuoNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional, like The Taco Twins'**
+  String get makeDuoNameHint;
+
+  /// No description provided for @makeDuoColorLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick your duo color'**
+  String get makeDuoColorLabel;
+
+  /// No description provided for @makeDuoColorHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'This becomes your duo page\'s color and unlocks it as a background for your whole app.'**
+  String get makeDuoColorHelp;
+
+  /// No description provided for @makeDuoColorInUse.
+  ///
+  /// In en, this message translates to:
+  /// **'{color}, already used by another of your duos'**
+  String makeDuoColorInUse(String color);
+
+  /// No description provided for @makeDuoPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · preview'**
+  String makeDuoPreview(String name);
+
+  /// No description provided for @makeDuoCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create duo + unlock {color}'**
+  String makeDuoCreate(String color);
+
+  /// No description provided for @makeDuoPickColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a color first'**
+  String get makeDuoPickColor;
+
+  /// No description provided for @joinTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Join a duo'**
+  String get joinTitle;
+
+  /// No description provided for @joinBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the code your friend sent you.'**
+  String get joinBody;
+
+  /// No description provided for @joinCodeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite code'**
+  String get joinCodeLabel;
+
+  /// No description provided for @joinCodeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'10 letters and numbers'**
+  String get joinCodeHint;
+
+  /// No description provided for @joinSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Join duo'**
+  String get joinSubmit;
+
+  /// No description provided for @joinContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get joinContinue;
+
+  /// No description provided for @joinSignedOutHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll keep your code while you sign up.'**
+  String get joinSignedOutHelp;
+
+  /// No description provided for @joinNotNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get joinNotNow;
+
+  /// No description provided for @joinJoined.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re in! {name} will name your duo and pick its color.'**
+  String joinJoined(String name);
+
+  /// No description provided for @joinCodeInvalidFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'Codes are 10 letters and numbers.'**
+  String get joinCodeInvalidFormat;
+
+  /// No description provided for @unlockedOverline.
+  ///
+  /// In en, this message translates to:
+  /// **'NEW COLOR'**
+  String get unlockedOverline;
+
+  /// No description provided for @unlockedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{color} unlocked!'**
+  String unlockedTitle(String color);
+
+  /// No description provided for @unlockedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You and {name} now have your own {color} page. Want {color} across your whole app?'**
+  String unlockedBody(String name, String color);
+
+  /// No description provided for @unlockedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of 3 duo colors unlocked'**
+  String unlockedCount(int count);
+
+  /// No description provided for @unlockedMakeBackground.
+  ///
+  /// In en, this message translates to:
+  /// **'Make {color} my background'**
+  String unlockedMakeBackground(String color);
+
+  /// No description provided for @unlockedKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep my background'**
+  String get unlockedKeep;
+
+  /// No description provided for @unlockedChangeLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Change it anytime in Me > App background.'**
+  String get unlockedChangeLater;
+
+  /// No description provided for @backgroundTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'App background'**
+  String get backgroundTitle;
+
+  /// No description provided for @backgroundBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick white or any color you\'ve unlocked. Each duo you make unlocks its color, and each match unlocks a mix.'**
+  String get backgroundBody;
+
+  /// No description provided for @backgroundFromStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Always yours'**
+  String get backgroundFromStart;
+
+  /// No description provided for @backgroundFromDuo.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlocked by you & {name}'**
+  String backgroundFromDuo(String name);
+
+  /// No description provided for @backgroundFromMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlocked by a match'**
+  String get backgroundFromMatch;
+
+  /// No description provided for @backgroundStillToDiscover.
+  ///
+  /// In en, this message translates to:
+  /// **'STILL TO DISCOVER'**
+  String get backgroundStillToDiscover;
+
+  /// No description provided for @backgroundLockedDuo.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a duo in this color to unlock it'**
+  String get backgroundLockedDuo;
+
+  /// No description provided for @backgroundLockedMix.
+  ///
+  /// In en, this message translates to:
+  /// **'Match a {a} duo with a {b} duo to unlock it'**
+  String backgroundLockedMix(String a, String b);
+
+  /// No description provided for @backgroundLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Locked'**
+  String get backgroundLocked;
+
+  /// No description provided for @backgroundSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected'**
+  String get backgroundSelected;
+
+  /// No description provided for @meAppBackground.
+  ///
+  /// In en, this message translates to:
+  /// **'App background'**
+  String get meAppBackground;
+
+  /// No description provided for @errorYouHaveThreeDuos.
+  ///
+  /// In en, this message translates to:
+  /// **'You already have 3 duos. Leave one to make a new one.'**
+  String get errorYouHaveThreeDuos;
+
+  /// No description provided for @errorFriendHasThreeDuos.
+  ///
+  /// In en, this message translates to:
+  /// **'Your friend already has 3 duos, so they can\'t join another.'**
+  String get errorFriendHasThreeDuos;
+
+  /// No description provided for @errorTooManyOpenInvites.
+  ///
+  /// In en, this message translates to:
+  /// **'You have 5 codes waiting. Use one or wait for them to expire.'**
+  String get errorTooManyOpenInvites;
+
+  /// No description provided for @errorDailyInviteLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'That\'s enough codes for today. Try again tomorrow.'**
+  String get errorDailyInviteLimit;
+
+  /// No description provided for @errorInviteInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'That code doesn\'t work. Check it with your friend.'**
+  String get errorInviteInvalid;
+
+  /// No description provided for @errorInviteUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'That code was already used. Ask your friend for a new one.'**
+  String get errorInviteUsed;
+
+  /// No description provided for @errorInviteExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'That code expired. Ask your friend for a new one.'**
+  String get errorInviteExpired;
+
+  /// No description provided for @errorOwnInvite.
+  ///
+  /// In en, this message translates to:
+  /// **'That\'s your own code. Send it to a friend instead.'**
+  String get errorOwnInvite;
+
+  /// No description provided for @errorAlreadyADuo.
+  ///
+  /// In en, this message translates to:
+  /// **'You two are already a duo.'**
+  String get errorAlreadyADuo;
+
+  /// No description provided for @errorDuoNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t find that duo.'**
+  String get errorDuoNotFound;
+
+  /// No description provided for @errorOnlyInviterCanSetUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Your friend sent the invite, so they name the duo.'**
+  String get errorOnlyInviterCanSetUp;
+
+  /// No description provided for @errorAlreadySetUp.
+  ///
+  /// In en, this message translates to:
+  /// **'This duo is already set up.'**
+  String get errorAlreadySetUp;
+
+  /// No description provided for @errorDuoNameTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the duo name to 40 characters or fewer.'**
+  String get errorDuoNameTooLong;
+
+  /// No description provided for @errorColorTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'One of you already has a duo in this color. Pick another.'**
+  String get errorColorTaken;
+
+  /// No description provided for @errorColorLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'That color isn\'t unlocked yet.'**
+  String get errorColorLocked;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

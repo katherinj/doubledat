@@ -29,7 +29,7 @@ void main() {
     expect(find.text('Your profile'), findsOneWidget);
   });
 
-  testWidgets('a signed-in person with a profile lands on Me', (tester) async {
+  testWidgets('a signed-in person with a profile lands on Your duos', (tester) async {
     await _pumpApp(
       tester,
       FakeAuthRepository(signedInAs: 'u1'),
@@ -37,7 +37,9 @@ void main() {
         profile: const Profile(id: 'u1', firstName: 'Kat'),
       ),
     );
-    expect(find.text('Me'), findsOneWidget);
+    expect(find.text('Your duos'), findsOneWidget);
+    await tester.tap(find.text('Me'));
+    await tester.pumpAndSettle();
     expect(find.text('Kat'), findsOneWidget);
   });
 
@@ -64,6 +66,8 @@ void main() {
         profile: const Profile(id: 'u1', firstName: 'Kat'),
       ),
     );
+    await tester.tap(find.text('Me'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Sign out'));
     await tester.pumpAndSettle();
     expect(find.text('Better dates come in pairs'), findsOneWidget);

@@ -24,6 +24,10 @@ abstract final class DdSize {
   static const buttonHeight = 56.0;
   static const inputHeight = 50.0;
   static const chipHeight = 36.0;
+  static const swatch = 52.0;
+  static const unlockSwatch = 140.0;
+  static const iconSmall = 18.0;
+  static const iconMedium = 20.0;
 }
 
 abstract final class DdElevation {

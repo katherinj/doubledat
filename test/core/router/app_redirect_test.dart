@@ -31,10 +31,33 @@ void main() {
     expect(redirect(signedIn, const AsyncData(null), Routes.profileSetup), isNull);
   });
 
-  test('sends signed-in people with a profile to Me', () {
-    expect(redirect(signedIn, const AsyncData(profile), Routes.profileSetup), Routes.me);
-    expect(redirect(signedIn, const AsyncData(profile), Routes.welcome), Routes.me);
-    expect(redirect(signedIn, const AsyncData(profile), Routes.me), isNull);
+  test('sends signed-in people with a profile from onboarding to Your duos', () {
+    expect(redirect(signedIn, const AsyncData(profile), Routes.profileSetup), Routes.duos);
+    expect(redirect(signedIn, const AsyncData(profile), Routes.welcome), Routes.duos);
+    expect(redirect(signedIn, const AsyncData(profile), Routes.loading), Routes.duos);
+  });
+
+  test('lets signed-in people with a profile move around the app', () {
+    for (final at in [Routes.duos, Routes.me, Routes.makeDuo, Routes.background, Routes.join]) {
+      expect(redirect(signedIn, const AsyncData(profile), at), isNull, reason: at);
+    }
+  });
+
+  test('lets signed-out people open the join screen to save a friend\'s code', () {
+    expect(redirect(signedOut, const AsyncData(null), Routes.join), isNull);
+    expect(redirect(signedOut, const AsyncData(null), Routes.duos), Routes.welcome);
+  });
+
+  test('a code saved before sign-up opens the join screen once the profile exists', () {
+    String? withCode(String at) =>
+        appRedirect(userId: signedIn, profile: const AsyncData(profile), location: at, pendingInviteCode: 'ABCDEFGHJK');
+    expect(withCode(Routes.profileSetup), Routes.join);
+    expect(withCode(Routes.join), isNull);
+    // Still finishing the profile: the code waits.
+    expect(
+      appRedirect(userId: signedIn, profile: const AsyncData(null), location: Routes.signIn, pendingInviteCode: 'X'),
+      Routes.profileSetup,
+    );
   });
 
   test('waits on the loading screen while the profile loads or after it fails', () {
