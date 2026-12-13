@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>App background</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Nunito:wght@400;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2B2D42}a:hover{color:#000}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: {{bg}}; font-family: Nunito, sans-serif; color: #2B2D42">
+<div style="padding: 48px 20px 0; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; gap: 12px">
+<a href="DuoHub.dc.html" aria-label="Back" style="width: 44px; height: 44px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2B2D42" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+<h1 style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 26px">App background</h1>
+</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #5C5F73">Pick white or any color you've unlocked. Each duo you make unlocks its color.</p>
+<div role="radiogroup" aria-label="Background" style="display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{options}}" as="o" hint-placeholder-count="3">
+<button role="radio" aria-checked="{{o.checked}}" onClick="{{o.pick}}" style="display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 20px; border: 2px solid {{o.bd}}; background: #FFFFFF; font-family: Nunito, sans-serif; color: #2B2D42; text-align: left">
+<span style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 50%; background: {{o.swatch}}; border: 2px solid #E9E9EC; box-sizing: border-box"></span>
+<span style="flex: 1"><span style="display: block; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 17px">{{o.name}}</span><span style="display: block; font-size: 13px; color: #5C5F73">{{o.sub}}</span></span>
+<span style="width: 22px; height: 22px; flex-shrink: 0; border-radius: 50%; border: 2px solid {{o.ring}}; box-sizing: border-box; display: flex; align-items: center; justify-content: center"><span style="width: 10px; height: 10px; border-radius: 50%; background: {{o.dot}}"></span></span>
+</button>
+</sc-for>
+<div style="display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 20px; border: 2px dashed #D9D9DE; background: rgba(255,255,255,0.5)">
+<span style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 50%; background: #F4F4F6; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9A9BA6" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 11h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2zM8 11V7a4 4 0 0 1 8 0v4"></path></svg></span>
+<span style="flex: 1"><span style="display: block; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 17px; color: #5C5F73">Locked</span><span style="display: block; font-size: 13px; color: #5C5F73">Make a third duo to unlock</span></span>
+</div>
+</div>
+<p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.6px; color: #5C5F73">STILL TO DISCOVER</p>
+<div style="display: flex; gap: 10px">
+<span style="width: 36px; height: 36px; border-radius: 50%; background: #F4F4F6; border: 2px dashed #D9D9DE; box-sizing: border-box"></span>
+<span style="width: 36px; height: 36px; border-radius: 50%; background: #F4F4F6; border: 2px dashed #D9D9DE; box-sizing: border-box"></span>
+<span style="width: 36px; height: 36px; border-radius: 50%; background: #F4F4F6; border: 2px dashed #D9D9DE; box-sizing: border-box"></span>
+<span style="width: 36px; height: 36px; border-radius: 50%; background: #F4F4F6; border: 2px dashed #D9D9DE; box-sizing: border-box"></span>
+</div>
+</div>
+<nav style="margin-top: auto; height: 76px; background: #FFFFFF; display: flex; justify-content: space-around; align-items: center; font-size: 12px; font-weight: 700">
+<a href="DuoDiscover.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #5C5F73"><span style="width: 36px; height: 6px"></span>Discover</a>
+<a href="DuoHub.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #5C5F73"><span style="width: 36px; height: 6px"></span>Duos</a>
+<a href="DuoInbox.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #5C5F73"><span style="width: 36px; height: 6px"></span>Inbox</a>
+<a href="DuoTheme.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #2B2D42"><span style="width: 36px; height: 6px; border-radius: 999px; background: #2B2D42"></span>Me</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { picked: 'pink' };
+}
+renderVals() {
+const opts = [
+{ id: 'white', name: 'White', sub: 'The classic', swatch: '#FFFFFF', bg: '#FFFFFF' },
+{ id: 'pink', name: 'Pink', sub: 'Unlocked by Kat & Maya', swatch: '#F8C8DC', bg: '#FDE7EF' },
+{ id: 'mint', name: 'Mint', sub: 'Unlocked by Kat & Alex', swatch: '#C8EBD9', bg: '#E6F6EE' }
+];
+const picked = this.state.picked;
+const cur = opts.find((o) => o.id === picked) || opts[0];
+return {
+bg: cur.bg,
+options: opts.map((o) => ({
+name: o.name, sub: o.sub, swatch: o.swatch,
+checked: o.id === picked ? 'true' : 'false',
+bd: o.id === picked ? '#2B2D42' : '#FFFFFF',
+ring: o.id === picked ? '#2B2D42' : '#D9D9DE',
+dot: o.id === picked ? '#2B2D42' : 'transparent',
+pick: () => this.setState({ picked: o.id })
+}))
+};
+}
+}
+</script>
+</body>
+</html>

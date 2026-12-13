@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Settings and privacy</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Nunito:wght@400;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2B2D42}a:hover{color:#000}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: #FFF8FB; font-family: Nunito, sans-serif; color: #2B2D42">
+<div style="padding: 48px 20px 0; display: flex; flex-direction: column; gap: 14px">
+<h1 style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 28px">Us</h1>
+<div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 20px; background: #FFFFFF; box-shadow: 0 6px 20px rgba(43,45,66,0.07)">
+<span style="display: flex"><span style="width: 44px; height: 44px; border-radius: 50%; background: #F8C8DC; border: 2px solid #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700">K</span><span style="width: 44px; height: 44px; margin-left: -12px; border-radius: 50%; background: #F8C8DC; border: 2px solid #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700">S</span></span>
+<span style="flex: 1"><span style="display: block; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 18px">Kat &amp; Sam</span><span style="display: block; font-size: 13px; color: #5C5F73">she/her · they/them · Pink</span></span>
+<a href="CoupleProfile.dc.html" style="font-size: 14px; font-weight: 700">Edit</a>
+</div>
+<p style="margin: 4px 4px 0; font-size: 12px; font-weight: 700; letter-spacing: 0.6px; color: #5C5F73">PROFILE</p>
+<div style="border-radius: 20px; background: #FFFFFF; overflow: hidden">
+<a href="AboutYou.dc.html" style="height: 50px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; text-decoration: none; color: #2B2D42; font-size: 15px; font-weight: 600; border-bottom: 1px solid #F1E4EA">My pronouns and identity<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5C5F73" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></a>
+<a href="Preferences.dc.html" style="height: 50px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; text-decoration: none; color: #2B2D42; font-size: 15px; font-weight: 600">Who we double with<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5C5F73" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></a>
+</div>
+<p style="margin: 4px 4px 0; font-size: 12px; font-weight: 700; letter-spacing: 0.6px; color: #5C5F73">PRIVACY</p>
+<div style="border-radius: 20px; background: #FFFFFF; overflow: hidden">
+<sc-for list="{{toggles}}" as="t" hint-placeholder-count="3">
+<button onClick="{{t.flip}}" aria-pressed="{{t.pressed}}" style="width: 100%; min-height: 50px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border: none; border-bottom: 1px solid #F1E4EA; background: #FFFFFF; font-family: Nunito, sans-serif; font-size: 15px; font-weight: 600; color: #2B2D42; text-align: left">
+<span>{{t.label}}</span>
+<span style="width: 44px; height: 26px; flex-shrink: 0; border-radius: 999px; background: {{t.track}}; display: flex; align-items: center; justify-content: {{t.side}}; padding: 0 3px; box-sizing: border-box"><span style="width: 20px; height: 20px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 3px rgba(0,0,0,0.2)"></span></span>
+</button>
+</sc-for>
+</div>
+<p style="margin: 4px 4px 0; font-size: 12px; font-weight: 700; letter-spacing: 0.6px; color: #5C5F73">ACCOUNT</p>
+<div style="border-radius: 20px; background: #FFFFFF; overflow: hidden">
+<div style="height: 50px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 600; border-bottom: 1px solid #F1E4EA">Linked with Sam<span style="font-size: 13px; font-weight: 700; color: #2E7D5B">Linked</span></div>
+<button style="width: 100%; height: 50px; padding: 0 16px; border: none; border-bottom: 1px solid #F1E4EA; background: #FFFFFF; font-family: Nunito, sans-serif; font-size: 15px; font-weight: 700; color: #C0392B; text-align: left">Unlink partner</button>
+<button style="width: 100%; height: 50px; padding: 0 16px; border: none; background: #FFFFFF; font-family: Nunito, sans-serif; font-size: 15px; font-weight: 700; color: #C0392B; text-align: left">Delete my account</button>
+</div>
+</div>
+<nav style="margin-top: auto; height: 76px; background: #FFFFFF; border-top: 1px solid #F1E4EA; display: flex; justify-content: space-around; align-items: center; font-size: 12px; font-weight: 700">
+<a href="Discover.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #5C5F73"><span style="width: 36px; height: 6px"></span>Discover</a>
+<a href="Matches.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #5C5F73"><span style="width: 36px; height: 6px"></span>Matches</a>
+<a href="Plan.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #5C5F73"><span style="width: 36px; height: 6px"></span>Plans</a>
+<a href="Settings.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #2B2D42"><span style="width: 36px; height: 6px; border-radius: 999px; background: #F8C8DC"></span>Us</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { on: { 'Show our pronouns': true, 'Show my orientation': false, 'Pause our profile': false } };
+}
+renderVals() {
+const on = this.state.on;
+return {
+toggles: Object.keys(on).map((label) => ({
+label,
+pressed: on[label] ? 'true' : 'false',
+track: on[label] ? '#F4B6C9' : '#E3D7DD',
+side: on[label] ? 'flex-end' : 'flex-start',
+flip: () => this.setState({ on: { ...this.state.on, [label]: !this.state.on[label] } })
+}))
+};
+}
+}
+</script>
+</body>
+</html>

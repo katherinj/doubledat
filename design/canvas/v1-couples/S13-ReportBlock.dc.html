@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Report or block</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Nunito:wght@400;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2B2D42}a:hover{color:#000}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; background: #95969F; font-family: Nunito, sans-serif; color: #2B2D42">
+<div style="border-radius: 28px 28px 0 0; background: #FFFFFF; padding: 10px 24px 32px; display: flex; flex-direction: column">
+<span style="align-self: center; width: 36px; height: 5px; border-radius: 999px; background: #E3D7DD"></span>
+<h1 style="margin: 18px 0 0; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 24px">Report Marcus &amp; Jordan</h1>
+<p style="margin: 6px 0 0; font-size: 15px; line-height: 1.5; color: #5C5F73">They won't know you reported them. Our team reviews every report within 24 hours.</p>
+<div role="radiogroup" aria-label="Reason" style="margin-top: 16px; display: flex; flex-direction: column">
+<sc-for list="{{reasons}}" as="r" hint-placeholder-count="5">
+<button role="radio" aria-checked="{{r.checked}}" onClick="{{r.pick}}" style="min-height: 52px; display: flex; align-items: center; gap: 12px; padding: 0; border: none; border-bottom: 1px solid #F1E4EA; background: #FFFFFF; font-family: Nunito, sans-serif; font-size: 16px; color: #2B2D42; text-align: left">
+<span style="width: 22px; height: 22px; flex-shrink: 0; border-radius: 50%; border: 2px solid {{r.ring}}; box-sizing: border-box; display: flex; align-items: center; justify-content: center"><span style="width: 10px; height: 10px; border-radius: 50%; background: {{r.dot}}"></span></span>
+<span>{{r.label}}</span>
+</button>
+</sc-for>
+</div>
+<button onClick="{{toggleBlock}}" aria-pressed="{{blockPressed}}" style="margin-top: 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border: none; border-radius: 16px; background: #FFF8FB; font-family: Nunito, sans-serif; font-size: 15px; font-weight: 700; color: #2B2D42; text-align: left">
+<span>Also block this couple<span style="display: block; font-size: 13px; font-weight: 600; color: #5C5F73">Hides you from each other everywhere</span></span>
+<span style="width: 44px; height: 26px; flex-shrink: 0; border-radius: 999px; background: {{trackBg}}; display: flex; align-items: center; justify-content: {{knobSide}}; padding: 0 3px; box-sizing: border-box"><span style="width: 20px; height: 20px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 3px rgba(0,0,0,0.2)"></span></span>
+</button>
+<a href="Discover.dc.html" style="margin-top: 18px; height: 56px; border-radius: 999px; border: 2px solid #C0392B; box-sizing: border-box; display: flex; align-items: center; justify-content: center; text-decoration: none; color: #C0392B; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 18px">Send report</a>
+<a href="CoupleView.dc.html" style="margin-top: 12px; text-align: center; font-size: 15px; font-weight: 700">Cancel</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { picked: 'Harassment or hate', block: true };
+}
+renderVals() {
+const picked = this.state.picked;
+const block = this.state.block;
+const labels = ['Fake profile', 'Harassment or hate', 'Inappropriate content', 'Safety concern', 'Something else'];
+return {
+reasons: labels.map((label) => ({
+label,
+checked: label === picked ? 'true' : 'false',
+ring: label === picked ? '#2B2D42' : '#D9CBD2',
+dot: label === picked ? '#F4B6C9' : 'transparent',
+pick: () => this.setState({ picked: label })
+})),
+toggleBlock: () => this.setState({ block: !this.state.block }),
+blockPressed: block ? 'true' : 'false',
+trackBg: block ? '#F4B6C9' : '#E3D7DD',
+knobSide: block ? 'flex-end' : 'flex-start'
+};
+}
+}
+</script>
+</body>
+</html>

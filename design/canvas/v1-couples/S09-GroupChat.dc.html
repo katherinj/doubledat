@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Group chat</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Nunito:wght@400;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2B2D42}a:hover{color:#000}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: #F3EEF8; font-family: Nunito, sans-serif; color: #2B2D42">
+<div style="padding: 44px 16px 14px; background: {{mix}}; border-radius: 0 0 28px 28px; display: flex; align-items: center; gap: 12px">
+<a href="Match.dc.html" aria-label="Back" style="width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,0.7); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2B2D42" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+<div style="display: flex">
+<span style="width: 36px; height: 36px; border-radius: 50%; background: {{yours}}; border: 2px solid #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px">K</span>
+<span style="width: 36px; height: 36px; margin-left: -8px; border-radius: 50%; background: {{yours}}; border: 2px solid #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px">S</span>
+<span style="width: 36px; height: 36px; margin-left: -8px; border-radius: 50%; background: {{theirs}}; border: 2px solid #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px">M</span>
+<span style="width: 36px; height: 36px; margin-left: -8px; border-radius: 50%; background: {{theirs}}; border: 2px solid #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px">J</span>
+</div>
+<div style="flex: 1; min-width: 0">
+<p style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 17px">The Taco Four</p>
+<p style="margin: 1px 0 0; font-size: 12px; font-weight: 600">Kat, Sam, Marcus &amp; Jordan</p>
+</div>
+</div>
+<div style="flex: 1; min-height: 0; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="align-self: center; display: flex; align-items: center; gap: 6px; background: #FFFFFF; border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 700">
+<span style="width: 12px; height: 12px; border-radius: 50%; background: {{yours}}"></span>+<span style="width: 12px; height: 12px; border-radius: 50%; background: {{theirs}}"></span>= your chat color, cotton candy
+</div>
+<div style="background: #FFFFFF; border-radius: 18px; padding: 12px 14px; border: 2px dashed {{mix}}">
+<p style="margin: 0; font-size: 12px; font-weight: 700; color: #5C5F73">ICEBREAKER</p>
+<p style="margin: 4px 0 0; font-size: 15px; font-weight: 700">What's the best date you've ever been on?</p>
+</div>
+<div style="align-self: flex-start; max-width: 250px">
+<p style="margin: 0 0 3px 6px; font-size: 12px; font-weight: 700; color: #5C5F73">Marcus</p>
+<div style="background: {{theirs}}; border-radius: 18px 18px 18px 6px; padding: 10px 14px; font-size: 15px; line-height: 1.4">Hey! Love that you two are trivia people too</div>
+</div>
+<div style="align-self: flex-end; max-width: 250px">
+<p style="margin: 0 6px 3px 0; text-align: right; font-size: 12px; font-weight: 700; color: #5C5F73">Kat</p>
+<div style="background: {{yours}}; border-radius: 18px 18px 6px 18px; padding: 10px 14px; font-size: 15px; line-height: 1.4">Always! Taco trivia this Saturday?</div>
+</div>
+<div style="align-self: flex-start; max-width: 250px">
+<p style="margin: 0 0 3px 6px; font-size: 12px; font-weight: 700; color: #5C5F73">Jordan</p>
+<div style="background: {{theirs}}; border-radius: 18px 18px 18px 6px; padding: 10px 14px; font-size: 15px; line-height: 1.4">We're so in. Sam, you pick the spot!</div>
+</div>
+<div style="align-self: flex-end; max-width: 250px">
+<p style="margin: 0 6px 3px 0; text-align: right; font-size: 12px; font-weight: 700; color: #5C5F73">Sam</p>
+<div style="background: {{yours}}; border-radius: 18px 18px 6px 18px; padding: 10px 14px; font-size: 15px; line-height: 1.4">On it. Starting a plan now</div>
+</div>
+</div>
+<div style="padding: 0 16px 28px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; gap: 8px">
+<a href="Plan.dc.html" style="height: 40px; padding: 0 16px; border-radius: 999px; background: {{mix}}; display: flex; align-items: center; text-decoration: none; color: #2B2D42; font-size: 14px; font-weight: 700">Plan a double date</a>
+<button style="height: 40px; padding: 0 16px; border-radius: 999px; border: 2px solid {{mix}}; background: #FFFFFF; font-family: Nunito, sans-serif; font-size: 14px; font-weight: 700; color: #2B2D42">Share our free times</button>
+</div>
+<div style="display: flex; gap: 10px; align-items: center">
+<label for="chatmsg" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Message</label>
+<input id="chatmsg" placeholder="Message the group…" style="flex: 1; height: 48px; box-sizing: border-box; border: 2px solid #E6DCF0; border-radius: 999px; padding: 0 18px; font-family: Nunito, sans-serif; font-size: 15px; background: #FFFFFF; color: #2B2D42">
+<button aria-label="Send" style="width: 48px; height: 48px; border-radius: 50%; border: none; background: {{mix}}; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2B2D42" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"yours":{"editor":"color","default":"#F8C8DC","options":["#F8C8DC","#C8EBD9","#FBD9C4","#FBEFB8"],"section":"Couple colors"},"theirs":{"editor":"color","default":"#BFDDF5","options":["#BFDDF5","#DCD2F0","#C8EBD9","#FBD9C4"],"section":"Couple colors"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+mixHex(a, b) {
+const p = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const x = p(a), y = p(b);
+return '#' + x.map((v, i) => Math.round((v + y[i]) / 2).toString(16).padStart(2, '0')).join('');
+}
+renderVals() {
+const yours = this.props.yours ?? '#F8C8DC';
+const theirs = this.props.theirs ?? '#BFDDF5';
+return { yours, theirs, mix: this.mixHex(yours, theirs) };
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Discover duos</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Nunito:wght@400;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2B2D42}a:hover{color:#000}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: #FDE7EF; font-family: Nunito, sans-serif; color: #2B2D42">
+<div style="padding: 48px 20px 0">
+<p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.6px; color: #5C5F73">SWIPING AS</p>
+<div style="margin-top: 8px; display: flex; gap: 8px">
+<sc-for list="{{duos}}" as="d" hint-placeholder-count="2">
+<button onClick="{{d.pick}}" aria-pressed="{{d.pressed}}" style="height: 40px; padding: 0 14px 0 6px; border-radius: 999px; border: 2px solid {{d.bd}}; background: {{d.bg}}; display: flex; align-items: center; gap: 8px; font-family: Nunito, sans-serif; font-weight: 700; font-size: 14px; color: #2B2D42">
+<span style="width: 28px; height: 28px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 12px">{{d.initial}}</span>{{d.label}}</button>
+</sc-for>
+</div>
+</div>
+<div style="margin: 16px 20px 0; border-radius: 28px; background: #FFFFFF; overflow: hidden; box-shadow: 0 10px 30px rgba(43,45,66,0.10)">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px; background: #BFDDF5">
+<div data-picture-slot style="height: 230px; background: #BFDDF5; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 12px; box-sizing: border-box; font-size: 12px; font-weight: 700">Jess</div>
+<div data-picture-slot style="height: 230px; background: #CFE6F9; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 12px; box-sizing: border-box; font-size: 12px; font-weight: 700">Priya</div>
+</div>
+<div style="padding: 16px 18px 18px">
+<div style="display: flex; align-items: baseline; justify-content: space-between">
+<a href="#" style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 24px; text-decoration: none">Jess &amp; Priya</a>
+<span style="font-size: 13px; color: #5C5F73">2 mi</span>
+</div>
+<p style="margin: 2px 0 0; font-size: 13px; font-weight: 700; color: #5C5F73">Jess 27 · she/her &#160;&#160; Priya 26 · she/they</p>
+<p style="margin: 8px 0 0; font-size: 14px; line-height: 1.45; color: #5C5F73">Best friends since college. We'll pick the karaoke song, you pick the tacos.</p>
+<div style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px">
+<span style="background: #E4F1FB; border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 700">Karaoke</span>
+<span style="background: #E4F1FB; border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 700">Tacos</span>
+<span style="background: #F4F4F6; border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 700">Open to group hangs</span>
+</div>
+</div>
+</div>
+<div style="margin-top: 18px; display: flex; justify-content: center; align-items: center; gap: 28px">
+<button aria-label="Pass" style="width: 60px; height: 60px; border-radius: 50%; border: none; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2B2D42" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+<a href="DuoInbox.dc.html" aria-label="Like as a duo" style="width: 76px; height: 76px; border-radius: 50%; background: {{color}}; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 20px rgba(43,45,66,0.12)"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2B2D42" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg></a>
+<button aria-label="Save for later" style="width: 60px; height: 60px; border-radius: 50%; border: none; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2B2D42" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"></path></svg></button>
+</div>
+<nav style="margin-top: auto; height: 76px; background: #FFFFFF; display: flex; justify-content: space-around; align-items: center; font-size: 12px; font-weight: 700">
+<a href="DuoDiscover.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #2B2D42"><span style="width: 36px; height: 6px; border-radius: 999px; background: #F8C8DC"></span>Discover</a>
+<a href="DuoHub.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #5C5F73"><span style="width: 36px; height: 6px"></span>Duos</a>
+<a href="DuoInbox.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #5C5F73"><span style="width: 36px; height: 6px"></span>Inbox</a>
+<a href="DuoTheme.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #5C5F73"><span style="width: 36px; height: 6px"></span>Me</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { picked: 'maya' };
+}
+renderVals() {
+const list = [{ id: 'maya', label: 'with Maya', initial: 'M', hex: '#F8C8DC' }, { id: 'alex', label: 'with Alex', initial: 'A', hex: '#C8EBD9' }];
+const picked = this.state.picked;
+const cur = list.find((d) => d.id === picked) || list[0];
+return {
+color: cur.hex,
+duos: list.map((d) => ({
+label: d.label, initial: d.initial,
+pressed: d.id === picked ? 'true' : 'false',
+bg: d.id === picked ? d.hex : '#FFFFFF',
+bd: d.id === picked ? '#2B2D42' : '#FFFFFF',
+pick: () => this.setState({ picked: d.id })
+}))
+};
+}
+}
+</script>
+</body>
+</html>

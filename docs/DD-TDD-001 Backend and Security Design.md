@@ -1,0 +1,603 @@
+# Double Dat — Backend Infrastructure & Security Design
+
+Dec 12, 2026 · @Katherin
+
+| Field | Value |
+| --- | --- |
+| Document ID | DD-TDD-001 |
+| Document type | Technical design document (backend and security) |
+| Version | 1.1 |
+| Status | Draft, in review |
+| Owner | Katherin, founding engineer |
+| Reviewers | Security reviewer (to be named), mobile engineer (to be named) |
+| Classification | Internal, confidential |
+| Related documents | [DD-UXD-001 Design Document](https://claude.ai/artifact/4fQBbShmK3gcFCakW4iR52) · [Design canvas](https://claude.ai/artifact/32QhCMBQjC3fus23NcjXsa) |
+
+**Revision history**
+
+| Version | Date | Author | Changes |
+| --- | --- | --- | --- |
+| 1.1 | 2026-12-12 | Katherin | Restructured to standard technical design format: requirements, STRIDE threat model, alternatives considered, risk register, approvals, glossary |
+| 1.0 | 2026-12-12 | Katherin | Initial draft |
+
+## 1. Introduction
+
+Double Dat v1 runs on a managed Postgres backend (Supabase) behind a Flutter app, with every authorization rule enforced inside the database so a leaked API key or a modified app cannot read another person's data. This document covers the duos model (two friends match with another pair); couple-friend mode reuses the same tables later.
+
+| Item | Decision |
+| --- | --- |
+| Product unit | A **duo** = two users; each user can be in up to 3 active duos |
+| Match unit | Duo-to-duo, after a like passes the partner's 24-hour veto window |
+| Backend | Supabase: Postgres 15+, Auth, Realtime, Storage, Edge Functions (Deno) |
+| Client | Flutter (iOS + Android) talking to Supabase directly, never through a custom server in v1 |
+| Region | US East (single region) |
+| Launch scale target | 50,000 users, 5,000 daily actives, 200 messages per second at peak |
+| Team | One founding engineer; everything must be operable by one person |
+
+Guiding principles:
+
+1. **Database is the gatekeeper.** Row Level Security (RLS) on every table; the app's anon key can do nothing RLS doesn't allow.
+2. **Sensitive by default.** Orientation, gender identity, exact location, photos and messages are treated as sensitive personal data.
+3. **Server decides what matters.** Matching, veto resolution, color unlocks and match creation run in database functions or scheduled jobs, never in the client.
+4. **Managed over custom.** Use managed services until a measured limit forces a change.
+5. **Delete means delete.** Account deletion removes personal data within 30 days, backups included.
+
+### 1.1 Scope
+
+In scope: backend services, data model, APIs, realtime, storage, security, privacy, operations and cost for the v1 duos app. Out of scope: the Flutter UI (see DD-UXD-001), marketing site, admin tooling beyond the moderation queue, couples mode.
+
+### 1.2 Audience
+
+Engineers building or reviewing the backend, security reviewers, and anyone approving launch readiness. Terms are defined in Appendix A.
+
+## 2. Requirements
+
+### 2.1 Goals and non-goals
+
+Goals: ship a secure, single-region backend that supports the duo flow end to end; keep monthly infrastructure under $100 until 50,000 users; protect sensitive identity and location data by design.
+
+Non-goals for v1: multi-region failover, end-to-end encrypted chat, a custom backend server, web client, machine-learning ranking.
+
+### 2.2 Functional requirements
+
+| ID | Requirement | Priority |
+| --- | --- | --- |
+| FR-01 | Users sign in with Apple, Google or an email code | Must |
+| FR-02 | Users keep one personal profile: photos, pronouns, gender identity, who they date, age range | Must |
+| FR-03 | A user forms a duo with a friend through a single-use invite; at most 3 active duos per user | Must |
+| FR-04 | Creating a duo unlocks its color; the app background is white or any unlocked color | Must |
+| FR-05 | Discover shows only duos where at least one pairing of the four people is mutually compatible | Must |
+| FR-06 | One member's like becomes the duo's like unless the partner vetoes within 24 hours | Must |
+| FR-07 | Mutual duo likes create a match and a four-person chat in the two duos' mixed color | Must |
+| FR-08 | Any member can report, block, unmatch or leave a duo at any time | Must |
+| FR-09 | Matched groups can propose and vote on date plans | Should |
+| FR-10 | Duos can buy a shared subscription through the App Store or Google Play | Should |
+| FR-11 | Users can export their data and delete their account in the app | Must |
+| FR-12 | Couples mode (two partners meet another couple as friends) | Could, later |
+
+### 2.3 Non-functional requirements
+
+| ID | Category | Requirement |
+| --- | --- | --- |
+| NFR-01 | Availability | 99.5% monthly |
+| NFR-02 | Performance | Chat delivery under 1 s and Discover under 800 ms, both at p95 |
+| NFR-03 | Scalability | 50,000 users and 200 messages per second at peak without redesign |
+| NFR-04 | Security | RLS enabled and tested on 100% of public tables; no privileged keys in the client |
+| NFR-05 | Privacy | Orientation, birthdate and exact location never leave the database except to their owner |
+| NFR-06 | Recoverability | Recovery point 24 hours (1 hour with point-in-time recovery); recovery time 4 hours |
+| NFR-07 | Operability | One engineer can deploy, roll back and rotate keys in under 15 minutes |
+| NFR-08 | Compliance | Account deletion completed within 30 days; app-store privacy requirements met |
+
+## 3. System architecture
+
+The Flutter app holds only a signed-in user's token and calls four Supabase services; anything privileged (push, moderation, billing, verification, deletion) runs in Edge Functions with server-only keys.
+
+&#91;embedded content: Double Dat system architecture · v1\]
+
+There is no custom application server in v1. Time-based logic (veto windows, expiring invites, inactive-duo cleanup) runs as `pg_cron` jobs inside Postgres, so it keeps working even if no client is online.
+
+## 4. Technology stack and environments
+
+Every piece below is a managed service with a free or low-cost starting tier, picked so one engineer can run production.
+
+| Layer | Choice | Why |
+| --- | --- | --- |
+| Mobile app | Flutter 3, Riverpod, `supabase_flutter` | One codebase; founder already knows Flutter |
+| Database | Supabase Postgres 15 + PostGIS + pg\_cron + pgcrypto | Relational data, geo queries, scheduled jobs, RLS |
+| Auth | Supabase Auth: Sign in with Apple, Google, email OTP | Apple requires Sign in with Apple when other social logins exist |
+| API | PostgREST (auto REST) + Postgres RPC functions | No server code for reads; complex writes are single transactions |
+| Realtime | Supabase Realtime (Postgres changes + broadcast) | Chat, veto inbox, plan votes |
+| Files | Supabase Storage, private buckets, signed URLs | Photos never public |
+| Server logic | Supabase Edge Functions (TypeScript, Deno) | Third-party calls with secret keys |
+| Push | Firebase Cloud Messaging (Android) + APNs via FCM | One API for both platforms |
+| Photo moderation | AWS Rekognition or Hive moderation API | Nudity, violence, minors detection before a photo goes live |
+| Verification | Persona or Veriff selfie liveness | Real-person and 18+ check |
+| Subscriptions | RevenueCat over App Store and Google Play billing | Handles receipts, shared-duo entitlements |
+| Email | Postmark | Login codes, security notices |
+| Monitoring | Sentry (app + functions), PostHog (product analytics), Supabase logs | Crashes, funnels, query performance |
+| Source and CI | GitHub + GitHub Actions; Supabase CLI migrations | Free for a solo repo |
+
+| Environment | Supabase project | Data | Who uses it |
+| --- | --- | --- | --- |
+| Local | Supabase CLI in Docker | Seed script, fake users | Developer |
+| Staging | `doubledat-staging` (Free plan) | Synthetic only, reset weekly | CI tests, TestFlight, internal testers |
+| Production | `doubledat-prod` (Pro plan) | Real users | Public app |
+
+Rules: no production data ever copied to staging; schema changes go local → staging → production only through migration files; production service-role key lives only in Supabase secrets and GitHub Actions secrets.
+
+## 5. Data model
+
+Eighteen tables in two schemas: `public` (reachable from the app through RLS) and `private` (no API access at all; only database functions read it). Sensitive personal fields live in `private.profile_sensitive`, so a misconfigured policy on a public table can never expose them.
+
+| Table | Schema | Holds | Key rules |
+| --- | --- | --- | --- |
+| `profiles` | public | Name, pronouns, gender identity, who they're interested in, age range, bio, city, background color | One row per auth user |
+| `profile_sensitive` | private | Birthdate, orientation, exact location (PostGIS point), verification status | Never exposed; age and distance computed server-side |
+| `photos` | public | Storage path, position, moderation status | Only `approved` photos visible to others |
+| `duos` | public | Two members, name, color, status, group-hang flag | `member_a < member_b`; unique pair; max 3 active per user |
+| `duo_invites` | public | Hashed invite code, inviter, expiry, result | 7-day expiry, single use |
+| `unlocked_colors` | public | User, color, which duo unlocked it | Written only by `create_duo()` |
+| `duo_likes` | public | From duo, to duo, who liked, veto deadline, status | One per duo pair |
+| `passes` | public | From duo, to duo | Hides a duo for 90 days |
+| `matches` | public | The two duos, mixed chat color, status | Unique unordered pair |
+| `messages` | public | Match, sender, body, type, timestamps | 2,000 character limit; soft delete |
+| `plans`, `plan_options`, `plan_votes` | public | Date ideas, times, budgets, votes | Only the 4 members can read or write |
+| `blocks` | public | Blocker user, blocked user | Applies to every duo either person is in |
+| `reports` | private | Reporter, target, reason, details, review status | Write via RPC only; staff read only |
+| `device_tokens` | private | Push tokens per device | Edge Functions only |
+| `entitlements` | public | Duo, plan, expiry, store source | Written by billing webhook only |
+| `audit_log` | private | Security-relevant events | Append-only |
+
+Core schema (abridged; full migrations live in `supabase/migrations`):
+
+```sql
+create extension if not exists postgis;
+create extension if not exists pg_cron;
+create schema if not exists private;
+
+create table public.profiles (
+  id uuid primary key references auth.users(id) on delete cascade,
+  first_name text not null check (char_length(first_name) between 1 and 40),
+  pronouns text[] not null default '{}',
+  gender_identity text[] not null default '{}',
+  interested_in text[] not null default '{}',   -- genders they date
+  age_min int not null default 18 check (age_min >= 18),
+  age_max int not null default 99 check (age_max >= age_min),
+  bio text check (char_length(bio) <= 300),
+  city text,
+  background_color text not null default 'white',
+  show_orientation boolean not null default false,
+  created_at timestamptz not null default now(),
+  deleted_at timestamptz
+);
+
+create table private.profile_sensitive (
+  user_id uuid primary key references public.profiles(id) on delete cascade,
+  birthdate date not null check (birthdate <= current_date - interval '18 years'),
+  orientation text[],
+  location geography(point, 4326),
+  verified_at timestamptz
+);
+
+create type duo_status as enum ('pending', 'active', 'paused', 'dissolved');
+create table public.duos (
+  id uuid primary key default gen_random_uuid(),
+  member_a uuid not null references public.profiles(id),
+  member_b uuid not null references public.profiles(id),
+  name text check (char_length(name) <= 40),
+  color text not null check (color in ('pink','blue','mint','peach','lavender','butter')),
+  status duo_status not null default 'active',
+  group_hang_ok boolean not null default false,
+  created_at timestamptz not null default now(),
+  check (member_a < member_b),
+  unique (member_a, member_b)
+);
+
+create type like_status as enum ('pending_veto', 'active', 'vetoed', 'expired');
+create table public.duo_likes (
+  id uuid primary key default gen_random_uuid(),
+  from_duo uuid not null references public.duos(id) on delete cascade,
+  to_duo uuid not null references public.duos(id) on delete cascade,
+  liked_by uuid not null references public.profiles(id),
+  status like_status not null default 'pending_veto',
+  veto_deadline timestamptz not null default now() + interval '24 hours',
+  created_at timestamptz not null default now(),
+  unique (from_duo, to_duo),
+  check (from_duo <> to_duo)
+);
+
+create table public.matches (
+  id uuid primary key default gen_random_uuid(),
+  duo_low uuid not null references public.duos(id),
+  duo_high uuid not null references public.duos(id),
+  mix_color text not null,
+  status text not null default 'active',
+  created_at timestamptz not null default now(),
+  check (duo_low < duo_high),
+  unique (duo_low, duo_high)
+);
+
+create table public.messages (
+  id bigint generated always as identity primary key,
+  match_id uuid not null references public.matches(id) on delete cascade,
+  sender_id uuid not null references public.profiles(id),
+  body text not null check (char_length(body) between 1 and 2000),
+  created_at timestamptz not null default now(),
+  deleted_at timestamptz
+);
+create index on public.messages (match_id, created_at desc);
+
+-- helper used by every policy: the duos the caller belongs to
+create function public.my_duo_ids() returns setof uuid
+language sql stable security definer set search_path = '' as $$
+  select id from public.duos
+  where (member_a = auth.uid() or member_b = auth.uid()) and status <> 'dissolved'
+$$;
+```
+
+## 6. Core flows
+
+Three flows carry the product: forming a duo, liking with a veto window, and showing only compatible duos. Each runs as a single database function so it either fully succeeds or changes nothing.
+
+### Forming a duo and unlocking a color
+
+1. Kat calls `create_invite()`; it returns a random 10-character code and stores only its SHA-256 hash with a 7-day expiry.
+2. Kat shares the link (`doubledat.app/i/<code>`) by text; the link opens the app or the store.
+3. Maya signs up, then calls `accept_invite(code, color, name)`.
+4. In one transaction the function checks the hash, expiry and that neither person already has 3 active duos or a block with the other, creates the duo, marks the invite used, and inserts the duo color into `unlocked_colors` for both members.
+5. Both phones get a realtime event and show the "Color unlocked!" screen. Choosing a background updates `profiles.background_color`, which a check constraint limits to `white` or a color in that user's `unlocked_colors`.
+
+### Like, veto, match
+
+&#91;embedded content: Like, veto and match states\]
+
+- `like_duo(from_duo, to_duo)` inserts a `pending_veto` like and pushes "Maya liked Jess & Priya. Veto?" to the other member.
+- `veto_like(like_id)` works only for the duo's other member and only before `veto_deadline`; `approve_like(like_id)` ends the window early.
+- A `pg_cron` job runs every minute: likes past their deadline become `active`, then the job checks for an active like in the opposite direction and, if found, inserts the match with the averaged color and sends four pushes. A unique index on the duo pair stops a double match if both sides activate in the same minute.
+- Active likes with no reply expire after 30 days; passes hide a duo for 90 days.
+
+### Showing only compatible duos
+
+Discover calls `discover_duos(my_duo, limit 20)`, which applies every filter in SQL so the client never receives a duo it shouldn't see:
+
+```sql
+-- gender_identity and interested_in share one code list: woman, man, nonbinary
+-- two people are compatible if each dates the other's gender and is in the other's age range
+create function private.compatible(x uuid, y uuid) returns boolean
+language sql stable set search_path = '' as $$
+  select px.interested_in && py.gender_identity
+     and py.interested_in && px.gender_identity
+     and private.age_of(y) between px.age_min and px.age_max
+     and private.age_of(x) between py.age_min and py.age_max
+  from public.profiles px
+  join public.profiles py on py.id = y
+  where px.id = x
+$$;
+
+-- duos A(a1, a2) and B(b1, b2) work if either pairing is compatible;
+-- duos that both allow group hangs skip the check
+create function private.duos_compatible(a uuid, b uuid) returns boolean
+language sql stable set search_path = '' as $$
+  select (da.group_hang_ok and db.group_hang_ok)
+      or (private.compatible(da.member_a, db.member_a) and private.compatible(da.member_b, db.member_b))
+      or (private.compatible(da.member_a, db.member_b) and private.compatible(da.member_b, db.member_a))
+  from public.duos da, public.duos db
+  where da.id = a and db.id = b
+$$;
+```
+
+The query also drops duos that are paused, already liked or passed, blocked by any of the four people, missing approved photos, or farther than the caller's distance (PostGIS `ST_DWithin` on the private location). Results are ordered by a simple score: shared interests, distance, recent activity. Distance is returned rounded to whole miles.
+
+## 7. API specification
+
+The app gets plain reads through PostgREST under RLS; every write that touches more than one row, or another person, goes through a named RPC that checks permissions itself. Direct `insert`/`update` on `duos`, `duo_likes`, `matches`, `unlocked_colors` and `entitlements` is revoked from the `authenticated` role.
+
+### Database RPCs (called from the app)
+
+| Function | Does | Guards |
+| --- | --- | --- |
+| `complete_profile(...)` | Saves profile and private birthdate, orientation, location | Age 18+; location rounded to \~100 m before storing |
+| `create_invite()` | Returns a one-time duo invite code | 5 open invites per user; 20 per day |
+| `accept_invite(code, color, name)` | Creates the duo, unlocks the color for both | Hash match, not expired, under 3 active duos, no block |
+| `set_background(color)` | Changes app background | Must be `white` or an unlocked color |
+| `leave_duo(duo_id)` | Dissolves the duo, closes its chats | Member only; colors stay unlocked |
+| `discover_duos(duo_id, limit)` | Returns compatible duo cards with rounded distance | Member of `duo_id`; max 50 per call; 300 cards per day |
+| `like_duo(from_duo, to_duo)` / `pass_duo(...)` | Records a like or pass | Member of `from_duo`; 200 likes per duo per day |
+| `veto_like(like_id)` / `approve_like(like_id)` | Partner decision | Other member only; before deadline |
+| `send_message(match_id, body)` | Inserts a message | One of the 4 members; 30 messages per minute; not blocked |
+| `unmatch(match_id)` | Ends a match for everyone | Any of the 4 members |
+| `block_user(user_id)` | Blocks across all duos, ends shared matches | Self only |
+| `report(target_type, target_id, reason, details)` | Files a report into `private.reports` | 10 per day; details 1,000 characters |
+| `create_plan`, `add_plan_option`, `vote_plan` | Planning screen | Match members only |
+| `request_account_deletion()` | Starts deletion | Self only; re-auth required |
+
+### Edge Functions (server-only keys)
+
+| Function | Trigger | Does |
+| --- | --- | --- |
+| `invite-link` | HTTPS GET | Deep link landing page for `doubledat.app/i/<code>` |
+| `push-dispatch` | Database webhook on `notifications_outbox` | Sends FCM/APNs pushes; removes dead tokens |
+| `photo-moderate` | Storage upload webhook | Runs image moderation; sets `approved` or `rejected` |
+| `verify-callback` | Verification provider webhook (signed) | Marks `verified_at`; flags age mismatches |
+| `billing-webhook` | RevenueCat webhook (shared secret) | Upserts `entitlements` for the duo |
+| `delete-account` | Queue job | Erases profile, photos, messages, tokens; files audit entry |
+| `register-device` | HTTPS POST (user JWT) | Stores a push token in `private.device_tokens` |
+
+All Edge Functions verify the caller's JWT or a webhook signature first, validate input with a schema (Zod), and return generic errors (no stack traces, no database messages).
+
+## 8. Realtime chat, notifications and planning
+
+Chat uses Supabase Realtime "Postgres changes" on `messages`, filtered by `match_id`; RLS applies to realtime too, so a client subscribed to a match it isn't in receives nothing.
+
+- **Send path:** app calls `send_message()` → row inserted → Realtime delivers to the other 3 members in about 100–300 ms → a trigger writes a row to `notifications_outbox` for members who are offline.
+- **History:** paged 50 messages at a time by `(match_id, created_at desc)` index; older pages load on scroll.
+- **Typing indicators and "seen"** use Realtime broadcast (not stored) to keep database writes low.
+- **Veto inbox and plan votes** subscribe to `duo_likes` and `plan_votes` rows for the user's duos.
+- **Push:** the outbox pattern means a failed push never blocks a database write. `push-dispatch` sends in batches, retries 3 times with backoff, and deletes tokens FCM reports as invalid. Push text never includes message bodies ("New message from Jess & Priya"), so lock screens don't leak conversations.
+- **Quiet hours:** pushes for likes and veto reminders are held between 11 PM and 8 AM local time; match and message pushes are not.
+- **Message retention:** messages are kept while the match is active; after an unmatch they are hidden from all members at once and hard-deleted after 30 days unless tied to an open report.
+
+## 9. Media storage and moderation
+
+Photos live in a private bucket and are invisible to other users until an automated check approves them.
+
+1. App resizes to max 1,600 px, converts to JPEG and strips EXIF data (GPS, device) before upload.
+2. Upload goes to `photos-pending/<user_id>/<uuid>.jpg`; a Storage policy allows each user to write only their own folder, max 5 MB, `image/jpeg` or `image/webp` only.
+3. `photo-moderate` runs the moderation API (nudity, violence, hate symbols, likely minor). Clean images move to `photos-approved`; borderline scores go to a manual review queue; clear violations are rejected and logged.
+4. Other users only ever receive signed URLs that expire in 1 hour, generated by `discover_duos` and profile reads for people they are allowed to see.
+5. Each profile needs at least 1 approved photo with a detected face to appear in Discover.
+
+Text moderation: names, bios and duo names pass a profanity and slur filter on save. Chat messages are checked asynchronously; a hit sends the sender an "Are you sure?" prompt next time and adds weight to any report. Reports with 3+ reporters or a minor-safety reason auto-hide the target until reviewed.
+
+## 10. Security design
+
+Security rests on four layers: who you are (auth), what rows you can touch (RLS + RPC checks), how data is protected (encryption and minimization), and who holds the keys (secrets).
+
+### Authentication
+
+- Sign in with Apple, Google, or a 6-digit email code; no passwords stored.
+- Access tokens (JWT) last 1 hour; refresh tokens rotate on every use and are revoked on reuse (Supabase refresh-token rotation + reuse detection on).
+- Tokens stored in iOS Keychain / Android Keystore via `flutter_secure_storage`, never in plain preferences.
+- Re-authentication required for: changing email, unlinking a duo partner, deleting the account.
+- Selfie liveness verification required before a user can like or message; age from the verification provider must match the stated birthdate within 1 year or the account is held for review.
+
+### Authorization (Row Level Security)
+
+RLS is enabled and forced on every `public` table; the default for any new table is deny-all until a policy is written and tested. Examples:
+
+```sql
+alter table public.messages enable row level security;
+alter table public.messages force row level security;
+
+-- read: only the 4 people in the match
+create policy messages_read on public.messages for select to authenticated
+using (
+  deleted_at is null
+  and exists (
+    select 1 from public.matches m
+    where m.id = messages.match_id and m.status = 'active'
+      and (m.duo_low in (select public.my_duo_ids()) or m.duo_high in (select public.my_duo_ids()))
+  )
+);
+
+-- no direct writes; send_message() is the only way in
+revoke insert, update, delete on public.messages from authenticated, anon;
+
+-- profiles: you can read yourself, your duo partners and people you are matched with.
+-- strangers' cards come only from discover_duos(), which returns a few at a time,
+-- so nobody can page through the whole user table.
+create policy profiles_read on public.profiles for select to authenticated
+using (
+  deleted_at is null
+  and (id = auth.uid() or id in (select public.my_connection_ids()))
+  and not public.is_blocked_either_way(id)
+);
+
+create policy profiles_update_self on public.profiles for update to authenticated
+using (id = auth.uid()) with check (id = auth.uid());
+```
+
+RPC rules: every `security definer` function sets `search_path = ''`, checks `auth.uid()` membership explicitly, validates all arguments, and is granted `execute` only to `authenticated`. The `anon` role can call nothing except the invite landing page.
+
+### Data protection
+
+| Data | Classification | Protection |
+| --- | --- | --- |
+| Orientation, gender identity, birthdate | Sensitive personal | `private` schema or owner-only columns; orientation never sent to other users unless `show_orientation` is on |
+| Exact location | Sensitive personal | Stored rounded to \~100 m; only distance in whole miles leaves the database; never logged |
+| Photos | Personal | Private buckets, EXIF stripped, 1-hour signed URLs |
+| Messages | Personal | Encrypted at rest (AES-256 disk encryption), TLS 1.2+ in transit; not end-to-end in v1 so reports can be reviewed |
+| Verification images | Highly sensitive | Kept only by the verification vendor; we store pass/fail + timestamp |
+| Payment data | Not held | Apple/Google + RevenueCat; we store entitlement only |
+
+### Secrets and keys
+
+- The app ships only the Supabase URL and anon key; both are public by design and useless without RLS gaps.
+- The service-role key, vendor API keys and webhook secrets live in Supabase Edge Function secrets and GitHub Actions encrypted secrets only; never in the repo, the app, or logs.
+- `gitleaks` runs on every push; keys rotate every 90 days and immediately after any suspected leak.
+- Dashboard access: one owner account with hardware-key 2FA; production SQL editor use is logged in `audit_log` by convention.
+
+### Abuse controls
+
+- Rate limits in RPCs (per user per minute/day counters in `private.rate_limits`) plus Supabase's built-in auth limits.
+- App Attest (iOS) and Play Integrity (Android) tokens checked by an Edge Function before sign-up, to block scripted account farms.
+- New accounts get lower daily like limits for their first 3 days.
+
+## 11. Threat model (STRIDE)
+
+The highest risks for a dating app are people, not servers: stalkers, catfish, harassers and scrapers. Each threat below has an owner control in this design.
+
+| ID | STRIDE category | Threat | Likelihood | Impact | Mitigation |
+| --- | --- | --- | --- | --- | --- |
+| T-01 | Information disclosure | Location stalking: repeated distance checks from fake locations to triangulate someone | Medium | High | Location rounded to \~100 m; distance in whole miles with a 1-mile floor; distance queries rate-limited; location updates at most every 15 minutes |
+| T-02 | Information disclosure | Outing someone by reading their orientation or gender identity | Low | High | Orientation in `private` schema with opt-in display; no orientation in analytics, logs or push |
+| T-03 | Information disclosure | Profile scraping by paging through all users | Medium | Medium | No open profile reads; Discover returns 20 at a time, 300 per day; photo URLs expire in 1 hour |
+| T-04 | Spoofing | Catfishing and bot accounts using stolen photos | High | High | Selfie liveness, face match to photos, App Attest / Play Integrity, new-account limits |
+| T-05 | Spoofing | Minor signs up claiming to be 18+ | Medium | High | Birthdate check, verification age match, moderation "likely minor" flag, immediate hold and review |
+| T-06 | Spoofing | Account takeover via stolen email or SIM swap | Low | High | No passwords, refresh-token rotation with reuse detection, new-device email, re-auth for sensitive actions |
+| T-07 | Spoofing / Tampering | Forged billing webhook grants a free subscription | Low | Medium | Signature check, idempotency keys, entitlement re-check against RevenueCat |
+| T-08 | Tampering | Modified app writes rows directly (fake match, unearned color unlock) | Medium | Medium | Direct writes revoked; all state changes only through guarded RPCs |
+| T-09 | Repudiation | User denies sending an abusive message under review | Medium | Medium | Messages immutable to senders except soft delete; reported content kept until the case closes; `audit_log` of safety actions |
+| T-10 | Denial of service | Flood of RPC calls or sign-ups | Medium | Medium | Per-user rate limits, auth rate limits, Cloudflare on the invite domain, attestation on sign-up |
+| T-11 | Elevation of privilege | Reading another match's chat by guessing IDs | Low | High | RLS on every table, UUIDs, membership checks in RPCs, pgTAP tests in CI |
+| T-12 | Elevation of privilege | Leaked service-role key | Low | Critical | Secret scanning, keys only in managed secrets, 90-day rotation, alerts on unusual service-role use |
+| T-13 | Abuse (beyond STRIDE) | Harassment, slurs or threats in chat | High | High | No image sending in v1, report and block everywhere, slur detection, auto-hide on repeated reports |
+| T-14 | Abuse (beyond STRIDE) | A friend refuses to leave a duo after a fallout | Medium | Low | Either member can leave instantly; leaving hides the duo everywhere |
+
+## 12. Privacy and compliance
+
+Double Dat collects sensitive data (sexual orientation, gender identity, precise location), so privacy law and app-store rules shape the design from day one. This section is an engineering checklist, not legal advice; have a lawyer review the privacy policy and terms before launch.
+
+- **Consent:** orientation is optional and collected with a separate, explicit consent toggle; location permission is requested only when the user opens Discover, with "while using the app" scope.
+- **Data minimization:** no contacts upload, no background location, no advertising IDs, no third-party ad SDKs.
+- **User rights:** in-app "Download my data" (JSON export by email within 7 days) and "Delete my account" (personal data erased within 30 days; backups age out within 30 days).
+- **Duo data on deletion:** the deleted person's messages are replaced with "Deleted user"; their duos dissolve; partners keep their unlocked colors.
+- **US state privacy laws:** treat orientation, gender identity and precise location as sensitive data under laws like California's CPRA, and honor opt-out and limit-use requests.
+- **App Store and Google Play:** privacy nutrition labels and data-safety forms filled from this document; Sign in with Apple offered; in-app account deletion required; 17+/Mature age rating; user-generated content rules require report, block and a published moderation contact.
+- **Vendors:** sign data processing agreements with Supabase, the verification vendor, the moderation vendor, RevenueCat, Postmark, Sentry and PostHog; turn off IP capture and session replay in analytics.
+- **Law enforcement and safety requests:** written process; data disclosed only with valid legal process, except imminent-harm emergencies.
+
+## 13. Reliability, observability and backups
+
+Targets for v1: 99.5% monthly availability, chat delivery under 1 second at p95, Discover load under 800 ms at p95, recovery point objective of 24 hours (1 hour once point-in-time recovery is added) and recovery time under 4 hours.
+
+| Signal | Tool | Alert when |
+| --- | --- | --- |
+| App crashes | Sentry (Flutter SDK) | Crash-free sessions under 99.5% |
+| Edge Function errors | Sentry + Supabase function logs | Error rate over 2% for 5 minutes |
+| Slow queries | Supabase query performance, `pg_stat_statements` | Any query over 500 ms p95 |
+| Database health | Supabase reports | CPU over 80% or disk over 75% |
+| Cron jobs | `cron.job_run_details` + heartbeat row | Veto job hasn't run for 5 minutes |
+| Push delivery | Outbox table counts | Over 500 unsent rows for 10 minutes |
+| Safety queue | Admin dashboard | Any minor-safety report older than 1 hour; any report older than 24 hours |
+| Product funnel | PostHog | Invite-accept or match-to-plan rate drops 30% week over week |
+
+Logs never contain message bodies, locations, orientation, tokens or full email addresses; a logging helper redacts these fields.
+
+**Backups:** Supabase daily backups on the Pro plan, plus a weekly encrypted `pg_dump` to a separate cloud storage account (30-day retention) so a single account problem can't destroy all copies. Add point-in-time recovery once revenue covers it. A restore drill into staging runs every quarter.
+
+**Incident plan:** a one-page runbook covers outage, data leak and safety emergencies: who to contact, how to pause sign-ups (feature flag), how to rotate keys, and the 72-hour window for notifying affected users and regulators of a breach where required.
+
+## 14. CI/CD and testing
+
+Every change ships through GitHub Actions; nothing reaches production by hand except emergency key rotation.
+
+1. **Pull request:** lint (`dart analyze`, `deno lint`), unit tests, `gitleaks`, and `supabase db lint`.
+2. **Database tests:** spin up local Supabase in CI, apply all migrations, run pgTAP tests. Every RLS policy has tests proving a stranger, a duo partner and a match member each see exactly what they should, and every RPC has a test for each guard.
+3. **Integration tests:** Edge Functions tested with mocked vendors; webhook tests include bad signatures and replayed events.
+4. **End-to-end:** Flutter integration tests (Patrol) run the main path on Android emulator and iOS simulator against staging: sign up → invite → duo → color unlock → like → veto → match → message.
+5. **Merge to main:** migrations and functions deploy to staging; TestFlight and Play internal builds via Fastlane.
+6. **Release tag:** manual approval, then migrations and functions deploy to production; app store submission.
+
+Migration rules: additive changes first (new columns nullable), backfill, then enforce; never drop a column in the same release that stops using it. Dependabot keeps packages current; a monthly security review checks Supabase advisors (RLS disabled, exposed functions, leaked-password and auth settings).
+
+## 15. Cost and capacity plan
+
+The whole backend runs for about $25–60 a month at launch; the only cost that grows quickly with users is identity verification, which is paid per check.
+
+Supabase Pro meters ([pricing](https://supabase.com/pricing), checked 2026-12-12):
+
+| Meter | Included in Pro ($25/month) | Overage |
+| --- | --- | --- |
+| Monthly active users | 100,000 | $0.00325 per user |
+| Compute | $10 credit (covers Micro, 1 GB RAM) | Small (2 GB) is $15/month |
+| Database disk | 8 GB | $0.125 per GB |
+| File storage | 100 GB | $0.0213 per GB |
+| Egress | 250 GB | $0.09 per GB |
+| Realtime connections | 500 concurrent | $10 per 1,000 |
+| Realtime messages | 5 million per month | $2.50 per million |
+| Edge Function calls | 2 million per month | $2 per million |
+| Backups | Daily, 7-day retention | Point-in-time recovery $100/month |
+
+Estimated monthly cost by stage (vendor prices other than Supabase are approximate; confirm before committing):
+
+| Stage | Users | Supabase | Other services | What changes |
+| --- | --- | --- | --- | --- |
+| Beta, one campus | Up to 5,000 | $25 (Micro) | \~$0–30: free tiers of Sentry, PostHog, Postmark, RevenueCat; moderation on low volume | Staging on Free plan |
+| City launch | 5,000–50,000 | \~$40–60 (Small compute, extra realtime connections) | Verification fees per check; moderation per image | Add weekly off-site dump |
+| Multi-city | 50,000–150,000 | \~$100–400 (larger compute, MAU overage past 100,000, point-in-time recovery) | Paid tiers of monitoring tools | Read replica; move heavy matching to a nightly precomputed candidates table |
+
+One-time and yearly: Apple Developer Program $99 per year, Google Play $25 once, domain \~$15 per year.
+
+Scaling triggers, in the order they will likely hit:
+
+1. **Discover query slows past 500 ms:** precompute a `candidate_duos` table nightly per duo and refresh on profile change.
+2. **Realtime connections pass 500 concurrent:** expected around 3,000–5,000 daily actives; budget the add-on.
+3. **Verification cost per user rises:** verify on first like instead of at sign-up, so browsers who never engage cost nothing.
+4. **Photo egress grows:** serve images through Supabase's CDN cache and smaller thumbnails on Discover cards.
+
+## 16. Alternatives considered
+
+Supabase was chosen because it gives a relational database, row-level security, auth, realtime and storage in one managed service a single engineer can run.
+
+| Option | Pros | Cons | Decision |
+| --- | --- | --- | --- |
+| **Supabase (Postgres)** | SQL joins for duo-to-duo matching; RLS; PostGIS; low cost; open source, so it can be self-hosted later | Smaller ecosystem than Firebase; realtime connection limits need budgeting | **Chosen** |
+| Firebase (Firestore) | Mature mobile SDKs, offline sync, strong push integration | Matching four people across collections is awkward in a document store; security rules are harder to test than SQL policies; costs grow per read | Rejected |
+| Spring Boot API on AWS (RDS Postgres) | Full control; founder knows Java and Spring | Builds and runs auth, realtime, storage and infrastructure by hand; slower to ship; more to secure | Revisit after product-market fit |
+| Third-party chat (Stream, Sendbird) | Moderation and chat features out of the box | Monthly per-user pricing; messages stored with another vendor | Rejected for v1; revisit if chat features grow |
+| End-to-end encrypted chat | Strongest message privacy | Safety team could not review reported messages; harder key management across four people | Deferred |
+
+## 17. Risks, open decisions and delivery plan
+
+Five decisions are still open; the build order below puts the security foundation first so nothing is retrofitted later.
+
+**Risk register**
+
+| ID | Risk | Likelihood | Impact | Response |
+| --- | --- | --- | --- | --- |
+| R-01 | Supabase outage or account problem | Low | High | Weekly off-site encrypted dump; documented restore drill |
+| R-02 | Vendor price changes (verification, moderation) | Medium | Medium | Abstract vendors behind Edge Functions so they can be swapped |
+| R-03 | Safety incident goes viral | Medium | High | Moderation queue SLAs, incident runbook, verified-only messaging |
+| R-04 | Single-engineer bus factor | High | High | Everything in migrations and CI; runbooks in the repo; no manual production changes |
+| R-05 | App store rejection over user-generated content rules | Medium | Medium | Report, block, moderation contact and deletion shipped before first submission |
+
+**Open decisions**
+
+- [ ] Verification timing: at sign-up (safer) or at first like (cheaper)?
+- [ ] Verification vendor: Persona vs Veriff, after pricing quotes.
+- [ ] Does a dissolved duo's color stay unlocked? (Recommended: yes.)
+- [ ] Group-hang matching: require both duos to opt in, or either one?
+- [ ] Subscription: billed to one friend and shared with the duo, or split between both?
+
+Build order (about 10 weeks part-time):
+
+1. **Weeks 1–2:** Supabase projects, migrations for profiles, duos, invites, colors; RLS + pgTAP tests; auth with Apple, Google, email.
+2. **Weeks 3–4:** profile setup, photo upload + moderation, invite links, color unlock and background picker.
+3. **Weeks 5–6:** Discover RPC with compatibility rules, likes, veto inbox, cron job, matches.
+4. **Weeks 7–8:** chat, push outbox, report, block, leave duo, account deletion and export.
+5. **Week 9:** verification, App Attest / Play Integrity, rate limits, Sentry and PostHog.
+6. **Week 10:** planning screen, RevenueCat, security review against this document, TestFlight beta at one campus.
+
+## 18. Approvals
+
+| Role | Name | Decision | Date |
+| --- | --- | --- | --- |
+| Author, founding engineer | Katherin |  |  |
+| Security reviewer |  |  |  |
+| Mobile engineer |  |  |  |
+
+## 19. References
+
+- [Supabase pricing](https://supabase.com/pricing), checked 2026-12-12
+- [DD-UXD-001 Double Dat Design Document](https://claude.ai/artifact/4fQBbShmK3gcFCakW4iR52)
+- [Double Dat design canvas](https://claude.ai/artifact/32QhCMBQjC3fus23NcjXsa)
+- OWASP Mobile Application Security Verification Standard (MASVS) and OWASP Top 10, used as the security review checklist
+- Microsoft STRIDE threat modeling categories, used in section 11
+
+## Appendix A. Glossary
+
+| Term | Meaning |
+| --- | --- |
+| Duo | Two friends who date together as a pair in the app |
+| Match | Two duos who both liked each other |
+| Veto window | The 24 hours a duo partner has to block a like their friend made |
+| Unlocked color | A background color a user earns by creating a duo in that color |
+| Mixed color | The average of two duo colors, used for the match's group chat |
+| RLS | Row Level Security: Postgres rules that decide which rows each signed-in user can read or write |
+| RPC | A database function the app calls by name, used for every multi-row or cross-user write |
+| Edge Function | Server-side TypeScript function on Supabase that holds secret keys |
+| JWT | The signed token that proves who a request comes from |
+| PITR | Point-in-time recovery: restore the database to any moment in the retention window |
+| RPO / RTO | Recovery point objective (data loss allowed) / recovery time objective (downtime allowed) |
+| STRIDE | Threat categories: Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege |

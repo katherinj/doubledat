@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Style guide</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Nunito:wght@400;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2B2D42}a:hover{color:#000}
+</style>
+</helmet>
+<div style="width: 1200px; box-sizing: border-box; padding: 56px; display: flex; flex-direction: column; gap: 40px; background: #FFF8FB; font-family: Nunito, sans-serif; color: #2B2D42">
+<div>
+<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.6px; color: #5C5F73">DOUBLE DAT · STYLE GUIDE V1</p>
+<h1 style="margin: 6px 0 0; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 44px">Colors, type and spacing</h1>
+</div>
+<section>
+<h2 style="margin: 0 0 16px; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 24px">Core colors</h2>
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px">
+<sc-for list="{{core}}" as="c" hint-placeholder-count="12">
+<div style="border-radius: 20px; background: #FFFFFF; overflow: hidden; box-shadow: 0 6px 20px rgba(43,45,66,0.07)">
+<div style="height: 84px; background: {{c.hex}}; border-bottom: 1px solid #F1E4EA"></div>
+<div style="padding: 10px 12px">
+<p style="margin: 0; font-size: 14px; font-weight: 700">{{c.name}}</p>
+<p style="margin: 2px 0 0; font-size: 13px; color: #5C5F73">{{c.hex}}</p>
+<p style="margin: 2px 0 0; font-size: 12px; color: #5C5F73">{{c.use}}</p>
+</div>
+</div>
+</sc-for>
+</div>
+</section>
+<section style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px">
+<div>
+<h2 style="margin: 0 0 16px; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 24px">Couple colors</h2>
+<div style="display: flex; gap: 14px; flex-wrap: wrap">
+<sc-for list="{{couple}}" as="c" hint-placeholder-count="6">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px; width: 74px">
+<span style="width: 60px; height: 60px; border-radius: 50%; background: {{c.hex}}; border: 3px solid #FFFFFF; box-shadow: 0 2px 8px rgba(43,45,66,0.12)"></span>
+<span style="font-size: 13px; font-weight: 700">{{c.name}}</span>
+<span style="font-size: 12px; color: #5C5F73">{{c.hex}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+<div>
+<h2 style="margin: 0 0 16px; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 24px">Color mixing (group chat)</h2>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{mixes}}" as="m" hint-placeholder-count="3">
+<div style="display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 18px; background: #FFFFFF; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 20px">
+<span style="width: 36px; height: 36px; border-radius: 50%; background: {{m.a}}"></span>+
+<span style="width: 36px; height: 36px; border-radius: 50%; background: {{m.b}}"></span>=
+<span style="width: 46px; height: 46px; border-radius: 50%; background: {{m.mix}}; border: 3px solid #FFFFFF; box-shadow: 0 2px 8px rgba(43,45,66,0.15)"></span>
+<span style="font-family: Nunito, sans-serif; font-size: 14px; font-weight: 700">{{m.mix}}</span>
+</div>
+</sc-for>
+<p style="margin: 0; font-size: 13px; line-height: 1.5; color: #5C5F73">Each channel = (couple A + couple B) / 2, rounded.</p>
+</div>
+</div>
+</section>
+<section>
+<h2 style="margin: 0 0 16px; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 24px">Type scale</h2>
+<div style="border-radius: 24px; background: #FFFFFF; padding: 8px 24px">
+<div style="display: flex; align-items: baseline; gap: 24px; padding: 14px 0; border-bottom: 1px solid #F1E4EA"><span style="width: 220px; flex-shrink: 0; font-size: 13px; color: #5C5F73">Display · Fredoka 700 · 40/44</span><span style="font-family: Fredoka, sans-serif; font-weight: 700; font-size: 40px">It's a double!</span></div>
+<div style="display: flex; align-items: baseline; gap: 24px; padding: 14px 0; border-bottom: 1px solid #F1E4EA"><span style="width: 220px; flex-shrink: 0; font-size: 13px; color: #5C5F73">H1 · Fredoka 600 · 34/39</span><span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 34px">Better dates come in pairs</span></div>
+<div style="display: flex; align-items: baseline; gap: 24px; padding: 14px 0; border-bottom: 1px solid #F1E4EA"><span style="width: 220px; flex-shrink: 0; font-size: 13px; color: #5C5F73">H2 · Fredoka 600 · 28/32</span><span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 28px">Link your partner</span></div>
+<div style="display: flex; align-items: baseline; gap: 24px; padding: 14px 0; border-bottom: 1px solid #F1E4EA"><span style="width: 220px; flex-shrink: 0; font-size: 13px; color: #5C5F73">H3 · Fredoka 600 · 24/28</span><span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 24px">Marcus &amp; Jordan</span></div>
+<div style="display: flex; align-items: baseline; gap: 24px; padding: 14px 0; border-bottom: 1px solid #F1E4EA"><span style="width: 220px; flex-shrink: 0; font-size: 13px; color: #5C5F73">Button · Fredoka 600 · 18/22</span><span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 18px">Create our couple profile</span></div>
+<div style="display: flex; align-items: baseline; gap: 24px; padding: 14px 0; border-bottom: 1px solid #F1E4EA"><span style="width: 220px; flex-shrink: 0; font-size: 13px; color: #5C5F73">Body · Nunito 400 · 16/24</span><span style="font-size: 16px; line-height: 1.5">Meet couples who like what you like, then plan a night out together.</span></div>
+<div style="display: flex; align-items: baseline; gap: 24px; padding: 14px 0; border-bottom: 1px solid #F1E4EA"><span style="width: 220px; flex-shrink: 0; font-size: 13px; color: #5C5F73">Label · Nunito 700 · 14/20</span><span style="font-size: 14px; font-weight: 700">Pronouns</span></div>
+<div style="display: flex; align-items: baseline; gap: 24px; padding: 14px 0; border-bottom: 1px solid #F1E4EA"><span style="width: 220px; flex-shrink: 0; font-size: 13px; color: #5C5F73">Caption · Nunito 600 · 13/18</span><span style="font-size: 13px; font-weight: 600; color: #5C5F73">she/her · they/them · 3 mi away</span></div>
+<div style="display: flex; align-items: baseline; gap: 24px; padding: 14px 0"><span style="width: 220px; flex-shrink: 0; font-size: 13px; color: #5C5F73">Overline · Nunito 700 · 12/16</span><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.6px; color: #5C5F73">STEP 2 OF 5</span></div>
+</div>
+</section>
+<section style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px">
+<div>
+<h2 style="margin: 0 0 16px; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 24px">Spacing (4 pt base)</h2>
+<div style="display: flex; align-items: flex-end; gap: 18px">
+<sc-for list="{{spaces}}" as="s" hint-placeholder-count="7">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px">
+<span style="width: {{s.px}}; height: {{s.px}}; background: #BFDDF5; border-radius: 4px"></span>
+<span style="font-size: 12px; font-weight: 700">{{s.label}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+<div>
+<h2 style="margin: 0 0 16px; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 24px">Radius and elevation</h2>
+<div style="display: flex; gap: 18px; align-items: flex-end">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="width: 72px; height: 56px; border-radius: 14px; background: #FFFFFF; box-shadow: 0 2px 10px rgba(43,45,66,0.08)"></span><span style="font-size: 12px; font-weight: 700">14 · elev 1</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="width: 72px; height: 56px; border-radius: 16px; background: #FFFFFF; box-shadow: 0 6px 20px rgba(43,45,66,0.07)"></span><span style="font-size: 12px; font-weight: 700">16 · elev 2</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="width: 72px; height: 56px; border-radius: 24px; background: #FFFFFF; box-shadow: 0 10px 30px rgba(43,45,66,0.10)"></span><span style="font-size: 12px; font-weight: 700">24 · elev 3</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="width: 96px; height: 40px; border-radius: 999px; background: #F8C8DC"></span><span style="font-size: 12px; font-weight: 700">pill</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="width: 56px; height: 56px; border-radius: 50%; background: #F8C8DC; box-shadow: 0 8px 20px rgba(244,182,201,0.6)"></span><span style="font-size: 12px; font-weight: 700">full · glow</span></div>
+</div>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":1900}}'>
+class Component extends DCLogic {
+mix(a, b) {
+const p = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const x = p(a), y = p(b);
+return '#' + x.map((v, i) => Math.round((v + y[i]) / 2).toString(16).padStart(2, '0')).join('').toUpperCase();
+}
+renderVals() {
+return {
+core: [
+{ name: 'bg', hex: '#FFF8FB', use: 'App background' },
+{ name: 'surface', hex: '#FFFFFF', use: 'Cards, inputs' },
+{ name: 'ink', hex: '#2B2D42', use: 'All text, icons' },
+{ name: 'ink.muted', hex: '#5C5F73', use: 'Secondary text' },
+{ name: 'pink', hex: '#F8C8DC', use: 'Primary buttons' },
+{ name: 'pink.soft', hex: '#FDE7EF', use: 'Chip fills' },
+{ name: 'pink.strong', hex: '#F4B6C9', use: 'Progress, toggles' },
+{ name: 'blue', hex: '#BFDDF5', use: 'Secondary, theirs' },
+{ name: 'blue.soft', hex: '#E4F1FB', use: 'Chip fills' },
+{ name: 'blue.strong', hex: '#A9D1F0', use: 'Slider, borders' },
+{ name: 'lavender', hex: '#DCD2E8', use: 'Mix accent' },
+{ name: 'lavender.bg', hex: '#F3EEF8', use: 'Chat background' },
+{ name: 'border', hex: '#F1E4EA', use: 'Borders, dividers' },
+{ name: 'pink.text', hex: '#C9507F', use: 'Big X letters' },
+{ name: 'blue.text', hex: '#3D7DB5', use: 'Big O letters' },
+{ name: 'success', hex: '#2E7D5B', use: 'Joined, confirm' },
+{ name: 'danger', hex: '#C0392B', use: 'Report, delete' },
+{ name: 'unread', hex: '#E46A98', use: 'Unread dots' }
+],
+couple: [
+{ name: 'Pink', hex: '#F8C8DC' }, { name: 'Blue', hex: '#BFDDF5' }, { name: 'Mint', hex: '#C8EBD9' },
+{ name: 'Peach', hex: '#FBD9C4' }, { name: 'Lavender', hex: '#DCD2F0' }, { name: 'Butter', hex: '#FBEFB8' }
+],
+mixes: [['#F8C8DC', '#BFDDF5'], ['#F8C8DC', '#C8EBD9'], ['#BFDDF5', '#FBEFB8']].map(([a, b]) => ({ a, b, mix: this.mix(a, b) })),
+spaces: [4, 8, 12, 16, 20, 24, 32].map((n) => ({ px: n + 'px', label: String(n) }))
+};
+}
+}
+</script>
+</body>
+</html>

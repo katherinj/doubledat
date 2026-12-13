@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Your profile</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Nunito:wght@400;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2B2D42}a:hover{color:#000}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 48px 24px 32px; display: flex; flex-direction: column; background: #FFFFFF; font-family: Nunito, sans-serif; color: #2B2D42">
+<div style="display: flex; align-items: center; gap: 12px">
+<a href="DuoWelcome.dc.html" aria-label="Back" style="width: 44px; height: 44px; border-radius: 50%; border: 2px solid #E9E9EC; box-sizing: border-box; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2B2D42" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+<div style="flex: 1; display: flex; gap: 6px">
+<span style="flex: 1; height: 6px; border-radius: 999px; background: #2B2D42"></span>
+<span style="flex: 1; height: 6px; border-radius: 999px; background: #E9E9EC"></span>
+<span style="flex: 1; height: 6px; border-radius: 999px; background: #E9E9EC"></span>
+</div>
+</div>
+<h1 style="margin: 20px 0 0; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 28px">Your profile</h1>
+<p style="margin: 4px 0 0; font-size: 14px; color: #5C5F73">This is just you. Every duo you join uses it.</p>
+<div style="margin-top: 14px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<div data-picture-slot style="height: 120px; border-radius: 16px; background: #F4F4F6; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: #5C5F73">Main photo</div>
+<div data-picture-slot style="height: 120px; border-radius: 16px; background: #F4F4F6; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: #5C5F73">Photo 2</div>
+<div style="height: 120px; border-radius: 16px; border: 2px dashed #D9D9DE; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: 22px; color: #9A9BA6">+</div>
+</div>
+<p style="margin: 16px 0 8px; font-size: 14px; font-weight: 700">Pronouns</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{pronouns}}" as="c" hint-placeholder-count="4"><button onClick="{{c.toggle}}" aria-pressed="{{c.pressed}}" style="height: 36px; padding: 0 14px; border-radius: 999px; border: 2px solid {{c.bd}}; background: {{c.bg}}; font-family: Nunito, sans-serif; font-weight: 700; font-size: 14px; color: {{c.fg}}">{{c.label}}</button></sc-for>
+</div>
+<p style="margin: 14px 0 8px; font-size: 14px; font-weight: 700">I am</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{iam}}" as="c" hint-placeholder-count="4"><button onClick="{{c.toggle}}" aria-pressed="{{c.pressed}}" style="height: 36px; padding: 0 14px; border-radius: 999px; border: 2px solid {{c.bd}}; background: {{c.bg}}; font-family: Nunito, sans-serif; font-weight: 700; font-size: 14px; color: {{c.fg}}">{{c.label}}</button></sc-for>
+</div>
+<p style="margin: 14px 0 8px; font-size: 14px; font-weight: 700">Interested in dating</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{into}}" as="c" hint-placeholder-count="4"><button onClick="{{c.toggle}}" aria-pressed="{{c.pressed}}" style="height: 36px; padding: 0 14px; border-radius: 999px; border: 2px solid {{c.bd}}; background: {{c.bg}}; font-family: Nunito, sans-serif; font-weight: 700; font-size: 14px; color: {{c.fg}}">{{c.label}}</button></sc-for>
+</div>
+<div style="margin-top: 14px; display: flex; justify-content: space-between; font-size: 14px; font-weight: 700"><span>Age range</span><span>24–32</span></div>
+<div style="margin-top: 12px; position: relative; height: 8px; border-radius: 999px; background: #E9E9EC">
+<div style="position: absolute; left: 20%; width: 30%; top: 0; bottom: 0; border-radius: 999px; background: #2B2D42"></div>
+<span style="position: absolute; left: 20%; top: -8px; margin-left: -12px; width: 24px; height: 24px; border-radius: 50%; background: #FFFFFF; border: 3px solid #2B2D42; box-sizing: border-box"></span>
+<span style="position: absolute; left: 50%; top: -8px; margin-left: -12px; width: 24px; height: 24px; border-radius: 50%; background: #FFFFFF; border: 3px solid #2B2D42; box-sizing: border-box"></span>
+</div>
+<a href="DuoCreate.dc.html" style="margin-top: auto; height: 56px; border-radius: 999px; background: #2B2D42; display: flex; align-items: center; justify-content: center; text-decoration: none; color: #FFFFFF; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 18px">Next: make a duo</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { sel: { 'she/her': true, 'Woman': true, 'Men': true } };
+}
+chips(labels) {
+const sel = this.state.sel;
+return labels.map((label) => ({
+label,
+pressed: sel[label] ? 'true' : 'false',
+bg: sel[label] ? '#2B2D42' : '#FFFFFF',
+fg: sel[label] ? '#FFFFFF' : '#2B2D42',
+bd: sel[label] ? '#2B2D42' : '#E9E9EC',
+toggle: () => this.setState({ sel: { ...this.state.sel, [label]: !this.state.sel[label] } })
+}));
+}
+renderVals() {
+return {
+pronouns: this.chips(['she/her', 'he/him', 'they/them', '+ Add']),
+iam: this.chips(['Woman', 'Man', 'Nonbinary', '+ Self-describe']),
+into: this.chips(['Women', 'Men', 'Nonbinary people', 'Everyone'])
+};
+}
+}
+</script>
+</body>
+</html>
