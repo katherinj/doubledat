@@ -273,10 +273,15 @@ select is((select count(*)::int from public.unlocked_colors), 1,
   'colors stay unlocked and nothing new unlocks until the new duo is set up');
 
 -- ---------------------------------------------------------------------------
--- Known gap: blocks arrive in slice 4 (DD-TDD-001 build order step 4).
+-- Blocks (slice 4): a blocked pair cannot form a duo, and the error doesn't reveal the block.
 -- ---------------------------------------------------------------------------
-select todo('blocks table and check arrive in slice 4', 1);
-select fail('a blocked pair cannot form a duo');
+:as_priya
+select set_config('test.code_block', (select code from public.create_invite()), true);
+:as_owner
+insert into public.blocks (blocker, blocked) values (:theo, :priya);
+:as_theo
+select throws_ok(format('select public.accept_invite(%L)', current_setting('test.code_block')), '22023', 'invite code is invalid',
+  'a blocked pair cannot form a duo');
 
 select * from finish();
 rollback;
