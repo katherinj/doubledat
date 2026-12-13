@@ -4,6 +4,8 @@ import 'package:double_dat/core/errors/failure.dart';
 import 'package:double_dat/features/auth/data/auth_repository.dart';
 import 'package:double_dat/features/duos/data/duos_repository.dart';
 import 'package:double_dat/features/duos/domain/duo.dart';
+import 'package:double_dat/features/matching/data/matching_repository.dart';
+import 'package:double_dat/features/matching/domain/matching.dart';
 import 'package:double_dat/features/profile/data/profile_repository.dart';
 import 'package:double_dat/features/profile/domain/profile.dart';
 
@@ -192,5 +194,88 @@ class FakeDuosRepository implements DuosRepository {
     backgrounds.add(color);
     final profile = profiles?.profile;
     if (profile != null) profiles?.profile = profile.copyWith(backgroundColor: color);
+  }
+}
+
+class FakeMatchingRepository implements MatchingRepository {
+  FakeMatchingRepository({Map<String, List<DiscoverDuo>>? cards, List<DuoLike>? likes, List<DuoMatch>? matches})
+    : cards = cards ?? {},
+      likes = likes ?? [],
+      matches = matches ?? [];
+
+  /// Discover cards per my duo id.
+  final Map<String, List<DiscoverDuo>> cards;
+  final List<DuoLike> likes;
+  final List<DuoMatch> matches;
+
+  /// Thrown by the next discover / fetch call.
+  Failure? discoverFailure;
+  Failure? fetchFailure;
+
+  /// Thrown once by the next like, pass, veto or approve.
+  Failure? nextFailure;
+
+  /// Added to [matches] (and returned) when a like is approved.
+  DuoMatch? matchOnApprove;
+
+  final liked = <({String from, String to})>[];
+  final passed = <({String from, String to})>[];
+  final vetoed = <String>[];
+  final approved = <String>[];
+
+  void _throwNext() {
+    final failure = nextFailure;
+    nextFailure = null;
+    if (failure != null) throw failure;
+  }
+
+  @override
+  Future<List<DiscoverDuo>> discover(String myDuoId) async {
+    if (discoverFailure case final failure?) throw failure;
+    return List.of(cards[myDuoId] ?? const []);
+  }
+
+  @override
+  Future<void> like({required String fromDuo, required String toDuo}) async {
+    _throwNext();
+    liked.add((from: fromDuo, to: toDuo));
+    cards[fromDuo]?.removeWhere((c) => c.duoId == toDuo);
+  }
+
+  @override
+  Future<void> pass({required String fromDuo, required String toDuo}) async {
+    _throwNext();
+    passed.add((from: fromDuo, to: toDuo));
+    cards[fromDuo]?.removeWhere((c) => c.duoId == toDuo);
+  }
+
+  @override
+  Future<List<DuoLike>> fetchMyLikes() async {
+    if (fetchFailure case final failure?) throw failure;
+    return List.of(likes);
+  }
+
+  @override
+  Future<void> veto(String likeId) async {
+    _throwNext();
+    vetoed.add(likeId);
+    likes.removeWhere((l) => l.likeId == likeId);
+  }
+
+  @override
+  Future<String?> approve(String likeId) async {
+    _throwNext();
+    approved.add(likeId);
+    likes.removeWhere((l) => l.likeId == likeId);
+    final match = matchOnApprove;
+    if (match == null) return null;
+    matches.insert(0, match);
+    return match.id;
+  }
+
+  @override
+  Future<List<DuoMatch>> fetchMatches() async {
+    if (fetchFailure case final failure?) throw failure;
+    return List.of(matches);
   }
 }

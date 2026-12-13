@@ -57,6 +57,24 @@ final class DuoFailure extends Failure {
   final DuoProblem problem;
 }
 
+/// Something about Discover, a like or a match the server refused (slice 4 RPC guards).
+enum MatchingProblem {
+  /// The daily card or like limit (`54000`).
+  dailyLimit,
+  duoNotActive,
+  duoNotFound,
+  alreadyLiked,
+  alreadyMatched,
+  likeNotFound,
+  notYourDecision,
+  vetoWindowClosed,
+}
+
+final class MatchingFailure extends Failure {
+  const MatchingFailure(this.problem);
+  final MatchingProblem problem;
+}
+
 final class UnknownFailure extends Failure {
   const UnknownFailure();
 }

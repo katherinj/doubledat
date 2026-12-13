@@ -1,6 +1,7 @@
 import 'package:double_dat/core/theme/dd_theme.dart';
 import 'package:double_dat/features/auth/data/auth_repository.dart';
 import 'package:double_dat/features/duos/data/duos_repository.dart';
+import 'package:double_dat/features/matching/data/matching_repository.dart';
 import 'package:double_dat/features/profile/data/profile_repository.dart';
 import 'package:double_dat/l10n/app_localizations.dart';
 import 'package:flutter_localizations/flutter_localizations.dart' show GlobalWidgetsLocalizations;
@@ -16,10 +17,12 @@ List<Override> fakeOverrides({
   required FakeAuthRepository auth,
   required FakeProfileRepository profiles,
   FakeDuosRepository? duos,
+  FakeMatchingRepository? matching,
 }) => [
   authRepositoryProvider.overrideWith((ref) => auth),
   profileRepositoryProvider.overrideWith((ref) => profiles),
   duosRepositoryProvider.overrideWith((ref) => duos ?? FakeDuosRepository(profiles: profiles)),
+  matchingRepositoryProvider.overrideWith((ref) => matching ?? FakeMatchingRepository()),
 ];
 
 /// Pumps a single screen with the app theme, localization and fake repositories.
@@ -29,13 +32,19 @@ Future<void> pumpScreen(
   FakeAuthRepository? auth,
   FakeProfileRepository? profiles,
   FakeDuosRepository? duos,
+  FakeMatchingRepository? matching,
   List<Override> extraOverrides = const [],
 }) async {
   await tester.pumpWidget(
     ProviderScope(
       retry: (_, _) => null,
       overrides: [
-        ...fakeOverrides(auth: auth ?? FakeAuthRepository(), profiles: profiles ?? FakeProfileRepository(), duos: duos),
+        ...fakeOverrides(
+          auth: auth ?? FakeAuthRepository(),
+          profiles: profiles ?? FakeProfileRepository(),
+          duos: duos,
+          matching: matching,
+        ),
         ...extraOverrides,
       ],
       child: MaterialApp(

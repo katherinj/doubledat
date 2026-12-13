@@ -10,6 +10,9 @@ import '../../features/duos/presentation/join_duo_screen.dart';
 import '../../features/duos/presentation/make_duo_screen.dart';
 import '../../features/duos/presentation/pending_invite.dart';
 import '../../features/duos/presentation/your_duos_screen.dart';
+import '../../features/matching/presentation/discover_screen.dart';
+import '../../features/matching/presentation/inbox_screen.dart';
+import '../../features/matching/presentation/match_screen.dart';
 import '../../features/profile/data/profile_repository.dart';
 import '../../features/profile/presentation/loading_screen.dart';
 import '../../features/profile/presentation/me_screen.dart';
@@ -50,7 +53,15 @@ GoRouter appRouter(Ref ref) {
         builder: (_, _, shell) => DdTabShell(shell: shell),
         branches: [
           StatefulShellBranch(
+            routes: [
+              GoRoute(path: Routes.discover, name: RouteNames.discover, builder: (_, _) => const DiscoverScreen()),
+            ],
+          ),
+          StatefulShellBranch(
             routes: [GoRoute(path: Routes.duos, name: RouteNames.duos, builder: (_, _) => const YourDuosScreen())],
+          ),
+          StatefulShellBranch(
+            routes: [GoRoute(path: Routes.inbox, name: RouteNames.inbox, builder: (_, _) => const InboxScreen())],
           ),
           StatefulShellBranch(
             routes: [GoRoute(path: Routes.me, name: RouteNames.me, builder: (_, _) => const MeScreen())],
@@ -68,6 +79,11 @@ GoRouter appRouter(Ref ref) {
         builder: (_, state) => ColorUnlockedScreen(duoId: state.pathParameters['duoId'] ?? ''),
       ),
       GoRoute(path: Routes.background, name: RouteNames.background, builder: (_, _) => const BackgroundScreen()),
+      GoRoute(
+        path: Routes.match,
+        name: RouteNames.match,
+        builder: (_, state) => MatchScreen(matchId: state.pathParameters['matchId'] ?? ''),
+      ),
     ],
   );
   ref.onDispose(router.dispose);
