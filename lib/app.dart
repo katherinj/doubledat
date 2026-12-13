@@ -1,0 +1,35 @@
+import 'package:flutter_localizations/flutter_localizations.dart' show GlobalWidgetsLocalizations;
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'core/router/app_router.dart';
+import 'core/theme/dd_colors.dart';
+import 'core/theme/dd_theme.dart';
+import 'features/profile/data/profile_repository.dart';
+import 'l10n/app_localizations.dart';
+
+class DoubleDatApp extends ConsumerWidget {
+  const DoubleDatApp({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final router = ref.watch(appRouterProvider);
+    final backgroundKey = switch (ref.watch(myProfileProvider)) {
+      AsyncData(:final value?) => value.backgroundColor,
+      _ => DdAppColors.white.key,
+    };
+
+    return MaterialApp.router(
+      onGenerateTitle: (context) => AppLocalizations.of(context).appName,
+      theme: ddTheme(background: DdAppColors.byKey(backgroundKey)),
+      routerConfig: router,
+      localizationsDelegates: const [
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ],
+      supportedLocales: AppLocalizations.supportedLocales,
+      debugShowCheckedModeBanner: false,
+    );
+  }
+}
