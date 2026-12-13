@@ -58,6 +58,8 @@ jobs:
         run: |
           flutter gen-l10n
           dart run build_runner build
+          # Generators write at the default width; format with the project's settings before comparing.
+          dart format lib
           git diff --exit-code -- lib
 
       - name: Format
