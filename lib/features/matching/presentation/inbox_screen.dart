@@ -1,0 +1,196 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../../core/errors/failure.dart';
+import '../../../core/errors/failure_messages.dart';
+import '../../../core/router/routes.dart';
+import '../../../core/theme/dd_colors.dart';
+import '../../../core/theme/dd_spacing.dart';
+import '../../../core/theme/dd_typography.dart';
+import '../../../core/widgets/dd_message_state.dart';
+import '../../../l10n/app_localizations.dart';
+import '../../duos/data/duos_repository.dart';
+import '../../duos/domain/duo.dart';
+import '../../duos/presentation/widgets/avatar_pair.dart';
+import '../../profile/data/profile_repository.dart';
+import '../data/matching_repository.dart';
+import '../domain/matching.dart';
+import 'duo_names.dart';
+import 'widgets/inbox_rows.dart';
+import 'widgets/veto_card.dart';
+
+/// D07 Inbox: likes waiting for my OK, likes waiting on my friend or the other duo, and matches.
+class InboxScreen extends ConsumerStatefulWidget {
+  const InboxScreen({super.key, this.now});
+
+  /// Fixed clock for tests; the real time otherwise.
+  final DateTime Function()? now;
+
+  @override
+  ConsumerState<InboxScreen> createState() => _InboxScreenState();
+}
+
+class _InboxScreenState extends ConsumerState<InboxScreen> {
+  late final _lifecycle = AppLifecycleListener(onResume: _refresh);
+  final _busy = <String>{};
+
+  @override
+  void dispose() {
+    _lifecycle.dispose();
+    super.dispose();
+  }
+
+  Future<void> _refresh() async {
+    ref
+      ..invalidate(myLikesProvider)
+      ..invalidate(myMatchesProvider);
+    await Future.wait([ref.read(myLikesProvider.future), ref.read(myMatchesProvider.future)]);
+  }
+
+  Future<void> _decide(DuoLike like, {required bool approve}) async {
+    final l10n = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final repo = ref.read(matchingRepositoryProvider);
+    setState(() => _busy.add(like.likeId));
+    String? message;
+    String? matchId;
+    try {
+      if (approve) {
+        matchId = await repo.approve(like.likeId);
+        message = matchId == null ? l10n.inboxApproved : null;
+      } else {
+        await repo.veto(like.likeId);
+        message = l10n.inboxVetoed;
+      }
+    } on Failure catch (failure) {
+      message = failureMessage(l10n, failure);
+    }
+    if (!mounted) return;
+    setState(() => _busy.remove(like.likeId));
+    ref
+      ..invalidate(myLikesProvider)
+      ..invalidate(myMatchesProvider);
+    if (message != null) {
+      messenger
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(message)));
+    }
+    if (matchId != null) await context.pushNamed(RouteNames.match, pathParameters: {'matchId': matchId});
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final likes = ref.watch(myLikesProvider);
+    final matches = ref.watch(myMatchesProvider);
+    final duos = ref.watch(myDuosProvider).value ?? const <MyDuo>[];
+    final myName = ref.watch(myProfileProvider).value?.firstName ?? '';
+
+    return Scaffold(
+      body: SafeArea(
+        child: RefreshIndicator(
+          onRefresh: _refresh,
+          child: ListView(
+            padding: const EdgeInsets.symmetric(horizontal: DdSpace.s5, vertical: DdSpace.s4),
+            children: [
+              Semantics(header: true, child: Text(l10n.inboxTitle, style: DdText.h2)),
+              const SizedBox(height: DdSpace.s2),
+              ...switch ((likes, matches)) {
+                (AsyncData(value: final l), AsyncData(value: final m)) when l.isEmpty && m.isEmpty => [
+                  const SizedBox(height: DdSpace.s3),
+                  DdMessageState(title: l10n.inboxEmptyTitle, body: l10n.inboxEmptyBody),
+                ],
+                (AsyncData(value: final l), AsyncData(value: final m)) => _sections(l10n, l, m, duos, myName),
+                (AsyncError(:final error, isLoading: false), _) ||
+                (_, AsyncError(:final error, isLoading: false)) => [DdErrorState(error: error, onRetry: _refresh)],
+                _ => [const DdLoadingState()],
+              },
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  List<Widget> _sections(
+    AppLocalizations l10n,
+    List<DuoLike> likes,
+    List<DuoMatch> matches,
+    List<MyDuo> duos,
+    String myName,
+  ) {
+    final now = widget.now?.call() ?? DateTime.now();
+    final myId = duos.firstOrNull?.myId;
+    final byId = {for (final d in duos) d.duo.id: d};
+    final needsMe = <(DuoLike, MyDuo)>[];
+    final onFriend = <(DuoLike, MyDuo)>[];
+    final onThem = <(DuoLike, MyDuo)>[];
+    for (final like in likes) {
+      final mine = byId[like.fromDuo];
+      if (mine == null) continue;
+      if (myId != null && like.waitsForMe(myId, now)) {
+        needsMe.add((like, mine));
+      } else if (like.status == LikeStatus.pendingVeto && like.vetoDeadline.isAfter(now)) {
+        onFriend.add((like, mine));
+      } else {
+        onThem.add((like, mine));
+      }
+    }
+
+    String theirName(DuoLike like) =>
+        duoDisplayName(l10n, like.toDuoName, [for (final m in like.toDuoMembers) m.firstName]);
+    (String, String) initials(List<String> names) =>
+        (initialOf(names.firstOrNull), initialOf(names.length > 1 ? names[1] : null));
+    DdAppColor appColor(String? key) => DdAppColors.byKey(key ?? DdAppColors.white.key);
+    Color colorOf(String? key) => appColor(key).color;
+
+    return [
+      if (needsMe.isNotEmpty) InboxHeading(l10n.inboxNeedsYourOk),
+      for (final (like, mine) in needsMe)
+        Padding(
+          padding: const EdgeInsets.only(bottom: DdSpace.s3),
+          child: VetoCard(
+            myDuoName: myDuoDisplayName(l10n, mine, myName),
+            myDuoColor: colorOf(mine.duo.color),
+            friendName: partnerName(l10n, mine),
+            theirName: theirName(like),
+            theirInitials: initials([for (final m in like.toDuoMembers) m.firstName]),
+            theirColor: appColor(like.toDuoColor),
+            hoursLeft: like.hoursLeft(now),
+            busy: _busy.contains(like.likeId),
+            onVeto: () => _decide(like, approve: false),
+            onApprove: () => _decide(like, approve: true),
+          ),
+        ),
+      if (onFriend.isNotEmpty) InboxHeading(l10n.inboxWaitingOnFriend),
+      for (final (like, mine) in onFriend)
+        WaitingRow(
+          color: colorOf(like.toDuoColor),
+          text: l10n.inboxYouLiked(
+            theirName(like),
+            myDuoDisplayName(l10n, mine, myName),
+            partnerName(l10n, mine),
+            like.hoursLeft(now),
+          ),
+        ),
+      if (onThem.isNotEmpty) InboxHeading(l10n.inboxWaitingOnThem),
+      for (final (like, mine) in onThem)
+        WaitingRow(
+          color: colorOf(like.toDuoColor),
+          text: l10n.inboxLikedAs(theirName(like), myDuoDisplayName(l10n, mine, myName)),
+        ),
+      if (matches.isNotEmpty) InboxHeading(l10n.inboxMatches),
+      for (final match in matches)
+        MatchRow(
+          myInitials: initials([myName, partnerName(l10n, match.myDuo)]),
+          theirInitials: initials([for (final p in match.theirMembers) p.firstName]),
+          myColor: appColor(match.myDuo.duo.color),
+          theirColor: appColor(match.theirDuo.color),
+          title: duoDisplayName(l10n, match.theirDuo.name, [for (final p in match.theirMembers) p.firstName]),
+          subtitle: l10n.inboxMatchedAs(myDuoDisplayName(l10n, match.myDuo, myName)),
+          onTap: () => context.pushNamed(RouteNames.match, pathParameters: {'matchId': match.id}),
+        ),
+    ];
+  }
+}

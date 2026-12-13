@@ -30,5 +30,15 @@ String failureMessage(AppLocalizations l10n, Failure failure) => switch (failure
     DuoProblem.colorTaken => l10n.errorColorTaken,
     DuoProblem.colorLocked => l10n.errorColorLocked,
   },
+  MatchingFailure(:final problem) => switch (problem) {
+    MatchingProblem.dailyLimit => l10n.errorDailyLimit,
+    MatchingProblem.duoNotActive => l10n.errorDuoNotActive,
+    MatchingProblem.duoNotFound => l10n.errorDuoGone,
+    MatchingProblem.alreadyLiked => l10n.errorAlreadyLiked,
+    MatchingProblem.alreadyMatched => l10n.errorAlreadyMatched,
+    MatchingProblem.likeNotFound => l10n.errorLikeGone,
+    MatchingProblem.notYourDecision => l10n.errorNotYourDecision,
+    MatchingProblem.vetoWindowClosed => l10n.errorVetoClosed,
+  },
   UnknownFailure() => l10n.errorUnknown,
 };

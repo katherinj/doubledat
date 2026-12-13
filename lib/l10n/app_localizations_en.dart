@@ -495,4 +495,197 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errorColorLocked => 'That color isn\'t unlocked yet.';
+
+  @override
+  String get tabDiscover => 'Discover';
+
+  @override
+  String get tabInbox => 'Inbox';
+
+  @override
+  String duoPairName(String first, String second) {
+    return '$first & $second';
+  }
+
+  @override
+  String get errorDailyLimit => 'That\'s everyone for today. Come back tomorrow for more duos.';
+
+  @override
+  String get errorDuoNotActive => 'This duo is paused, so it can\'t see or like other duos right now.';
+
+  @override
+  String get errorDuoGone => 'That duo isn\'t available anymore.';
+
+  @override
+  String get errorAlreadyLiked => 'Your duo already liked them.';
+
+  @override
+  String get errorAlreadyMatched => 'You\'ve already matched with them.';
+
+  @override
+  String get errorLikeGone => 'That like isn\'t waiting anymore.';
+
+  @override
+  String get errorNotYourDecision => 'Your friend decides on likes you make.';
+
+  @override
+  String get errorVetoClosed => 'The 24 hours are up, so this one is already decided.';
+
+  @override
+  String get discoverTitle => 'Discover duos';
+
+  @override
+  String get discoverSwipingAs => 'SWIPING AS';
+
+  @override
+  String discoverWithFriend(String name) {
+    return 'with $name';
+  }
+
+  @override
+  String discoverSwipingAsLabel(String name) {
+    return 'Swipe as your duo with $name';
+  }
+
+  @override
+  String discoverMiles(int miles) {
+    return '$miles mi';
+  }
+
+  @override
+  String discoverMember(String name, int age) {
+    return '$name $age';
+  }
+
+  @override
+  String get discoverGroupHang => 'Open to group hangs';
+
+  @override
+  String get discoverPass => 'Pass';
+
+  @override
+  String get discoverLike => 'Like as a duo';
+
+  @override
+  String discoverLiked(String name) {
+    return 'Liked! $name has 24 hours to OK it.';
+  }
+
+  @override
+  String get discoverPassed => 'Passed. They won\'t show up again for a while.';
+
+  @override
+  String get discoverEmptyTitle => 'No more duos nearby right now';
+
+  @override
+  String get discoverEmptyBody => 'New duos join every day. Check back soon.';
+
+  @override
+  String get discoverLookAgain => 'Look again';
+
+  @override
+  String get discoverNoDuoTitle => 'Make a duo to start discovering';
+
+  @override
+  String get discoverNoDuoBody =>
+      'You and a friend browse other duos together. Once your duo is set up, it shows up here.';
+
+  @override
+  String get discoverLimitTitle => 'That\'s all for today';
+
+  @override
+  String get discoverLimitBody => 'You\'ve seen today\'s duos. Come back tomorrow for more.';
+
+  @override
+  String get inboxTitle => 'Inbox';
+
+  @override
+  String get inboxNeedsYourOk => 'NEEDS YOUR OK';
+
+  @override
+  String inboxHoursLeft(int hours) {
+    return '${hours}h left';
+  }
+
+  @override
+  String inboxFriendLiked(String friend, String duo) {
+    return '$friend liked $duo.';
+  }
+
+  @override
+  String get inboxGoesThrough => 'It goes through unless you veto.';
+
+  @override
+  String get inboxVeto => 'Veto';
+
+  @override
+  String get inboxImIn => 'I\'m in';
+
+  @override
+  String get inboxVetoed => 'Vetoed. Only you two will ever know.';
+
+  @override
+  String get inboxApproved => 'You\'re in! If they like you back, it\'s a double.';
+
+  @override
+  String get inboxWaitingOnFriend => 'WAITING ON YOUR FRIEND';
+
+  @override
+  String inboxYouLiked(String duo, String myDuo, String friend, int hours) {
+    return 'You liked $duo as $myDuo. $friend has ${hours}h to veto.';
+  }
+
+  @override
+  String get inboxWaitingOnThem => 'WAITING ON THEM';
+
+  @override
+  String inboxLikedAs(String duo, String myDuo) {
+    return '$duo, liked as $myDuo';
+  }
+
+  @override
+  String get inboxMatches => 'MATCHES';
+
+  @override
+  String inboxMatchedAs(String myDuo) {
+    return 'It\'s a double with $myDuo';
+  }
+
+  @override
+  String get inboxEmptyTitle => 'Nothing waiting';
+
+  @override
+  String get inboxEmptyBody => 'When you or your friend like a duo, it shows up here so you can decide together.';
+
+  @override
+  String get matchOverline => 'X O X O';
+
+  @override
+  String get matchTitle => 'It\'s a double!';
+
+  @override
+  String get matchBody => 'All four of you said yes.';
+
+  @override
+  String get matchColorsMixed => 'YOUR DUO COLORS JUST MIXED';
+
+  @override
+  String get matchSameColor => 'YOU BOTH PICKED THIS COLOR';
+
+  @override
+  String get matchNewColor => 'New color unlocked';
+
+  @override
+  String get matchKeepSwiping => 'Keep swiping';
+
+  @override
+  String get matchBackToInbox => 'Back to inbox';
+
+  @override
+  String get matchNotFound => 'This match isn\'t available anymore.';
+
+  @override
+  String matchLabel(String mine, String theirs) {
+    return '$mine matched with $theirs';
+  }
 }

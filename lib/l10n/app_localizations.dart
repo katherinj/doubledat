@@ -984,6 +984,342 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'That color isn\'t unlocked yet.'**
   String get errorColorLocked;
+
+  /// No description provided for @tabDiscover.
+  ///
+  /// In en, this message translates to:
+  /// **'Discover'**
+  String get tabDiscover;
+
+  /// No description provided for @tabInbox.
+  ///
+  /// In en, this message translates to:
+  /// **'Inbox'**
+  String get tabInbox;
+
+  /// Two first names, e.g. a duo without a name.
+  ///
+  /// In en, this message translates to:
+  /// **'{first} & {second}'**
+  String duoPairName(String first, String second);
+
+  /// No description provided for @errorDailyLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'That\'s everyone for today. Come back tomorrow for more duos.'**
+  String get errorDailyLimit;
+
+  /// No description provided for @errorDuoNotActive.
+  ///
+  /// In en, this message translates to:
+  /// **'This duo is paused, so it can\'t see or like other duos right now.'**
+  String get errorDuoNotActive;
+
+  /// No description provided for @errorDuoGone.
+  ///
+  /// In en, this message translates to:
+  /// **'That duo isn\'t available anymore.'**
+  String get errorDuoGone;
+
+  /// No description provided for @errorAlreadyLiked.
+  ///
+  /// In en, this message translates to:
+  /// **'Your duo already liked them.'**
+  String get errorAlreadyLiked;
+
+  /// No description provided for @errorAlreadyMatched.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve already matched with them.'**
+  String get errorAlreadyMatched;
+
+  /// No description provided for @errorLikeGone.
+  ///
+  /// In en, this message translates to:
+  /// **'That like isn\'t waiting anymore.'**
+  String get errorLikeGone;
+
+  /// No description provided for @errorNotYourDecision.
+  ///
+  /// In en, this message translates to:
+  /// **'Your friend decides on likes you make.'**
+  String get errorNotYourDecision;
+
+  /// No description provided for @errorVetoClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'The 24 hours are up, so this one is already decided.'**
+  String get errorVetoClosed;
+
+  /// No description provided for @discoverTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discover duos'**
+  String get discoverTitle;
+
+  /// No description provided for @discoverSwipingAs.
+  ///
+  /// In en, this message translates to:
+  /// **'SWIPING AS'**
+  String get discoverSwipingAs;
+
+  /// No description provided for @discoverWithFriend.
+  ///
+  /// In en, this message translates to:
+  /// **'with {name}'**
+  String discoverWithFriend(String name);
+
+  /// Screen reader label for a duo switcher pill.
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe as your duo with {name}'**
+  String discoverSwipingAsLabel(String name);
+
+  /// No description provided for @discoverMiles.
+  ///
+  /// In en, this message translates to:
+  /// **'{miles} mi'**
+  String discoverMiles(int miles);
+
+  /// No description provided for @discoverMember.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} {age}'**
+  String discoverMember(String name, int age);
+
+  /// No description provided for @discoverGroupHang.
+  ///
+  /// In en, this message translates to:
+  /// **'Open to group hangs'**
+  String get discoverGroupHang;
+
+  /// No description provided for @discoverPass.
+  ///
+  /// In en, this message translates to:
+  /// **'Pass'**
+  String get discoverPass;
+
+  /// No description provided for @discoverLike.
+  ///
+  /// In en, this message translates to:
+  /// **'Like as a duo'**
+  String get discoverLike;
+
+  /// No description provided for @discoverLiked.
+  ///
+  /// In en, this message translates to:
+  /// **'Liked! {name} has 24 hours to OK it.'**
+  String discoverLiked(String name);
+
+  /// No description provided for @discoverPassed.
+  ///
+  /// In en, this message translates to:
+  /// **'Passed. They won\'t show up again for a while.'**
+  String get discoverPassed;
+
+  /// No description provided for @discoverEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No more duos nearby right now'**
+  String get discoverEmptyTitle;
+
+  /// No description provided for @discoverEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'New duos join every day. Check back soon.'**
+  String get discoverEmptyBody;
+
+  /// No description provided for @discoverLookAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Look again'**
+  String get discoverLookAgain;
+
+  /// No description provided for @discoverNoDuoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a duo to start discovering'**
+  String get discoverNoDuoTitle;
+
+  /// No description provided for @discoverNoDuoBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You and a friend browse other duos together. Once your duo is set up, it shows up here.'**
+  String get discoverNoDuoBody;
+
+  /// No description provided for @discoverLimitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'That\'s all for today'**
+  String get discoverLimitTitle;
+
+  /// No description provided for @discoverLimitBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve seen today\'s duos. Come back tomorrow for more.'**
+  String get discoverLimitBody;
+
+  /// No description provided for @inboxTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Inbox'**
+  String get inboxTitle;
+
+  /// No description provided for @inboxNeedsYourOk.
+  ///
+  /// In en, this message translates to:
+  /// **'NEEDS YOUR OK'**
+  String get inboxNeedsYourOk;
+
+  /// No description provided for @inboxHoursLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours}h left'**
+  String inboxHoursLeft(int hours);
+
+  /// No description provided for @inboxFriendLiked.
+  ///
+  /// In en, this message translates to:
+  /// **'{friend} liked {duo}.'**
+  String inboxFriendLiked(String friend, String duo);
+
+  /// No description provided for @inboxGoesThrough.
+  ///
+  /// In en, this message translates to:
+  /// **'It goes through unless you veto.'**
+  String get inboxGoesThrough;
+
+  /// No description provided for @inboxVeto.
+  ///
+  /// In en, this message translates to:
+  /// **'Veto'**
+  String get inboxVeto;
+
+  /// No description provided for @inboxImIn.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m in'**
+  String get inboxImIn;
+
+  /// No description provided for @inboxVetoed.
+  ///
+  /// In en, this message translates to:
+  /// **'Vetoed. Only you two will ever know.'**
+  String get inboxVetoed;
+
+  /// No description provided for @inboxApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re in! If they like you back, it\'s a double.'**
+  String get inboxApproved;
+
+  /// No description provided for @inboxWaitingOnFriend.
+  ///
+  /// In en, this message translates to:
+  /// **'WAITING ON YOUR FRIEND'**
+  String get inboxWaitingOnFriend;
+
+  /// No description provided for @inboxYouLiked.
+  ///
+  /// In en, this message translates to:
+  /// **'You liked {duo} as {myDuo}. {friend} has {hours}h to veto.'**
+  String inboxYouLiked(String duo, String myDuo, String friend, int hours);
+
+  /// No description provided for @inboxWaitingOnThem.
+  ///
+  /// In en, this message translates to:
+  /// **'WAITING ON THEM'**
+  String get inboxWaitingOnThem;
+
+  /// No description provided for @inboxLikedAs.
+  ///
+  /// In en, this message translates to:
+  /// **'{duo}, liked as {myDuo}'**
+  String inboxLikedAs(String duo, String myDuo);
+
+  /// No description provided for @inboxMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'MATCHES'**
+  String get inboxMatches;
+
+  /// No description provided for @inboxMatchedAs.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s a double with {myDuo}'**
+  String inboxMatchedAs(String myDuo);
+
+  /// No description provided for @inboxEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing waiting'**
+  String get inboxEmptyTitle;
+
+  /// No description provided for @inboxEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'When you or your friend like a duo, it shows up here so you can decide together.'**
+  String get inboxEmptyBody;
+
+  /// No description provided for @matchOverline.
+  ///
+  /// In en, this message translates to:
+  /// **'X O X O'**
+  String get matchOverline;
+
+  /// No description provided for @matchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s a double!'**
+  String get matchTitle;
+
+  /// No description provided for @matchBody.
+  ///
+  /// In en, this message translates to:
+  /// **'All four of you said yes.'**
+  String get matchBody;
+
+  /// No description provided for @matchColorsMixed.
+  ///
+  /// In en, this message translates to:
+  /// **'YOUR DUO COLORS JUST MIXED'**
+  String get matchColorsMixed;
+
+  /// No description provided for @matchSameColor.
+  ///
+  /// In en, this message translates to:
+  /// **'YOU BOTH PICKED THIS COLOR'**
+  String get matchSameColor;
+
+  /// No description provided for @matchNewColor.
+  ///
+  /// In en, this message translates to:
+  /// **'New color unlocked'**
+  String get matchNewColor;
+
+  /// No description provided for @matchKeepSwiping.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep swiping'**
+  String get matchKeepSwiping;
+
+  /// No description provided for @matchBackToInbox.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to inbox'**
+  String get matchBackToInbox;
+
+  /// No description provided for @matchNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This match isn\'t available anymore.'**
+  String get matchNotFound;
+
+  /// Screen reader summary of the match cards.
+  ///
+  /// In en, this message translates to:
+  /// **'{mine} matched with {theirs}'**
+  String matchLabel(String mine, String theirs);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

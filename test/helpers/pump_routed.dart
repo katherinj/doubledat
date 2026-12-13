@@ -12,21 +12,26 @@ const kat = Profile(id: FakeAuthRepository.userIdForEmail, firstName: 'Kat');
 
 /// Pumps the whole app on fakes and, if given, opens [location] (signed in as Kat by default).
 /// Returns the fakes so tests can inspect and change them.
-Future<({FakeAuthRepository auth, FakeProfileRepository profiles, FakeDuosRepository duos})> pumpRouted(
+Future<
+  ({FakeAuthRepository auth, FakeProfileRepository profiles, FakeDuosRepository duos, FakeMatchingRepository matching})
+>
+pumpRouted(
   WidgetTester tester, {
   String? location,
   FakeAuthRepository? auth,
   FakeProfileRepository? profiles,
   FakeDuosRepository? duos,
+  FakeMatchingRepository? matching,
   bool settle = true,
 }) async {
   final authFake = auth ?? FakeAuthRepository(signedInAs: FakeAuthRepository.userIdForEmail);
   final profilesFake = profiles ?? FakeProfileRepository(profile: kat);
   final duosFake = duos ?? FakeDuosRepository(profiles: profilesFake);
+  final matchingFake = matching ?? FakeMatchingRepository();
   await tester.pumpWidget(
     ProviderScope(
       retry: (_, _) => null,
-      overrides: fakeOverrides(auth: authFake, profiles: profilesFake, duos: duosFake),
+      overrides: fakeOverrides(auth: authFake, profiles: profilesFake, duos: duosFake, matching: matchingFake),
       child: const DoubleDatApp(),
     ),
   );
@@ -44,5 +49,5 @@ Future<({FakeAuthRepository auth, FakeProfileRepository profiles, FakeDuosReposi
       await tester.pump();
     }
   }
-  return (auth: authFake, profiles: profilesFake, duos: duosFake);
+  return (auth: authFake, profiles: profilesFake, duos: duosFake, matching: matchingFake);
 }

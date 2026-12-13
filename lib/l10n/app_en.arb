@@ -286,5 +286,172 @@
   "errorAlreadySetUp": "This duo is already set up.",
   "errorDuoNameTooLong": "Keep the duo name to 40 characters or fewer.",
   "errorColorTaken": "One of you already has a duo in this color. Pick another.",
-  "errorColorLocked": "That color isn't unlocked yet."
+  "errorColorLocked": "That color isn't unlocked yet.",
+  "tabDiscover": "Discover",
+  "tabInbox": "Inbox",
+  "duoPairName": "{first} & {second}",
+  "@duoPairName": {
+    "description": "Two first names, e.g. a duo without a name.",
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "second": {
+        "type": "String"
+      }
+    }
+  },
+  "errorDailyLimit": "That's everyone for today. Come back tomorrow for more duos.",
+  "errorDuoNotActive": "This duo is paused, so it can't see or like other duos right now.",
+  "errorDuoGone": "That duo isn't available anymore.",
+  "errorAlreadyLiked": "Your duo already liked them.",
+  "errorAlreadyMatched": "You've already matched with them.",
+  "errorLikeGone": "That like isn't waiting anymore.",
+  "errorNotYourDecision": "Your friend decides on likes you make.",
+  "errorVetoClosed": "The 24 hours are up, so this one is already decided.",
+  "discoverTitle": "Discover duos",
+  "discoverSwipingAs": "SWIPING AS",
+  "discoverWithFriend": "with {name}",
+  "@discoverWithFriend": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "discoverSwipingAsLabel": "Swipe as your duo with {name}",
+  "@discoverSwipingAsLabel": {
+    "description": "Screen reader label for a duo switcher pill.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "discoverMiles": "{miles} mi",
+  "@discoverMiles": {
+    "placeholders": {
+      "miles": {
+        "type": "int"
+      }
+    }
+  },
+  "discoverMember": "{name} {age}",
+  "@discoverMember": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "age": {
+        "type": "int"
+      }
+    }
+  },
+  "discoverGroupHang": "Open to group hangs",
+  "discoverPass": "Pass",
+  "discoverLike": "Like as a duo",
+  "discoverLiked": "Liked! {name} has 24 hours to OK it.",
+  "@discoverLiked": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "discoverPassed": "Passed. They won't show up again for a while.",
+  "discoverEmptyTitle": "No more duos nearby right now",
+  "discoverEmptyBody": "New duos join every day. Check back soon.",
+  "discoverLookAgain": "Look again",
+  "discoverNoDuoTitle": "Make a duo to start discovering",
+  "discoverNoDuoBody": "You and a friend browse other duos together. Once your duo is set up, it shows up here.",
+  "discoverLimitTitle": "That's all for today",
+  "discoverLimitBody": "You've seen today's duos. Come back tomorrow for more.",
+  "inboxTitle": "Inbox",
+  "inboxNeedsYourOk": "NEEDS YOUR OK",
+  "inboxHoursLeft": "{hours}h left",
+  "@inboxHoursLeft": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "inboxFriendLiked": "{friend} liked {duo}.",
+  "@inboxFriendLiked": {
+    "placeholders": {
+      "friend": {
+        "type": "String"
+      },
+      "duo": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxGoesThrough": "It goes through unless you veto.",
+  "inboxVeto": "Veto",
+  "inboxImIn": "I'm in",
+  "inboxVetoed": "Vetoed. Only you two will ever know.",
+  "inboxApproved": "You're in! If they like you back, it's a double.",
+  "inboxWaitingOnFriend": "WAITING ON YOUR FRIEND",
+  "inboxYouLiked": "You liked {duo} as {myDuo}. {friend} has {hours}h to veto.",
+  "@inboxYouLiked": {
+    "placeholders": {
+      "duo": {
+        "type": "String"
+      },
+      "myDuo": {
+        "type": "String"
+      },
+      "friend": {
+        "type": "String"
+      },
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "inboxWaitingOnThem": "WAITING ON THEM",
+  "inboxLikedAs": "{duo}, liked as {myDuo}",
+  "@inboxLikedAs": {
+    "placeholders": {
+      "duo": {
+        "type": "String"
+      },
+      "myDuo": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxMatches": "MATCHES",
+  "inboxMatchedAs": "It's a double with {myDuo}",
+  "@inboxMatchedAs": {
+    "placeholders": {
+      "myDuo": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxEmptyTitle": "Nothing waiting",
+  "inboxEmptyBody": "When you or your friend like a duo, it shows up here so you can decide together.",
+  "matchOverline": "X O X O",
+  "matchTitle": "It's a double!",
+  "matchBody": "All four of you said yes.",
+  "matchColorsMixed": "YOUR DUO COLORS JUST MIXED",
+  "matchSameColor": "YOU BOTH PICKED THIS COLOR",
+  "matchNewColor": "New color unlocked",
+  "matchKeepSwiping": "Keep swiping",
+  "matchBackToInbox": "Back to inbox",
+  "matchNotFound": "This match isn't available anymore.",
+  "matchLabel": "{mine} matched with {theirs}",
+  "@matchLabel": {
+    "description": "Screen reader summary of the match cards.",
+    "placeholders": {
+      "mine": {
+        "type": "String"
+      },
+      "theirs": {
+        "type": "String"
+      }
+    }
+  }
 }
