@@ -197,6 +197,8 @@ void main() {
       final auth = FakeAuthRepository();
       final profiles = FakeProfileRepository();
       final fakes = await pumpRouted(tester, auth: auth, profiles: profiles);
+      await tester.ensureVisible(find.text('A friend invited me'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('A friend invited me'));
       await tester.pumpAndSettle();
       await tester.enterText(find.byType(TextField), 'ABCDEFGHJK');
