@@ -1,12 +1,12 @@
 # Double Dat — Design Document
 
-Dec 12, 2026 · @Katherin
+Dec 13, 2026 · @Katherin
 
 | Field | Value |
 | --- | --- |
 | Document ID | DD-UXD-001 |
 | Document type | UX/UI design specification |
-| Version | 2.0 |
+| Version | 2.1 |
 | Status | Draft, in review |
 | Owner | Katherin, founding engineer and designer |
 | Reviewers | Mobile engineer (to be named), accessibility reviewer (to be named) |
@@ -17,6 +17,7 @@ Dec 12, 2026 · @Katherin
 
 | Version | Date | Author | Changes |
 | --- | --- | --- | --- |
+| 2.1 | 2026-12-13 | Katherin | Mixed colors: named all 15 two-color mixes, made matching unlock the mix as a background, added mix background tints |
 | 2.0 | 2026-12-12 | Katherin | Rewritten for duos (two friends double dating with another pair) and the color-unlock system; restructured to standard specification format with requirements, user stories, metrics, approvals and glossary |
 | 1.0 | 2026-12-12 | Katherin | Initial version for couples meeting couples (now planned as a later mode) |
 
@@ -35,7 +36,7 @@ This specification is the source of truth for the Double Dat v2 user experience:
 | Audience | Adults 18+ of any gender and orientation; launch focus ages 21–30 in one city or campus |
 | Relationship type | Dating as pairs of friends; a "group hang" option for platonic nights out |
 | Account model | One personal profile per person; up to 3 active duos, each with a different friend |
-| Signature mechanic | The app starts white; each duo you create unlocks its color; your background can be white or any unlocked color |
+| Signature mechanic | The app starts white; each duo you create unlocks its color, and each match unlocks the mix of the two duos' colors; your background can be white or any unlocked color |
 | Look and feel | Baby-shower pastels (soft pink, baby blue, mint, peach, lavender, butter) on white; rounded type |
 | Base frame | 390 × 844 pt (iPhone 14/15), scales to 360–430 pt widths |
 
@@ -116,14 +117,14 @@ The app has 16 screens. D01–D08 and D15 are designed on the canvas's "Duos (v2
 | D05 | Your duos | Manage up to 3 duos | Duo cards in their colors with stats, locked third slot, tab bar | 1, 2 or 3 duos; duo paused | D06, D03 | Designed |
 | D06 | Discover | Browse duos while "swiping as" one of your duos | Duo switcher pills, duo card (two photos, names, ages, pronouns, bio, tags), pass / heart / save, tab bar | Default, empty (no duos nearby), loading, daily limit | D07, D11 | Designed |
 | D07 | Inbox | Approve or veto a friend's like; see waiting likes and chats | Veto card with countdown, "Veto" / "I'm in" buttons, waiting rows, chat rows | Has pending veto, nothing pending | D08, D09 | Designed |
-| D08 | It's a double! | Celebrate a match | Tilted duo cards, heart badge, color-mix card, primary button, text link | Default | D09, D06 | Designed |
+| D08 | It's a double! | Celebrate a match | Tilted duo cards, heart badge, color-mix card with the mix name, "New color unlocked" badge, primary button, text link | Default, mix already unlocked, same color (no mix) | D09, D06 | Designed |
 | D09 | Group chat | Four-person chat in the mixed color | Header with 4 avatars, color-mix pill, icebreaker, bubbles in each duo's color, quick actions, composer | Default, typing, unread, new match | D10 | Adapt from S09 |
 | D10 | Plan the double date | Agree on idea, time, budget | Vote bars, suggest-idea row, detail tiles, "Lock it in" | Voting, locked plan | D16 | Adapt from S10 |
 | D11 | Duo profile | Full view of another duo | Two photos, names, ages, pronouns, prompts, tags, overflow menu, invite button | Default | D08, D12 | Adapt from S12 |
 | D12 | Report or block | Safety actions | Bottom sheet, reason radio list, block toggle, destructive button | Default, submitted | Back | Adapt from S13 |
 | D13 | Notifications | Likes, vetoes, matches, messages, plan updates | Grouped rows, unread dots | Default, empty | D07, D08, D09, D10 | Adapt from S14 |
 | D14 | Me and settings | Profile, privacy, duos, account | Profile card, settings rows, toggles, leave-duo and delete actions | Default, profile paused | D02, D05, D15 | Adapt from S15 |
-| D15 | App background | Choose white or an unlocked color | Radio list with swatches, locked slot, "still to discover" placeholders, live background | White, colored | Back | Designed |
+| D15 | App background | Choose white or an unlocked color | Radio list with swatches in two groups (Duo colors, Mixes), locked slot, "still to discover" placeholders, "x of 15 mixes" counter, live background | White, duo color, mix | Back | Designed |
 | D16 | Date recap | Rate the night, plan another | Avatars, reaction chips, "double again?" chips, private note | Default, submitted | D10, D05 | Adapt from S16 |
 
 ## 6. Color system
@@ -163,7 +164,8 @@ Each duo picks one of six colors when it is created (D03). That color fills the 
 2. Creating a duo unlocks its color for both friends and shows the "Color unlocked!" screen (D04).
 3. A user can hold up to 3 active duos, so up to 3 unlocked colors from duos; colors stay unlocked if a duo is later dissolved.
 4. Two duos a user belongs to can't share a color, so each unlock is a new color.
-5. The background picker (D15) lists White plus every unlocked color; the remaining colors show as dashed "still to discover" circles.
+5. The background picker (D15) lists White plus every unlocked color in two groups, Duo colors and Mixes (6.4); the remaining colors show as dashed "still to discover" circles.
+6. Matching unlocks more colors: see 6.4.
 
 | Name | Hex |
 | --- | --- |
@@ -187,7 +189,40 @@ Background tints (used when a color is the app background, so text stays readabl
 
 ### 6.3 Color mixing
 
-When two duos match, their group chat takes a new color made by averaging the two duo colors channel by channel: each of red, green and blue = (duo A + duo B) / 2, rounded. Pink + blue gives about #DCD3E9, named "Cotton candy" on the match screen. The mixed color fills the chat header, send button, quick-action chips and the heart on D08; the chat background uses the lighter `color.lavender.bg` so bubbles stay readable. If both duos chose the same color, the chat uses that color.
+When two duos match, their group chat takes a new color made by averaging the two duo colors channel by channel: each of red, green and blue = (duo A + duo B) / 2, rounded half up. Pink + blue gives #DCD3E9, "Cotton candy". The mixed color fills the chat header, send button, quick-action chips and the heart on D08; the chat background uses the mix's background tint (6.4) so bubbles stay readable. If both duos chose the same color, the chat uses that color and its tint, and nothing new is unlocked.
+
+### 6.4 Mixed colors and how they unlock
+
+Six duo colors make 15 possible two-color mixes. Each mix has a name, shown on the match screen (D08), in the chat's color-mix pill (D09) and in the background picker (D15).
+
+Unlock rules:
+
+1. When two duos with different colors match, their mix unlocks for all four people as an app background option. D08 shows "New color unlocked" with the mix name; if a person already has that mix, D08 shows the name only.
+2. A mix stays unlocked after an unmatch or a dissolved duo, the same as duo colors (6.2, rule 3).
+3. Mixes are a second collection on top of the six duo colors: 1 + 6 + 15 = 22 possible backgrounds. D15 shows a "x of 15 mixes" counter, with undiscovered mixes as dashed circles.
+4. Mix names are fixed and the same for everyone; users can't rename them.
+
+| Mix | Name | Hex | Background tint | Ink contrast |
+| --- | --- | --- | --- | --- |
+| Pink + Blue | Cotton candy | #DCD3E9 | #F0EDF6 | 9.3:1 |
+| Pink + Mint | Rose quartz | #E0DADB | #F2EFF0 | 9.8:1 |
+| Pink + Peach | Peach blossom | #FAD1D0 | #FDECEB | 9.7:1 |
+| Pink + Lavender | Orchid | #EACDE6 | #F6EAF4 | 9.2:1 |
+| Pink + Butter | Strawberry shortcake | #FADCCA | #FDF0E9 | 10.4:1 |
+| Blue + Mint | Sea glass | #C4E4E7 | #E6F4F5 | 10.0:1 |
+| Blue + Peach | Morning mist | #DDDBDD | #F1F0F1 | 9.8:1 |
+| Blue + Lavender | Periwinkle | #CED8F3 | #EAEFFA | 9.5:1 |
+| Blue + Butter | Sage | #DDE6D7 | #F1F4EE | 10.5:1 |
+| Mint + Peach | Chamomile | #E2E2CF | #F3F3EB | 10.3:1 |
+| Mint + Lavender | Cloud | #D2DFE5 | #ECF2F4 | 9.9:1 |
+| Mint + Butter | Honeydew | #E2EDC9 | #F3F7E8 | 11.0:1 |
+| Peach + Lavender | Rosewater | #ECD6DA | #F7EEEF | 9.8:1 |
+| Peach + Butter | Apricot | #FBE4BE | #FDF4E4 | 10.9:1 |
+| Lavender + Butter | Oat milk | #ECE1D4 | #F7F2ED | 10.5:1 |
+
+Order doesn't matter (Blue + Pink is also Cotton candy). Hex values follow the averaging rule in 6.3, so code can compute them, but names come from this table. Background tints move each mix 58% of the way to white, matching the duo-color tints in 6.2. Ink contrast is `color.ink` on the full mix color; every mix passes WCAG AA for all text sizes.
+
+Two mixes come out nearly gray because their colors sit opposite each other: Rose quartz (pink + mint) and Morning mist (blue + peach). They pass contrast but are the least "pastel" of the set; review them on the canvas.
 
 The app has no dark mode in v1.
 
@@ -375,6 +410,8 @@ Key strings:
 - Welcome subtitle: "Grab a friend, match with another pair, and plan a night out together."
 - Duo invite: "Your duo goes live as soon as your friend joins."
 - Color mix: "Your colors just mixed" / "When you match, your color blends with theirs to make your group chat's color."
+- Mix unlocked (D08): "New color unlocked: Cotton candy" / "It's yours to use as your background, too."
+- Mix picker (D15): "Mixes" / "3 of 15 mixes" / "Match with a duo in a new color to discover more."
 - Preferences lead: "Every pair of friends is welcome here."
 
 Formatting: sentence case; numerals for numbers; "&" between duo names (Kat & Maya); pronouns written with a slash in lowercase (she/her).
@@ -477,6 +514,8 @@ Assets: fonts from Google Fonts (Fredoka 500/600/700, Nunito 400/600/700); icons
 Assumptions: launch is iOS and Android only; one launch market; English only; users are 18+.
 
 - [ ] Does a dissolved duo's color stay unlocked? (Spec assumes yes.)
+- [ ] Should a mix unlock if the match ends in a block or report soon after? (Spec says it stays; consider revoking on block to discourage matching just to collect colors.)
+- [ ] Keep or retune the two near-gray mixes, Rose quartz and Morning mist?
 - [ ] Maximum duos per person: 3 (current) or more for paid users?
 - [ ] Group-hang matching: both duos must opt in, or either?
 - [ ] Final name: "Double Dat" vs "Double Date", pending trademark check.
@@ -508,9 +547,9 @@ Dependencies: backend behavior (veto timer, compatibility rules, color unlocks) 
 | Swiping as | The duo a user is currently browsing on behalf of |
 | Veto window | The 24 hours a partner has to block a like their friend made |
 | Match / "It's a double!" | Two duos who both liked each other |
-| Unlocked color | A background color earned by creating a duo in that color |
+| Unlocked color | A background color earned by creating a duo in that color, or by matching (for a mix) |
 | Background tint | The light version of a duo color used as a full-screen background |
-| Mixed color | The average of two duo colors, used for a match's group chat |
+| Mixed color (mix) | The average of two duo colors, with a fixed name (6.4); used for a match's group chat and unlocked as a background by the match |
 | Group hang | A match setting for a platonic night out with no romantic pairing |
 
 ## Appendix B. Changes from version 1.0

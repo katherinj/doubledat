@@ -1,0 +1,85 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [dev, main]
+  push:
+    branches: [dev, main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  database:
+    name: Database (migrations, pgTAP, lint)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 3.6.0
+
+      # Starts only Postgres, then applies every migration and the seed from scratch.
+      - name: Start database and apply migrations
+        run: supabase db start --agent no
+
+      - name: Reset database (migrations + seed apply cleanly)
+        run: supabase db reset --agent no
+
+      - name: Run pgTAP tests
+        run: supabase test db --agent no
+
+      - name: Lint project schemas
+        run: supabase db lint --agent no --schema public,private --level warning --fail-on warning
+
+  app:
+    name: Flutter app (format, analyze, test)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.1
+          channel: stable
+          cache: true
+
+      - name: Install packages
+        run: flutter pub get
+
+      - name: Generated code is up to date
+        run: |
+          flutter gen-l10n
+          dart run build_runner build
+          # Generators write at the default width; format with the project's settings before comparing.
+          dart format lib
+          git diff --exit-code -- lib
+
+      - name: Format
+        run: dart format --output=none --set-exit-if-changed .
+
+      - name: Analyze
+        run: flutter analyze --fatal-infos
+
+      - name: Test
+        run: flutter test
+
+  secrets:
+    name: Secret scan (gitleaks)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
