@@ -1,15 +1,35 @@
 -- Local development seed: fake users only. Never real people, never used outside local.
 -- Emails use the reserved .test domain so nothing can ever be delivered.
 
-insert into auth.users (id, email) values
-  ('a0000000-0000-0000-0000-000000000001', 'kat@example.test'),
-  ('a0000000-0000-0000-0000-000000000002', 'maya@example.test'),
-  ('a0000000-0000-0000-0000-000000000003', 'jess@example.test'),
-  ('a0000000-0000-0000-0000-000000000004', 'priya@example.test'),
-  ('a0000000-0000-0000-0000-000000000005', 'rio@example.test'),
-  ('a0000000-0000-0000-0000-000000000006', 'noor@example.test'),
-  ('a0000000-0000-0000-0000-000000000007', 'lou@example.test'),
-  ('a0000000-0000-0000-0000-000000000008', 'dev@example.test');
+-- Users are created the way Supabase Auth creates them (confirmed email, an email identity, empty
+-- token strings instead of nulls) so they can sign in locally with an email code from Mailpit.
+with seed_users (id, email) as (values
+  ('a0000000-0000-0000-0000-000000000001'::uuid, 'kat@example.test'),
+  ('a0000000-0000-0000-0000-000000000002'::uuid, 'maya@example.test'),
+  ('a0000000-0000-0000-0000-000000000003'::uuid, 'jess@example.test'),
+  ('a0000000-0000-0000-0000-000000000004'::uuid, 'priya@example.test'),
+  ('a0000000-0000-0000-0000-000000000005'::uuid, 'rio@example.test'),
+  ('a0000000-0000-0000-0000-000000000006'::uuid, 'noor@example.test'),
+  ('a0000000-0000-0000-0000-000000000007'::uuid, 'lou@example.test'),
+  ('a0000000-0000-0000-0000-000000000008'::uuid, 'dev@example.test')
+)
+insert into auth.users (
+  instance_id, id, aud, role, email, email_confirmed_at, created_at, updated_at,
+  raw_app_meta_data, raw_user_meta_data,
+  confirmation_token, recovery_token, email_change_token_new, email_change_token_current,
+  email_change, phone_change, phone_change_token, reauthentication_token
+)
+select
+  '00000000-0000-0000-0000-000000000000', id, 'authenticated', 'authenticated', email, now(), now(), now(),
+  '{"provider": "email", "providers": ["email"]}', '{}',
+  '', '', '', '', '', '', '', ''
+from seed_users;
+
+insert into auth.identities (provider_id, user_id, identity_data, provider, created_at, updated_at)
+select u.id::text, u.id, jsonb_build_object('sub', u.id::text, 'email', u.email, 'email_verified', true),
+  'email', now(), now()
+from auth.users u
+where u.email like '%@example.test';
 
 insert into public.profiles (id, first_name, pronouns, gender_identity, interested_in, age_min, age_max, bio, city) values
   ('a0000000-0000-0000-0000-000000000001', 'Kat', '{she/her}', '{woman}', '{woman,nonbinary}', 21, 32, 'Tacos and trivia', 'Austin'),
