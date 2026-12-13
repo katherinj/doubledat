@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'dd_colors.dart';
@@ -29,6 +30,8 @@ ThemeData ddTheme({DdAppColor background = DdAppColors.white}) {
       onSurface: DdColors.ink,
       error: DdColors.danger,
     ),
+    // Every background is white or a light pastel, so status bar icons stay dark (ink).
+    appBarTheme: const AppBarTheme(systemOverlayStyle: SystemUiOverlayStyle.dark),
     textTheme: const TextTheme(
       headlineLarge: DdText.h1,
       headlineMedium: DdText.h2,

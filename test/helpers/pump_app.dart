@@ -1,5 +1,6 @@
 import 'package:double_dat/core/theme/dd_theme.dart';
 import 'package:double_dat/features/auth/data/auth_repository.dart';
+import 'package:double_dat/features/duos/data/duos_repository.dart';
 import 'package:double_dat/features/profile/data/profile_repository.dart';
 import 'package:double_dat/l10n/app_localizations.dart';
 import 'package:flutter_localizations/flutter_localizations.dart' show GlobalWidgetsLocalizations;
@@ -11,9 +12,14 @@ import 'package:material_ui/material_ui.dart';
 import 'fakes.dart';
 
 /// Provider overrides that replace Supabase with in-memory fakes.
-List<Override> fakeOverrides({required FakeAuthRepository auth, required FakeProfileRepository profiles}) => [
+List<Override> fakeOverrides({
+  required FakeAuthRepository auth,
+  required FakeProfileRepository profiles,
+  FakeDuosRepository? duos,
+}) => [
   authRepositoryProvider.overrideWith((ref) => auth),
   profileRepositoryProvider.overrideWith((ref) => profiles),
+  duosRepositoryProvider.overrideWith((ref) => duos ?? FakeDuosRepository(profiles: profiles)),
 ];
 
 /// Pumps a single screen with the app theme, localization and fake repositories.
@@ -22,11 +28,16 @@ Future<void> pumpScreen(
   Widget screen, {
   FakeAuthRepository? auth,
   FakeProfileRepository? profiles,
+  FakeDuosRepository? duos,
+  List<Override> extraOverrides = const [],
 }) async {
   await tester.pumpWidget(
     ProviderScope(
       retry: (_, _) => null,
-      overrides: fakeOverrides(auth: auth ?? FakeAuthRepository(), profiles: profiles ?? FakeProfileRepository()),
+      overrides: [
+        ...fakeOverrides(auth: auth ?? FakeAuthRepository(), profiles: profiles ?? FakeProfileRepository(), duos: duos),
+        ...extraOverrides,
+      ],
       child: MaterialApp(
         theme: ddTheme(),
         localizationsDelegates: const [

@@ -33,6 +33,30 @@ final class ValidationFailure extends Failure {
   final ProfileField field;
 }
 
+/// Something about a duo, invite or color the server refused (slice 2 RPC guards).
+enum DuoProblem {
+  youHaveThreeDuos,
+  friendHasThreeDuos,
+  tooManyOpenInvites,
+  dailyInviteLimit,
+  inviteInvalid,
+  inviteUsed,
+  inviteExpired,
+  ownInvite,
+  alreadyADuo,
+  notFound,
+  onlyInviterCanSetUp,
+  alreadySetUp,
+  nameTooLong,
+  colorTaken,
+  colorLocked,
+}
+
+final class DuoFailure extends Failure {
+  const DuoFailure(this.problem);
+  final DuoProblem problem;
+}
+
 final class UnknownFailure extends Failure {
   const UnknownFailure();
 }

@@ -45,6 +45,7 @@ class WelcomeScreen extends StatelessWidget {
                     const SizedBox(height: DdSpace.s6),
                     DdPrimaryButton(label: l10n.welcomeGetStarted, onPressed: () => context.goNamed(RouteNames.signIn)),
                     const SizedBox(height: DdSpace.s2),
+                    TextButton(onPressed: () => context.goNamed(RouteNames.join), child: Text(l10n.welcomeInvited)),
                     TextButton(onPressed: () => context.goNamed(RouteNames.signIn), child: Text(l10n.welcomeLogIn)),
                     const SizedBox(height: DdSpace.s4),
                   ],

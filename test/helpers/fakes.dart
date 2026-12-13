@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:double_dat/core/errors/failure.dart';
 import 'package:double_dat/features/auth/data/auth_repository.dart';
+import 'package:double_dat/features/duos/data/duos_repository.dart';
+import 'package:double_dat/features/duos/domain/duo.dart';
 import 'package:double_dat/features/profile/data/profile_repository.dart';
 import 'package:double_dat/features/profile/domain/profile.dart';
 
@@ -89,5 +91,106 @@ class FakeProfileRepository implements ProfileRepository {
     );
     profile = result;
     return result;
+  }
+}
+
+/// In-memory duos. [profiles] is updated by [setBackground] the way `set_background` updates the row.
+class FakeDuosRepository implements DuosRepository {
+  FakeDuosRepository({this.myId = FakeAuthRepository.userIdForEmail, this.profiles, List<MyDuo>? duos})
+    : duos = duos ?? [];
+
+  final String myId;
+  final FakeProfileRepository? profiles;
+  List<MyDuo> duos;
+  final unlocked = <UnlockedColor>[];
+
+  /// Invite id -> the duo a friend created by joining; absent until they join.
+  final joinedInvites = <String, String>{};
+  Failure? nextFailure;
+  Failure? fetchFailure;
+
+  /// When set, fetchMyDuos waits for it, so tests can see the loading state.
+  Completer<void>? fetchGate;
+
+  /// Expiry given to new invites; tests move it into the past to see the expired state.
+  DateTime inviteExpiresAt = DateTime.now().add(const Duration(days: 7));
+  int invitesCreated = 0;
+  final acceptedCodes = <String>[];
+  final backgrounds = <String>[];
+
+  /// Who joins when someone accepts my code in a test.
+  static const friend = Profile(id: 'friend-1', firstName: 'Maya', pronouns: ['she/her']);
+
+  void _failIfSet() {
+    final failure = nextFailure;
+    nextFailure = null;
+    if (failure != null) throw failure;
+  }
+
+  /// Simulates the friend accepting invite [inviteId]: a pending duo I invited them to.
+  MyDuo friendJoins(String inviteId, {Profile partner = friend}) {
+    final duo = MyDuo(
+      myId: myId,
+      partner: partner,
+      duo: Duo(id: 'duo-$inviteId', memberA: myId, memberB: partner.id, invitedBy: myId, status: DuoStatus.pending),
+    );
+    duos = [...duos, duo];
+    joinedInvites[inviteId] = duo.duo.id;
+    return duo;
+  }
+
+  @override
+  Future<List<MyDuo>> fetchMyDuos() async {
+    await fetchGate?.future;
+    final failure = fetchFailure;
+    if (failure != null) throw failure;
+    return List.of(duos);
+  }
+
+  @override
+  Future<DuoInvite> createInvite() async {
+    _failIfSet();
+    invitesCreated++;
+    return DuoInvite(inviteId: 'invite-$invitesCreated', code: 'ABCDEFGHJ$invitesCreated', expiresAt: inviteExpiresAt);
+  }
+
+  @override
+  Future<String?> fetchInviteDuoId(String inviteId) async {
+    _failIfSet();
+    return joinedInvites[inviteId];
+  }
+
+  @override
+  Future<String> acceptInvite(String code) async {
+    _failIfSet();
+    acceptedCodes.add(code);
+    final duo = MyDuo(
+      myId: myId,
+      partner: friend,
+      duo: Duo(id: 'duo-joined', memberA: myId, memberB: friend.id, invitedBy: friend.id, status: DuoStatus.pending),
+    );
+    duos = [...duos, duo];
+    return duo.duo.id;
+  }
+
+  @override
+  Future<Duo> createDuo({required String duoId, required String? name, required String color}) async {
+    _failIfSet();
+    final index = duos.indexWhere((d) => d.duo.id == duoId);
+    final updated = duos[index].duo.copyWith(name: name, color: color, status: DuoStatus.active);
+    duos = [...duos]..[index] = duos[index].copyWith(duo: updated);
+    unlocked.add(UnlockedColor(color: color, sourceDuo: duoId));
+    return updated;
+  }
+
+  @override
+  Future<List<UnlockedColor>> fetchUnlockedColors() async => List.of(unlocked);
+
+  @override
+  Future<void> setBackground(String color) async {
+    _failIfSet();
+    backgrounds.add(color);
+    final profile = profiles?.profile;
+    if (profile != null) profiles?.profile = profile.copyWith(backgroundColor: color);
   }
 }
