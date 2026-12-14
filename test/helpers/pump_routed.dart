@@ -22,6 +22,7 @@ Future<
     FakeSafetyRepository safety,
     FakeAccountRepository account,
     FakeExportSharer sharer,
+    FakePhotosRepository photos,
   })
 >
 pumpRouted(
@@ -35,6 +36,7 @@ pumpRouted(
   FakeSafetyRepository? safety,
   FakeAccountRepository? account,
   FakeExportSharer? sharer,
+  FakePhotosRepository? photos,
   bool settle = true,
 }) async {
   final authFake = auth ?? FakeAuthRepository(signedInAs: FakeAuthRepository.userIdForEmail);
@@ -45,6 +47,7 @@ pumpRouted(
   final safetyFake = safety ?? FakeSafetyRepository(matching: matchingFake, duos: duosFake);
   final accountFake = account ?? FakeAccountRepository();
   final sharerFake = sharer ?? FakeExportSharer();
+  final photosFake = photos ?? FakePhotosRepository();
   await tester.pumpWidget(
     ProviderScope(
       retry: (_, _) => null,
@@ -57,6 +60,7 @@ pumpRouted(
         safety: safetyFake,
         account: accountFake,
         sharer: sharerFake,
+        photos: photosFake,
       ),
       child: const DoubleDatApp(),
     ),
@@ -84,5 +88,6 @@ pumpRouted(
     safety: safetyFake,
     account: accountFake,
     sharer: sharerFake,
+    photos: photosFake,
   );
 }

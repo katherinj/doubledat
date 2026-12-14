@@ -54,29 +54,37 @@ class _AccountSectionState extends ConsumerState<AccountSection> {
         ),
         const SizedBox(height: DdSpace.s2),
         Builder(
-          builder: (rowContext) => ListTile(
-            tileColor: DdColors.surface,
-            shape: shape,
-            minTileHeight: DdSize.minTouch,
-            title: Text(l10n.meDownloadData, style: DdText.title),
-            subtitle: Text(l10n.meDownloadDataHint, style: DdText.caption),
-            trailing: _exporting
-                ? SizedBox.square(
-                    dimension: DdSize.radio,
-                    child: CircularProgressIndicator(strokeWidth: 3, semanticsLabel: l10n.loading),
-                  )
-                : const Icon(Icons.download, color: DdColors.ink),
-            onTap: _exporting ? null : () => _export(rowContext),
+          builder: (rowContext) => Material(
+            // Its own Material, so the tile's background moves with it when rows above change height.
+            type: MaterialType.transparency,
+            child: ListTile(
+              tileColor: DdColors.surface,
+              shape: shape,
+              minTileHeight: DdSize.minTouch,
+              title: Text(l10n.meDownloadData, style: DdText.title),
+              subtitle: Text(l10n.meDownloadDataHint, style: DdText.caption),
+              trailing: _exporting
+                  ? SizedBox.square(
+                      dimension: DdSize.radio,
+                      child: CircularProgressIndicator(strokeWidth: 3, semanticsLabel: l10n.loading),
+                    )
+                  : const Icon(Icons.download, color: DdColors.ink),
+              onTap: _exporting ? null : () => _export(rowContext),
+            ),
           ),
         ),
         const SizedBox(height: DdSpace.s2),
-        ListTile(
-          tileColor: DdColors.surface,
-          shape: shape,
-          minTileHeight: DdSize.minTouch,
-          title: Text(l10n.meDeleteAccount, style: DdText.title.copyWith(color: DdColors.danger)),
-          trailing: const Icon(Icons.chevron_right, color: DdColors.danger),
-          onTap: () => context.pushNamed(RouteNames.deleteAccount),
+        Material(
+          // Its own Material, so the tile's background moves with it when rows above change height.
+          type: MaterialType.transparency,
+          child: ListTile(
+            tileColor: DdColors.surface,
+            shape: shape,
+            minTileHeight: DdSize.minTouch,
+            title: Text(l10n.meDeleteAccount, style: DdText.title.copyWith(color: DdColors.danger)),
+            trailing: const Icon(Icons.chevron_right, color: DdColors.danger),
+            onTap: () => context.pushNamed(RouteNames.deleteAccount),
+          ),
         ),
       ],
     );

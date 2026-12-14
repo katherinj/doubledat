@@ -8,6 +8,7 @@ part of 'matching.dart';
 
 _DuoMember _$DuoMemberFromJson(Map<String, dynamic> json) => _DuoMember(
   firstName: json['first_name'] as String,
+  photo: json['photo'] as String?,
   age: (json['age'] as num?)?.toInt(),
   pronouns: (json['pronouns'] as List<dynamic>?)?.map((e) => e as String).toList() ?? const <String>[],
   bio: json['bio'] as String?,
@@ -16,6 +17,7 @@ _DuoMember _$DuoMemberFromJson(Map<String, dynamic> json) => _DuoMember(
 
 Map<String, dynamic> _$DuoMemberToJson(_DuoMember instance) => <String, dynamic>{
   'first_name': instance.firstName,
+  'photo': instance.photo,
   'age': instance.age,
   'pronouns': instance.pronouns,
   'bio': instance.bio,

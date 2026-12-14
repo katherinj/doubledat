@@ -123,6 +123,29 @@ final class AccountFailure extends Failure {
   final AccountProblem problem;
 }
 
+/// Something about a photo the device or the server refused (slice 10).
+enum PhotoProblem {
+  /// Already 3 photos (`23514`).
+  tooMany,
+
+  /// More than 20 uploads in a day (`54000`).
+  dailyLimit,
+
+  /// The file was not accepted: not an image, too large, or not uploaded (`22023`, Storage 4xx).
+  invalid,
+
+  /// The photo is gone, or was never mine (`42501` "photo not found").
+  notFound,
+
+  /// The person said no to camera or photo library access.
+  accessDenied,
+}
+
+final class PhotoFailure extends Failure {
+  const PhotoFailure(this.problem);
+  final PhotoProblem problem;
+}
+
 final class UnknownFailure extends Failure {
   const UnknownFailure();
 }

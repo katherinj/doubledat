@@ -5,13 +5,14 @@ import '../../../../core/theme/dd_spacing.dart';
 import '../../../../core/theme/dd_typography.dart';
 import '../../../../core/widgets/dd_round_icon_button.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../photos/presentation/widgets/person_photo.dart';
 import '../../../duos/presentation/widgets/avatar_pair.dart';
 import '../../domain/matching.dart';
 import '../duo_names.dart';
 
 /// A duo on Discover (DD-UXD-001 section 9, Duo card (Discover)): a photo area split between the two
-/// friends, then names, distance, ages and pronouns, bio and the group-hang tag. Photos replace the
-/// initials once photo upload exists.
+/// friends (their main photos, or initials while a photo loads), then names, distance, ages and pronouns,
+/// bio and the group-hang tag.
 class DiscoverCard extends StatelessWidget {
   const DiscoverCard({super.key, required this.card, required this.onMore});
 
@@ -53,7 +54,11 @@ class DiscoverCard extends StatelessWidget {
                     for (final (i, member) in card.members.indexed) ...[
                       if (i > 0) const SizedBox(width: 3),
                       Expanded(
-                        child: _PhotoSlot(name: member.firstName, color: i.isEven ? color.color : color.tint),
+                        child: _PhotoSlot(
+                          name: member.firstName,
+                          photo: member.photo,
+                          color: i.isEven ? color.color : color.tint,
+                        ),
                       ),
                     ],
                   ],
@@ -102,34 +107,39 @@ class DiscoverCard extends StatelessWidget {
 }
 
 class _PhotoSlot extends StatelessWidget {
-  const _PhotoSlot({required this.name, required this.color});
+  const _PhotoSlot({required this.name, required this.photo, required this.color});
 
   final String name;
+  final String? photo;
   final Color color;
 
   @override
   Widget build(BuildContext context) {
     return ExcludeSemantics(
-      child: MediaQuery.withNoTextScaling(
-        child: ColoredBox(
-          color: color,
-          child: Padding(
-            padding: const EdgeInsets.only(bottom: DdSpace.s3),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                const Spacer(),
-                Container(
-                  width: DdSize.unlockSwatch / 2,
-                  height: DdSize.unlockSwatch / 2,
-                  alignment: Alignment.center,
-                  decoration: const BoxDecoration(color: DdColors.surface, shape: BoxShape.circle),
-                  child: Text(initialOf(name), style: DdText.h2),
-                ),
-                const Spacer(),
-                Text(name, style: DdText.overline, maxLines: 1, overflow: TextOverflow.ellipsis),
-              ],
-            ),
+      child: PersonPhoto(path: photo, fallback: _initials()),
+    );
+  }
+
+  Widget _initials() {
+    return MediaQuery.withNoTextScaling(
+      child: ColoredBox(
+        color: color,
+        child: Padding(
+          padding: const EdgeInsets.only(bottom: DdSpace.s3),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const Spacer(),
+              Container(
+                width: DdSize.unlockSwatch / 2,
+                height: DdSize.unlockSwatch / 2,
+                alignment: Alignment.center,
+                decoration: const BoxDecoration(color: DdColors.surface, shape: BoxShape.circle),
+                child: Text(initialOf(name), style: DdText.h2),
+              ),
+              const Spacer(),
+              Text(name, style: DdText.overline, maxLines: 1, overflow: TextOverflow.ellipsis),
+            ],
           ),
         ),
       ),

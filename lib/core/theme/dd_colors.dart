@@ -20,6 +20,11 @@ abstract final class DdColors {
   static const borderDashed = Color(0xFFE7D3DC);
   static const success = Color(0xFF2E7D5B);
   static const danger = Color(0xFFC0392B);
+
+  /// D02 photo slots: a filled slot's backdrop, an empty slot's dashed border and its plus sign.
+  static const photoSlotFill = Color(0xFFF4F4F6);
+  static const photoSlotBorder = Color(0xFFD9D9DE);
+  static const photoSlotIcon = Color(0xFF9A9BA6);
 }
 
 /// Kind of app color, matching `public.color_kind` in the database.

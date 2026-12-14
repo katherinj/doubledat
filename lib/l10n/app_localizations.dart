@@ -1788,6 +1788,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You can download your data 3 times a day. Try again tomorrow.'**
   String get errorExportLimit;
+
+  /// No description provided for @photosTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your photos'**
+  String get photosTitle;
+
+  /// No description provided for @photosMain.
+  ///
+  /// In en, this message translates to:
+  /// **'Main photo'**
+  String get photosMain;
+
+  /// No description provided for @photosNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo {number}'**
+  String photosNumber(int number);
+
+  /// No description provided for @photosAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a photo'**
+  String get photosAdd;
+
+  /// No description provided for @photosFromLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from your photos'**
+  String get photosFromLibrary;
+
+  /// No description provided for @photosTakePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo'**
+  String get photosTakePhoto;
+
+  /// No description provided for @photosMakeMain.
+  ///
+  /// In en, this message translates to:
+  /// **'Make main photo'**
+  String get photosMakeMain;
+
+  /// No description provided for @photosRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove photo'**
+  String get photosRemove;
+
+  /// No description provided for @photosUploading.
+  ///
+  /// In en, this message translates to:
+  /// **'Adding your photo'**
+  String get photosUploading;
+
+  /// No description provided for @photosPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for review'**
+  String get photosPending;
+
+  /// No description provided for @photosRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Not approved'**
+  String get photosRejected;
+
+  /// No description provided for @photosEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least one photo of you. Your duos show up in Discover once you and your friend both have one.'**
+  String get photosEmptyHint;
+
+  /// No description provided for @photosReviewHint.
+  ///
+  /// In en, this message translates to:
+  /// **'New photos are checked before anyone else sees them. Your main photo is the one shown first.'**
+  String get photosReviewHint;
+
+  /// No description provided for @photosRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get photosRetry;
+
+  /// No description provided for @errorPhotoTooMany.
+  ///
+  /// In en, this message translates to:
+  /// **'You already have 3 photos. Remove one to add another.'**
+  String get errorPhotoTooMany;
+
+  /// No description provided for @errorPhotoLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'That\'s a lot of photos for one day. Try again tomorrow.'**
+  String get errorPhotoLimit;
+
+  /// No description provided for @errorPhotoInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'That photo didn\'t work. Try a different one.'**
+  String get errorPhotoInvalid;
+
+  /// No description provided for @errorPhotoGone.
+  ///
+  /// In en, this message translates to:
+  /// **'That photo is already gone.'**
+  String get errorPhotoGone;
+
+  /// No description provided for @errorPhotoAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Double Dat can\'t open your photos. You can allow it in Settings.'**
+  String get errorPhotoAccess;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

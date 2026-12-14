@@ -669,5 +669,31 @@
   "deleteResend": "Send a new code",
   "deleteKeep": "Keep my account",
   "errorReauthRequired": "That code is too old now. Send a new one to finish.",
-  "errorExportLimit": "You can download your data 3 times a day. Try again tomorrow."
+  "errorExportLimit": "You can download your data 3 times a day. Try again tomorrow.",
+  "photosTitle": "Your photos",
+  "photosMain": "Main photo",
+  "photosNumber": "Photo {number}",
+  "@photosNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "photosAdd": "Add a photo",
+  "photosFromLibrary": "Choose from your photos",
+  "photosTakePhoto": "Take a photo",
+  "photosMakeMain": "Make main photo",
+  "photosRemove": "Remove photo",
+  "photosUploading": "Adding your photo",
+  "photosPending": "Waiting for review",
+  "photosRejected": "Not approved",
+  "photosEmptyHint": "Add at least one photo of you. Your duos show up in Discover once you and your friend both have one.",
+  "photosReviewHint": "New photos are checked before anyone else sees them. Your main photo is the one shown first.",
+  "photosRetry": "Try again",
+  "errorPhotoTooMany": "You already have 3 photos. Remove one to add another.",
+  "errorPhotoLimit": "That's a lot of photos for one day. Try again tomorrow.",
+  "errorPhotoInvalid": "That photo didn't work. Try a different one.",
+  "errorPhotoGone": "That photo is already gone.",
+  "errorPhotoAccess": "Double Dat can't open your photos. You can allow it in Settings."
 }

@@ -3,6 +3,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/errors/failure.dart';
 import '../../auth/data/auth_repository.dart';
+import '../../photos/data/photos_repository.dart';
 import '../data/account_repository.dart';
 
 part 'delete_account_controller.freezed.dart';
@@ -68,6 +69,13 @@ class DeleteAccountController extends _$DeleteAccountController {
         state = state.copyWith(verified: true);
       }
       await ref.read(accountRepositoryProvider).deleteAccount();
+      // Nobody can read my photo files any more (their rows are gone); deleting them now is tidier.
+      // Best effort: a failure here must not stop the sign out.
+      try {
+        await ref.read(photosRepositoryProvider).deleteAllMyFiles();
+      } on Failure {
+        // Left for the server-side cleanup.
+      }
       await auth.signOut();
     } on AccountFailure catch (failure) {
       // Too long since the code: ask for a new one.

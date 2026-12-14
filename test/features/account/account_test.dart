@@ -93,6 +93,20 @@ void main() {
       await _tap(tester, _deleteButton);
 
       expect(fakes.account.deletions, 1);
+      expect(fakes.photos.folderWipes, 1, reason: 'my photo files are deleted too');
+      expect(fakes.auth.currentUserId, isNull);
+      expect(find.byType(WelcomeScreen), findsOneWidget);
+    });
+
+    testWidgets('a failure deleting photo files still finishes the deletion and signs out', (tester) async {
+      final photos = FakePhotosRepository()..nextFailure = const NetworkFailure();
+      final fakes = await pumpRouted(tester, location: Routes.deleteAccount, photos: photos);
+      await toCodeStep(tester);
+
+      await tester.enterText(_codeField, FakeAuthRepository.validCode);
+      await _tap(tester, _deleteButton);
+
+      expect(fakes.account.deletions, 1);
       expect(fakes.auth.currentUserId, isNull);
       expect(find.byType(WelcomeScreen), findsOneWidget);
     });
