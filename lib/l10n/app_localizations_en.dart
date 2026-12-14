@@ -959,4 +959,65 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errorExportLimit => 'You can download your data 3 times a day. Try again tomorrow.';
+
+  @override
+  String get photosTitle => 'Your photos';
+
+  @override
+  String get photosMain => 'Main photo';
+
+  @override
+  String photosNumber(int number) {
+    return 'Photo $number';
+  }
+
+  @override
+  String get photosAdd => 'Add a photo';
+
+  @override
+  String get photosFromLibrary => 'Choose from your photos';
+
+  @override
+  String get photosTakePhoto => 'Take a photo';
+
+  @override
+  String get photosMakeMain => 'Make main photo';
+
+  @override
+  String get photosRemove => 'Remove photo';
+
+  @override
+  String get photosUploading => 'Adding your photo';
+
+  @override
+  String get photosPending => 'Waiting for review';
+
+  @override
+  String get photosRejected => 'Not approved';
+
+  @override
+  String get photosEmptyHint =>
+      'Add at least one photo of you. Your duos show up in Discover once you and your friend both have one.';
+
+  @override
+  String get photosReviewHint =>
+      'New photos are checked before anyone else sees them. Your main photo is the one shown first.';
+
+  @override
+  String get photosRetry => 'Try again';
+
+  @override
+  String get errorPhotoTooMany => 'You already have 3 photos. Remove one to add another.';
+
+  @override
+  String get errorPhotoLimit => 'That\'s a lot of photos for one day. Try again tomorrow.';
+
+  @override
+  String get errorPhotoInvalid => 'That photo didn\'t work. Try a different one.';
+
+  @override
+  String get errorPhotoGone => 'That photo is already gone.';
+
+  @override
+  String get errorPhotoAccess => 'Double Dat can\'t open your photos. You can allow it in Settings.';
 }

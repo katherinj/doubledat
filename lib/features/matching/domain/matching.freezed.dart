@@ -16,7 +16,8 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$DuoMember {
 
- String get firstName; int? get age; List<String> get pronouns; String? get bio; String? get city;
+ String get firstName;/// Storage path of their main approved photo (Discover only).
+ String? get photo; int? get age; List<String> get pronouns; String? get bio; String? get city;
 /// Create a copy of DuoMember
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +31,20 @@ $DuoMemberCopyWith<DuoMember> get copyWith => _$DuoMemberCopyWithImpl<DuoMember>
 @override
 bool operator ==(Object other) {
   final _this = this as DuoMember;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is DuoMember&&(identical(other.firstName, _this.firstName) || other.firstName == _this.firstName)&&(identical(other.age, _this.age) || other.age == _this.age)&&const DeepCollectionEquality().equals(other.pronouns, _this.pronouns)&&(identical(other.bio, _this.bio) || other.bio == _this.bio)&&(identical(other.city, _this.city) || other.city == _this.city));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is DuoMember&&(identical(other.firstName, _this.firstName) || other.firstName == _this.firstName)&&(identical(other.photo, _this.photo) || other.photo == _this.photo)&&(identical(other.age, _this.age) || other.age == _this.age)&&const DeepCollectionEquality().equals(other.pronouns, _this.pronouns)&&(identical(other.bio, _this.bio) || other.bio == _this.bio)&&(identical(other.city, _this.city) || other.city == _this.city));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as DuoMember;
-  return Object.hash(runtimeType,_this.firstName,_this.age,const DeepCollectionEquality().hash(_this.pronouns),_this.bio,_this.city);
+  return Object.hash(runtimeType,_this.firstName,_this.photo,_this.age,const DeepCollectionEquality().hash(_this.pronouns),_this.bio,_this.city);
 }
 
 @override
 String toString() {
   final _this = this as DuoMember;
-  return 'DuoMember(firstName: ${_this.firstName}, age: ${_this.age}, pronouns: ${_this.pronouns}, bio: ${_this.bio}, city: ${_this.city})';
+  return 'DuoMember(firstName: ${_this.firstName}, photo: ${_this.photo}, age: ${_this.age}, pronouns: ${_this.pronouns}, bio: ${_this.bio}, city: ${_this.city})';
 }
 
 
@@ -54,7 +55,7 @@ abstract mixin class $DuoMemberCopyWith<$Res>  {
   factory $DuoMemberCopyWith(DuoMember value, $Res Function(DuoMember) _then) = _$DuoMemberCopyWithImpl;
 @useResult
 $Res call({
- String firstName, int? age, List<String> pronouns, String? bio, String? city
+ String firstName, String? photo, int? age, List<String> pronouns, String? bio, String? city
 });
 
 
@@ -71,10 +72,11 @@ class _$DuoMemberCopyWithImpl<$Res>
 
 /// Create a copy of DuoMember
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? firstName = null,Object? age = freezed,Object? pronouns = null,Object? bio = freezed,Object? city = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? firstName = null,Object? photo = freezed,Object? age = freezed,Object? pronouns = null,Object? bio = freezed,Object? city = freezed,}) {
   return _then(DuoMember(
 firstName: null == firstName ? _self.firstName : firstName // ignore: cast_nullable_to_non_nullable
-as String,age: freezed == age ? _self.age : age // ignore: cast_nullable_to_non_nullable
+as String,photo: freezed == photo ? _self.photo : photo // ignore: cast_nullable_to_non_nullable
+as String?,age: freezed == age ? _self.age : age // ignore: cast_nullable_to_non_nullable
 as int?,pronouns: null == pronouns ? _self.pronouns : pronouns // ignore: cast_nullable_to_non_nullable
 as List<String>,bio: freezed == bio ? _self.bio : bio // ignore: cast_nullable_to_non_nullable
 as String?,city: freezed == city ? _self.city : city // ignore: cast_nullable_to_non_nullable
@@ -163,10 +165,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String firstName,  int? age,  List<String> pronouns,  String? bio,  String? city)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String firstName,  String? photo,  int? age,  List<String> pronouns,  String? bio,  String? city)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _DuoMember() when $default != null:
-return $default(_that.firstName,_that.age,_that.pronouns,_that.bio,_that.city);case _:
+return $default(_that.firstName,_that.photo,_that.age,_that.pronouns,_that.bio,_that.city);case _:
   return orElse();
 
 }
@@ -184,10 +186,10 @@ return $default(_that.firstName,_that.age,_that.pronouns,_that.bio,_that.city);c
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String firstName,  int? age,  List<String> pronouns,  String? bio,  String? city)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String firstName,  String? photo,  int? age,  List<String> pronouns,  String? bio,  String? city)  $default,) {final _that = this;
 switch (_that) {
 case _DuoMember():
-return $default(_that.firstName,_that.age,_that.pronouns,_that.bio,_that.city);case _:
+return $default(_that.firstName,_that.photo,_that.age,_that.pronouns,_that.bio,_that.city);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -204,10 +206,10 @@ return $default(_that.firstName,_that.age,_that.pronouns,_that.bio,_that.city);c
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String firstName,  int? age,  List<String> pronouns,  String? bio,  String? city)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String firstName,  String? photo,  int? age,  List<String> pronouns,  String? bio,  String? city)?  $default,) {final _that = this;
 switch (_that) {
 case _DuoMember() when $default != null:
-return $default(_that.firstName,_that.age,_that.pronouns,_that.bio,_that.city);case _:
+return $default(_that.firstName,_that.photo,_that.age,_that.pronouns,_that.bio,_that.city);case _:
   return null;
 
 }
@@ -219,10 +221,12 @@ return $default(_that.firstName,_that.age,_that.pronouns,_that.bio,_that.city);c
 @JsonSerializable()
 
 class _DuoMember implements DuoMember {
-  const _DuoMember({required this.firstName, this.age,  List<String> pronouns = const <String>[], this.bio, this.city}): _pronouns = pronouns;
+  const _DuoMember({required this.firstName, this.photo, this.age,  List<String> pronouns = const <String>[], this.bio, this.city}): _pronouns = pronouns;
   factory _DuoMember.fromJson(Map<String, dynamic> json) => _$DuoMemberFromJson(json);
 
 @override final  String firstName;
+/// Storage path of their main approved photo (Discover only).
+@override final  String? photo;
 @override final  int? age;
  final  List<String> _pronouns;
 @override@JsonKey() List<String> get pronouns {
@@ -247,18 +251,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _DuoMember&&(identical(other.firstName, firstName) || other.firstName == firstName)&&(identical(other.age, age) || other.age == age)&&const DeepCollectionEquality().equals(other.pronouns, _pronouns)&&(identical(other.bio, bio) || other.bio == bio)&&(identical(other.city, city) || other.city == city));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _DuoMember&&(identical(other.firstName, firstName) || other.firstName == firstName)&&(identical(other.photo, photo) || other.photo == photo)&&(identical(other.age, age) || other.age == age)&&const DeepCollectionEquality().equals(other.pronouns, _pronouns)&&(identical(other.bio, bio) || other.bio == bio)&&(identical(other.city, city) || other.city == city));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,firstName,age,const DeepCollectionEquality().hash(_pronouns),bio,city);
+    return Object.hash(runtimeType,firstName,photo,age,const DeepCollectionEquality().hash(_pronouns),bio,city);
 }
 
 @override
 String toString() {
-    return 'DuoMember(firstName: $firstName, age: $age, pronouns: $pronouns, bio: $bio, city: $city)';
+    return 'DuoMember(firstName: $firstName, photo: $photo, age: $age, pronouns: $pronouns, bio: $bio, city: $city)';
 }
 
 
@@ -269,7 +273,7 @@ abstract mixin class _$DuoMemberCopyWith<$Res> implements $DuoMemberCopyWith<$Re
   factory _$DuoMemberCopyWith(_DuoMember value, $Res Function(_DuoMember) _then) = __$DuoMemberCopyWithImpl;
 @override @useResult
 $Res call({
- String firstName, int? age, List<String> pronouns, String? bio, String? city
+ String firstName, String? photo, int? age, List<String> pronouns, String? bio, String? city
 });
 
 
@@ -286,10 +290,11 @@ class __$DuoMemberCopyWithImpl<$Res>
 
 /// Create a copy of DuoMember
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? firstName = null,Object? age = freezed,Object? pronouns = null,Object? bio = freezed,Object? city = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? firstName = null,Object? photo = freezed,Object? age = freezed,Object? pronouns = null,Object? bio = freezed,Object? city = freezed,}) {
   return _then(_DuoMember(
 firstName: null == firstName ? _self.firstName : firstName // ignore: cast_nullable_to_non_nullable
-as String,age: freezed == age ? _self.age : age // ignore: cast_nullable_to_non_nullable
+as String,photo: freezed == photo ? _self.photo : photo // ignore: cast_nullable_to_non_nullable
+as String?,age: freezed == age ? _self.age : age // ignore: cast_nullable_to_non_nullable
 as int?,pronouns: null == pronouns ? _self._pronouns : pronouns // ignore: cast_nullable_to_non_nullable
 as List<String>,bio: freezed == bio ? _self.bio : bio // ignore: cast_nullable_to_non_nullable
 as String?,city: freezed == city ? _self.city : city // ignore: cast_nullable_to_non_nullable

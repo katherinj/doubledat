@@ -56,7 +56,12 @@ class DuoCard extends StatelessWidget {
                 child: MergeSemantics(
                   child: Row(
                     children: [
-                      AvatarPair(first: initialOf(myName), second: initialOf(myDuo.partner?.firstName)),
+                      AvatarPair(
+                        first: initialOf(myName),
+                        second: initialOf(myDuo.partner?.firstName),
+                        firstId: myDuo.myId,
+                        secondId: myDuo.partnerId,
+                      ),
                       const SizedBox(width: DdSpace.s3),
                       Expanded(
                         child: Column(

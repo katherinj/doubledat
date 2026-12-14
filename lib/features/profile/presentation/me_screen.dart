@@ -9,6 +9,7 @@ import '../../../core/theme/dd_typography.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../account/presentation/widgets/account_section.dart';
 import '../../auth/data/auth_repository.dart';
+import '../../photos/presentation/widgets/my_photo_slots.dart';
 import '../data/profile_repository.dart';
 import '../domain/profile.dart';
 
@@ -28,15 +29,23 @@ class MeScreen extends ConsumerWidget {
           children: [
             Semantics(header: true, child: Text(l10n.meTitle, style: DdText.h2)),
             const SizedBox(height: DdSpace.s5),
+            Semantics(header: true, child: Text(l10n.photosTitle, style: DdText.title)),
+            const SizedBox(height: DdSpace.s3),
+            const MyPhotoSlots(),
+            const SizedBox(height: DdSpace.s5),
             if (profile != null) _ProfileCard(profile: profile),
             const SizedBox(height: DdSpace.s4),
-            ListTile(
-              tileColor: DdColors.surface,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(DdRadius.md)),
-              minTileHeight: DdSize.minTouch,
-              title: Text(l10n.meAppBackground, style: DdText.title),
-              trailing: const Icon(Icons.chevron_right, color: DdColors.ink),
-              onTap: () => context.pushNamed(RouteNames.background),
+            Material(
+              // Its own Material, so the tile's background moves with it when rows above change height.
+              type: MaterialType.transparency,
+              child: ListTile(
+                tileColor: DdColors.surface,
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(DdRadius.md)),
+                minTileHeight: DdSize.minTouch,
+                title: Text(l10n.meAppBackground, style: DdText.title),
+                trailing: const Icon(Icons.chevron_right, color: DdColors.ink),
+                onTap: () => context.pushNamed(RouteNames.background),
+              ),
             ),
             const SizedBox(height: DdSpace.s6),
             const AccountSection(),
