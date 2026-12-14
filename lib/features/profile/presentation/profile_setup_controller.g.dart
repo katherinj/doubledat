@@ -32,7 +32,7 @@ final class ProfileSetupControllerProvider extends $AsyncNotifierProvider<Profil
   ProfileSetupController create() => ProfileSetupController();
 }
 
-String _$profileSetupControllerHash() => r'35a32e7b4a207662507604ae7d057e2e69bd7cf4';
+String _$profileSetupControllerHash() => r'7fae7f00e43b30b9bcade3a50b0c457ae1b951d7';
 
 abstract class _$ProfileSetupController extends $AsyncNotifier<void> {
   FutureOr<void> build();
