@@ -13,7 +13,7 @@ abstract class DuoMember with _$DuoMember {
   const factory DuoMember({
     required String firstName,
 
-    /// Storage path of their main approved photo (Discover only).
+    /// Storage path of their main photo (Discover only).
     String? photo,
     int? age,
     @Default(<String>[]) List<String> pronouns,

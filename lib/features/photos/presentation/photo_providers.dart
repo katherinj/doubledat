@@ -7,7 +7,7 @@ import '../data/photos_repository.dart';
 
 part 'photo_providers.g.dart';
 
-/// The path of [userId]'s main approved photo, or null.
+/// The path of [userId]'s main photo, or null.
 @riverpod
 Future<String?> mainPhotoPath(Ref ref, String userId) => ref.watch(photosRepositoryProvider).mainPhotoPath(userId);
 

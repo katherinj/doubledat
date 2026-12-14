@@ -191,7 +191,7 @@ select
   extensions.st_setsrid(extensions.st_makepoint(round(lng::numeric, 3), round(lat::numeric, 3)), 4326)::extensions.geography
 from seed_people;
 
--- Everyone has one approved photo, so Discover (which needs an approved photo for both people) is full.
+-- Everyone has one photo, so Discover (which needs a photo for both people) is full.
 -- The files themselves are generated pastel tiles, uploaded by tool/seed_photos.sh after a reset.
 insert into public.photos (user_id, path, position, status, reviewed_at)
 select id, id::text || '/' || md5(id::text || '-photo-1')::uuid::text || '.jpg', 1, 'approved', now()

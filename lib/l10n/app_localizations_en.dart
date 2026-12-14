@@ -990,18 +990,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get photosUploading => 'Adding your photo';
 
   @override
-  String get photosPending => 'Waiting for review';
-
-  @override
-  String get photosRejected => 'Not approved';
+  String get photosRejected => 'Hidden: not approved';
 
   @override
   String get photosEmptyHint =>
       'Add at least one photo of you. Your duos show up in Discover once you and your friend both have one.';
 
   @override
-  String get photosReviewHint =>
-      'New photos are checked before anyone else sees them. Your main photo is the one shown first.';
+  String get photosMainHint => 'Your main photo is the one shown first.';
 
   @override
   String get photosRetry => 'Try again';
