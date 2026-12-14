@@ -1,3 +1,4 @@
+import 'package:double_dat/features/welcome/presentation/welcome_cards.dart';
 import 'package:double_dat/features/welcome/presentation/welcome_screen.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -28,5 +29,31 @@ void main() {
     addTearDown(tester.platformDispatcher.clearAllTestValues);
     await pumpScreen(tester, const WelcomeScreen());
     expect(tester.takeException(), isNull);
+  });
+
+  List<double> heroOpacities(WidgetTester tester) => tester
+      .widgetList<Opacity>(find.descendant(of: find.byType(WelcomeCards), matching: find.byType(Opacity)))
+      .map((o) => o.opacity)
+      .toList();
+
+  testWidgets('the sparkles twinkle on a loop, each at its own moment', (tester) async {
+    await pumpScreen(tester, const WelcomeScreen());
+
+    final before = heroOpacities(tester);
+    expect(before, hasLength(3));
+    expect(before.toSet(), hasLength(3), reason: 'the three sparkles start at different points of the loop');
+
+    await tester.pump(const Duration(milliseconds: 1200));
+    expect(heroOpacities(tester), isNot(before));
+    expect(tester.binding.hasScheduledFrame, isTrue, reason: 'the loop keeps going');
+  });
+
+  testWidgets('with Reduce Motion on, the sparkles and hearts hold still', (tester) async {
+    holdStill(tester);
+    await pumpScreen(tester, const WelcomeScreen());
+    await tester.pumpAndSettle();
+
+    expect(heroOpacities(tester), isEmpty);
+    expect(tester.binding.hasScheduledFrame, isFalse);
   });
 }

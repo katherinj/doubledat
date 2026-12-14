@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/dd_colors.dart';
+import '../../../core/theme/dd_motion.dart';
 import '../../../core/theme/dd_spacing.dart';
 import '../../../core/theme/dd_typography.dart';
 import '../../../l10n/app_localizations.dart';
@@ -10,6 +11,9 @@ import '../../../l10n/app_localizations.dart';
 /// The D01 hero: tilted "You two / Them two" cards, a heart badge in the gap between them,
 /// a date ticket and sparkles. Decorative, so it is hidden from screen readers and drawn at a
 /// fixed size (scaled down on narrow screens); the real copy below it scales with text size.
+///
+/// The sparkles twinkle with a small glint and the small hearts beat softly, each on its own offset loop
+/// (DD-UXD-001 section 11); with Reduce Motion on they hold still.
 ///
 /// Positions and sizes are the illustration's own geometry from the D01 canvas (a 300×300 box).
 class WelcomeCards extends StatelessWidget {
@@ -60,11 +64,19 @@ class WelcomeCards extends StatelessWidget {
                   top: _ticketTop,
                   child: Center(child: _DateTicket(label: l10n.welcomeTicket)),
                 ),
-                const Positioned(left: 140, top: 22, child: _Heart(size: 20, color: DdColors.pinkStrong)),
-                const Positioned(left: 144, top: 160, child: _Heart(size: 14, color: DdColors.blueStrong)),
-                const Positioned(right: -8, top: 0, child: _Sparkle(size: 22, color: DdColors.pinkStrong)),
-                const Positioned(left: -8, top: 214, child: _Sparkle(size: 18, color: DdColors.blueStrong)),
-                const Positioned(right: 18, top: 222, child: _Sparkle(size: 12, color: DdColors.pinkStrong)),
+                const Positioned(left: 140, top: 22, child: _Heart(size: 20, color: DdColors.pinkStrong, phase: 0)),
+                const Positioned(left: 144, top: 160, child: _Heart(size: 14, color: DdColors.blueStrong, phase: 0.5)),
+                const Positioned(right: -8, top: 0, child: _Sparkle(size: 22, color: DdColors.pinkStrong, phase: 0)),
+                const Positioned(
+                  left: -8,
+                  top: 214,
+                  child: _Sparkle(size: 18, color: DdColors.blueStrong, phase: 0.35),
+                ),
+                const Positioned(
+                  right: 18,
+                  top: 222,
+                  child: _Sparkle(size: 12, color: DdColors.pinkStrong, phase: 0.68),
+                ),
               ],
             ),
           ),
@@ -206,31 +218,132 @@ class _DateTicket extends StatelessWidget {
   }
 }
 
-class _Heart extends StatelessWidget {
-  const _Heart({required this.size, required this.color});
+/// Runs [builder] on a repeating 0–1 clock of length [period], starting [phase] of the way in, so
+/// neighbours never move together. With Reduce Motion on, [builder] gets null: draw the resting state.
+class _Looping extends StatefulWidget {
+  const _Looping({required this.period, required this.phase, required this.builder});
 
-  final double size;
-  final Color color;
+  final Duration period;
+  final double phase;
+  final Widget Function(double? t) builder;
 
   @override
-  Widget build(BuildContext context) => Icon(Icons.favorite, size: size, color: color);
+  State<_Looping> createState() => _LoopingState();
 }
 
-/// Four-point sparkle.
-class _Sparkle extends StatelessWidget {
-  const _Sparkle({required this.size, required this.color});
+class _LoopingState extends State<_Looping> with SingleTickerProviderStateMixin {
+  late final _controller = AnimationController(vsync: this, duration: widget.period);
+  bool _still = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _still = MediaQuery.disableAnimationsOf(context);
+    if (_still) {
+      _controller.stop();
+    } else if (!_controller.isAnimating) {
+      _controller
+        ..value = widget.phase
+        ..repeat();
+    }
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (_still) return widget.builder(null);
+    return AnimatedBuilder(animation: _controller, builder: (_, _) => widget.builder(_controller.value));
+  }
+}
+
+/// Builds a looping tween from (end of segment, value) stops, starting at [start], eased in and out.
+Animatable<double> _keyframes(double start, List<(double, double)> stops) {
+  final items = <TweenSequenceItem<double>>[];
+  var at = 0.0;
+  var from = start;
+  for (final (end, to) in stops) {
+    items.add(
+      TweenSequenceItem(
+        tween: Tween(begin: from, end: to).chain(CurveTween(curve: Curves.easeInOut)),
+        weight: end - at,
+      ),
+    );
+    at = end;
+    from = to;
+  }
+  return TweenSequence(items);
+}
+
+/// Small hearts: rest, then a soft double beat.
+final _heartScale = _keyframes(1, [(0.60, 1), (0.66, 1.16), (0.72, 1), (0.78, 1.1), (0.86, 1), (1, 1)]);
+
+/// Sparkles: grow, brighten and turn a little, hold at the peak, then settle.
+final _sparkleScale = _keyframes(0.72, [(0.45, 1.1), (0.55, 1.05), (1, 0.72)]);
+final _sparkleTurn = _keyframes(0, [(0.45, 18), (0.55, 22), (1, 0)]);
+final _sparkleOpacity = _keyframes(0.5, [(0.45, 1), (0.55, 1), (1, 0.5)]);
+
+/// The white glint shows only around the sparkle's peak.
+final _glint = _keyframes(0, [(0.38, 0), (0.5, 1), (0.62, 0), (1, 0)]);
+
+class _Heart extends StatelessWidget {
+  const _Heart({required this.size, required this.color, required this.phase});
 
   final double size;
   final Color color;
+  final double phase;
 
   @override
-  Widget build(BuildContext context) => CustomPaint(size: Size.square(size), painter: _SparklePainter(color));
+  Widget build(BuildContext context) => _Looping(
+    period: DdMotion.heartbeat,
+    phase: phase,
+    builder: (t) => Transform.scale(
+      scale: t == null ? 1 : _heartScale.transform(t),
+      child: Icon(Icons.favorite, size: size, color: color),
+    ),
+  );
+}
+
+/// Four-point sparkle that twinkles, with a white glint at its brightest.
+class _Sparkle extends StatelessWidget {
+  const _Sparkle({required this.size, required this.color, required this.phase});
+
+  final double size;
+  final Color color;
+  final double phase;
+
+  @override
+  Widget build(BuildContext context) => _Looping(
+    period: DdMotion.twinkle,
+    phase: phase,
+    builder: (t) {
+      final paint = CustomPaint(
+        size: Size.square(size),
+        painter: _SparklePainter(color, glint: t == null ? 0 : _glint.transform(t)),
+      );
+      if (t == null) return paint;
+      return Opacity(
+        opacity: _sparkleOpacity.transform(t),
+        child: Transform.rotate(
+          angle: _sparkleTurn.transform(t) * math.pi / 180,
+          child: Transform.scale(scale: _sparkleScale.transform(t), child: paint),
+        ),
+      );
+    },
+  );
 }
 
 class _SparklePainter extends CustomPainter {
-  const _SparklePainter(this.color);
+  const _SparklePainter(this.color, {required this.glint});
 
   final Color color;
+
+  /// 0 = no glint; 1 = the glint at full size and brightness.
+  final double glint;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -246,8 +359,19 @@ class _SparklePainter extends CustomPainter {
       ..lineTo(9.8 * s, 9.8 * s)
       ..close();
     canvas.drawPath(path, Paint()..color = color);
+
+    if (glint <= 0) return;
+    final reach = 7 * s * (0.4 + 0.6 * glint);
+    final center = Offset(12 * s, 12 * s);
+    final stroke = Paint()
+      ..color = DdColors.surface.withValues(alpha: glint)
+      ..strokeWidth = 1.6 * s
+      ..strokeCap = StrokeCap.round;
+    canvas
+      ..drawLine(center.translate(0, -reach), center.translate(0, reach), stroke)
+      ..drawLine(center.translate(-reach, 0), center.translate(reach, 0), stroke);
   }
 
   @override
-  bool shouldRepaint(_SparklePainter oldDelegate) => oldDelegate.color != color;
+  bool shouldRepaint(_SparklePainter oldDelegate) => oldDelegate.color != color || oldDelegate.glint != glint;
 }
