@@ -4,6 +4,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/errors/failure.dart';
+import '../../../core/telemetry/error_reporter.dart';
 import '../../auth/data/auth_repository.dart';
 import '../domain/profile.dart';
 
@@ -69,14 +70,14 @@ class SupabaseProfileRepository implements ProfileRepository {
 /// guard messages raised in supabase/migrations/20261213000000_profiles_foundation.sql.
 Failure mapProfileException(PostgrestException e) {
   if (e.code == '42501') return const NotSignedInFailure();
-  if (e.code != '22023') return const UnknownFailure();
+  if (e.code != '22023') return unexpected(e);
   return switch (e.message) {
     'you must be 18 or older' => const ValidationFailure(ProfileField.under18),
     'birthdate is invalid' => const ValidationFailure(ProfileField.birthday),
     'first name must be 1 to 40 characters' => const ValidationFailure(ProfileField.firstName),
     'age range must be within 18 to 99' => const ValidationFailure(ProfileField.ageRange),
     'each list allows up to 10 labels of 1 to 40 characters' => const ValidationFailure(ProfileField.labels),
-    _ => const UnknownFailure(),
+    _ => unexpected(e),
   };
 }
 

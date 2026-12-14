@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$DuoMember {
 
- String get firstName;/// Storage path of their main approved photo (Discover only).
+ String get firstName;/// Storage path of their main photo (Discover only).
  String? get photo; int? get age; List<String> get pronouns; String? get bio; String? get city;
 /// Create a copy of DuoMember
 /// with the given fields replaced by the non-null parameter values.
@@ -225,7 +225,7 @@ class _DuoMember implements DuoMember {
   factory _DuoMember.fromJson(Map<String, dynamic> json) => _$DuoMemberFromJson(json);
 
 @override final  String firstName;
-/// Storage path of their main approved photo (Discover only).
+/// Storage path of their main photo (Discover only).
 @override final  String? photo;
 @override final  int? age;
  final  List<String> _pronouns;

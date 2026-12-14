@@ -2,6 +2,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/errors/failure.dart';
+import '../../../core/telemetry/analytics.dart';
 import '../data/duos_repository.dart';
 import '../domain/duo.dart';
 
@@ -48,6 +49,7 @@ class MakeDuoController extends _$MakeDuoController {
 
   Future<void> getCode() => _run((s) async {
     final invite = await ref.read(duosRepositoryProvider).createInvite();
+    ref.read(analyticsProvider).track(AnalyticsEvent.inviteCreated);
     return s.copyWith(invite: invite, notJoinedYet: false);
   });
 
@@ -73,6 +75,7 @@ class MakeDuoController extends _$MakeDuoController {
     final duo = await ref
         .read(duosRepositoryProvider)
         .createDuo(duoId: joined.duo.id, name: trimmed.isEmpty ? null : trimmed, color: color);
+    ref.read(analyticsProvider).track(AnalyticsEvent.duoCreated);
     ref
       ..invalidate(myDuosProvider)
       ..invalidate(unlockedColorsProvider);

@@ -1,8 +1,20 @@
 /// Build-time configuration, passed with `--dart-define-from-file=.env.local.json`.
-/// Only public values belong here: the Supabase URL and publishable (anon) key.
+/// Only public values belong here: the Supabase URL and publishable (anon) key, and the Sentry DSN and PostHog
+/// project key, which are public by design. Each telemetry tool is off when its value is empty.
 abstract final class Env {
   static const supabaseUrl = String.fromEnvironment('SUPABASE_URL');
   static const supabasePublishableKey = String.fromEnvironment('SUPABASE_PUBLISHABLE_KEY');
 
+  /// local, staging or production. Tags crash reports and analytics.
+  static const appEnv = String.fromEnvironment('APP_ENV', defaultValue: 'local');
+
+  static const sentryDsn = String.fromEnvironment('SENTRY_DSN');
+  static const posthogKey = String.fromEnvironment('POSTHOG_KEY');
+
+  /// PostHog ingestion host, such as https://eu.i.posthog.com. Empty means the SDK default (US).
+  static const posthogHost = String.fromEnvironment('POSTHOG_HOST');
+
   static bool get isConfigured => supabaseUrl.isNotEmpty && supabasePublishableKey.isNotEmpty;
+  static bool get crashReportsOn => sentryDsn.isNotEmpty;
+  static bool get analyticsOn => posthogKey.isNotEmpty;
 }

@@ -1,6 +1,7 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/errors/failure.dart';
+import '../../../core/telemetry/analytics.dart';
 import '../data/profile_repository.dart';
 import '../domain/profile.dart';
 
@@ -39,6 +40,7 @@ class ProfileSetupController extends _$ProfileSetupController {
     state = const AsyncLoading();
     try {
       await ref.read(profileRepositoryProvider).completeProfile(draft);
+      ref.read(analyticsProvider).track(AnalyticsEvent.profileCompleted);
       if (!ref.mounted) return;
       state = const AsyncData(null);
       ref.invalidate(myProfileProvider);

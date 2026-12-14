@@ -2,6 +2,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/errors/failure.dart';
+import '../../../core/telemetry/analytics.dart';
 import '../../auth/data/auth_repository.dart';
 import '../../photos/data/photos_repository.dart';
 import '../data/account_repository.dart';
@@ -69,6 +70,7 @@ class DeleteAccountController extends _$DeleteAccountController {
         state = state.copyWith(verified: true);
       }
       await ref.read(accountRepositoryProvider).deleteAccount();
+      ref.read(analyticsProvider).track(AnalyticsEvent.accountDeletionRequested);
       // Nobody can read my photo files any more (their rows are gone); deleting them now is tidier.
       // Best effort: a failure here must not stop the sign out.
       try {

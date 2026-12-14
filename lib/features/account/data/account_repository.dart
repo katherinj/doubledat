@@ -5,6 +5,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/errors/failure.dart';
+import '../../../core/telemetry/error_reporter.dart';
 
 part 'account_repository.g.dart';
 
@@ -52,7 +53,7 @@ Failure mapAccountException(PostgrestException e) => switch ((e.code, e.message)
   ('42501', 'recent sign-in required') => const AccountFailure(AccountProblem.reauthRequired),
   ('42501', _) => const NotSignedInFailure(),
   ('54000', _) => const AccountFailure(AccountProblem.dailyExportLimit),
-  _ => const UnknownFailure(),
+  _ => unexpected(e),
 };
 
 @Riverpod(keepAlive: true)

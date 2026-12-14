@@ -1,5 +1,6 @@
 import 'package:double_dat/core/errors/failure.dart';
 import 'package:double_dat/core/router/routes.dart';
+import 'package:double_dat/core/telemetry/analytics.dart';
 import 'package:double_dat/features/matching/presentation/discover_screen.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -67,6 +68,7 @@ void main() {
     await tapAction(tester, 'Like as a duo');
     await tester.pumpAndSettle();
     expect(matching.liked.single, (from: 'taco', to: 'karaoke'));
+    expect(trackedEvents(tester), [AnalyticsEvent.duoLiked]);
     expect(find.text('Liked! Maya has 24 hours to OK it.'), findsOneWidget);
     expect(find.text('Sunday Funday'), findsOneWidget);
   });
@@ -76,6 +78,7 @@ void main() {
     await tapAction(tester, 'Pass');
     await tester.pumpAndSettle();
     expect(matching.passed.single, (from: 'taco', to: 'karaoke'));
+    expect(trackedEvents(tester), [AnalyticsEvent.duoPassed]);
     expect(find.text('Sunday Funday'), findsOneWidget);
   });
 
@@ -136,6 +139,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text("This duo is paused, so it can't see or like other duos right now."), findsOneWidget);
     expect(find.text('Jess & Priya'), findsOneWidget);
+    expect(trackedEvents(tester), isEmpty);
   });
 
   testWidgets('switching duos shows the other duo’s deck', (tester) async {

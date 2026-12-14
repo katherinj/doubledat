@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/errors/failure.dart';
 import '../../../core/errors/failure_messages.dart';
 import '../../../core/router/routes.dart';
+import '../../../core/telemetry/analytics.dart';
 import '../../../core/widgets/dd_action_sheet.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../matching/data/matching_repository.dart';
@@ -41,6 +42,7 @@ Future<void> openChatMenu(BuildContext context, WidgetRef ref, {required DuoMatc
       if (!sure || !context.mounted) return;
       try {
         await ref.read(safetyRepositoryProvider).unmatch(match.id);
+        ref.read(analyticsProvider).track(AnalyticsEvent.unmatched);
         if (context.mounted) _leaveChat(context, ref);
       } on Failure catch (failure) {
         if (!context.mounted) return;

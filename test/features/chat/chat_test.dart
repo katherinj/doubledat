@@ -1,5 +1,6 @@
 import 'package:double_dat/core/errors/failure.dart';
 import 'package:double_dat/core/router/routes.dart';
+import 'package:double_dat/core/telemetry/analytics.dart';
 import 'package:double_dat/core/theme/dd_colors.dart';
 import 'package:double_dat/features/chat/data/chat_repository.dart';
 import 'package:double_dat/features/chat/domain/chat.dart';
@@ -97,6 +98,7 @@ void main() {
       final chat = await pumpChat(tester);
       await sendText(tester, '  We are so in  ');
       expect(chat.sent.single, (matchId: _matchId, body: 'We are so in'));
+      expect(trackedEvents(tester), [AnalyticsEvent.messageSent]);
       expect(find.text('We are so in'), findsOneWidget);
       expect(tester.widget<TextField>(find.byType(TextField)).controller?.text, isEmpty);
     });
