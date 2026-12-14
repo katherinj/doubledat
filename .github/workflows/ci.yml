@@ -1,8 +1,8 @@
 name: CI
 
 on:
+  # Every pull request, whatever its base, so stacked PRs (feature on feature) are checked too.
   pull_request:
-    branches: [dev, main]
   push:
     branches: [dev, main]
 
