@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../../features/account/presentation/delete_account_screen.dart';
 import '../../features/auth/data/auth_repository.dart';
 import '../../features/auth/presentation/sign_in_screen.dart';
 import '../../features/duos/presentation/background_screen.dart';
@@ -80,6 +81,11 @@ GoRouter appRouter(Ref ref) {
         builder: (_, state) => ColorUnlockedScreen(duoId: state.pathParameters['duoId'] ?? ''),
       ),
       GoRoute(path: Routes.background, name: RouteNames.background, builder: (_, _) => const BackgroundScreen()),
+      GoRoute(
+        path: Routes.deleteAccount,
+        name: RouteNames.deleteAccount,
+        builder: (_, _) => const DeleteAccountScreen(),
+      ),
       GoRoute(
         path: Routes.match,
         name: RouteNames.match,

@@ -1,6 +1,10 @@
 import 'dart:async';
+import 'dart:typed_data';
+import 'dart:ui' show Rect;
 
 import 'package:double_dat/core/errors/failure.dart';
+import 'package:double_dat/features/account/data/account_repository.dart';
+import 'package:double_dat/features/account/data/export_sharer.dart';
 import 'package:double_dat/features/auth/data/auth_repository.dart';
 import 'package:double_dat/features/chat/data/chat_repository.dart';
 import 'package:double_dat/features/chat/domain/chat.dart';
@@ -8,6 +12,9 @@ import 'package:double_dat/features/duos/data/duos_repository.dart';
 import 'package:double_dat/features/duos/domain/duo.dart';
 import 'package:double_dat/features/matching/data/matching_repository.dart';
 import 'package:double_dat/features/matching/domain/matching.dart';
+import 'package:double_dat/features/photos/data/photo_picker.dart';
+import 'package:double_dat/features/photos/data/photos_repository.dart';
+import 'package:double_dat/features/photos/domain/photo.dart';
 import 'package:double_dat/features/profile/data/profile_repository.dart';
 import 'package:double_dat/features/profile/domain/profile.dart';
 import 'package:double_dat/features/safety/data/safety_repository.dart';
@@ -15,7 +22,10 @@ import 'package:double_dat/features/safety/domain/safety.dart';
 
 /// In-memory auth. Tests set [nextFailure] to make the next call fail.
 class FakeAuthRepository implements AuthRepository {
-  FakeAuthRepository({String? signedInAs}) : _userId = signedInAs;
+  FakeAuthRepository({String? signedInAs, this.currentEmail = 'kat@example.test'}) : _userId = signedInAs;
+
+  @override
+  String? currentEmail;
 
   final _changes = StreamController<String?>.broadcast();
   String? _userId;
@@ -389,5 +399,125 @@ class FakeSafetyRepository implements SafetyRepository {
         if (d.duo.id != duoId) d,
     ];
     matching?.matches.removeWhere((m) => m.myDuo.duo.id == duoId);
+  }
+}
+
+class FakeAccountRepository implements AccountRepository {
+  Failure? nextFailure;
+  int deletions = 0;
+  int exports = 0;
+  String exportJson = '{"format_version": 1}';
+
+  void _failIfSet() {
+    final failure = nextFailure;
+    nextFailure = null;
+    if (failure != null) throw failure;
+  }
+
+  @override
+  Future<void> deleteAccount() async {
+    _failIfSet();
+    deletions++;
+  }
+
+  @override
+  Future<String> exportData() async {
+    _failIfSet();
+    exports++;
+    return exportJson;
+  }
+}
+
+class FakeExportSharer implements ExportSharer {
+  final shared = <String>[];
+
+  @override
+  Future<void> share(String json, {required DateTime now, Rect? origin}) async => shared.add(json);
+}
+
+/// In-memory photos. [mainPaths] is what other people's main photos resolve to; my own photos live in [photos].
+class FakePhotosRepository implements PhotosRepository {
+  FakePhotosRepository({List<Photo>? photos, Map<String, String>? mainPaths})
+    : photos = photos ?? [],
+      mainPaths = mainPaths ?? {};
+
+  final List<Photo> photos;
+  final Map<String, String> mainPaths;
+  final uploads = <Uint8List>[];
+  final deletedFiles = <String>[];
+  Failure? nextFailure;
+  int folderWipes = 0;
+  var _next = 0;
+
+  void _failIfSet() {
+    final failure = nextFailure;
+    nextFailure = null;
+    if (failure != null) throw failure;
+  }
+
+  void _renumber() {
+    for (final (i, photo) in photos.indexed) {
+      photos[i] = photo.copyWith(position: i + 1);
+    }
+  }
+
+  @override
+  Future<List<Photo>> myPhotos() async {
+    _failIfSet();
+    return List.of(photos);
+  }
+
+  @override
+  Future<void> addPhoto(Uint8List jpeg) async {
+    _failIfSet();
+    if (photos.length >= maxPhotos) throw const PhotoFailure(PhotoProblem.tooMany);
+    uploads.add(jpeg);
+    _next++;
+    photos.add(
+      Photo(id: 'photo-$_next', path: 'me/photo-$_next.jpg', position: photos.length + 1, status: PhotoStatus.pending),
+    );
+  }
+
+  @override
+  Future<void> removePhoto(Photo photo) async {
+    _failIfSet();
+    photos.removeWhere((p) => p.id == photo.id);
+    deletedFiles.add(photo.path);
+    _renumber();
+  }
+
+  @override
+  Future<void> reorder(List<String> photoIds) async {
+    _failIfSet();
+    photos.sort((a, b) => photoIds.indexOf(a.id).compareTo(photoIds.indexOf(b.id)));
+    _renumber();
+  }
+
+  @override
+  Future<String?> mainPhotoPath(String userId) async => mainPaths[userId];
+
+  @override
+  Future<String> signedUrl(String path) async => 'https://photos.test/$path';
+
+  @override
+  Future<void> deleteAllMyFiles() async {
+    _failIfSet();
+    folderWipes++;
+  }
+}
+
+/// Hands back [next] (null = the person cancelled) or throws [nextFailure].
+class FakePhotoPicker implements PhotoPicker {
+  Uint8List? next = Uint8List.fromList([0xFF, 0xD8, 0xFF]);
+  Failure? nextFailure;
+  final sources = <PhotoPickSource>[];
+
+  @override
+  Future<Uint8List?> pick(PhotoPickSource source) async {
+    sources.add(source);
+    final failure = nextFailure;
+    nextFailure = null;
+    if (failure != null) throw failure;
+    return next;
   }
 }

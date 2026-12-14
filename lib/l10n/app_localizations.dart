@@ -1662,6 +1662,246 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You\'ve sent a lot of reports today. Try again tomorrow. If you\'re in danger, contact local emergency services.'**
   String get errorReportLimit;
+
+  /// No description provided for @meAccountHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get meAccountHeader;
+
+  /// No description provided for @meDownloadData.
+  ///
+  /// In en, this message translates to:
+  /// **'Download my data'**
+  String get meDownloadData;
+
+  /// No description provided for @meDownloadDataHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A copy of everything we store about you'**
+  String get meDownloadDataHint;
+
+  /// No description provided for @meDeleteAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete my account'**
+  String get meDeleteAccount;
+
+  /// No description provided for @exportReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data is ready to save or send.'**
+  String get exportReady;
+
+  /// No description provided for @deleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete your account?'**
+  String get deleteTitle;
+
+  /// No description provided for @deleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This can\'t be undone. Here\'s what happens:'**
+  String get deleteBody;
+
+  /// No description provided for @deletePointProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile, messages and colors are erased.'**
+  String get deletePointProfile;
+
+  /// No description provided for @deletePointDuos.
+  ///
+  /// In en, this message translates to:
+  /// **'Your duos end, along with their matches and likes.'**
+  String get deletePointDuos;
+
+  /// No description provided for @deletePointFriends.
+  ///
+  /// In en, this message translates to:
+  /// **'Your friends keep the colors you unlocked together.'**
+  String get deletePointFriends;
+
+  /// No description provided for @deletePointTiming.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re signed out right away, and everything is gone within 30 days.'**
+  String get deletePointTiming;
+
+  /// No description provided for @deleteSendCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Email me a code'**
+  String get deleteSendCode;
+
+  /// No description provided for @deleteCodeExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'To make sure it\'s you, we\'ll send a code to {email}.'**
+  String deleteCodeExplain(String email);
+
+  /// No description provided for @deleteCodeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your code'**
+  String get deleteCodeTitle;
+
+  /// No description provided for @deleteCodeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'We sent a 6-digit code to {email}.'**
+  String deleteCodeSubtitle(String email);
+
+  /// No description provided for @deleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete my account'**
+  String get deleteConfirm;
+
+  /// No description provided for @deleteCodeResent.
+  ///
+  /// In en, this message translates to:
+  /// **'We sent a new code.'**
+  String get deleteCodeResent;
+
+  /// No description provided for @deleteResend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a new code'**
+  String get deleteResend;
+
+  /// No description provided for @deleteKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep my account'**
+  String get deleteKeep;
+
+  /// No description provided for @errorReauthRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'That code is too old now. Send a new one to finish.'**
+  String get errorReauthRequired;
+
+  /// No description provided for @errorExportLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'You can download your data 3 times a day. Try again tomorrow.'**
+  String get errorExportLimit;
+
+  /// No description provided for @photosTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your photos'**
+  String get photosTitle;
+
+  /// No description provided for @photosMain.
+  ///
+  /// In en, this message translates to:
+  /// **'Main photo'**
+  String get photosMain;
+
+  /// No description provided for @photosNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo {number}'**
+  String photosNumber(int number);
+
+  /// No description provided for @photosAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a photo'**
+  String get photosAdd;
+
+  /// No description provided for @photosFromLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from your photos'**
+  String get photosFromLibrary;
+
+  /// No description provided for @photosTakePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo'**
+  String get photosTakePhoto;
+
+  /// No description provided for @photosMakeMain.
+  ///
+  /// In en, this message translates to:
+  /// **'Make main photo'**
+  String get photosMakeMain;
+
+  /// No description provided for @photosRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove photo'**
+  String get photosRemove;
+
+  /// No description provided for @photosUploading.
+  ///
+  /// In en, this message translates to:
+  /// **'Adding your photo'**
+  String get photosUploading;
+
+  /// No description provided for @photosPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for review'**
+  String get photosPending;
+
+  /// No description provided for @photosRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Not approved'**
+  String get photosRejected;
+
+  /// No description provided for @photosEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least one photo of you. Your duos show up in Discover once you and your friend both have one.'**
+  String get photosEmptyHint;
+
+  /// No description provided for @photosReviewHint.
+  ///
+  /// In en, this message translates to:
+  /// **'New photos are checked before anyone else sees them. Your main photo is the one shown first.'**
+  String get photosReviewHint;
+
+  /// No description provided for @photosRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get photosRetry;
+
+  /// No description provided for @errorPhotoTooMany.
+  ///
+  /// In en, this message translates to:
+  /// **'You already have 3 photos. Remove one to add another.'**
+  String get errorPhotoTooMany;
+
+  /// No description provided for @errorPhotoLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'That\'s a lot of photos for one day. Try again tomorrow.'**
+  String get errorPhotoLimit;
+
+  /// No description provided for @errorPhotoInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'That photo didn\'t work. Try a different one.'**
+  String get errorPhotoInvalid;
+
+  /// No description provided for @errorPhotoGone.
+  ///
+  /// In en, this message translates to:
+  /// **'That photo is already gone.'**
+  String get errorPhotoGone;
+
+  /// No description provided for @errorPhotoAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Double Dat can\'t open your photos. You can allow it in Settings.'**
+  String get errorPhotoAccess;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

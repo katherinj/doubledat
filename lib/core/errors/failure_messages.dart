@@ -50,5 +50,14 @@ String failureMessage(AppLocalizations l10n, Failure failure) => switch (failure
     SafetyProblem.invalidReport => l10n.errorReportInvalid,
     SafetyProblem.dailyLimit => l10n.errorReportLimit,
   },
+  AccountFailure(problem: AccountProblem.reauthRequired) => l10n.errorReauthRequired,
+  AccountFailure(problem: AccountProblem.dailyExportLimit) => l10n.errorExportLimit,
+  PhotoFailure(:final problem) => switch (problem) {
+    PhotoProblem.tooMany => l10n.errorPhotoTooMany,
+    PhotoProblem.dailyLimit => l10n.errorPhotoLimit,
+    PhotoProblem.invalid => l10n.errorPhotoInvalid,
+    PhotoProblem.notFound => l10n.errorPhotoGone,
+    PhotoProblem.accessDenied => l10n.errorPhotoAccess,
+  },
   UnknownFailure() => l10n.errorUnknown,
 };

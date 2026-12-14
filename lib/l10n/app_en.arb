@@ -634,5 +634,66 @@
   },
   "errorSafetyGone": "We couldn't find that anymore. It may have already been removed.",
   "errorReportInvalid": "That report didn't go through. Pick a reason and keep details under 1,000 characters.",
-  "errorReportLimit": "You've sent a lot of reports today. Try again tomorrow. If you're in danger, contact local emergency services."
+  "errorReportLimit": "You've sent a lot of reports today. Try again tomorrow. If you're in danger, contact local emergency services.",
+  "meAccountHeader": "Account",
+  "meDownloadData": "Download my data",
+  "meDownloadDataHint": "A copy of everything we store about you",
+  "meDeleteAccount": "Delete my account",
+  "exportReady": "Your data is ready to save or send.",
+  "deleteTitle": "Delete your account?",
+  "deleteBody": "This can't be undone. Here's what happens:",
+  "deletePointProfile": "Your profile, messages and colors are erased.",
+  "deletePointDuos": "Your duos end, along with their matches and likes.",
+  "deletePointFriends": "Your friends keep the colors you unlocked together.",
+  "deletePointTiming": "You're signed out right away, and everything is gone within 30 days.",
+  "deleteSendCode": "Email me a code",
+  "deleteCodeExplain": "To make sure it's you, we'll send a code to {email}.",
+  "@deleteCodeExplain": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteCodeTitle": "Enter your code",
+  "deleteCodeSubtitle": "We sent a 6-digit code to {email}.",
+  "@deleteCodeSubtitle": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteConfirm": "Delete my account",
+  "deleteCodeResent": "We sent a new code.",
+  "deleteResend": "Send a new code",
+  "deleteKeep": "Keep my account",
+  "errorReauthRequired": "That code is too old now. Send a new one to finish.",
+  "errorExportLimit": "You can download your data 3 times a day. Try again tomorrow.",
+  "photosTitle": "Your photos",
+  "photosMain": "Main photo",
+  "photosNumber": "Photo {number}",
+  "@photosNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "photosAdd": "Add a photo",
+  "photosFromLibrary": "Choose from your photos",
+  "photosTakePhoto": "Take a photo",
+  "photosMakeMain": "Make main photo",
+  "photosRemove": "Remove photo",
+  "photosUploading": "Adding your photo",
+  "photosPending": "Waiting for review",
+  "photosRejected": "Not approved",
+  "photosEmptyHint": "Add at least one photo of you. Your duos show up in Discover once you and your friend both have one.",
+  "photosReviewHint": "New photos are checked before anyone else sees them. Your main photo is the one shown first.",
+  "photosRetry": "Try again",
+  "errorPhotoTooMany": "You already have 3 photos. Remove one to add another.",
+  "errorPhotoLimit": "That's a lot of photos for one day. Try again tomorrow.",
+  "errorPhotoInvalid": "That photo didn't work. Try a different one.",
+  "errorPhotoGone": "That photo is already gone.",
+  "errorPhotoAccess": "Double Dat can't open your photos. You can allow it in Settings."
 }

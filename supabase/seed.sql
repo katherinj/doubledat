@@ -191,6 +191,12 @@ select
   extensions.st_setsrid(extensions.st_makepoint(round(lng::numeric, 3), round(lat::numeric, 3)), 4326)::extensions.geography
 from seed_people;
 
+-- Everyone has one approved photo, so Discover (which needs an approved photo for both people) is full.
+-- The files themselves are generated pastel tiles, uploaded by tool/seed_photos.sh after a reset.
+insert into public.photos (user_id, path, position, status, reviewed_at)
+select id, id::text || '/' || md5(id::text || '-photo-1')::uuid::text || '.jpg', 1, 'approved', now()
+from public.profiles;
+
 -- Duos: neighbours pair up (1+2, 3+4 ... 219+220); people 1-20 start a second duo with 221-240 and
 -- people 21-30 a third... so some people use 2 or 3 of their 3 duo slots. 241-250 are mid-setup (pending).
 create temporary table seed_duos as

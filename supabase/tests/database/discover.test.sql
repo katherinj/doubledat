@@ -54,6 +54,11 @@ insert into public.profiles (id, first_name, pronouns, gender_identity, interest
   (:ivy, 'Ivy', '{she/her}', '{woman}', '{man}', 18, 99, null),
   (:jay, 'Jay', '{they/them}', '{man}', '{woman}', 18, 99, null);
 
+-- Discover shows only duos whose people both have an approved photo.
+insert into public.photos (user_id, path, position, status)
+select id, id::text || '/' || gen_random_uuid()::text || '.jpg', 1, 'approved' from public.profiles
+where not exists (select 1 from public.photos as ph where ph.user_id = profiles.id);
+
 insert into private.profile_sensitive (user_id, birthdate, location)
 select id, (current_date - interval '25 years')::date, null
 from unnest(array[:ana, :ben, :cal, :dee, :eve, :fay, :ivy, :jay]::uuid[]) as id;

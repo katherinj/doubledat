@@ -58,12 +58,20 @@ void main() {
             'pronouns': ['she/her'],
             'bio': 'Karaoke',
             'city': 'Austin',
+            'photo': 'p1/a.jpg',
           },
         ],
       });
       expect(
         card.members.single,
-        const DuoMember(firstName: 'Jess', age: 27, pronouns: ['she/her'], bio: 'Karaoke', city: 'Austin'),
+        const DuoMember(
+          firstName: 'Jess',
+          photo: 'p1/a.jpg',
+          age: 27,
+          pronouns: ['she/her'],
+          bio: 'Karaoke',
+          city: 'Austin',
+        ),
       );
       expect(card.groupHangOk, isTrue);
       expect(card.distanceMiles, 2);
