@@ -5,16 +5,17 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../features/account/presentation/delete_account_screen.dart';
 import '../../features/auth/data/auth_repository.dart';
 import '../../features/auth/presentation/sign_in_screen.dart';
+import '../../features/chat/presentation/chat_screen.dart';
 import '../../features/duos/presentation/background_screen.dart';
 import '../../features/duos/presentation/color_unlocked_screen.dart';
 import '../../features/duos/presentation/join_duo_screen.dart';
 import '../../features/duos/presentation/make_duo_screen.dart';
 import '../../features/duos/presentation/pending_invite.dart';
 import '../../features/duos/presentation/your_duos_screen.dart';
-import '../../features/chat/presentation/chat_screen.dart';
 import '../../features/matching/presentation/discover_screen.dart';
 import '../../features/matching/presentation/inbox_screen.dart';
 import '../../features/matching/presentation/match_screen.dart';
+import '../../features/notifications/presentation/notifications_screen.dart';
 import '../../features/profile/data/profile_repository.dart';
 import '../../features/profile/presentation/loading_screen.dart';
 import '../../features/profile/presentation/me_screen.dart';
@@ -90,6 +91,11 @@ GoRouter appRouter(Ref ref) {
         path: Routes.match,
         name: RouteNames.match,
         builder: (_, state) => MatchScreen(matchId: state.pathParameters['matchId'] ?? ''),
+      ),
+      GoRoute(
+        path: Routes.notifications,
+        name: RouteNames.notifications,
+        builder: (_, _) => const NotificationsScreen(),
       ),
       GoRoute(
         path: Routes.chat,

@@ -12,6 +12,8 @@ import 'package:double_dat/features/duos/data/duos_repository.dart';
 import 'package:double_dat/features/duos/domain/duo.dart';
 import 'package:double_dat/features/matching/data/matching_repository.dart';
 import 'package:double_dat/features/matching/domain/matching.dart';
+import 'package:double_dat/features/notifications/data/notifications_repository.dart';
+import 'package:double_dat/features/notifications/domain/app_notification.dart';
 import 'package:double_dat/features/photos/data/photo_picker.dart';
 import 'package:double_dat/features/photos/data/photos_repository.dart';
 import 'package:double_dat/features/photos/domain/photo.dart';
@@ -519,5 +521,36 @@ class FakePhotoPicker implements PhotoPicker {
     nextFailure = null;
     if (failure != null) throw failure;
     return next;
+  }
+}
+
+/// In-memory notifications, newest first as the server returns them.
+class FakeNotificationsRepository implements NotificationsRepository {
+  FakeNotificationsRepository({List<AppNotification>? items}) : items = items ?? [];
+
+  final List<AppNotification> items;
+  Failure? nextFailure;
+  int fetches = 0;
+  final markReadCalls = <List<String>?>[];
+
+  @override
+  Future<List<AppNotification>> fetch() async {
+    fetches++;
+    final failure = nextFailure;
+    nextFailure = null;
+    if (failure != null) throw failure;
+    return [
+      for (final n in items)
+        if (n.kind != NotificationKind.message) n,
+    ];
+  }
+
+  @override
+  Future<void> markRead({List<String>? ids}) async {
+    markReadCalls.add(ids);
+    final now = DateTime.utc(2026, 12, 14, 18);
+    for (final (i, n) in items.indexed) {
+      if (ids == null || ids.contains(n.id)) items[i] = n.copyWith(readAt: n.readAt ?? now);
+    }
   }
 }

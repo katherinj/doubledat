@@ -15,6 +15,8 @@ import '../../chat/domain/chat.dart';
 import '../../duos/data/duos_repository.dart';
 import '../../duos/domain/duo.dart';
 import '../../duos/presentation/widgets/avatar_pair.dart';
+import '../../notifications/presentation/notifications_providers.dart';
+import '../../notifications/presentation/widgets/notifications_bell.dart';
 import '../../profile/data/profile_repository.dart';
 import '../data/matching_repository.dart';
 import '../domain/matching.dart';
@@ -47,8 +49,15 @@ class _InboxScreenState extends ConsumerState<InboxScreen> {
     ref
       ..invalidate(myLikesProvider)
       ..invalidate(myMatchesProvider)
-      ..invalidate(myChatsProvider);
+      ..invalidate(myChatsProvider)
+      ..invalidate(myNotificationsProvider);
     await Future.wait([ref.read(myLikesProvider.future), ref.read(myMatchesProvider.future)]);
+  }
+
+  Future<void> _openNotifications() async {
+    await context.pushNamed(RouteNames.notifications);
+    // Opening them marked them read: clear the bell's dot.
+    if (mounted) ref.invalidate(myNotificationsProvider);
   }
 
   Future<void> _openChat(String matchId) async {
@@ -105,7 +114,14 @@ class _InboxScreenState extends ConsumerState<InboxScreen> {
           child: ListView(
             padding: const EdgeInsets.symmetric(horizontal: DdSpace.s5, vertical: DdSpace.s4),
             children: [
-              Semantics(header: true, child: Text(l10n.inboxTitle, style: DdText.h2)),
+              Row(
+                children: [
+                  Expanded(
+                    child: Semantics(header: true, child: Text(l10n.inboxTitle, style: DdText.h2)),
+                  ),
+                  NotificationsBell(onTap: _openNotifications),
+                ],
+              ),
               const SizedBox(height: DdSpace.s2),
               ...switch ((likes, matches)) {
                 (AsyncData(value: final l), AsyncData(value: final m)) when l.isEmpty && m.isEmpty => [

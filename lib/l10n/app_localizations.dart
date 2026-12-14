@@ -1902,6 +1902,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Double Dat can\'t open your photos. You can allow it in Settings.'**
   String get errorPhotoAccess;
+
+  /// No description provided for @notificationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notificationsTitle;
+
+  /// No description provided for @notificationsOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notificationsOpen;
+
+  /// No description provided for @notificationsOpenUnread.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications, new'**
+  String get notificationsOpenUnread;
+
+  /// No description provided for @notificationsUnread.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get notificationsUnread;
+
+  /// No description provided for @notificationsToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get notificationsToday;
+
+  /// No description provided for @notificationsEarlier.
+  ///
+  /// In en, this message translates to:
+  /// **'Earlier'**
+  String get notificationsEarlier;
+
+  /// No description provided for @notificationsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing new yet'**
+  String get notificationsEmptyTitle;
+
+  /// No description provided for @notificationsEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Likes to review, vetoes and matches show up here.'**
+  String get notificationsEmptyBody;
+
+  /// No description provided for @notificationLikeToVeto.
+  ///
+  /// In en, this message translates to:
+  /// **'{friend} liked {duo}. Veto?'**
+  String notificationLikeToVeto(String friend, String duo);
+
+  /// No description provided for @notificationLikeVetoed.
+  ///
+  /// In en, this message translates to:
+  /// **'{friend} vetoed your like for {duo}.'**
+  String notificationLikeVetoed(String friend, String duo);
+
+  /// No description provided for @notificationMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s a double! You two matched with {duo}.'**
+  String notificationMatch(String duo);
+
+  /// No description provided for @notificationMatchNewColor.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s a double! You two matched with {duo}, and unlocked a new color.'**
+  String notificationMatchNewColor(String duo);
+
+  /// No description provided for @notificationMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'New messages in your chat with {duo}'**
+  String notificationMessage(String duo);
+
+  /// No description provided for @notificationJustNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Just now'**
+  String get notificationJustNow;
+
+  /// No description provided for @notificationMinutesAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes}m ago'**
+  String notificationMinutesAgo(int minutes);
+
+  /// No description provided for @notificationHoursAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours}h ago'**
+  String notificationHoursAgo(int hours);
+
+  /// No description provided for @notificationYesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get notificationYesterday;
+
+  /// No description provided for @notificationDaysAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} days ago'**
+  String notificationDaysAgo(int days);
+
+  /// No description provided for @notificationDate.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}'**
+  String notificationDate(DateTime date);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

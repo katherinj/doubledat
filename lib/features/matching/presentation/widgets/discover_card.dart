@@ -5,8 +5,8 @@ import '../../../../core/theme/dd_spacing.dart';
 import '../../../../core/theme/dd_typography.dart';
 import '../../../../core/widgets/dd_round_icon_button.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../photos/presentation/widgets/person_photo.dart';
 import '../../../duos/presentation/widgets/avatar_pair.dart';
+import '../../../photos/presentation/widgets/person_photo.dart';
 import '../../domain/matching.dart';
 import '../duo_names.dart';
 

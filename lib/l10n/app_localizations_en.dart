@@ -1020,4 +1020,82 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errorPhotoAccess => 'Double Dat can\'t open your photos. You can allow it in Settings.';
+
+  @override
+  String get notificationsTitle => 'Notifications';
+
+  @override
+  String get notificationsOpen => 'Notifications';
+
+  @override
+  String get notificationsOpenUnread => 'Notifications, new';
+
+  @override
+  String get notificationsUnread => 'New';
+
+  @override
+  String get notificationsToday => 'Today';
+
+  @override
+  String get notificationsEarlier => 'Earlier';
+
+  @override
+  String get notificationsEmptyTitle => 'Nothing new yet';
+
+  @override
+  String get notificationsEmptyBody => 'Likes to review, vetoes and matches show up here.';
+
+  @override
+  String notificationLikeToVeto(String friend, String duo) {
+    return '$friend liked $duo. Veto?';
+  }
+
+  @override
+  String notificationLikeVetoed(String friend, String duo) {
+    return '$friend vetoed your like for $duo.';
+  }
+
+  @override
+  String notificationMatch(String duo) {
+    return 'It\'s a double! You two matched with $duo.';
+  }
+
+  @override
+  String notificationMatchNewColor(String duo) {
+    return 'It\'s a double! You two matched with $duo, and unlocked a new color.';
+  }
+
+  @override
+  String notificationMessage(String duo) {
+    return 'New messages in your chat with $duo';
+  }
+
+  @override
+  String get notificationJustNow => 'Just now';
+
+  @override
+  String notificationMinutesAgo(int minutes) {
+    return '${minutes}m ago';
+  }
+
+  @override
+  String notificationHoursAgo(int hours) {
+    return '${hours}h ago';
+  }
+
+  @override
+  String get notificationYesterday => 'Yesterday';
+
+  @override
+  String notificationDaysAgo(int days) {
+    return '$days days ago';
+  }
+
+  @override
+  String notificationDate(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
 }

@@ -15,6 +15,7 @@ abstract final class Routes {
   static const inbox = '/inbox';
   static const match = '/match/:matchId';
   static const chat = '/chat/:matchId';
+  static const notifications = '/notifications';
 
   /// Query parameter on [makeDuo]: the pending duo to set up.
   static const duoIdParam = 'duo';
@@ -46,6 +47,7 @@ abstract final class RouteNames {
   static const me = 'me';
   static const background = 'background';
   static const deleteAccount = 'deleteAccount';
+  static const notifications = 'notifications';
   static const discover = 'discover';
   static const inbox = 'inbox';
   static const match = 'match';
