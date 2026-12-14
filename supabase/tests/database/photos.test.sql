@@ -1,7 +1,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(34);
+select plan(37);
 
 -- ---------------------------------------------------------------------------
 -- Fixtures.
@@ -9,7 +9,7 @@ select plan(34);
 --   Duo B: Cal (man, dates women) + Dee (woman, dates men)    -> A and B see each other in Discover
 --   Duo C: Eve (woman, dates women) + Fay (woman, dates women) -> sees neither
 --   Zed has a profile and no duo.
---   Ben, Cal and Dee already have an approved photo; Ana uploads hers during the tests.
+--   Ben, Cal and Dee already have a photo; Ana uploads hers during the tests.
 -- ---------------------------------------------------------------------------
 \set ana '''80000000-0000-0000-0000-000000000001'''
 \set ben '''80000000-0000-0000-0000-000000000002'''
@@ -78,6 +78,10 @@ select results_eq(
 -- ---------------------------------------------------------------------------
 -- Uploading and adding
 -- ---------------------------------------------------------------------------
+:as_cal
+select is((select count(*)::int from public.discover_duos(:duo_b) where duo_id = :duo_a), 0,
+  'a duo is left out of Discover while one of its people has no photo');
+
 :as_ana
 select lives_ok(
   format($$insert into storage.objects (bucket_id, name) values ('photos', %L), ('photos', %L), ('photos', %L), ('photos', %L)$$,
@@ -91,7 +95,7 @@ select lives_ok(format('select public.add_photo(%L)', :p1), 'an uploaded file ca
 select results_eq(
   format('select position, status::text from public.photos where path = %L', :p1),
   $$values (1, 'pending')$$,
-  'a new photo takes the first slot and waits for review'
+  'a new photo takes the first slot, not yet reviewed'
 );
 select throws_ok(
   format('select public.add_photo(%L)', '80000000-0000-0000-0000-000000000001/00000000-0000-0000-0000-0000000000ff.jpg'),
@@ -101,35 +105,50 @@ select throws_ok(format('select public.add_photo(%L)', :cal_folder), '22023', 'i
 select throws_ok(format('select public.add_photo(%L)', :p1), '22023', 'photo already added', 'a file cannot be added twice');
 select lives_ok(format('select public.add_photo(%L), public.add_photo(%L)', :p2, :p3), 'a second and third photo fit');
 select throws_ok(format('select public.add_photo(%L)', :p4), '23514', 'too many photos', 'a fourth photo is refused');
-select is((select count(*)::int from public.photos where user_id = :ana), 3, 'a person sees their own photos waiting for review');
+select is((select count(*)::int from public.photos where user_id = :ana), 3, 'a person sees their own photos');
 
 -- ---------------------------------------------------------------------------
 -- Who can see a photo
 -- ---------------------------------------------------------------------------
 :as_ben
-select is((select count(*)::int from public.photos where user_id = :ana), 0,
-  'not even a duo partner sees a photo that is waiting for review');
+select is((select count(*)::int from public.photos where user_id = :ana), 3,
+  'a duo partner sees photos as soon as they are uploaded, without review');
+
+:as_cal
+select is((select count(*)::int from public.photos where user_id = :ana), 3,
+  'so does someone whose duo can see hers in Discover');
+select is((select count(*)::int from storage.objects where name = :p2), 1, 'they can read an unreviewed file');
+select is(
+  (select members from public.discover_duos(:duo_b) where duo_id = :duo_a) @> jsonb_build_array(jsonb_build_object('photo', :p1)),
+  true,
+  'once both people have a photo the duo shows in Discover, with her main photo'
+);
+
+:as_owner
+select private.review_photo(id, false) from public.photos where path = :p1;
+
+:as_cal
+select is((select count(*)::int from public.photos where user_id = :ana), 2, 'a rejected photo is hidden from others');
+select is((select count(*)::int from storage.objects where name = :p1), 0, 'and its file cannot be read');
+select is(
+  (select members from public.discover_duos(:duo_b) where duo_id = :duo_a) @> jsonb_build_array(jsonb_build_object('photo', :p2)),
+  true,
+  'Discover shows her next photo instead'
+);
+
+:as_owner
+select private.review_photo(id, false) from public.photos where path in (:p2, :p3);
 
 :as_cal
 select is((select count(*)::int from public.discover_duos(:duo_b) where duo_id = :duo_a), 0,
-  'a duo is left out of Discover while one of its people has no approved photo');
+  'a duo is left out of Discover when all of one person''s photos are rejected');
 
 :as_owner
 select private.review_photo(id, true) from public.photos where path = :p1;
 
-:as_ben
-select is((select count(*)::int from public.photos where user_id = :ana), 1, 'a duo partner sees an approved photo');
-
 :as_cal
-select is((select count(*)::int from public.photos where user_id = :ana), 1,
-  'someone whose duo can see hers in Discover sees an approved photo');
-select is((select count(*)::int from storage.objects where name = :p1), 1, 'they can read the approved file itself');
-select is((select count(*)::int from storage.objects where name = :p2), 0, 'but not a file still waiting for review');
-select is(
-  (select members from public.discover_duos(:duo_b) where duo_id = :duo_a) @> jsonb_build_array(jsonb_build_object('photo', :p1)),
-  true,
-  'once both people have an approved photo the duo shows in Discover, with her main photo'
-);
+select is((select count(*)::int from public.discover_duos(:duo_b) where duo_id = :duo_a), 1,
+  'an approved photo brings the duo back');
 
 :as_eve
 select is((select count(*)::int from public.photos where user_id = :ana), 0, 'a duo that cannot see hers sees no photo');

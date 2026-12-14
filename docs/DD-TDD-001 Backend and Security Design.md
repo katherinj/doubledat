@@ -6,7 +6,7 @@ Dec 13, 2026 · @Katherin
 | --- | --- |
 | Document ID | DD-TDD-001 |
 | Document type | Technical design document (backend and security) |
-| Version | 1.2 |
+| Version | 1.3 |
 | Status | Draft, in review |
 | Owner | Katherin, founding engineer |
 | Reviewers | Security reviewer (to be named), mobile engineer (to be named) |
@@ -17,6 +17,7 @@ Dec 13, 2026 · @Katherin
 
 | Version | Date | Author | Changes |
 | --- | --- | --- | --- |
+| 1.3 | 2026-12-14 | Katherin | Photos no longer wait for review: an uploaded photo is visible at once to the people allowed to see that person; moderation, when added, can reject a photo, which hides it again. Discover needs one photo per person that isn't rejected |
 | 1.2 | 2026-12-13 | Katherin | Duo flow matches the D03 design: `accept_invite(code)` creates a pending duo, then the inviter calls `create_duo(duo_id, name, color)`. Mixed colors (DD-UXD-001 v2.1): new `colors` reference table with all 22 colors, matches unlock their mix for all four members, background enforced by foreign key + `set_background()` |
 | 1.1 | 2026-12-12 | Katherin | Restructured to standard technical design format: requirements, STRIDE threat model, alternatives considered, risk register, approvals, glossary |
 | 1.0 | 2026-12-12 | Katherin | Initial draft |
@@ -135,7 +136,7 @@ Nineteen tables in two schemas: `public` (reachable from the app through RLS) an
 | `profiles` | public | Name, pronouns, gender identity, who they're interested in, age range, bio, city, background color | One row per auth user; background changes only through `set_background()` |
 | `colors` | public | All 22 colors: white, 6 duo colors, 15 named mixes (key, name, kind, hex, background tint, the two parent colors for a mix) | Read-only reference data, seeded by migration |
 | `profile_sensitive` | private | Birthdate, orientation, exact location (PostGIS point), verification status | Never exposed; age and distance computed server-side |
-| `photos` | public | Storage path, position, moderation status | Only `approved` photos visible to others |
+| `photos` | public | Storage path, position, moderation status | Photos visible to others unless `rejected` |
 | `duos` | public | Two members, name, color, status, group-hang flag | `member_a < member_b`; unique pair; max 3 active per user |
 | `duo_invites` | public | Hashed invite code, inviter, expiry, result | 7-day expiry, single use |
 | `unlocked_colors` | public | User, color, the duo or match that unlocked it | One row per user and color; written only by `create_duo()` and match creation |
@@ -322,7 +323,7 @@ language sql stable set search_path = '' as $$
 $$;
 ```
 
-The query also drops duos that are paused, already liked or passed, blocked by any of the four people, missing approved photos, or farther than the caller's distance (PostGIS `ST_DWithin` on the private location). Results are ordered by a simple score: shared interests, distance, recent activity. Distance is returned rounded to whole miles.
+The query also drops duos that are paused, already liked or passed, blocked by any of the four people, missing a photo for either person, or farther than the caller's distance (PostGIS `ST_DWithin` on the private location). Results are ordered by a simple score: shared interests, distance, recent activity. Distance is returned rounded to whole miles.
 
 ## 7. API specification
 
@@ -354,7 +355,7 @@ The app gets plain reads through PostgREST under RLS; every write that touches m
 | --- | --- | --- |
 | `invite-link` | HTTPS GET | Deep link landing page for `doubledat.app/i/<code>` |
 | `push-dispatch` | Database webhook on `notifications_outbox` | Sends FCM/APNs pushes; removes dead tokens |
-| `photo-moderate` | Storage upload webhook | Runs image moderation; sets `approved` or `rejected` |
+| `photo-moderate` | Storage upload webhook | Runs image moderation; sets `approved` or `rejected` (rejected photos are hidden) |
 | `verify-callback` | Verification provider webhook (signed) | Marks `verified_at`; flags age mismatches |
 | `billing-webhook` | RevenueCat webhook (shared secret) | Upserts `entitlements` for the duo |
 | `delete-account` | Queue job | Erases profile, photos, messages, tokens; files audit entry |
@@ -376,13 +377,13 @@ Chat uses Supabase Realtime "Postgres changes" on `messages`, filtered by `match
 
 ## 9. Media storage and moderation
 
-Photos live in a private bucket and are invisible to other users until an automated check approves them.
+Photos live in a private bucket. An uploaded photo is visible straight away, through short-lived signed URLs, to the people allowed to see that person (decision of 2026-12-14; photos no longer wait for review). Moderation can reject a photo later, which hides it again.
 
 1. App resizes to max 1,600 px, converts to JPEG and strips EXIF data (GPS, device) before upload.
-2. Upload goes to `photos-pending/<user_id>/<uuid>.jpg`; a Storage policy allows each user to write only their own folder, max 5 MB, `image/jpeg` or `image/webp` only.
-3. `photo-moderate` runs the moderation API (nudity, violence, hate symbols, likely minor). Clean images move to `photos-approved`; borderline scores go to a manual review queue; clear violations are rejected and logged.
+2. Upload goes to `photos/<user_id>/<uuid>.jpg`; a Storage policy allows each user to write only their own folder, max 5 MB, `image/jpeg` or `image/webp` only.
+3. When added, `photo-moderate` runs the moderation API (nudity, violence, hate symbols, likely minor) after upload. Clean images are marked `approved`; borderline scores go to a manual review queue; clear violations are marked `rejected`, which hides them, and logged.
 4. Other users only ever receive signed URLs that expire in 1 hour, generated by `discover_duos` and profile reads for people they are allowed to see.
-5. Each profile needs at least 1 approved photo with a detected face to appear in Discover.
+5. Each person in a duo needs at least 1 photo that isn't rejected for the duo to appear in Discover (face detection comes with automated moderation).
 
 Text moderation: names, bios and duo names pass a profanity and slur filter on save. Chat messages are checked asynchronously; a hit sends the sender an "Are you sure?" prompt next time and adds weight to any report. Reports with 3+ reporters or a minor-safety reason auto-hide the target until reviewed.
 

@@ -27,7 +27,7 @@ class PersonPhoto extends ConsumerWidget {
   }
 }
 
-/// [PersonPhoto] for a person by id: their main approved photo, if I may see it.
+/// [PersonPhoto] for a person by id: their main photo, if I may see it.
 class PersonPhotoById extends ConsumerWidget {
   const PersonPhotoById({super.key, required this.userId, required this.fallback});
 

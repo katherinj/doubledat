@@ -44,7 +44,7 @@ class MyPhotoSlots extends ConsumerWidget {
           ),
           const SizedBox(height: DdSpace.s2),
           Text(
-            value.photos.isEmpty ? l10n.photosEmptyHint : l10n.photosReviewHint,
+            value.photos.isEmpty ? l10n.photosEmptyHint : l10n.photosMainHint,
             style: DdText.caption.copyWith(color: DdColors.inkMuted),
           ),
           if (value.failure case final failure?) ...[
@@ -154,11 +154,8 @@ class _PhotoSlot extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final status = switch (photo.status) {
-      PhotoStatus.pending => l10n.photosPending,
-      PhotoStatus.rejected => l10n.photosRejected,
-      PhotoStatus.approved => null,
-    };
+    // Only a rejected photo is marked: it is hidden from everyone else.
+    final status = photo.status == PhotoStatus.rejected ? l10n.photosRejected : null;
     final name = main ? l10n.photosMain : l10n.photosNumber(photo.position);
     return Semantics(
       button: true,
@@ -185,9 +182,7 @@ class _PhotoSlot extends StatelessWidget {
                       textAlign: TextAlign.center,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: DdText.overline.copyWith(
-                        color: photo.status == PhotoStatus.rejected ? DdColors.danger : DdColors.inkMuted,
-                      ),
+                      style: DdText.overline.copyWith(color: DdColors.danger),
                     ),
                   ),
                 ),

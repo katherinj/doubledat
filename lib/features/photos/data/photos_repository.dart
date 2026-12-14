@@ -16,7 +16,7 @@ abstract interface class PhotosRepository {
   /// My photos in order, whatever their review status.
   Future<List<Photo>> myPhotos();
 
-  /// Uploads a JPEG prepared by [PhotoPicker] and adds it as my next photo, waiting for review.
+  /// Uploads a JPEG prepared by [PhotoPicker] and adds it as my next photo, visible straight away.
   Future<void> addPhoto(Uint8List jpeg);
 
   /// Removes one of my photos and deletes its file.
@@ -25,7 +25,7 @@ abstract interface class PhotosRepository {
   /// Puts my photos in this order; the first is my main photo.
   Future<void> reorder(List<String> photoIds);
 
-  /// The path of [userId]'s main approved photo, or null if I may not see one (or they have none).
+  /// The path of [userId]'s main photo (the first not rejected), or null if I may not see one or they have none.
   Future<String?> mainPhotoPath(String userId);
 
   /// A link to the file at [path] that works for an hour.
@@ -91,7 +91,7 @@ class SupabasePhotosRepository implements PhotosRepository {
         .from('photos')
         .select('path')
         .eq('user_id', userId)
-        .eq('status', 'approved')
+        .neq('status', 'rejected')
         .order('position', ascending: true)
         .limit(1)
         .maybeSingle();

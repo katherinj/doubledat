@@ -38,7 +38,7 @@ insert into public.profiles (id, first_name, pronouns, gender_identity, interest
   (:ivy, 'Ivy', '{she/her}', '{woman}', '{man}'), (:jay, 'Jay', '{he/him}', '{man}', '{woman}'),
   (:zed, 'Zed', '{he/him}', '{man}', '{woman}');
 
--- Discover shows only duos whose people both have an approved photo.
+-- Discover shows only duos whose people both have a photo.
 insert into public.photos (user_id, path, position, status)
 select id, id::text || '/' || gen_random_uuid()::text || '.jpg', 1, 'approved' from public.profiles
 where not exists (select 1 from public.photos as ph where ph.user_id = profiles.id);

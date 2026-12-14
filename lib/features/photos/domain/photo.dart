@@ -3,7 +3,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 part 'photo.freezed.dart';
 part 'photo.g.dart';
 
-/// Matches `public.photo_status`. Only approved photos are ever shown to other people.
+/// Matches `public.photo_status`. Photos show to others as soon as they're uploaded; a rejected one is hidden.
 enum PhotoStatus { pending, approved, rejected }
 
 /// One of my photos (a row of `public.photos`). [position] 1 is the main photo.

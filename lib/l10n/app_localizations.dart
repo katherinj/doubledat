@@ -1843,16 +1843,10 @@ abstract class AppLocalizations {
   /// **'Adding your photo'**
   String get photosUploading;
 
-  /// No description provided for @photosPending.
-  ///
-  /// In en, this message translates to:
-  /// **'Waiting for review'**
-  String get photosPending;
-
   /// No description provided for @photosRejected.
   ///
   /// In en, this message translates to:
-  /// **'Not approved'**
+  /// **'Hidden: not approved'**
   String get photosRejected;
 
   /// No description provided for @photosEmptyHint.
@@ -1861,11 +1855,11 @@ abstract class AppLocalizations {
   /// **'Add at least one photo of you. Your duos show up in Discover once you and your friend both have one.'**
   String get photosEmptyHint;
 
-  /// No description provided for @photosReviewHint.
+  /// No description provided for @photosMainHint.
   ///
   /// In en, this message translates to:
-  /// **'New photos are checked before anyone else sees them. Your main photo is the one shown first.'**
-  String get photosReviewHint;
+  /// **'Your main photo is the one shown first.'**
+  String get photosMainHint;
 
   /// No description provided for @photosRetry.
   ///

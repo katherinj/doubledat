@@ -40,7 +40,7 @@ void main() {
       expect(find.textContaining('Add at least one photo of you'), findsOneWidget);
     });
 
-    testWidgets('choosing a photo from the library uploads it and shows it waiting for review', (tester) async {
+    testWidgets('choosing a photo from the library uploads it and shows it as my main photo', (tester) async {
       final photos = FakePhotosRepository();
       final picker = FakePhotoPicker();
       await pumpScreen(tester, _slots(), photos: photos, picker: picker);
@@ -50,9 +50,8 @@ void main() {
 
       expect(picker.sources, [PhotoPickSource.library]);
       expect(photos.uploads, hasLength(1));
-      expect(find.text('Waiting for review'), findsOneWidget);
-      expect(find.bySemanticsLabel('Main photo, Waiting for review'), findsOneWidget);
-      expect(find.textContaining('checked before anyone else sees them'), findsOneWidget);
+      expect(find.bySemanticsLabel('Main photo'), findsOneWidget);
+      expect(find.text('Your main photo is the one shown first.'), findsOneWidget);
     });
 
     testWidgets('taking a photo uses the camera', (tester) async {
@@ -99,20 +98,21 @@ void main() {
       expect(find.bySemanticsLabel('Add a photo'), findsOneWidget);
     });
 
-    testWidgets('with three photos there is no + slot, and each shows its review status', (tester) async {
+    testWidgets('with three photos there is no + slot, and only a rejected one is marked', (tester) async {
       await pumpScreen(tester, _slots(), photos: FakePhotosRepository(photos: [_pending, _approved, _rejected]));
 
       expect(find.bySemanticsLabel('Add a photo'), findsNothing);
-      expect(find.bySemanticsLabel('Main photo, Waiting for review'), findsOneWidget);
+      expect(find.bySemanticsLabel('Main photo'), findsOneWidget);
       expect(find.bySemanticsLabel('Photo 2'), findsOneWidget);
-      expect(find.bySemanticsLabel('Photo 3, Not approved'), findsOneWidget);
+      expect(find.bySemanticsLabel('Photo 3, Hidden: not approved'), findsOneWidget);
+      expect(find.text('Hidden: not approved'), findsOneWidget);
     });
 
     testWidgets('removing a photo deletes it and the others close up', (tester) async {
       final photos = FakePhotosRepository(photos: [_pending, _approved]);
       await pumpScreen(tester, _slots(), photos: photos);
 
-      await tester.tap(find.bySemanticsLabel('Main photo, Waiting for review'));
+      await tester.tap(find.bySemanticsLabel('Main photo'));
       await tester.pumpAndSettle();
       await _choose(tester, 'Remove photo');
 
@@ -131,7 +131,7 @@ void main() {
 
       expect(photos.photos.map((p) => p.id), ['b', 'a']);
       expect(find.bySemanticsLabel('Main photo'), findsOneWidget);
-      expect(find.bySemanticsLabel('Photo 2, Waiting for review'), findsOneWidget);
+      expect(find.bySemanticsLabel('Photo 2'), findsOneWidget);
     });
 
     testWidgets('the main photo offers only Remove', (tester) async {
