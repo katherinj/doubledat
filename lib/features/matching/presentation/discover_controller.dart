@@ -64,6 +64,9 @@ class DiscoverDeck extends _$DiscoverDeck {
     }
   }
 
+  /// Takes a card out of the deck without deciding on it, after it was reported.
+  void dismiss(DiscoverDuo card) => _remove(card);
+
   void _remove(DiscoverDuo card) {
     if (!ref.mounted) return;
     final cards = state.value;

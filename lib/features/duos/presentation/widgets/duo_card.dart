@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/theme/dd_colors.dart';
 import '../../../../core/theme/dd_spacing.dart';
 import '../../../../core/theme/dd_typography.dart';
+import '../../../../core/widgets/dd_round_icon_button.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/duo.dart';
 import 'avatar_pair.dart';
@@ -16,12 +17,16 @@ class DuoCard extends StatelessWidget {
     required this.myName,
     required this.isBackground,
     required this.onSetUp,
+    required this.onMore,
   });
 
   final MyDuo myDuo;
   final String myName;
   final bool isBackground;
   final VoidCallback onSetUp;
+
+  /// Opens this duo's actions, such as leaving it.
+  final VoidCallback onMore;
 
   @override
   Widget build(BuildContext context) {
@@ -45,22 +50,31 @@ class DuoCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          MergeSemantics(
-            child: Row(
-              children: [
-                AvatarPair(first: initialOf(myName), second: initialOf(myDuo.partner?.firstName)),
-                const SizedBox(width: DdSpace.s3),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+          Row(
+            children: [
+              Expanded(
+                child: MergeSemantics(
+                  child: Row(
                     children: [
-                      Text(l10n.duosPairName(partnerName), style: DdText.title),
-                      if (duo.name case final name?) Text(name, style: DdText.caption.copyWith(color: DdColors.ink)),
+                      AvatarPair(first: initialOf(myName), second: initialOf(myDuo.partner?.firstName)),
+                      const SizedBox(width: DdSpace.s3),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(l10n.duosPairName(partnerName), style: DdText.title),
+                            if (duo.name case final name?)
+                              Text(name, style: DdText.caption.copyWith(color: DdColors.ink)),
+                          ],
+                        ),
+                      ),
                     ],
                   ),
                 ),
-              ],
-            ),
+              ),
+              const SizedBox(width: DdSpace.s2),
+              DdRoundIconButton(label: l10n.moreOptions, icon: Icons.more_horiz, onTap: onMore),
+            ],
           ),
           if (!pending && (isBackground || duo.groupHangOk)) ...[
             const SizedBox(height: DdSpace.s3),

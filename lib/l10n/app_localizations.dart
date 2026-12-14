@@ -1320,6 +1320,348 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{mine} matched with {theirs}'**
   String matchLabel(String mine, String theirs);
+
+  /// No description provided for @errorChatGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This chat isn\'t available anymore.'**
+  String get errorChatGone;
+
+  /// No description provided for @errorMessageLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages can be 1 to 2,000 characters.'**
+  String get errorMessageLength;
+
+  /// No description provided for @errorChatSlowDown.
+  ///
+  /// In en, this message translates to:
+  /// **'That\'s a lot of messages at once. Try again in a minute.'**
+  String get errorChatSlowDown;
+
+  /// No description provided for @matchOpenChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Open your group chat'**
+  String get matchOpenChat;
+
+  /// The four people in a group chat, under its title.
+  ///
+  /// In en, this message translates to:
+  /// **'{a}, {b}, {c} & {d}'**
+  String chatFourNames(String a, String b, String c, String d);
+
+  /// After two color dots (my duo's + their duo's).
+  ///
+  /// In en, this message translates to:
+  /// **'= your chat color, {mix}'**
+  String chatColorPill(String mix);
+
+  /// Screen reader text for the color pill.
+  ///
+  /// In en, this message translates to:
+  /// **'Your chat color is {mix}'**
+  String chatColorPillLabel(String mix);
+
+  /// No description provided for @chatIcebreaker.
+  ///
+  /// In en, this message translates to:
+  /// **'ICEBREAKER'**
+  String get chatIcebreaker;
+
+  /// No description provided for @chatIcebreaker1.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s the best date you\'ve ever been on?'**
+  String get chatIcebreaker1;
+
+  /// No description provided for @chatIcebreaker2.
+  ///
+  /// In en, this message translates to:
+  /// **'Trivia, karaoke or mini golf?'**
+  String get chatIcebreaker2;
+
+  /// No description provided for @chatIcebreaker3.
+  ///
+  /// In en, this message translates to:
+  /// **'What does a perfect Saturday night look like?'**
+  String get chatIcebreaker3;
+
+  /// No description provided for @chatIcebreaker4.
+  ///
+  /// In en, this message translates to:
+  /// **'Which of you two is the better dancer?'**
+  String get chatIcebreaker4;
+
+  /// No description provided for @chatIcebreaker5.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s your go-to order at a taco truck?'**
+  String get chatIcebreaker5;
+
+  /// No description provided for @chatIcebreaker6.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s the most fun thing you\'ve done in town lately?'**
+  String get chatIcebreaker6;
+
+  /// No description provided for @chatMessageHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get chatMessageHint;
+
+  /// No description provided for @chatSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get chatSend;
+
+  /// Screen reader text for one message.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {body}'**
+  String chatBubbleLabel(String name, String body);
+
+  /// The newest message under a chat row in the Inbox.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {body}'**
+  String inboxChatPreview(String name, String body);
+
+  /// No description provided for @inboxChatNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New match. Say hi!'**
+  String get inboxChatNew;
+
+  /// Screen reader text for the unread dot on a chat row.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 unread message} other{{count} unread messages}}'**
+  String inboxUnread(int count);
+
+  /// Sender name for a message whose sender deleted their account.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted user'**
+  String get chatDeletedUser;
+
+  /// No description provided for @chatLoadOlderFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load older messages. Scroll up to try again.'**
+  String get chatLoadOlderFailed;
+
+  /// Screen reader label for the ellipsis menu buttons.
+  ///
+  /// In en, this message translates to:
+  /// **'More options'**
+  String get moreOptions;
+
+  /// D12 sheet title for a duo.
+  ///
+  /// In en, this message translates to:
+  /// **'Report {name}'**
+  String reportTitle(String name);
+
+  /// D12 sheet title when reporting a message.
+  ///
+  /// In en, this message translates to:
+  /// **'Report this message'**
+  String get reportMessageTitle;
+
+  /// The reported message, quoted under the title.
+  ///
+  /// In en, this message translates to:
+  /// **'From {name}: \"{body}\"'**
+  String reportMessageFrom(String name, String body);
+
+  /// No description provided for @reportBody.
+  ///
+  /// In en, this message translates to:
+  /// **'They won\'t know you reported them. Our team reviews every report within 24 hours.'**
+  String get reportBody;
+
+  /// Screen reader label for the reason list.
+  ///
+  /// In en, this message translates to:
+  /// **'Why are you reporting?'**
+  String get reportReasonsLabel;
+
+  /// No description provided for @reportReasonFakeProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Fake profile'**
+  String get reportReasonFakeProfile;
+
+  /// No description provided for @reportReasonHarassment.
+  ///
+  /// In en, this message translates to:
+  /// **'Harassment or hate'**
+  String get reportReasonHarassment;
+
+  /// No description provided for @reportReasonInappropriate.
+  ///
+  /// In en, this message translates to:
+  /// **'Inappropriate content'**
+  String get reportReasonInappropriate;
+
+  /// No description provided for @reportReasonSafety.
+  ///
+  /// In en, this message translates to:
+  /// **'Safety concern'**
+  String get reportReasonSafety;
+
+  /// No description provided for @reportReasonOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Something else'**
+  String get reportReasonOther;
+
+  /// No description provided for @reportDetailsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything else we should know? (optional)'**
+  String get reportDetailsHint;
+
+  /// No description provided for @reportBlockDuo.
+  ///
+  /// In en, this message translates to:
+  /// **'Also block this duo'**
+  String get reportBlockDuo;
+
+  /// Block toggle when reporting a message.
+  ///
+  /// In en, this message translates to:
+  /// **'Also block {name}'**
+  String reportBlockPerson(String name);
+
+  /// No description provided for @reportBlockHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Hides you from each other everywhere'**
+  String get reportBlockHint;
+
+  /// No description provided for @reportSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send report'**
+  String get reportSend;
+
+  /// No description provided for @reportCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get reportCancel;
+
+  /// No description provided for @reportSentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks for telling us'**
+  String get reportSentTitle;
+
+  /// No description provided for @reportSentBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll review it within 24 hours. If you\'re ever in danger, contact local emergency services.'**
+  String get reportSentBody;
+
+  /// No description provided for @reportSentBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve blocked them, so you won\'t see each other again. We\'ll review your report within 24 hours.'**
+  String get reportSentBlocked;
+
+  /// No description provided for @reportDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get reportDone;
+
+  /// No description provided for @chatMenuReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Report or block'**
+  String get chatMenuReport;
+
+  /// No description provided for @chatMenuUnmatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Unmatch'**
+  String get chatMenuUnmatch;
+
+  /// Confirmation before unmatching.
+  ///
+  /// In en, this message translates to:
+  /// **'Unmatch {name}?'**
+  String unmatchTitle(String name);
+
+  /// No description provided for @unmatchBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The chat closes for all four of you. Your chat color stays unlocked.'**
+  String get unmatchBody;
+
+  /// No description provided for @unmatchConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Unmatch'**
+  String get unmatchConfirm;
+
+  /// Screen reader hint for long-pressing a chat bubble.
+  ///
+  /// In en, this message translates to:
+  /// **'Report message'**
+  String get messageReportHint;
+
+  /// No description provided for @leaveDuoMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave duo'**
+  String get leaveDuoMenu;
+
+  /// Confirmation before leaving a duo; name is the friend's first name.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave your duo with {name}?'**
+  String leaveDuoTitle(String name);
+
+  /// No description provided for @leaveDuoBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This ends the duo for both of you, along with its matches and likes. Your colors stay unlocked.'**
+  String get leaveDuoBody;
+
+  /// No description provided for @leaveDuoConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave duo'**
+  String get leaveDuoConfirm;
+
+  /// Cancel button on unmatch and leave-duo confirmations.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it'**
+  String get keepIt;
+
+  /// No description provided for @errorSafetyGone.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t find that anymore. It may have already been removed.'**
+  String get errorSafetyGone;
+
+  /// No description provided for @errorReportInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'That report didn\'t go through. Pick a reason and keep details under 1,000 characters.'**
+  String get errorReportInvalid;
+
+  /// No description provided for @errorReportLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve sent a lot of reports today. Try again tomorrow. If you\'re in danger, contact local emergency services.'**
+  String get errorReportLimit;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

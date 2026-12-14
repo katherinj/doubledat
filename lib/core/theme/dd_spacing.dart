@@ -16,6 +16,12 @@ abstract final class DdRadius {
   static const md = 16.0;
   static const lg = 24.0;
   static const pill = 999.0;
+
+  /// The small corner of a chat bubble, on the sender's side (DD-UXD-001 section 9, Chat bubble).
+  static const bubbleTail = 6.0;
+
+  /// The top corners of a bottom sheet (DD-UXD-001 D12).
+  static const sheet = 28.0;
 }
 
 abstract final class DdSize {
@@ -42,6 +48,19 @@ abstract final class DdSize {
 
   /// Two-button rows inside cards, like Veto / I'm in.
   static const cardButtonHeight = 48.0;
+
+  /// Group chat (D09): header avatars, the color pill's dots, the message box and send button.
+  static const chatAvatar = 36.0;
+  static const chatPillDot = 12.0;
+  static const composerHeight = 48.0;
+
+  /// A chat bubble's widest share of the screen.
+  static const bubbleMaxWidthFactor = 0.72;
+
+  /// Report sheet (D12): a reason row and its radio circle and dot.
+  static const radioRow = 52.0;
+  static const radio = 22.0;
+  static const radioDot = 10.0;
 }
 
 abstract final class DdElevation {

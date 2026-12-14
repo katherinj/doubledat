@@ -2,12 +2,16 @@ import 'dart:async';
 
 import 'package:double_dat/core/errors/failure.dart';
 import 'package:double_dat/features/auth/data/auth_repository.dart';
+import 'package:double_dat/features/chat/data/chat_repository.dart';
+import 'package:double_dat/features/chat/domain/chat.dart';
 import 'package:double_dat/features/duos/data/duos_repository.dart';
 import 'package:double_dat/features/duos/domain/duo.dart';
 import 'package:double_dat/features/matching/data/matching_repository.dart';
 import 'package:double_dat/features/matching/domain/matching.dart';
 import 'package:double_dat/features/profile/data/profile_repository.dart';
 import 'package:double_dat/features/profile/domain/profile.dart';
+import 'package:double_dat/features/safety/data/safety_repository.dart';
+import 'package:double_dat/features/safety/domain/safety.dart';
 
 /// In-memory auth. Tests set [nextFailure] to make the next call fail.
 class FakeAuthRepository implements AuthRepository {
@@ -277,5 +281,113 @@ class FakeMatchingRepository implements MatchingRepository {
   Future<List<DuoMatch>> fetchMatches() async {
     if (fetchFailure case final failure?) throw failure;
     return List.of(matches);
+  }
+}
+
+/// In-memory group chats. [receive] delivers a message as Realtime would.
+class FakeChatRepository implements ChatRepository {
+  FakeChatRepository({Map<String, List<ChatMessage>>? messages, List<ChatSummary>? chats, this.myId = 'user-1'})
+    : messages = messages ?? {},
+      chats = chats ?? [];
+
+  final Map<String, List<ChatMessage>> messages;
+  final List<ChatSummary> chats;
+  final String myId;
+
+  /// Thrown by every fetch while set.
+  Failure? fetchFailure;
+
+  /// Thrown once by the next send.
+  Failure? nextSendFailure;
+
+  final sent = <({String matchId, String body})>[];
+  final readUpTo = <String, int>{};
+  final _live = <String, StreamController<ChatMessage>>{};
+  var _nextId = 1000;
+
+  /// Someone in the chat sent [message].
+  void receive(ChatMessage message) {
+    (messages[message.matchId] ??= []).add(message);
+    _live[message.matchId]?.add(message);
+  }
+
+  @override
+  Future<List<ChatMessage>> fetchPage(String matchId, {int? beforeId}) async {
+    if (fetchFailure case final failure?) throw failure;
+    final all = [...?messages[matchId]]..sort((a, b) => a.id.compareTo(b.id));
+    final older = beforeId == null ? all : all.where((m) => m.id < beforeId).toList();
+    return older.length <= chatPageSize ? older : older.sublist(older.length - chatPageSize);
+  }
+
+  @override
+  Stream<ChatMessage> newMessages(String matchId) =>
+      (_live[matchId] ??= StreamController<ChatMessage>.broadcast()).stream;
+
+  @override
+  Future<ChatMessage> send(String matchId, String body) async {
+    final failure = nextSendFailure;
+    nextSendFailure = null;
+    if (failure != null) throw failure;
+    sent.add((matchId: matchId, body: body));
+    final message = ChatMessage(id: _nextId++, matchId: matchId, senderId: myId, body: body, createdAt: DateTime.now());
+    // Realtime echoes my own message too; the screen must not show it twice.
+    receive(message);
+    return message;
+  }
+
+  @override
+  Future<void> markRead(String matchId, int messageId) async => readUpTo[matchId] = messageId;
+
+  @override
+  Future<List<ChatSummary>> fetchChats() async {
+    if (fetchFailure case final failure?) throw failure;
+    return List.of(chats);
+  }
+}
+
+/// In-memory reports, unmatches and leaving. When given the other fakes, it changes them the way the server
+/// would: an unmatch or a block removes the match, leaving removes the duo.
+class FakeSafetyRepository implements SafetyRepository {
+  FakeSafetyRepository({this.matching, this.duos});
+
+  final FakeMatchingRepository? matching;
+  final FakeDuosRepository? duos;
+
+  final reports = <({ReportTarget target, ReportReason reason, bool block})>[];
+  final unmatched = <String>[];
+  final left = <String>[];
+
+  /// Thrown once by the next call.
+  Failure? nextFailure;
+
+  void _failIfSet() {
+    final failure = nextFailure;
+    nextFailure = null;
+    if (failure != null) throw failure;
+  }
+
+  @override
+  Future<void> report(ReportTarget target, ReportReason reason, {String? details, bool block = false}) async {
+    _failIfSet();
+    reports.add((target: target, reason: reason, block: block));
+    if (target case DuoReport(:final duoId) when block) matching?.matches.removeWhere((m) => m.theirDuo.id == duoId);
+  }
+
+  @override
+  Future<void> unmatch(String matchId) async {
+    _failIfSet();
+    unmatched.add(matchId);
+    matching?.matches.removeWhere((m) => m.id == matchId);
+  }
+
+  @override
+  Future<void> leaveDuo(String duoId) async {
+    _failIfSet();
+    left.add(duoId);
+    duos?.duos = [
+      for (final d in duos?.duos ?? const <MyDuo>[])
+        if (d.duo.id != duoId) d,
+    ];
+    matching?.matches.removeWhere((m) => m.myDuo.duo.id == duoId);
   }
 }

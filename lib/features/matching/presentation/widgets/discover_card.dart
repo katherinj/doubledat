@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/theme/dd_colors.dart';
 import '../../../../core/theme/dd_spacing.dart';
 import '../../../../core/theme/dd_typography.dart';
+import '../../../../core/widgets/dd_round_icon_button.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../duos/presentation/widgets/avatar_pair.dart';
 import '../../domain/matching.dart';
@@ -12,9 +13,12 @@ import '../duo_names.dart';
 /// friends, then names, distance, ages and pronouns, bio and the group-hang tag. Photos replace the
 /// initials once photo upload exists.
 class DiscoverCard extends StatelessWidget {
-  const DiscoverCard({super.key, required this.card});
+  const DiscoverCard({super.key, required this.card, required this.onMore});
 
   final DiscoverDuo card;
+
+  /// Opens report or block for this duo (DD-UXD-001 D12, reachable from every duo card).
+  final VoidCallback onMore;
 
   @override
   Widget build(BuildContext context) {
@@ -40,15 +44,25 @@ class DiscoverCard extends StatelessWidget {
         children: [
           SizedBox(
             height: DdSize.photoSlot,
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
+            child: Stack(
+              fit: StackFit.expand,
               children: [
-                for (final (i, member) in card.members.indexed) ...[
-                  if (i > 0) const SizedBox(width: 3),
-                  Expanded(
-                    child: _PhotoSlot(name: member.firstName, color: i.isEven ? color.color : color.tint),
-                  ),
-                ],
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    for (final (i, member) in card.members.indexed) ...[
+                      if (i > 0) const SizedBox(width: 3),
+                      Expanded(
+                        child: _PhotoSlot(name: member.firstName, color: i.isEven ? color.color : color.tint),
+                      ),
+                    ],
+                  ],
+                ),
+                Positioned(
+                  top: DdSpace.s3,
+                  right: DdSpace.s3,
+                  child: DdRoundIconButton(label: l10n.moreOptions, icon: Icons.more_horiz, onTap: onMore),
+                ),
               ],
             ),
           ),

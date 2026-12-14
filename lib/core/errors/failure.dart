@@ -75,6 +75,40 @@ final class MatchingFailure extends Failure {
   final MatchingProblem problem;
 }
 
+/// Something about a group chat the server refused (slice 7 RPC guards).
+enum ChatProblem {
+  /// The match ended, or it was never mine (`42501` "match not found").
+  matchGone,
+
+  /// Empty or over 2,000 characters (`22023`).
+  invalidMessage,
+
+  /// More than 30 messages in a minute (`54000`).
+  slowDown,
+}
+
+final class ChatFailure extends Failure {
+  const ChatFailure(this.problem);
+  final ChatProblem problem;
+}
+
+/// Something about a report, unmatch or leaving a duo the server refused (slice 8 RPC guards).
+enum SafetyProblem {
+  /// The duo, person, message or match is gone, or was never visible to me.
+  notFound,
+
+  /// An unknown reason, or details over 1,000 characters (`22023`).
+  invalidReport,
+
+  /// More than 10 reports in a day (`54000`).
+  dailyLimit,
+}
+
+final class SafetyFailure extends Failure {
+  const SafetyFailure(this.problem);
+  final SafetyProblem problem;
+}
+
 final class UnknownFailure extends Failure {
   const UnknownFailure();
 }

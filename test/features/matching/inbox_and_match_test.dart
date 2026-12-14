@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:double_dat/core/errors/failure.dart';
 import 'package:double_dat/core/router/routes.dart';
 import 'package:double_dat/core/theme/dd_colors.dart';
+import 'package:double_dat/features/chat/presentation/chat_screen.dart';
 import 'package:double_dat/features/duos/presentation/widgets/avatar_pair.dart';
 import 'package:double_dat/features/matching/domain/matching.dart';
 import 'package:double_dat/features/matching/presentation/discover_screen.dart';
@@ -105,12 +106,12 @@ void main() {
       expect(find.text('Veto'), findsNothing);
     });
 
-    testWidgets('a match row opens the match', (tester) async {
+    testWidgets('a match row opens its group chat', (tester) async {
       await pumpInbox(tester, FakeMatchingRepository(matches: [tacoMatch()]));
       expect(find.text('MATCHES'), findsOneWidget);
       expect(find.text("It's a double with Kat & Maya"), findsOneWidget);
       await tapVisible(tester, 'Jess & Priya');
-      expect(find.text("It's a double!"), findsOneWidget);
+      expect(find.byType(ChatScreen), findsOneWidget);
     });
 
     testWidgets('a network error is friendly and can be retried', (tester) async {
@@ -168,6 +169,12 @@ void main() {
       expect(find.text('YOU BOTH PICKED THIS COLOR'), findsOneWidget);
       expect(find.text('Pink'), findsOneWidget);
       expect(find.text('New color unlocked'), findsNothing);
+    });
+
+    testWidgets('the main button opens the group chat', (tester) async {
+      await pumpMatch(tester, tacoMatch());
+      await tapVisible(tester, 'Open your group chat');
+      expect(find.byType(ChatScreen), findsOneWidget);
     });
 
     testWidgets('keep swiping goes back to Discover', (tester) async {

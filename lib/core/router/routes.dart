@@ -13,6 +13,7 @@ abstract final class Routes {
   static const discover = '/discover';
   static const inbox = '/inbox';
   static const match = '/match/:matchId';
+  static const chat = '/chat/:matchId';
 
   /// Query parameter on [makeDuo]: the pending duo to set up.
   static const duoIdParam = 'duo';
@@ -20,6 +21,8 @@ abstract final class Routes {
   static String duoUnlockedFor(String duoId) => '/duo-unlocked/$duoId';
 
   static String matchFor(String matchId) => '/match/$matchId';
+
+  static String chatFor(String matchId) => '/chat/$matchId';
 
   static const signedOutOnly = {welcome, signIn};
 
@@ -44,4 +47,5 @@ abstract final class RouteNames {
   static const discover = 'discover';
   static const inbox = 'inbox';
   static const match = 'match';
+  static const chat = 'chat';
 }

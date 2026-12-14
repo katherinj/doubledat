@@ -13,7 +13,14 @@ const kat = Profile(id: FakeAuthRepository.userIdForEmail, firstName: 'Kat');
 /// Pumps the whole app on fakes and, if given, opens [location] (signed in as Kat by default).
 /// Returns the fakes so tests can inspect and change them.
 Future<
-  ({FakeAuthRepository auth, FakeProfileRepository profiles, FakeDuosRepository duos, FakeMatchingRepository matching})
+  ({
+    FakeAuthRepository auth,
+    FakeProfileRepository profiles,
+    FakeDuosRepository duos,
+    FakeMatchingRepository matching,
+    FakeChatRepository chat,
+    FakeSafetyRepository safety,
+  })
 >
 pumpRouted(
   WidgetTester tester, {
@@ -22,16 +29,27 @@ pumpRouted(
   FakeProfileRepository? profiles,
   FakeDuosRepository? duos,
   FakeMatchingRepository? matching,
+  FakeChatRepository? chat,
+  FakeSafetyRepository? safety,
   bool settle = true,
 }) async {
   final authFake = auth ?? FakeAuthRepository(signedInAs: FakeAuthRepository.userIdForEmail);
   final profilesFake = profiles ?? FakeProfileRepository(profile: kat);
   final duosFake = duos ?? FakeDuosRepository(profiles: profilesFake);
   final matchingFake = matching ?? FakeMatchingRepository();
+  final chatFake = chat ?? FakeChatRepository();
+  final safetyFake = safety ?? FakeSafetyRepository(matching: matchingFake, duos: duosFake);
   await tester.pumpWidget(
     ProviderScope(
       retry: (_, _) => null,
-      overrides: fakeOverrides(auth: authFake, profiles: profilesFake, duos: duosFake, matching: matchingFake),
+      overrides: fakeOverrides(
+        auth: authFake,
+        profiles: profilesFake,
+        duos: duosFake,
+        matching: matchingFake,
+        chat: chatFake,
+        safety: safetyFake,
+      ),
       child: const DoubleDatApp(),
     ),
   );
@@ -49,5 +67,12 @@ pumpRouted(
       await tester.pump();
     }
   }
-  return (auth: authFake, profiles: profilesFake, duos: duosFake, matching: matchingFake);
+  return (
+    auth: authFake,
+    profiles: profilesFake,
+    duos: duosFake,
+    matching: matchingFake,
+    chat: chatFake,
+    safety: safetyFake,
+  );
 }

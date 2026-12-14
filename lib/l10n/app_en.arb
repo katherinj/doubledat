@@ -453,5 +453,186 @@
         "type": "String"
       }
     }
-  }
+  },
+  "errorChatGone": "This chat isn't available anymore.",
+  "errorMessageLength": "Messages can be 1 to 2,000 characters.",
+  "errorChatSlowDown": "That's a lot of messages at once. Try again in a minute.",
+  "matchOpenChat": "Open your group chat",
+  "chatFourNames": "{a}, {b}, {c} & {d}",
+  "@chatFourNames": {
+    "description": "The four people in a group chat, under its title.",
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      },
+      "c": {
+        "type": "String"
+      },
+      "d": {
+        "type": "String"
+      }
+    }
+  },
+  "chatColorPill": "= your chat color, {mix}",
+  "@chatColorPill": {
+    "description": "After two color dots (my duo's + their duo's).",
+    "placeholders": {
+      "mix": {
+        "type": "String"
+      }
+    }
+  },
+  "chatColorPillLabel": "Your chat color is {mix}",
+  "@chatColorPillLabel": {
+    "description": "Screen reader text for the color pill.",
+    "placeholders": {
+      "mix": {
+        "type": "String"
+      }
+    }
+  },
+  "chatIcebreaker": "ICEBREAKER",
+  "chatIcebreaker1": "What's the best date you've ever been on?",
+  "chatIcebreaker2": "Trivia, karaoke or mini golf?",
+  "chatIcebreaker3": "What does a perfect Saturday night look like?",
+  "chatIcebreaker4": "Which of you two is the better dancer?",
+  "chatIcebreaker5": "What's your go-to order at a taco truck?",
+  "chatIcebreaker6": "What's the most fun thing you've done in town lately?",
+  "chatMessageHint": "Message",
+  "chatSend": "Send",
+  "chatBubbleLabel": "{name}: {body}",
+  "@chatBubbleLabel": {
+    "description": "Screen reader text for one message.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "body": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxChatPreview": "{name}: {body}",
+  "@inboxChatPreview": {
+    "description": "The newest message under a chat row in the Inbox.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "body": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxChatNew": "New match. Say hi!",
+  "inboxUnread": "{count, plural, =1{1 unread message} other{{count} unread messages}}",
+  "@inboxUnread": {
+    "description": "Screen reader text for the unread dot on a chat row.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatDeletedUser": "Deleted user",
+  "@chatDeletedUser": {
+    "description": "Sender name for a message whose sender deleted their account."
+  },
+  "chatLoadOlderFailed": "Couldn't load older messages. Scroll up to try again.",
+  "moreOptions": "More options",
+  "@moreOptions": {
+    "description": "Screen reader label for the ellipsis menu buttons."
+  },
+  "reportTitle": "Report {name}",
+  "@reportTitle": {
+    "description": "D12 sheet title for a duo.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reportMessageTitle": "Report this message",
+  "@reportMessageTitle": {
+    "description": "D12 sheet title when reporting a message."
+  },
+  "reportMessageFrom": "From {name}: \"{body}\"",
+  "@reportMessageFrom": {
+    "description": "The reported message, quoted under the title.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "body": {
+        "type": "String"
+      }
+    }
+  },
+  "reportBody": "They won't know you reported them. Our team reviews every report within 24 hours.",
+  "reportReasonsLabel": "Why are you reporting?",
+  "@reportReasonsLabel": {
+    "description": "Screen reader label for the reason list."
+  },
+  "reportReasonFakeProfile": "Fake profile",
+  "reportReasonHarassment": "Harassment or hate",
+  "reportReasonInappropriate": "Inappropriate content",
+  "reportReasonSafety": "Safety concern",
+  "reportReasonOther": "Something else",
+  "reportDetailsHint": "Anything else we should know? (optional)",
+  "reportBlockDuo": "Also block this duo",
+  "reportBlockPerson": "Also block {name}",
+  "@reportBlockPerson": {
+    "description": "Block toggle when reporting a message.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reportBlockHint": "Hides you from each other everywhere",
+  "reportSend": "Send report",
+  "reportCancel": "Cancel",
+  "reportSentTitle": "Thanks for telling us",
+  "reportSentBody": "We'll review it within 24 hours. If you're ever in danger, contact local emergency services.",
+  "reportSentBlocked": "You've blocked them, so you won't see each other again. We'll review your report within 24 hours.",
+  "reportDone": "Done",
+  "chatMenuReport": "Report or block",
+  "chatMenuUnmatch": "Unmatch",
+  "unmatchTitle": "Unmatch {name}?",
+  "@unmatchTitle": {
+    "description": "Confirmation before unmatching.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "unmatchBody": "The chat closes for all four of you. Your chat color stays unlocked.",
+  "unmatchConfirm": "Unmatch",
+  "messageReportHint": "Report message",
+  "@messageReportHint": {
+    "description": "Screen reader hint for long-pressing a chat bubble."
+  },
+  "leaveDuoMenu": "Leave duo",
+  "leaveDuoTitle": "Leave your duo with {name}?",
+  "@leaveDuoTitle": {
+    "description": "Confirmation before leaving a duo; name is the friend's first name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "leaveDuoBody": "This ends the duo for both of you, along with its matches and likes. Your colors stay unlocked.",
+  "leaveDuoConfirm": "Leave duo",
+  "keepIt": "Keep it",
+  "@keepIt": {
+    "description": "Cancel button on unmatch and leave-duo confirmations."
+  },
+  "errorSafetyGone": "We couldn't find that anymore. It may have already been removed.",
+  "errorReportInvalid": "That report didn't go through. Pick a reason and keep details under 1,000 characters.",
+  "errorReportLimit": "You've sent a lot of reports today. Try again tomorrow. If you're in danger, contact local emergency services."
 }

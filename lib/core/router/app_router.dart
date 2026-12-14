@@ -10,6 +10,7 @@ import '../../features/duos/presentation/join_duo_screen.dart';
 import '../../features/duos/presentation/make_duo_screen.dart';
 import '../../features/duos/presentation/pending_invite.dart';
 import '../../features/duos/presentation/your_duos_screen.dart';
+import '../../features/chat/presentation/chat_screen.dart';
 import '../../features/matching/presentation/discover_screen.dart';
 import '../../features/matching/presentation/inbox_screen.dart';
 import '../../features/matching/presentation/match_screen.dart';
@@ -83,6 +84,11 @@ GoRouter appRouter(Ref ref) {
         path: Routes.match,
         name: RouteNames.match,
         builder: (_, state) => MatchScreen(matchId: state.pathParameters['matchId'] ?? ''),
+      ),
+      GoRoute(
+        path: Routes.chat,
+        name: RouteNames.chat,
+        builder: (_, state) => ChatScreen(matchId: state.pathParameters['matchId'] ?? ''),
       ),
     ],
   );

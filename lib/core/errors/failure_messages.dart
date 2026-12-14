@@ -40,5 +40,15 @@ String failureMessage(AppLocalizations l10n, Failure failure) => switch (failure
     MatchingProblem.notYourDecision => l10n.errorNotYourDecision,
     MatchingProblem.vetoWindowClosed => l10n.errorVetoClosed,
   },
+  ChatFailure(:final problem) => switch (problem) {
+    ChatProblem.matchGone => l10n.errorChatGone,
+    ChatProblem.invalidMessage => l10n.errorMessageLength,
+    ChatProblem.slowDown => l10n.errorChatSlowDown,
+  },
+  SafetyFailure(:final problem) => switch (problem) {
+    SafetyProblem.notFound => l10n.errorSafetyGone,
+    SafetyProblem.invalidReport => l10n.errorReportInvalid,
+    SafetyProblem.dailyLimit => l10n.errorReportLimit,
+  },
   UnknownFailure() => l10n.errorUnknown,
 };

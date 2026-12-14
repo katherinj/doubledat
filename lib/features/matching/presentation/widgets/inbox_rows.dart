@@ -52,7 +52,8 @@ class WaitingRow extends StatelessWidget {
   }
 }
 
-/// A match: both duos' initials, their name and which of my duos matched. Opens the match screen.
+/// A match's group chat: both duos' initials, their name, the newest message, which of my duos matched,
+/// and an unread dot. Opens the chat.
 class MatchRow extends StatelessWidget {
   const MatchRow({
     super.key,
@@ -61,8 +62,10 @@ class MatchRow extends StatelessWidget {
     required this.myColor,
     required this.theirColor,
     required this.title,
+    required this.preview,
     required this.subtitle,
     required this.onTap,
+    this.unreadLabel,
   });
 
   final (String, String) myInitials;
@@ -70,11 +73,16 @@ class MatchRow extends StatelessWidget {
   final DdAppColor myColor;
   final DdAppColor theirColor;
   final String title;
+  final String preview;
   final String subtitle;
   final VoidCallback onTap;
 
+  /// "2 unread messages" for screen readers when there is something unread; null otherwise.
+  final String? unreadLabel;
+
   @override
   Widget build(BuildContext context) {
+    final unread = unreadLabel != null;
     return Padding(
       padding: const EdgeInsets.only(bottom: DdSpace.s2),
       child: Material(
@@ -95,10 +103,29 @@ class MatchRow extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(title, style: DdText.title),
+                      Text(
+                        preview,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: DdText.bodySmall.copyWith(
+                          color: unread ? DdColors.ink : DdColors.inkMuted,
+                          fontWeight: unread ? FontWeight.w700 : null,
+                        ),
+                      ),
                       Text(subtitle, style: DdText.caption.copyWith(color: DdColors.inkMuted)),
                     ],
                   ),
                 ),
+                if (unreadLabel case final label?)
+                  Semantics(
+                    label: label,
+                    child: const SizedBox.square(
+                      dimension: DdSize.chatPillDot,
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(color: DdColors.pinkText, shape: BoxShape.circle),
+                      ),
+                    ),
+                  ),
                 const Icon(Icons.chevron_right, color: DdColors.inkMuted),
               ],
             ),
