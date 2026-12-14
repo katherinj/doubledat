@@ -7,6 +7,7 @@ import 'package:double_dat/features/auth/data/auth_repository.dart';
 import 'package:double_dat/features/chat/data/chat_repository.dart';
 import 'package:double_dat/features/duos/data/duos_repository.dart';
 import 'package:double_dat/features/matching/data/matching_repository.dart';
+import 'package:double_dat/features/notifications/data/notifications_repository.dart';
 import 'package:double_dat/features/photos/data/photo_picker.dart';
 import 'package:double_dat/features/photos/data/photos_repository.dart';
 import 'package:double_dat/features/photos/presentation/photo_providers.dart';
@@ -33,6 +34,7 @@ List<Override> fakeOverrides({
   FakeExportSharer? sharer,
   FakePhotosRepository? photos,
   FakePhotoPicker? picker,
+  FakeNotificationsRepository? notifications,
 }) => [
   authRepositoryProvider.overrideWith((ref) => auth),
   profileRepositoryProvider.overrideWith((ref) => profiles),
@@ -44,6 +46,7 @@ List<Override> fakeOverrides({
   exportSharerProvider.overrideWith((ref) => sharer ?? FakeExportSharer()),
   photosRepositoryProvider.overrideWith((ref) => photos ?? FakePhotosRepository()),
   photoPickerProvider.overrideWith((ref) => picker ?? FakePhotoPicker()),
+  notificationsRepositoryProvider.overrideWith((ref) => notifications ?? FakeNotificationsRepository()),
   // A blank in-memory image instead of a download.
   photoImageProvider.overrideWithValue((_) => MemoryImage(transparentPixel)),
 ];
@@ -71,6 +74,7 @@ Future<void> pumpScreen(
   FakeExportSharer? sharer,
   FakePhotosRepository? photos,
   FakePhotoPicker? picker,
+  FakeNotificationsRepository? notifications,
   List<Override> extraOverrides = const [],
 }) async {
   await tester.pumpWidget(
@@ -88,6 +92,7 @@ Future<void> pumpScreen(
           sharer: sharer,
           photos: photos,
           picker: picker,
+          notifications: notifications,
         ),
         ...extraOverrides,
       ],

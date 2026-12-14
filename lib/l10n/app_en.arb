@@ -695,5 +695,94 @@
   "errorPhotoLimit": "That's a lot of photos for one day. Try again tomorrow.",
   "errorPhotoInvalid": "That photo didn't work. Try a different one.",
   "errorPhotoGone": "That photo is already gone.",
-  "errorPhotoAccess": "Double Dat can't open your photos. You can allow it in Settings."
+  "errorPhotoAccess": "Double Dat can't open your photos. You can allow it in Settings.",
+  "notificationsTitle": "Notifications",
+  "notificationsOpen": "Notifications",
+  "notificationsOpenUnread": "Notifications, new",
+  "notificationsUnread": "New",
+  "notificationsToday": "Today",
+  "notificationsEarlier": "Earlier",
+  "notificationsEmptyTitle": "Nothing new yet",
+  "notificationsEmptyBody": "Likes to review, vetoes and matches show up here.",
+  "notificationLikeToVeto": "{friend} liked {duo}. Veto?",
+  "@notificationLikeToVeto": {
+    "placeholders": {
+      "friend": {
+        "type": "String"
+      },
+      "duo": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationLikeVetoed": "{friend} vetoed your like for {duo}.",
+  "@notificationLikeVetoed": {
+    "placeholders": {
+      "friend": {
+        "type": "String"
+      },
+      "duo": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationMatch": "It's a double! You two matched with {duo}.",
+  "@notificationMatch": {
+    "placeholders": {
+      "duo": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationMatchNewColor": "It's a double! You two matched with {duo}, and unlocked a new color.",
+  "@notificationMatchNewColor": {
+    "placeholders": {
+      "duo": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationMessage": "New messages in your chat with {duo}",
+  "@notificationMessage": {
+    "placeholders": {
+      "duo": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationJustNow": "Just now",
+  "notificationMinutesAgo": "{minutes}m ago",
+  "@notificationMinutesAgo": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "notificationHoursAgo": "{hours}h ago",
+  "@notificationHoursAgo": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "notificationYesterday": "Yesterday",
+  "notificationDaysAgo": "{days} days ago",
+  "@notificationDaysAgo": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "notificationDate": "{date}",
+  "@notificationDate": {
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "MMMd"
+      }
+    }
+  }
 }

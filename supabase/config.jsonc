@@ -469,6 +469,13 @@
     // },
   },
 
+  // push-dispatch is called by the database with its own shared secret (x-dispatch-secret), not a user JWT.
+  "functions": {
+    "push-dispatch": {
+      "verify_jwt": false
+    }
+  },
+
   "analytics": {
     "enabled": true,
     "port": 54327,
