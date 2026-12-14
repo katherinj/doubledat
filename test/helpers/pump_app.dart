@@ -61,3 +61,10 @@ Future<void> pumpScreen(
   );
   await tester.pump();
 }
+
+/// Turns Reduce Motion on for one test. The Welcome hero's sparkles and hearts loop forever, so a test that
+/// passes through Welcome and waits for the screen to settle uses this; tests of the motion itself don't.
+void holdStill(WidgetTester tester) {
+  tester.platformDispatcher.accessibilityFeaturesTestValue = const FakeAccessibilityFeatures(disableAnimations: true);
+  addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+}

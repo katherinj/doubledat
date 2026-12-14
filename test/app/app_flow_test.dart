@@ -20,6 +20,7 @@ Future<void> _pumpApp(WidgetTester tester, FakeAuthRepository auth, FakeProfileR
 
 void main() {
   testWidgets('a signed-out person lands on Welcome', (tester) async {
+    holdStill(tester);
     await _pumpApp(tester, FakeAuthRepository(), FakeProfileRepository());
     expect(find.text('Better dates come in pairs'), findsOneWidget);
   });
@@ -44,6 +45,7 @@ void main() {
   });
 
   testWidgets('sign in with a code, then land on profile setup', (tester) async {
+    holdStill(tester);
     final auth = FakeAuthRepository();
     await _pumpApp(tester, auth, FakeProfileRepository());
     await tester.tap(find.text('Get started'));
@@ -58,6 +60,7 @@ void main() {
   });
 
   testWidgets('signing out returns to Welcome', (tester) async {
+    holdStill(tester);
     final auth = FakeAuthRepository(signedInAs: 'u1');
     await _pumpApp(
       tester,
