@@ -9,6 +9,7 @@ import '../../../core/theme/dd_typography.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../account/presentation/widgets/account_section.dart';
 import '../../auth/data/auth_repository.dart';
+import '../../notifications/data/push_registration.dart';
 import '../../photos/presentation/widgets/my_photo_slots.dart';
 import '../data/profile_repository.dart';
 import '../domain/profile.dart';
@@ -50,12 +51,18 @@ class MeScreen extends ConsumerWidget {
             const SizedBox(height: DdSpace.s6),
             const AccountSection(),
             const SizedBox(height: DdSpace.s6),
-            OutlinedButton(onPressed: () => ref.read(authRepositoryProvider).signOut(), child: Text(l10n.meSignOut)),
+            OutlinedButton(onPressed: () => _signOut(ref), child: Text(l10n.meSignOut)),
           ],
         ),
       ),
     );
   }
+}
+
+/// Stops this device's pushes first: the server only lets me remove my own token while I'm signed in.
+Future<void> _signOut(WidgetRef ref) async {
+  await ref.read(pushRegistrationProvider).unregister();
+  await ref.read(authRepositoryProvider).signOut();
 }
 
 class _ProfileCard extends StatelessWidget {

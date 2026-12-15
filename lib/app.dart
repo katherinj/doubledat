@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'core/router/app_router.dart';
 import 'core/theme/dd_colors.dart';
 import 'core/theme/dd_theme.dart';
+import 'features/notifications/presentation/push_setup.dart';
 import 'features/profile/data/profile_repository.dart';
 import 'l10n/app_localizations.dart';
 
@@ -14,6 +15,8 @@ class DoubleDatApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final router = ref.watch(appRouterProvider);
+    // Registers for pushes in the background; nothing on screen depends on it.
+    ref.listen(pushSetupProvider, (_, _) {});
     final backgroundKey = switch (ref.watch(myProfileProvider)) {
       AsyncData(:final value?) => value.backgroundColor,
       _ => DdAppColors.white.key,

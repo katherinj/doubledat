@@ -6,7 +6,7 @@ Dec 13, 2026 · @Katherin
 | --- | --- |
 | Document ID | DD-TDD-001 |
 | Document type | Technical design document (backend and security) |
-| Version | 1.6 |
+| Version | 1.7 |
 | Status | Draft, in review |
 | Owner | Katherin, founding engineer |
 | Reviewers | Security reviewer (to be named), mobile engineer (to be named) |
@@ -17,6 +17,7 @@ Dec 13, 2026 · @Katherin
 
 | Version | Date | Author | Changes |
 | --- | --- | --- | --- |
+| 1.7 | 2026-12-15 | Katherin | Push registration: the app registers through the `register_device` / `unregister_device` RPCs (not an Edge Function), asks for notification permission once the person has a live duo, and unregisters before sign-out. Devices are addressed by Firebase Installation ID, since FCM deprecated registration tokens |
 | 1.6 | 2026-12-15 | Katherin | Device check: `attest-device` verifies a Firebase App Check token (App Attest / Play Integrity) and records it; while the per-project `attestation_required` setting is on, a new profile needs one. Checked at profile creation rather than before sign-up, because Supabase's sign-up hook can't receive a token and the check must also cover Apple and Google sign-in |
 | 1.5 | 2026-12-15 | Katherin | Staging deploys: merge to `main` applies migrations and deploys Edge Functions to `doubledat-staging` from GitHub Actions; one-time setup in `docs/staging.md` |
 | 1.4 | 2026-12-14 | Katherin | Invite codes are "XO" + 6 digits to match the D03 design; `accept_invite` allows 10 tries an hour and codes are unique among open invites only |
@@ -150,7 +151,7 @@ Nineteen tables in two schemas: `public` (reachable from the app through RLS) an
 | `plans`, `plan_options`, `plan_votes` | public | Date ideas, times, budgets, votes | Only the 4 members can read or write |
 | `blocks` | public | Blocker user, blocked user | Applies to every duo either person is in |
 | `reports` | private | Reporter, target, reason, details, review status | Write via RPC only; staff read only |
-| `device_tokens` | private | Push tokens per device | Edge Functions only |
+| `device_tokens` | private | Each device's FCM address (Firebase Installation ID), platform and time zone | `register_device` / `unregister_device` RPCs and `push-dispatch` only |
 | `entitlements` | public | Duo, plan, expiry, store source | Written by billing webhook only |
 | `audit_log` | private | Security-relevant events | Append-only |
 
@@ -363,7 +364,6 @@ The app gets plain reads through PostgREST under RLS; every write that touches m
 | `verify-callback` | Verification provider webhook (signed) | Marks `verified_at`; flags age mismatches |
 | `billing-webhook` | RevenueCat webhook (shared secret) | Upserts `entitlements` for the duo |
 | `delete-account` | Queue job | Erases profile, photos, messages, tokens; files audit entry |
-| `register-device` | HTTPS POST (user JWT) | Stores a push token in `private.device_tokens` |
 | `attest-device` | HTTPS POST (user JWT + `X-Firebase-AppCheck`) | Verifies a Firebase App Check token (RS256, Firebase's JWKS, project issuer and audience, app ID allow list) and records the device check in `private.device_attestations` |
 
 All Edge Functions verify the caller's JWT or a webhook signature first, validate input with a schema (Zod), and return generic errors (no stack traces, no database messages).
@@ -377,6 +377,7 @@ Chat uses Supabase Realtime "Postgres changes" on `messages`, filtered by `match
 - **Typing indicators and "seen"** use Realtime broadcast (not stored) to keep database writes low.
 - **Veto inbox and plan votes** subscribe to `duo_likes` and `plan_votes` rows for the user's duos.
 - **Push:** the outbox pattern means a failed push never blocks a database write. `push-dispatch` sends in batches, retries 3 times with backoff, and deletes tokens FCM reports as invalid. Push text never includes message bodies ("New message from Jess & Priya"), so lock screens don't leak conversations.
+- **Registering a device:** the app asks for notification permission once the person has a live duo (iOS allows one prompt), then registers its Firebase Installation ID with `register_device(token, platform, time_zone)`, limited to 50 a day. It registers again when the ID or time zone changes. Before sign-out it calls `unregister_device` and stops FCM delivering to the device, so a shared phone doesn't show the last person's pushes. FCM accepts the ID in `message.token` while registration tokens are being retired; moving `push-dispatch` to the `fid` field is a follow-up.
 - **Quiet hours:** pushes for likes and veto reminders are held between 11 PM and 8 AM local time; match and message pushes are not.
 - **Message retention:** messages are kept while the match is active; after an unmatch they are hidden from all members at once and hard-deleted after 30 days unless tied to an open report.
 
