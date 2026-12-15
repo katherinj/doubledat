@@ -23,6 +23,12 @@ export function PrivacyPage({ year }: { year: number }) {
           </section>
         ))}
         <section>
+          <h2>{privacy.contact.title}</h2>
+          <p>
+            {privacy.contact.body} <a href={`mailto:${privacy.contact.email}`}>{privacy.contact.email}</a>
+          </p>
+        </section>
+        <section>
           <h2>{privacy.linksTitle}</h2>
           <ul>
             {privacy.links.map((link) => (

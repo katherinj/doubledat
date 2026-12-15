@@ -76,6 +76,11 @@ export const privacy = {
       ],
     },
   ],
+  contact: {
+    title: "Questions",
+    body: "Email us about this notice or your data:",
+    email: "privacy@doubledat.co",
+  },
   linksTitle: "More from Google",
   links: [
     {

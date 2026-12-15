@@ -24,6 +24,14 @@ describe("privacy notice", () => {
     expect(screen.getByRole("link", { name: /opt-out add-on/ })).toBeInTheDocument();
   });
 
+  it("gives an email address for questions", () => {
+    render(<PrivacyPage year={2026} />);
+    expect(screen.getByRole("link", { name: "privacy@doubledat.co" })).toHaveAttribute(
+      "href",
+      "mailto:privacy@doubledat.co",
+    );
+  });
+
   it("is readable without JavaScript and doesn't start analytics", () => {
     const html = prerenderPrivacy(privacyHtml, 2026);
     expect(html).toContain("How to opt out");

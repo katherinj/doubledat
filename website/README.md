@@ -25,7 +25,7 @@ The privacy notice at `/privacy/` (text in `src/content.ts`) describes this, as 
 
 **Before setting the ID:**
 
-- Add a contact address to the notice. It has none yet.
+- Make sure `privacy@doubledat.co`, the contact address in the notice, receives mail.
 - Decide about consent again. The same terms require it where the law asks for it, which generally includes EU and UK visitors.
 
 To turn it on:
