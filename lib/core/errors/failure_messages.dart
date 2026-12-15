@@ -62,5 +62,6 @@ String failureMessage(AppLocalizations l10n, Failure failure) => switch (failure
     PhotoProblem.notFound => l10n.errorPhotoGone,
     PhotoProblem.accessDenied => l10n.errorPhotoAccess,
   },
+  DeviceNotVerifiedFailure() => l10n.errorDeviceNotVerified,
   UnknownFailure() => l10n.errorUnknown,
 };

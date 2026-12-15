@@ -75,9 +75,13 @@ jobs:
   functions:
     name: Edge Functions (fmt, lint, check, test)
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        function: [push-dispatch, attest-device]
     defaults:
       run:
-        working-directory: supabase/functions/push-dispatch
+        working-directory: supabase/functions/${{ matrix.function }}
     steps:
       - uses: actions/checkout@v4
 
@@ -142,4 +146,4 @@ jobs:
 
       # verify_jwt stays false for push-dispatch, from supabase/config.jsonc: the database calls it with a shared secret.
       - name: Deploy Edge Functions
-        run: supabase functions deploy push-dispatch --remote="$PROJECT_REF" --use-api --yes --agent no
+        run: supabase functions deploy push-dispatch attest-device --remote="$PROJECT_REF" --use-api --yes --agent no

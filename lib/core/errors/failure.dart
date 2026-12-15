@@ -155,6 +155,12 @@ final class PhotosNotSavedFailure extends Failure {
   final Failure cause;
 }
 
+/// The server needs a passed device check before a profile can be made (`42501` "device not verified"), or the
+/// device check itself failed (attest-device 403).
+final class DeviceNotVerifiedFailure extends Failure {
+  const DeviceNotVerifiedFailure();
+}
+
 final class UnknownFailure extends Failure {
   const UnknownFailure();
 }

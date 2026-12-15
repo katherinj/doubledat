@@ -90,6 +90,8 @@ class SupabaseProfileRepository implements ProfileRepository {
 /// Converts a `complete_profile` or `update_profile` error into a typed failure. The messages are the guard
 /// messages raised in supabase/migrations/20261213000000_profiles_foundation.sql and 20261220000000_profile_edit.sql.
 Failure mapProfileException(PostgrestException e) {
+  // From 20261222000000_device_attestation.sql: a new profile needs a passed device check.
+  if (e.code == '42501' && e.message == 'device not verified') return const DeviceNotVerifiedFailure();
   if (e.code == '42501') return const NotSignedInFailure();
   if (e.code == '54000') return const TooManyRequestsFailure();
   if (e.code != '22023') return unexpected(e);

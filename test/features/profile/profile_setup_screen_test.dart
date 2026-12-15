@@ -33,6 +33,7 @@ void main() {
     FakeProfileRepository? profiles,
     FakePhotosRepository? photos,
     FakePhotoPicker? picker,
+    FakeAttestationRepository? attestation,
   }) async {
     final repo = profiles ?? FakeProfileRepository();
     tester.view.physicalSize = const Size(1170, 2532);
@@ -44,6 +45,7 @@ void main() {
       profiles: repo,
       photos: photos,
       picker: picker,
+      attestation: attestation,
     );
     return repo;
   }
@@ -286,5 +288,49 @@ void main() {
     await _tapText(tester, 'Save profile');
     await tester.pumpAndSettle();
     expect(find.text("We couldn't reach Double Dat. Check your connection and try again."), findsOneWidget);
+  });
+
+  group('device check', () {
+    const notVerified =
+        "We couldn't confirm this phone is running the Double Dat app. Update the app from the App Store or "
+        'Google Play, then try again.';
+
+    Future<void> saveProfile(WidgetTester tester) async {
+      await fillRequired(tester);
+      await _tapText(tester, 'Save profile');
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('the device is checked once before the profile is saved', (tester) async {
+      final attestation = FakeAttestationRepository();
+      final repo = await pump(tester, attestation: attestation);
+      await saveProfile(tester);
+      expect(attestation.calls, 1);
+      expect(repo.saved, hasLength(1));
+    });
+
+    testWidgets('a failed device check still tries to save, since the server decides', (tester) async {
+      final attestation = FakeAttestationRepository()..failure = const DeviceNotVerifiedFailure();
+      final repo = await pump(tester, attestation: attestation);
+      await saveProfile(tester);
+      expect(repo.saved, hasLength(1));
+      expect(find.text(notVerified), findsNothing);
+    });
+
+    testWidgets('when the server needs a device check, the person is told to update the app', (tester) async {
+      final attestation = FakeAttestationRepository()..failure = const DeviceNotVerifiedFailure();
+      final repo = FakeProfileRepository()..saveFailure = const DeviceNotVerifiedFailure();
+      await pump(tester, profiles: repo, attestation: attestation);
+      await saveProfile(tester);
+      expect(find.text(notVerified), findsOneWidget);
+    });
+
+    testWidgets('no connection during the device check shows the connection message and saves nothing', (tester) async {
+      final attestation = FakeAttestationRepository()..failure = const NetworkFailure();
+      final repo = await pump(tester, attestation: attestation);
+      await saveProfile(tester);
+      expect(find.text("We couldn't reach Double Dat. Check your connection and try again."), findsOneWidget);
+      expect(repo.saved, isEmpty);
+    });
   });
 }
