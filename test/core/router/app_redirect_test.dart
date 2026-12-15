@@ -50,7 +50,7 @@ void main() {
 
   test('a code saved before sign-up opens the join screen once the profile exists', () {
     String? withCode(String at) =>
-        appRedirect(userId: signedIn, profile: const AsyncData(profile), location: at, pendingInviteCode: 'ABCDEFGHJK');
+        appRedirect(userId: signedIn, profile: const AsyncData(profile), location: at, pendingInviteCode: 'XO482913');
     expect(withCode(Routes.profileSetup), Routes.join);
     expect(withCode(Routes.join), isNull);
     // Still finishing the profile: the code waits.

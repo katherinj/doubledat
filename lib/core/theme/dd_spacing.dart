@@ -35,6 +35,10 @@ abstract final class DdSize {
   static const iconSmall = 18.0;
   static const iconMedium = 20.0;
 
+  /// One letter or digit of an invite code (DD-UXD-001 D03, invite code).
+  static const codeTileWidth = 44.0;
+  static const codeTileHeight = 56.0;
+
   /// Discover card photo area (DD-UXD-001 section 9, Duo card (Discover)).
   static const photoSlot = 260.0;
 

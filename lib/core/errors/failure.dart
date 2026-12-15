@@ -35,6 +35,9 @@ final class ValidationFailure extends Failure {
 
 /// Something about a duo, invite or color the server refused (slice 2 RPC guards).
 enum DuoProblem {
+  /// More than 10 invite codes tried in an hour (`54000` from `accept_invite`).
+  tooManyCodeTries,
+
   youHaveThreeDuos,
   friendHasThreeDuos,
   tooManyOpenInvites,

@@ -17,6 +17,7 @@ String failureMessage(AppLocalizations l10n, Failure failure) => switch (failure
   PhotosNotSavedFailure() => l10n.errorPhotosNotSaved,
   DuoFailure(:final problem) => switch (problem) {
     DuoProblem.youHaveThreeDuos => l10n.errorYouHaveThreeDuos,
+    DuoProblem.tooManyCodeTries => l10n.errorTooManyCodeTries,
     DuoProblem.friendHasThreeDuos => l10n.errorFriendHasThreeDuos,
     DuoProblem.tooManyOpenInvites => l10n.errorTooManyOpenInvites,
     DuoProblem.dailyInviteLimit => l10n.errorDailyInviteLimit,

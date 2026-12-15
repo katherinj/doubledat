@@ -195,7 +195,7 @@ class FakeDuosRepository implements DuosRepository {
   Future<DuoInvite> createInvite() async {
     _failIfSet();
     invitesCreated++;
-    return DuoInvite(inviteId: 'invite-$invitesCreated', code: 'ABCDEFGHJ$invitesCreated', expiresAt: inviteExpiresAt);
+    return DuoInvite(inviteId: 'invite-$invitesCreated', code: 'XO48291$invitesCreated', expiresAt: inviteExpiresAt);
   }
 
   @override

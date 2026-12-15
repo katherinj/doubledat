@@ -329,6 +329,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get makeDuoCopy => 'Copy code';
 
   @override
+  String makeDuoCodeSpoken(String code) {
+    return 'Invite code $code';
+  }
+
+  @override
   String get makeDuoCopied => 'Code copied';
 
   @override
@@ -401,7 +406,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get joinCodeLabel => 'Invite code';
 
   @override
-  String get joinCodeHint => '10 letters and numbers';
+  String get errorTooManyCodeTries => 'That\'s a lot of codes tried. Wait an hour, then try again.';
+
+  @override
+  String get joinCodeHint => 'XO and 6 numbers, like XO482913';
 
   @override
   String get joinSubmit => 'Join duo';
@@ -421,7 +429,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get joinCodeInvalidFormat => 'Codes are 10 letters and numbers.';
+  String get joinCodeInvalidFormat => 'Codes are XO and 6 numbers.';
 
   @override
   String get unlockedOverline => 'NEW COLOR';

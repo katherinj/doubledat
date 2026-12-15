@@ -17,6 +17,7 @@ Dec 13, 2026 · @Katherin
 
 | Version | Date | Author | Changes |
 | --- | --- | --- | --- |
+| 1.4 | 2026-12-14 | Katherin | Invite codes are "XO" + 6 digits to match the D03 design; `accept_invite` allows 10 tries an hour and codes are unique among open invites only |
 | 1.3 | 2026-12-14 | Katherin | Photos no longer wait for review: an uploaded photo is visible at once to the people allowed to see that person; moderation, when added, can reject a photo, which hides it again. Discover needs one photo per person that isn't rejected |
 | 1.2 | 2026-12-13 | Katherin | Duo flow matches the D03 design: `accept_invite(code)` creates a pending duo, then the inviter calls `create_duo(duo_id, name, color)`. Mixed colors (DD-UXD-001 v2.1): new `colors` reference table with all 22 colors, matches unlock their mix for all four members, background enforced by foreign key + `set_background()` |
 | 1.1 | 2026-12-12 | Katherin | Restructured to standard technical design format: requirements, STRIDE threat model, alternatives considered, risk register, approvals, glossary |
@@ -138,7 +139,7 @@ Nineteen tables in two schemas: `public` (reachable from the app through RLS) an
 | `profile_sensitive` | private | Birthdate, orientation, exact location (PostGIS point), verification status | Never exposed; age and distance computed server-side |
 | `photos` | public | Storage path, position, moderation status | Photos visible to others unless `rejected` |
 | `duos` | public | Two members, name, color, status, group-hang flag | `member_a < member_b`; unique pair; max 3 active per user |
-| `duo_invites` | public | Hashed invite code, inviter, expiry, result | 7-day expiry, single use |
+| `duo_invites` | public | Hashed invite code, inviter, expiry, result | 7-day expiry, single use; a code is unique among open invites only |
 | `unlocked_colors` | public | User, color, the duo or match that unlocked it | One row per user and color; written only by `create_duo()` and match creation |
 | `duo_likes` | public | From duo, to duo, who liked, veto deadline, status | One per duo pair |
 | `passes` | public | From duo, to duo | Hides a duo for 90 days |
@@ -271,7 +272,7 @@ Three flows carry the product: forming a duo, liking with a veto window, and sho
 
 ### Forming a duo and unlocking a color
 
-1. Kat calls `create_invite()`; it returns a random 10-character code and stores only its SHA-256 hash with a 7-day expiry.
+1. Kat calls `create_invite()`; it returns a code of "XO" plus 6 random digits (like `XO482913`, shown as X and O tiles then the digits, per DD-UXD-001 D03), picks again if an open invite already has that code, and stores only its SHA-256 hash with a 7-day expiry. Codes made before this format (10 characters) keep working until they expire.
 2. Kat shares the link (`doubledat.app/i/<code>`) by text; the link opens the app or the store.
 3. Maya signs up, then calls `accept_invite(code)`. In one transaction it checks the hash, expiry and single use, that Maya isn't the inviter, that the two aren't already a duo, that neither person already has 3 live duos (pending, active or paused) and that there is no block between them. It then creates a **pending** duo and marks the invite used.
 4. Kat's D03 screen shows "Maya accepted your invite". Kat names the duo and picks its color, then calls `create_duo(duo_id, name, color)`. Only the inviter can do this, only once, only with one of the 6 duo colors, and not with a color either friend already uses in another live duo. The duo becomes active and its color goes into `unlocked_colors` for both members.
@@ -336,7 +337,7 @@ The app gets plain reads through PostgREST under RLS; every write that touches m
 | `complete_profile(...)` | Saves profile and private birthdate, orientation, location | Age 18+; location rounded to \~100 m before storing; a stored birthdate can't be changed |
 | `update_profile(...)` | Edits name, pronouns, gender identity, interested in, age range and bio | Own profile only; never touches birthdate, orientation or location; 30 per day |
 | `create_invite()` | Returns a one-time duo invite code | 5 open invites per user; 20 per day |
-| `accept_invite(code)` | Creates a pending duo with the inviter | Hash match, not expired, not used, not your own, not already a duo, both under 3 live duos, no block |
+| `accept_invite(code)` | Creates a pending duo with the inviter; returns null for a code that matches no invite (or a blocked inviter), so the try still counts | 10 tries per hour per user (1 million codes, so guessing an open one is impractical); hash match, not expired, not used, not your own, not already a duo, both under 3 live duos, no block |
 | `create_duo(duo_id, name, color)` | Inviter names the duo and picks its color; activates it and unlocks the color for both | Inviter only; duo pending; one of the 6 duo colors; color not in another live duo of either friend |
 | `set_background(color)` | Changes app background | Must be `white` or a duo color or mix in the caller's `unlocked_colors` |
 | `leave_duo(duo_id)` | Dissolves the duo, closes its chats | Member only; duo colors and mixes stay unlocked |
