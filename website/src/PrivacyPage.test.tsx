@@ -15,7 +15,7 @@ describe("privacy notice", () => {
   it("discloses Google Analytics, its cookies and how to opt out", () => {
     render(<PrivacyPage year={2026} />);
     expect(screen.getByRole("heading", { level: 1, name: "Privacy notice" })).toBeInTheDocument();
-    expect(screen.getByText(/We use Google Analytics/)).toBeInTheDocument();
+    expect(screen.getByText(/We use Google Analytics.*scroll to the end, links you follow/)).toBeInTheDocument();
     expect(screen.getByText(/sets two cookies, _ga/)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /How Google uses information/ })).toHaveAttribute(
       "href",

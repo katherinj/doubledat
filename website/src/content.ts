@@ -54,7 +54,7 @@ export const privacy = {
     {
       title: "What we collect",
       body: [
-        "We use Google Analytics to see how many people visit and how they found us. It records the page you open, the site that sent you, and your browser and device type. Your browser also sends Google your IP address, which is used to estimate your general location.",
+        "We use Google Analytics to see how many people visit and how they found us. It records the page you open, the site that sent you, whether you scroll to the end, links you follow to other sites, and your browser and device type. Your browser also sends Google your IP address, which is used to estimate your general location.",
         "There are no forms or accounts here, so we never ask for your name, email or dating preferences. Advertising features are turned off.",
         "Cloudflare hosts this site, so it handles your IP address to deliver the page to you.",
       ],

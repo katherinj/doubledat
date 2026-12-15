@@ -30,7 +30,7 @@ The privacy notice at `/privacy/` (text in `src/content.ts`) describes this, as 
 
 To turn it on:
 
-1. In [Google Analytics](https://analytics.google.com): Admin > Create > Account, then Create > Property. Under Data collection and modification > Data streams, choose Add stream > Web and enter `https://doubledat.co`. Copy the Measurement ID (`G-...`) from Stream details.
+1. In [Google Analytics](https://analytics.google.com): Admin > Create > Account, then Create > Property. Under Data collection and modification > Data streams, choose Add stream > Web and enter `https://doubledat.co`. Copy the Measurement ID (`G-...`) from Stream details. Google's install snippet may show a `GTM-...` ID instead; the site ignores that one, so use the `G-...` ID.
 2. In Cloudflare: Workers & Pages > `doubledat` > Settings > Build > Build variables and secrets. Add `VITE_GA_MEASUREMENT_ID` with that ID. A runtime variable (Settings > Variables and Secrets) does not work, because the ID is read while building.
 3. Retry the latest build or push to `main`. The ID only takes effect in a new build.
 
