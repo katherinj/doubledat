@@ -1,6 +1,7 @@
 import { StrictMode } from "react";
-import { renderToString } from "react-dom/server";
+import { renderToStaticMarkup, renderToString } from "react-dom/server";
 import { App } from "./App";
+import { PrivacyPage } from "./PrivacyPage";
 
 const emptyRoot = '<div id="root"></div>';
 
@@ -13,4 +14,10 @@ export function prerender(html: string, year = new Date().getFullYear()): string
     </StrictMode>,
   );
   return html.replace(emptyRoot, () => `<div id="root" data-year="${year}">${page}</div>`);
+}
+
+/** The privacy notice is plain HTML: no React in the browser and no analytics. */
+export function prerenderPrivacy(html: string, year = new Date().getFullYear()): string {
+  if (!html.includes(emptyRoot)) throw new Error(`privacy/index.html must contain ${emptyRoot}`);
+  return html.replace(emptyRoot, () => `<div id="root">${renderToStaticMarkup(<PrivacyPage year={year} />)}</div>`);
 }

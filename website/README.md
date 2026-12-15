@@ -21,7 +21,12 @@ Fonts (Fredoka, Nunito) are self-hosted through Fontsource, so the page never lo
 
 With it, analytics runs for every visitor from the first page view and sets `_ga` cookies. There is no consent banner. Advertising storage, ad personalization and Google signals are off, and the code sends no personal data.
 
-**Before setting the ID**, publish a privacy notice: Google's terms (section 7) require one that mentions the cookies and the use of Google Analytics, and consent where the law asks for it, which generally includes EU and UK visitors. The site has neither yet.
+The privacy notice at `/privacy/` (text in `src/content.ts`) describes this, as Google's terms (section 7) require. That page doesn't load analytics. Update the notice and its date whenever what we collect changes.
+
+**Before setting the ID:**
+
+- Add a contact address to the notice. It has none yet.
+- Decide about consent again. The same terms require it where the law asks for it, which generally includes EU and UK visitors.
 
 To turn it on:
 
@@ -68,4 +73,4 @@ Merging to `main` publishes the site.
 ## Later
 
 - `/.well-known/apple-app-site-association` and `/.well-known/assetlinks.json` in `public/` so invite links open the app (needs the Apple team ID and Android signing fingerprint).
-- A waitlist needs somewhere to store emails and a privacy notice first.
+- A waitlist needs somewhere to store emails, and the privacy notice updated first.
