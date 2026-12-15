@@ -25,6 +25,12 @@ void main() {
       tester,
       location: Routes.discover,
       duos: FakeDuosRepository(duos: [tacoTwins, if (twoDuos) brunchClub]),
+      // Everyone has a photo, so the "hidden from Discover" notice stays out of the way.
+      photos: FakePhotosRepository(
+        mainPaths: {
+          for (final id in [kat.id, tacoTwins.partnerId, 'lou']) id: '$id/a.jpg',
+        },
+      ),
       matching:
           matching ??
           FakeMatchingRepository(

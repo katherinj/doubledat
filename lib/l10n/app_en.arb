@@ -56,6 +56,23 @@
   "profileCancel": "Cancel",
   "profileSave": "Save profile",
   "profileSaved": "Profile saved",
+  "profileBio": "About you",
+  "profileBioHint": "A line or two about you. Optional.",
+  "profileSkipPhotos": "Skip photos for now",
+  "profilePhotosHint": "Optional for now. Other duos see you two once you both have a photo.",
+  "profileEditTitle": "Edit profile",
+  "profileEditSubtitle": "Changes show on every duo you're in.",
+  "profileEditSave": "Save changes",
+  "hiddenNeedsYourPhoto": "Other duos can't see you two until you add a photo.",
+  "hiddenNeedsFriendPhoto": "Other duos can't see you two until {name} adds a photo.",
+  "@hiddenNeedsFriendPhoto": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "hiddenAddPhoto": "Add a photo",
   "genderWoman": "Woman",
   "genderMan": "Man",
   "genderNonbinary": "Nonbinary",
@@ -89,6 +106,8 @@
   "errorUnder18": "You need to be 18 or older to use Double Dat.",
   "errorLabel": "Keep it between 1 and 40 characters.",
   "errorAgeRange": "Pick an age range between 18 and 99.",
+  "errorBio": "Keep your bio to 300 characters or fewer.",
+  "errorPhotosNotSaved": "Your profile is saved, but a photo didn't upload. Try again, or skip it and add photos later from Me.",
   "errorNotSignedIn": "You've been signed out. Sign in again to continue.",
   "errorUnknown": "Something went wrong on our side. Try again.",
   "welcomeInvited": "A friend invited me",
@@ -143,6 +162,14 @@
   "makeDuoGetCode": "Get an invite code",
   "makeDuoCodeLabel": "Your invite code",
   "makeDuoCopy": "Copy code",
+  "makeDuoCodeSpoken": "Invite code {code}",
+  "@makeDuoCodeSpoken": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
   "makeDuoCopied": "Code copied",
   "makeDuoExpires": "Works once. Expires {date}.",
   "@makeDuoExpires": {
@@ -192,7 +219,8 @@
   "joinTitle": "Join a duo",
   "joinBody": "Enter the code your friend sent you.",
   "joinCodeLabel": "Invite code",
-  "joinCodeHint": "10 letters and numbers",
+  "errorTooManyCodeTries": "That's a lot of codes tried. Wait an hour, then try again.",
+  "joinCodeHint": "XO and 6 numbers, like XO482913",
   "joinSubmit": "Join duo",
   "joinContinue": "Continue",
   "joinSignedOutHelp": "We'll keep your code while you sign up.",
@@ -205,7 +233,7 @@
       }
     }
   },
-  "joinCodeInvalidFormat": "Codes are 10 letters and numbers.",
+  "joinCodeInvalidFormat": "Codes are XO and 6 numbers.",
   "unlockedOverline": "NEW COLOR",
   "unlockedTitle": "{color} unlocked!",
   "@unlockedTitle": {

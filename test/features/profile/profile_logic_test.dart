@@ -63,6 +63,23 @@ void main() {
     });
   });
 
+  group('validateEdit', () {
+    Failure? edit({String name = 'Kat', int min = 24, int max = 32}) =>
+        validateEdit(firstName: name, ageMin: min, ageMax: max);
+
+    test('accepts a valid edit', () => expect(edit(), isNull));
+
+    test('rejects a blank or too-long first name', () {
+      expect(edit(name: '  '), isA<ValidationFailure>());
+      expect(edit(name: 'a' * 41), isA<ValidationFailure>());
+    });
+
+    test('rejects an age range below 18 or upside down', () {
+      expect(edit(min: 17), isA<ValidationFailure>());
+      expect(edit(min: 30, max: 25), isA<ValidationFailure>());
+    });
+  });
+
   group('mapProfileException', () {
     test('maps each server guard to its field', () {
       expect(
@@ -72,6 +89,21 @@ void main() {
       expect(
         mapProfileException(const PostgrestException(message: 'age range must be within 18 to 99', code: '22023')),
         const TypeMatcher<ValidationFailure>().having((f) => f.field, 'field', ProfileField.ageRange),
+      );
+    });
+
+    test('maps the edit guards: bio length, a changed birthday, and the daily limit', () {
+      expect(
+        mapProfileException(const PostgrestException(message: 'bio must be 300 characters or fewer', code: '22023')),
+        const TypeMatcher<ValidationFailure>().having((f) => f.field, 'field', ProfileField.bio),
+      );
+      expect(
+        mapProfileException(const PostgrestException(message: 'birthdate cannot be changed', code: '22023')),
+        const TypeMatcher<ValidationFailure>().having((f) => f.field, 'field', ProfileField.birthday),
+      );
+      expect(
+        mapProfileException(const PostgrestException(message: 'daily limit reached', code: '54000')),
+        isA<TooManyRequestsFailure>(),
       );
     });
 

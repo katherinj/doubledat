@@ -12,6 +12,7 @@ import '../../../core/widgets/dd_primary_button.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../duos/data/duos_repository.dart';
 import '../../duos/domain/duo.dart';
+import '../../photos/presentation/widgets/hidden_duo_notice.dart';
 import '../../safety/domain/safety.dart';
 import '../../safety/presentation/report_sheet.dart';
 import '../data/matching_repository.dart';
@@ -46,6 +47,7 @@ class DiscoverScreen extends ConsumerWidget {
                   onSelect: ref.read(discoverSelectionProvider.notifier).select,
                 ),
                 const SizedBox(height: DdSpace.s4),
+                HiddenDuoNotice(myDuo: myDuo),
                 _Deck(myDuo: myDuo),
               ],
               AsyncData() => [

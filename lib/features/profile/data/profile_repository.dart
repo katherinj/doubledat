@@ -14,8 +14,11 @@ abstract interface class ProfileRepository {
   /// The signed-in user's profile, or null if they haven't set one up.
   Future<Profile?> fetchMyProfile();
 
-  /// Creates or updates the caller's profile through `complete_profile`.
+  /// Creates the caller's profile through `complete_profile`.
   Future<Profile> completeProfile(ProfileDraft draft);
+
+  /// Edits the caller's profile through `update_profile`. Birthdate, orientation and location never change.
+  Future<Profile> updateProfile(ProfileEdit edit);
 }
 
 class SupabaseProfileRepository implements ProfileRepository {
@@ -43,6 +46,24 @@ class SupabaseProfileRepository implements ProfileRepository {
         'p_interested_in': draft.interestedIn,
         'p_age_min': draft.ageMin,
         'p_age_max': draft.ageMax,
+        'p_bio': draft.bio,
+      },
+    );
+    return Profile.fromJson(row);
+  });
+
+  @override
+  Future<Profile> updateProfile(ProfileEdit edit) => _guard(() async {
+    final row = await _client.rpc<Map<String, dynamic>>(
+      'update_profile',
+      params: {
+        'p_first_name': edit.firstName,
+        'p_pronouns': edit.pronouns,
+        'p_gender_identity': edit.genderIdentity,
+        'p_interested_in': edit.interestedIn,
+        'p_age_min': edit.ageMin,
+        'p_age_max': edit.ageMax,
+        'p_bio': edit.bio,
       },
     );
     return Profile.fromJson(row);
@@ -66,10 +87,11 @@ class SupabaseProfileRepository implements ProfileRepository {
   }
 }
 
-/// Converts a `complete_profile` error into a typed failure. The messages are the
-/// guard messages raised in supabase/migrations/20261213000000_profiles_foundation.sql.
+/// Converts a `complete_profile` or `update_profile` error into a typed failure. The messages are the guard
+/// messages raised in supabase/migrations/20261213000000_profiles_foundation.sql and 20261220000000_profile_edit.sql.
 Failure mapProfileException(PostgrestException e) {
   if (e.code == '42501') return const NotSignedInFailure();
+  if (e.code == '54000') return const TooManyRequestsFailure();
   if (e.code != '22023') return unexpected(e);
   return switch (e.message) {
     'you must be 18 or older' => const ValidationFailure(ProfileField.under18),
@@ -77,6 +99,8 @@ Failure mapProfileException(PostgrestException e) {
     'first name must be 1 to 40 characters' => const ValidationFailure(ProfileField.firstName),
     'age range must be within 18 to 99' => const ValidationFailure(ProfileField.ageRange),
     'each list allows up to 10 labels of 1 to 40 characters' => const ValidationFailure(ProfileField.labels),
+    'bio must be 300 characters or fewer' => const ValidationFailure(ProfileField.bio),
+    'birthdate cannot be changed' => const ValidationFailure(ProfileField.birthday),
     _ => unexpected(e),
   };
 }

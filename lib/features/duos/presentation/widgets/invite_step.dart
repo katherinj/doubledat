@@ -8,6 +8,7 @@ import '../../../../core/theme/dd_typography.dart';
 import '../../../../core/widgets/dd_primary_button.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/duo.dart';
+import 'invite_code_tiles.dart';
 
 /// D03 first step: get a code, share it, wait for the friend to join.
 class InviteStep extends StatelessWidget {
@@ -86,15 +87,14 @@ class _CodeBox extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final locale = Localizations.localeOf(context).toLanguageTag();
     final expires = DateFormat.MMMd(locale).format(invite.expiresAt.toLocal());
-    return Container(
-      padding: const EdgeInsets.all(DdSpace.s4),
-      decoration: BoxDecoration(color: DdColors.pinkSoft, borderRadius: BorderRadius.circular(DdRadius.md)),
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: DdSpace.s2),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(l10n.makeDuoCodeLabel, style: DdText.overline, textAlign: TextAlign.center),
           const SizedBox(height: DdSpace.s2),
-          SelectableText(invite.code, style: DdText.h2.copyWith(letterSpacing: 4), textAlign: TextAlign.center),
+          InviteCodeTiles(code: invite.code),
           const SizedBox(height: DdSpace.s1),
           Text(l10n.makeDuoExpires(expires), style: DdText.caption, textAlign: TextAlign.center),
           const SizedBox(height: DdSpace.s3),

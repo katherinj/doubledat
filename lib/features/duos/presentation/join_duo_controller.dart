@@ -7,10 +7,10 @@ import 'pending_invite.dart';
 
 part 'join_duo_controller.g.dart';
 
-/// Invite codes: 10 characters from the alphabet `create_invite` uses (no I, O, 0 or 1).
-final _codePattern = RegExp(r'^[A-HJ-NP-Z2-9]{10}$');
+/// Invite codes: "XO" + 6 digits, or one of the 10-character codes made before those, until it expires.
+final _codePattern = RegExp(r'^(XO[0-9]{6}|[A-HJ-NP-Z2-9]{10})$');
 
-/// Upper-cases and strips spaces and dashes, so "abcd-efgh jk" works.
+/// Upper-cases and strips spaces and dashes, so "xo 482-913" works.
 String normalizeInviteCode(String raw) => raw.toUpperCase().replaceAll(RegExp(r'[\s-]'), '');
 
 bool isValidInviteCode(String code) => _codePattern.hasMatch(code);

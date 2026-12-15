@@ -333,7 +333,7 @@ as bool,
 /// @nodoc
 mixin _$ProfileDraft {
 
- String get firstName; DateTime get birthdate; List<String> get pronouns; List<String> get genderIdentity; List<String> get interestedIn; int get ageMin; int get ageMax;
+ String get firstName; DateTime get birthdate; List<String> get pronouns; List<String> get genderIdentity; List<String> get interestedIn; int get ageMin; int get ageMax; String? get bio;
 /// Create a copy of ProfileDraft
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -345,20 +345,20 @@ $ProfileDraftCopyWith<ProfileDraft> get copyWith => _$ProfileDraftCopyWithImpl<P
 @override
 bool operator ==(Object other) {
   final _this = this as ProfileDraft;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProfileDraft&&(identical(other.firstName, _this.firstName) || other.firstName == _this.firstName)&&(identical(other.birthdate, _this.birthdate) || other.birthdate == _this.birthdate)&&const DeepCollectionEquality().equals(other.pronouns, _this.pronouns)&&const DeepCollectionEquality().equals(other.genderIdentity, _this.genderIdentity)&&const DeepCollectionEquality().equals(other.interestedIn, _this.interestedIn)&&(identical(other.ageMin, _this.ageMin) || other.ageMin == _this.ageMin)&&(identical(other.ageMax, _this.ageMax) || other.ageMax == _this.ageMax));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProfileDraft&&(identical(other.firstName, _this.firstName) || other.firstName == _this.firstName)&&(identical(other.birthdate, _this.birthdate) || other.birthdate == _this.birthdate)&&const DeepCollectionEquality().equals(other.pronouns, _this.pronouns)&&const DeepCollectionEquality().equals(other.genderIdentity, _this.genderIdentity)&&const DeepCollectionEquality().equals(other.interestedIn, _this.interestedIn)&&(identical(other.ageMin, _this.ageMin) || other.ageMin == _this.ageMin)&&(identical(other.ageMax, _this.ageMax) || other.ageMax == _this.ageMax)&&(identical(other.bio, _this.bio) || other.bio == _this.bio));
 }
 
 
 @override
 int get hashCode {
   final _this = this as ProfileDraft;
-  return Object.hash(runtimeType,_this.firstName,_this.birthdate,const DeepCollectionEquality().hash(_this.pronouns),const DeepCollectionEquality().hash(_this.genderIdentity),const DeepCollectionEquality().hash(_this.interestedIn),_this.ageMin,_this.ageMax);
+  return Object.hash(runtimeType,_this.firstName,_this.birthdate,const DeepCollectionEquality().hash(_this.pronouns),const DeepCollectionEquality().hash(_this.genderIdentity),const DeepCollectionEquality().hash(_this.interestedIn),_this.ageMin,_this.ageMax,_this.bio);
 }
 
 @override
 String toString() {
   final _this = this as ProfileDraft;
-  return 'ProfileDraft(firstName: ${_this.firstName}, birthdate: ${_this.birthdate}, pronouns: ${_this.pronouns}, genderIdentity: ${_this.genderIdentity}, interestedIn: ${_this.interestedIn}, ageMin: ${_this.ageMin}, ageMax: ${_this.ageMax})';
+  return 'ProfileDraft(firstName: ${_this.firstName}, birthdate: ${_this.birthdate}, pronouns: ${_this.pronouns}, genderIdentity: ${_this.genderIdentity}, interestedIn: ${_this.interestedIn}, ageMin: ${_this.ageMin}, ageMax: ${_this.ageMax}, bio: ${_this.bio})';
 }
 
 
@@ -369,7 +369,7 @@ abstract mixin class $ProfileDraftCopyWith<$Res>  {
   factory $ProfileDraftCopyWith(ProfileDraft value, $Res Function(ProfileDraft) _then) = _$ProfileDraftCopyWithImpl;
 @useResult
 $Res call({
- String firstName, DateTime birthdate, List<String> pronouns, List<String> genderIdentity, List<String> interestedIn, int ageMin, int ageMax
+ String firstName, DateTime birthdate, List<String> pronouns, List<String> genderIdentity, List<String> interestedIn, int ageMin, int ageMax, String? bio
 });
 
 
@@ -386,7 +386,7 @@ class _$ProfileDraftCopyWithImpl<$Res>
 
 /// Create a copy of ProfileDraft
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? firstName = null,Object? birthdate = null,Object? pronouns = null,Object? genderIdentity = null,Object? interestedIn = null,Object? ageMin = null,Object? ageMax = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? firstName = null,Object? birthdate = null,Object? pronouns = null,Object? genderIdentity = null,Object? interestedIn = null,Object? ageMin = null,Object? ageMax = null,Object? bio = freezed,}) {
   return _then(ProfileDraft(
 firstName: null == firstName ? _self.firstName : firstName // ignore: cast_nullable_to_non_nullable
 as String,birthdate: null == birthdate ? _self.birthdate : birthdate // ignore: cast_nullable_to_non_nullable
@@ -395,7 +395,8 @@ as List<String>,genderIdentity: null == genderIdentity ? _self.genderIdentity : 
 as List<String>,interestedIn: null == interestedIn ? _self.interestedIn : interestedIn // ignore: cast_nullable_to_non_nullable
 as List<String>,ageMin: null == ageMin ? _self.ageMin : ageMin // ignore: cast_nullable_to_non_nullable
 as int,ageMax: null == ageMax ? _self.ageMax : ageMax // ignore: cast_nullable_to_non_nullable
-as int,
+as int,bio: freezed == bio ? _self.bio : bio // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 
@@ -480,10 +481,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String firstName,  DateTime birthdate,  List<String> pronouns,  List<String> genderIdentity,  List<String> interestedIn,  int ageMin,  int ageMax)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String firstName,  DateTime birthdate,  List<String> pronouns,  List<String> genderIdentity,  List<String> interestedIn,  int ageMin,  int ageMax,  String? bio)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ProfileDraft() when $default != null:
-return $default(_that.firstName,_that.birthdate,_that.pronouns,_that.genderIdentity,_that.interestedIn,_that.ageMin,_that.ageMax);case _:
+return $default(_that.firstName,_that.birthdate,_that.pronouns,_that.genderIdentity,_that.interestedIn,_that.ageMin,_that.ageMax,_that.bio);case _:
   return orElse();
 
 }
@@ -501,10 +502,10 @@ return $default(_that.firstName,_that.birthdate,_that.pronouns,_that.genderIdent
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String firstName,  DateTime birthdate,  List<String> pronouns,  List<String> genderIdentity,  List<String> interestedIn,  int ageMin,  int ageMax)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String firstName,  DateTime birthdate,  List<String> pronouns,  List<String> genderIdentity,  List<String> interestedIn,  int ageMin,  int ageMax,  String? bio)  $default,) {final _that = this;
 switch (_that) {
 case _ProfileDraft():
-return $default(_that.firstName,_that.birthdate,_that.pronouns,_that.genderIdentity,_that.interestedIn,_that.ageMin,_that.ageMax);case _:
+return $default(_that.firstName,_that.birthdate,_that.pronouns,_that.genderIdentity,_that.interestedIn,_that.ageMin,_that.ageMax,_that.bio);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -521,10 +522,10 @@ return $default(_that.firstName,_that.birthdate,_that.pronouns,_that.genderIdent
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String firstName,  DateTime birthdate,  List<String> pronouns,  List<String> genderIdentity,  List<String> interestedIn,  int ageMin,  int ageMax)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String firstName,  DateTime birthdate,  List<String> pronouns,  List<String> genderIdentity,  List<String> interestedIn,  int ageMin,  int ageMax,  String? bio)?  $default,) {final _that = this;
 switch (_that) {
 case _ProfileDraft() when $default != null:
-return $default(_that.firstName,_that.birthdate,_that.pronouns,_that.genderIdentity,_that.interestedIn,_that.ageMin,_that.ageMax);case _:
+return $default(_that.firstName,_that.birthdate,_that.pronouns,_that.genderIdentity,_that.interestedIn,_that.ageMin,_that.ageMax,_that.bio);case _:
   return null;
 
 }
@@ -536,7 +537,7 @@ return $default(_that.firstName,_that.birthdate,_that.pronouns,_that.genderIdent
 
 
 class _ProfileDraft implements ProfileDraft {
-  const _ProfileDraft({required this.firstName, required this.birthdate, required  List<String> pronouns, required  List<String> genderIdentity, required  List<String> interestedIn, required this.ageMin, required this.ageMax}): _pronouns = pronouns,_genderIdentity = genderIdentity,_interestedIn = interestedIn;
+  const _ProfileDraft({required this.firstName, required this.birthdate, required  List<String> pronouns, required  List<String> genderIdentity, required  List<String> interestedIn, required this.ageMin, required this.ageMax, this.bio}): _pronouns = pronouns,_genderIdentity = genderIdentity,_interestedIn = interestedIn;
   
 
 @override final  String firstName;
@@ -564,6 +565,7 @@ class _ProfileDraft implements ProfileDraft {
 
 @override final  int ageMin;
 @override final  int ageMax;
+@override final  String? bio;
 
 /// Create a copy of ProfileDraft
 /// with the given fields replaced by the non-null parameter values.
@@ -575,18 +577,18 @@ _$ProfileDraftCopyWith<_ProfileDraft> get copyWith => __$ProfileDraftCopyWithImp
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProfileDraft&&(identical(other.firstName, firstName) || other.firstName == firstName)&&(identical(other.birthdate, birthdate) || other.birthdate == birthdate)&&const DeepCollectionEquality().equals(other.pronouns, _pronouns)&&const DeepCollectionEquality().equals(other.genderIdentity, _genderIdentity)&&const DeepCollectionEquality().equals(other.interestedIn, _interestedIn)&&(identical(other.ageMin, ageMin) || other.ageMin == ageMin)&&(identical(other.ageMax, ageMax) || other.ageMax == ageMax));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProfileDraft&&(identical(other.firstName, firstName) || other.firstName == firstName)&&(identical(other.birthdate, birthdate) || other.birthdate == birthdate)&&const DeepCollectionEquality().equals(other.pronouns, _pronouns)&&const DeepCollectionEquality().equals(other.genderIdentity, _genderIdentity)&&const DeepCollectionEquality().equals(other.interestedIn, _interestedIn)&&(identical(other.ageMin, ageMin) || other.ageMin == ageMin)&&(identical(other.ageMax, ageMax) || other.ageMax == ageMax)&&(identical(other.bio, bio) || other.bio == bio));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,firstName,birthdate,const DeepCollectionEquality().hash(_pronouns),const DeepCollectionEquality().hash(_genderIdentity),const DeepCollectionEquality().hash(_interestedIn),ageMin,ageMax);
+    return Object.hash(runtimeType,firstName,birthdate,const DeepCollectionEquality().hash(_pronouns),const DeepCollectionEquality().hash(_genderIdentity),const DeepCollectionEquality().hash(_interestedIn),ageMin,ageMax,bio);
 }
 
 @override
 String toString() {
-    return 'ProfileDraft(firstName: $firstName, birthdate: $birthdate, pronouns: $pronouns, genderIdentity: $genderIdentity, interestedIn: $interestedIn, ageMin: $ageMin, ageMax: $ageMax)';
+    return 'ProfileDraft(firstName: $firstName, birthdate: $birthdate, pronouns: $pronouns, genderIdentity: $genderIdentity, interestedIn: $interestedIn, ageMin: $ageMin, ageMax: $ageMax, bio: $bio)';
 }
 
 
@@ -597,7 +599,7 @@ abstract mixin class _$ProfileDraftCopyWith<$Res> implements $ProfileDraftCopyWi
   factory _$ProfileDraftCopyWith(_ProfileDraft value, $Res Function(_ProfileDraft) _then) = __$ProfileDraftCopyWithImpl;
 @override @useResult
 $Res call({
- String firstName, DateTime birthdate, List<String> pronouns, List<String> genderIdentity, List<String> interestedIn, int ageMin, int ageMax
+ String firstName, DateTime birthdate, List<String> pronouns, List<String> genderIdentity, List<String> interestedIn, int ageMin, int ageMax, String? bio
 });
 
 
@@ -614,7 +616,7 @@ class __$ProfileDraftCopyWithImpl<$Res>
 
 /// Create a copy of ProfileDraft
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? firstName = null,Object? birthdate = null,Object? pronouns = null,Object? genderIdentity = null,Object? interestedIn = null,Object? ageMin = null,Object? ageMax = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? firstName = null,Object? birthdate = null,Object? pronouns = null,Object? genderIdentity = null,Object? interestedIn = null,Object? ageMin = null,Object? ageMax = null,Object? bio = freezed,}) {
   return _then(_ProfileDraft(
 firstName: null == firstName ? _self.firstName : firstName // ignore: cast_nullable_to_non_nullable
 as String,birthdate: null == birthdate ? _self.birthdate : birthdate // ignore: cast_nullable_to_non_nullable
@@ -623,7 +625,308 @@ as List<String>,genderIdentity: null == genderIdentity ? _self._genderIdentity :
 as List<String>,interestedIn: null == interestedIn ? _self._interestedIn : interestedIn // ignore: cast_nullable_to_non_nullable
 as List<String>,ageMin: null == ageMin ? _self.ageMin : ageMin // ignore: cast_nullable_to_non_nullable
 as int,ageMax: null == ageMax ? _self.ageMax : ageMax // ignore: cast_nullable_to_non_nullable
-as int,
+as int,bio: freezed == bio ? _self.bio : bio // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+
+}
+
+/// @nodoc
+mixin _$ProfileEdit {
+
+ String get firstName; List<String> get pronouns; List<String> get genderIdentity; List<String> get interestedIn; int get ageMin; int get ageMax; String? get bio;
+/// Create a copy of ProfileEdit
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$ProfileEditCopyWith<ProfileEdit> get copyWith => _$ProfileEditCopyWithImpl<ProfileEdit>(this as ProfileEdit, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as ProfileEdit;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProfileEdit&&(identical(other.firstName, _this.firstName) || other.firstName == _this.firstName)&&const DeepCollectionEquality().equals(other.pronouns, _this.pronouns)&&const DeepCollectionEquality().equals(other.genderIdentity, _this.genderIdentity)&&const DeepCollectionEquality().equals(other.interestedIn, _this.interestedIn)&&(identical(other.ageMin, _this.ageMin) || other.ageMin == _this.ageMin)&&(identical(other.ageMax, _this.ageMax) || other.ageMax == _this.ageMax)&&(identical(other.bio, _this.bio) || other.bio == _this.bio));
+}
+
+
+@override
+int get hashCode {
+  final _this = this as ProfileEdit;
+  return Object.hash(runtimeType,_this.firstName,const DeepCollectionEquality().hash(_this.pronouns),const DeepCollectionEquality().hash(_this.genderIdentity),const DeepCollectionEquality().hash(_this.interestedIn),_this.ageMin,_this.ageMax,_this.bio);
+}
+
+@override
+String toString() {
+  final _this = this as ProfileEdit;
+  return 'ProfileEdit(firstName: ${_this.firstName}, pronouns: ${_this.pronouns}, genderIdentity: ${_this.genderIdentity}, interestedIn: ${_this.interestedIn}, ageMin: ${_this.ageMin}, ageMax: ${_this.ageMax}, bio: ${_this.bio})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $ProfileEditCopyWith<$Res>  {
+  factory $ProfileEditCopyWith(ProfileEdit value, $Res Function(ProfileEdit) _then) = _$ProfileEditCopyWithImpl;
+@useResult
+$Res call({
+ String firstName, List<String> pronouns, List<String> genderIdentity, List<String> interestedIn, int ageMin, int ageMax, String? bio
+});
+
+
+
+
+}
+/// @nodoc
+class _$ProfileEditCopyWithImpl<$Res>
+    implements $ProfileEditCopyWith<$Res> {
+  _$ProfileEditCopyWithImpl(this._self, this._then);
+
+  final ProfileEdit _self;
+  final $Res Function(ProfileEdit) _then;
+
+/// Create a copy of ProfileEdit
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? firstName = null,Object? pronouns = null,Object? genderIdentity = null,Object? interestedIn = null,Object? ageMin = null,Object? ageMax = null,Object? bio = freezed,}) {
+  return _then(ProfileEdit(
+firstName: null == firstName ? _self.firstName : firstName // ignore: cast_nullable_to_non_nullable
+as String,pronouns: null == pronouns ? _self.pronouns : pronouns // ignore: cast_nullable_to_non_nullable
+as List<String>,genderIdentity: null == genderIdentity ? _self.genderIdentity : genderIdentity // ignore: cast_nullable_to_non_nullable
+as List<String>,interestedIn: null == interestedIn ? _self.interestedIn : interestedIn // ignore: cast_nullable_to_non_nullable
+as List<String>,ageMin: null == ageMin ? _self.ageMin : ageMin // ignore: cast_nullable_to_non_nullable
+as int,ageMax: null == ageMax ? _self.ageMax : ageMax // ignore: cast_nullable_to_non_nullable
+as int,bio: freezed == bio ? _self.bio : bio // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [ProfileEdit].
+extension ProfileEditPatterns on ProfileEdit {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _ProfileEdit value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _ProfileEdit() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _ProfileEdit value)  $default,){
+final _that = this;
+switch (_that) {
+case _ProfileEdit():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _ProfileEdit value)?  $default,){
+final _that = this;
+switch (_that) {
+case _ProfileEdit() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String firstName,  List<String> pronouns,  List<String> genderIdentity,  List<String> interestedIn,  int ageMin,  int ageMax,  String? bio)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _ProfileEdit() when $default != null:
+return $default(_that.firstName,_that.pronouns,_that.genderIdentity,_that.interestedIn,_that.ageMin,_that.ageMax,_that.bio);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String firstName,  List<String> pronouns,  List<String> genderIdentity,  List<String> interestedIn,  int ageMin,  int ageMax,  String? bio)  $default,) {final _that = this;
+switch (_that) {
+case _ProfileEdit():
+return $default(_that.firstName,_that.pronouns,_that.genderIdentity,_that.interestedIn,_that.ageMin,_that.ageMax,_that.bio);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String firstName,  List<String> pronouns,  List<String> genderIdentity,  List<String> interestedIn,  int ageMin,  int ageMax,  String? bio)?  $default,) {final _that = this;
+switch (_that) {
+case _ProfileEdit() when $default != null:
+return $default(_that.firstName,_that.pronouns,_that.genderIdentity,_that.interestedIn,_that.ageMin,_that.ageMax,_that.bio);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+
+
+class _ProfileEdit implements ProfileEdit {
+  const _ProfileEdit({required this.firstName, required  List<String> pronouns, required  List<String> genderIdentity, required  List<String> interestedIn, required this.ageMin, required this.ageMax, this.bio}): _pronouns = pronouns,_genderIdentity = genderIdentity,_interestedIn = interestedIn;
+  
+
+@override final  String firstName;
+ final  List<String> _pronouns;
+@override List<String> get pronouns {
+  if (_pronouns is EqualUnmodifiableListView) return _pronouns;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_pronouns);
+}
+
+ final  List<String> _genderIdentity;
+@override List<String> get genderIdentity {
+  if (_genderIdentity is EqualUnmodifiableListView) return _genderIdentity;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_genderIdentity);
+}
+
+ final  List<String> _interestedIn;
+@override List<String> get interestedIn {
+  if (_interestedIn is EqualUnmodifiableListView) return _interestedIn;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_interestedIn);
+}
+
+@override final  int ageMin;
+@override final  int ageMax;
+@override final  String? bio;
+
+/// Create a copy of ProfileEdit
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$ProfileEditCopyWith<_ProfileEdit> get copyWith => __$ProfileEditCopyWithImpl<_ProfileEdit>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProfileEdit&&(identical(other.firstName, firstName) || other.firstName == firstName)&&const DeepCollectionEquality().equals(other.pronouns, _pronouns)&&const DeepCollectionEquality().equals(other.genderIdentity, _genderIdentity)&&const DeepCollectionEquality().equals(other.interestedIn, _interestedIn)&&(identical(other.ageMin, ageMin) || other.ageMin == ageMin)&&(identical(other.ageMax, ageMax) || other.ageMax == ageMax)&&(identical(other.bio, bio) || other.bio == bio));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,firstName,const DeepCollectionEquality().hash(_pronouns),const DeepCollectionEquality().hash(_genderIdentity),const DeepCollectionEquality().hash(_interestedIn),ageMin,ageMax,bio);
+}
+
+@override
+String toString() {
+    return 'ProfileEdit(firstName: $firstName, pronouns: $pronouns, genderIdentity: $genderIdentity, interestedIn: $interestedIn, ageMin: $ageMin, ageMax: $ageMax, bio: $bio)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$ProfileEditCopyWith<$Res> implements $ProfileEditCopyWith<$Res> {
+  factory _$ProfileEditCopyWith(_ProfileEdit value, $Res Function(_ProfileEdit) _then) = __$ProfileEditCopyWithImpl;
+@override @useResult
+$Res call({
+ String firstName, List<String> pronouns, List<String> genderIdentity, List<String> interestedIn, int ageMin, int ageMax, String? bio
+});
+
+
+
+
+}
+/// @nodoc
+class __$ProfileEditCopyWithImpl<$Res>
+    implements _$ProfileEditCopyWith<$Res> {
+  __$ProfileEditCopyWithImpl(this._self, this._then);
+
+  final _ProfileEdit _self;
+  final $Res Function(_ProfileEdit) _then;
+
+/// Create a copy of ProfileEdit
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? firstName = null,Object? pronouns = null,Object? genderIdentity = null,Object? interestedIn = null,Object? ageMin = null,Object? ageMax = null,Object? bio = freezed,}) {
+  return _then(_ProfileEdit(
+firstName: null == firstName ? _self.firstName : firstName // ignore: cast_nullable_to_non_nullable
+as String,pronouns: null == pronouns ? _self._pronouns : pronouns // ignore: cast_nullable_to_non_nullable
+as List<String>,genderIdentity: null == genderIdentity ? _self._genderIdentity : genderIdentity // ignore: cast_nullable_to_non_nullable
+as List<String>,interestedIn: null == interestedIn ? _self._interestedIn : interestedIn // ignore: cast_nullable_to_non_nullable
+as List<String>,ageMin: null == ageMin ? _self.ageMin : ageMin // ignore: cast_nullable_to_non_nullable
+as int,ageMax: null == ageMax ? _self.ageMax : ageMax // ignore: cast_nullable_to_non_nullable
+as int,bio: freezed == bio ? _self.bio : bio // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 

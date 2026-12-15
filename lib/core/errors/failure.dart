@@ -26,7 +26,7 @@ final class TooManyRequestsFailure extends Failure {
 }
 
 /// A field the server rejected.
-enum ProfileField { firstName, birthday, under18, labels, ageRange }
+enum ProfileField { firstName, birthday, under18, labels, ageRange, bio }
 
 final class ValidationFailure extends Failure {
   const ValidationFailure(this.field);
@@ -35,6 +35,9 @@ final class ValidationFailure extends Failure {
 
 /// Something about a duo, invite or color the server refused (slice 2 RPC guards).
 enum DuoProblem {
+  /// More than 10 invite codes tried in an hour (`54000` from `accept_invite`).
+  tooManyCodeTries,
+
   youHaveThreeDuos,
   friendHasThreeDuos,
   tooManyOpenInvites,
@@ -144,6 +147,12 @@ enum PhotoProblem {
 final class PhotoFailure extends Failure {
   const PhotoFailure(this.problem);
   final PhotoProblem problem;
+}
+
+/// The profile was saved during setup, but [cause] stopped one of the chosen photos from uploading.
+final class PhotosNotSavedFailure extends Failure {
+  const PhotosNotSavedFailure(this.cause);
+  final Failure cause;
 }
 
 final class UnknownFailure extends Failure {

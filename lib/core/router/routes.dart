@@ -10,6 +10,7 @@ abstract final class Routes {
   static const duoUnlocked = '/duo-unlocked/:duoId';
   static const me = '/me';
   static const background = '/background';
+  static const editProfile = '/edit-profile';
   static const deleteAccount = '/delete-account';
   static const discover = '/discover';
   static const inbox = '/inbox';
@@ -46,6 +47,7 @@ abstract final class RouteNames {
   static const duoUnlocked = 'duoUnlocked';
   static const me = 'me';
   static const background = 'background';
+  static const editProfile = 'editProfile';
   static const deleteAccount = 'deleteAccount';
   static const notifications = 'notifications';
   static const discover = 'discover';

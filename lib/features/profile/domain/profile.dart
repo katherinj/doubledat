@@ -35,7 +35,22 @@ abstract class ProfileDraft with _$ProfileDraft {
     required List<String> interestedIn,
     required int ageMin,
     required int ageMax,
+    String? bio,
   }) = _ProfileDraft;
+}
+
+/// What the edit profile screen sends to `update_profile`. No birthdate: it can't be changed once set.
+@freezed
+abstract class ProfileEdit with _$ProfileEdit {
+  const factory ProfileEdit({
+    required String firstName,
+    required List<String> pronouns,
+    required List<String> genderIdentity,
+    required List<String> interestedIn,
+    required int ageMin,
+    required int ageMax,
+    String? bio,
+  }) = _ProfileEdit;
 }
 
 /// Values stored in `gender_identity` and `interested_in` for the preset chips.

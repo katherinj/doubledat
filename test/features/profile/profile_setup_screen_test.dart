@@ -1,6 +1,8 @@
 import 'dart:async';
+import 'dart:typed_data';
 
 import 'package:double_dat/core/errors/failure.dart';
+import 'package:double_dat/core/telemetry/analytics.dart';
 import 'package:double_dat/features/profile/domain/profile.dart';
 import 'package:double_dat/features/profile/presentation/profile_setup_screen.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -26,13 +28,37 @@ Future<void> _tapText(WidgetTester tester, String text) async {
 }
 
 void main() {
-  Future<FakeProfileRepository> pump(WidgetTester tester, {FakeProfileRepository? profiles}) async {
+  Future<FakeProfileRepository> pump(
+    WidgetTester tester, {
+    FakeProfileRepository? profiles,
+    FakePhotosRepository? photos,
+    FakePhotoPicker? picker,
+  }) async {
     final repo = profiles ?? FakeProfileRepository();
     tester.view.physicalSize = const Size(1170, 2532);
     tester.view.devicePixelRatio = 3;
     addTearDown(tester.view.reset);
-    await pumpScreen(tester, ProfileSetupScreen(clock: () => _today), profiles: repo);
+    await pumpScreen(
+      tester,
+      ProfileSetupScreen(clock: () => _today),
+      profiles: repo,
+      photos: photos,
+      picker: picker,
+    );
     return repo;
+  }
+
+  Future<void> fillRequired(WidgetTester tester) async {
+    await tester.enterText(find.byKey(const ValueKey('firstName')), 'Kat');
+    await _pickBirthday(tester, day: 14);
+  }
+
+  Future<void> addPhoto(WidgetTester tester, FakePhotoPicker picker, int marker) async {
+    picker.next = Uint8List.fromList([marker]);
+    await tester.tap(find.bySemanticsLabel('Add a photo'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Choose from your photos'));
+    await tester.pumpAndSettle();
   }
 
   testWidgets('shows every section of the profile form', (tester) async {
@@ -85,6 +111,122 @@ void main() {
     expect(draft.genderIdentity, [GenderKeys.woman]);
     expect(draft.interestedIn, GenderKeys.all);
     expect((draft.ageMin, draft.ageMax), (24, 32));
+    expect(draft.bio, isNull);
+  });
+
+  testWidgets('a bio is saved trimmed', (tester) async {
+    final repo = await pump(tester);
+    await fillRequired(tester);
+    await tester.ensureVisible(find.byKey(const ValueKey('bio')));
+    await tester.enterText(find.byKey(const ValueKey('bio')), '  Karaoke first, questions later  ');
+    await _tapText(tester, 'Save profile');
+    await tester.pumpAndSettle();
+    expect(repo.saved.single.bio, 'Karaoke first, questions later');
+  });
+
+  testWidgets('photos are optional: the slots show the hint and saving works without them', (tester) async {
+    final photos = FakePhotosRepository();
+    final repo = await pump(tester, photos: photos);
+    expect(find.text('Optional for now. Other duos see you two once you both have a photo.'), findsOneWidget);
+    await fillRequired(tester);
+    await _tapText(tester, 'Save profile');
+    await tester.pumpAndSettle();
+    expect(repo.saved, hasLength(1));
+    expect(photos.uploads, isEmpty);
+  });
+
+  testWidgets('photos chosen during setup upload in order once the profile is saved', (tester) async {
+    final photos = FakePhotosRepository();
+    final picker = FakePhotoPicker();
+    final repo = await pump(tester, photos: photos, picker: picker);
+    await addPhoto(tester, picker, 1);
+    await addPhoto(tester, picker, 2);
+    expect(photos.uploads, isEmpty, reason: 'nothing uploads before the profile exists');
+
+    // Make the second photo the main one.
+    await tester.tap(find.bySemanticsLabel('Photo 2'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Make main photo'));
+    await tester.pumpAndSettle();
+
+    await fillRequired(tester);
+    await _tapText(tester, 'Save profile');
+    await tester.pumpAndSettle();
+    expect(repo.saved, hasLength(1));
+    expect(photos.uploads.map((b) => b.single), [2, 1]);
+  });
+
+  testWidgets('a removed photo is not uploaded', (tester) async {
+    final photos = FakePhotosRepository();
+    final picker = FakePhotoPicker();
+    await pump(tester, photos: photos, picker: picker);
+    await addPhoto(tester, picker, 1);
+    await addPhoto(tester, picker, 2);
+    await tester.tap(find.bySemanticsLabel('Main photo'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Remove photo'));
+    await tester.pumpAndSettle();
+
+    await fillRequired(tester);
+    await _tapText(tester, 'Save profile');
+    await tester.pumpAndSettle();
+    expect(photos.uploads.map((b) => b.single), [2]);
+  });
+
+  testWidgets('if a photo fails to upload, the profile is kept and only the rest upload on retry', (tester) async {
+    final photos = FakePhotosRepository();
+    final picker = FakePhotoPicker();
+    final repo = await pump(tester, photos: photos, picker: picker);
+    await addPhoto(tester, picker, 1);
+    await addPhoto(tester, picker, 2);
+    await fillRequired(tester);
+    photos.nextFailure = const NetworkFailure();
+    await _tapText(tester, 'Save profile');
+    await tester.pumpAndSettle();
+
+    expect(repo.saved, hasLength(1));
+    expect(
+      find.text(
+        "Your profile is saved, but a photo didn't upload. Try again, or skip it and add photos later from Me.",
+      ),
+      findsOneWidget,
+    );
+    expect(find.text('Skip photos for now'), findsOneWidget);
+
+    await _tapText(tester, 'Save profile');
+    await tester.pumpAndSettle();
+    expect(photos.uploads.map((b) => b.single), [1, 2]);
+    expect(find.text('Skip photos for now'), findsNothing);
+  });
+
+  testWidgets('skipping photos after a failed upload leaves setup without an error', (tester) async {
+    final photos = FakePhotosRepository();
+    final picker = FakePhotoPicker();
+    await pump(tester, photos: photos, picker: picker);
+    await addPhoto(tester, picker, 1);
+    await fillRequired(tester);
+    photos.nextFailure = const NetworkFailure();
+    await _tapText(tester, 'Save profile');
+    await tester.pumpAndSettle();
+
+    await _tapText(tester, 'Skip photos for now');
+    await tester.pumpAndSettle();
+    expect(find.text('Skip photos for now'), findsNothing);
+    expect(photos.uploads, isEmpty);
+  });
+
+  testWidgets('saving a profile counts profileCompleted once, even when photos are retried', (tester) async {
+    final photos = FakePhotosRepository();
+    final picker = FakePhotoPicker();
+    await pump(tester, photos: photos, picker: picker);
+    await addPhoto(tester, picker, 1);
+    await fillRequired(tester);
+    photos.nextFailure = const NetworkFailure();
+    await _tapText(tester, 'Save profile');
+    await tester.pumpAndSettle();
+    await _tapText(tester, 'Save profile');
+    await tester.pumpAndSettle();
+    expect(trackedEvents(tester), [AnalyticsEvent.profileCompleted]);
   });
 
   testWidgets('"Everyone" selects and clears all three options', (tester) async {

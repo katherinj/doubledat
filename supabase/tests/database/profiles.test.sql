@@ -81,10 +81,17 @@ select throws_ok(
   '22023', 'you must be 18 or older',
   'someone one day short of 18 is rejected'
 );
+-- A new person, since a stored birthdate can't be changed (20261220000000_profile_edit.sql).
+reset role;
+select set_config('request.jwt.claims', '{"sub":"33333333-3333-3333-3333-333333333333","role":"authenticated"}', true);
+set local role authenticated;
 select lives_ok(
-  $$ select public.complete_profile(p_first_name => 'Kat', p_birthdate => (current_date - interval '18 years')::date) $$,
+  $$ select public.complete_profile(p_first_name => 'Jo', p_birthdate => (current_date - interval '18 years')::date) $$,
   'someone turning 18 today is accepted'
 );
+reset role;
+select set_config('request.jwt.claims', '{"sub":"11111111-1111-1111-1111-111111111111","role":"authenticated"}', true);
+set local role authenticated;
 select throws_ok(
   $$ select public.complete_profile(p_first_name => 'Kat', p_birthdate => (current_date + 1)) $$,
   '22023', 'birthdate is invalid',

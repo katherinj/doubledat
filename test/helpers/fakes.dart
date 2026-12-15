@@ -110,6 +110,28 @@ class FakeProfileRepository implements ProfileRepository {
       interestedIn: draft.interestedIn,
       ageMin: draft.ageMin,
       ageMax: draft.ageMax,
+      bio: draft.bio,
+    );
+    profile = result;
+    return result;
+  }
+
+  final edits = <ProfileEdit>[];
+
+  @override
+  Future<Profile> updateProfile(ProfileEdit edit) async {
+    await saveGate?.future;
+    final failure = saveFailure;
+    if (failure != null) throw failure;
+    edits.add(edit);
+    final result = (profile ?? Profile(id: FakeAuthRepository.userIdForEmail, firstName: edit.firstName)).copyWith(
+      firstName: edit.firstName,
+      pronouns: edit.pronouns,
+      genderIdentity: edit.genderIdentity,
+      interestedIn: edit.interestedIn,
+      ageMin: edit.ageMin,
+      ageMax: edit.ageMax,
+      bio: edit.bio,
     );
     profile = result;
     return result;
@@ -173,7 +195,7 @@ class FakeDuosRepository implements DuosRepository {
   Future<DuoInvite> createInvite() async {
     _failIfSet();
     invitesCreated++;
-    return DuoInvite(inviteId: 'invite-$invitesCreated', code: 'ABCDEFGHJ$invitesCreated', expiresAt: inviteExpiresAt);
+    return DuoInvite(inviteId: 'invite-$invitesCreated', code: 'XO48291$invitesCreated', expiresAt: inviteExpiresAt);
   }
 
   @override

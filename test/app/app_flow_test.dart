@@ -71,7 +71,9 @@ void main() {
     );
     await tester.tap(find.text('Me'));
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(find.text('Sign out'), 200, scrollable: find.byType(Scrollable).first);
+    // Sign out is last on Me: scroll to the end so it clears the tab bar.
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, -2000));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Sign out'));
     await tester.pumpAndSettle();
     expect(find.text('Better dates come in pairs'), findsOneWidget);

@@ -76,8 +76,11 @@ class SupabaseDuosRepository implements DuosRepository {
   });
 
   @override
-  Future<String> acceptInvite(String code) =>
-      _guard(() => _client.rpc<String>('accept_invite', params: {'p_code': code}));
+  Future<String> acceptInvite(String code) => _guard(() async {
+    // Null means the code matches no invite (accept_invite returns it so wrong guesses still count).
+    final duoId = await _client.rpc<String?>('accept_invite', params: {'p_code': code});
+    return duoId ?? (throw const DuoFailure(DuoProblem.inviteInvalid));
+  });
 
   @override
   Future<Duo> createDuo({required String duoId, required String? name, required String color}) => _guard(() async {
@@ -114,7 +117,7 @@ class SupabaseDuosRepository implements DuosRepository {
 }
 
 /// Converts a duo RPC error into a typed failure. The messages are the guard messages raised in
-/// supabase/migrations/20261213010000_duos_invites_colors.sql.
+/// supabase/migrations/20261213010000_duos_invites_colors.sql and 20261221000000_xo_invite_codes.sql.
 Failure mapDuoException(PostgrestException e) => switch ((e.code, e.message)) {
   ('42501', 'duo not found') => const DuoFailure(DuoProblem.notFound),
   ('42501', 'only the person who sent the invite can set up the duo') => const DuoFailure(
@@ -126,6 +129,7 @@ Failure mapDuoException(PostgrestException e) => switch ((e.code, e.message)) {
   ('22023', 'you have too many open invites') => const DuoFailure(DuoProblem.tooManyOpenInvites),
   ('22023', 'daily invite limit reached') => const DuoFailure(DuoProblem.dailyInviteLimit),
   ('22023', 'invite code is invalid') => const DuoFailure(DuoProblem.inviteInvalid),
+  ('54000', _) => const DuoFailure(DuoProblem.tooManyCodeTries),
   ('22023', 'invite has already been used') => const DuoFailure(DuoProblem.inviteUsed),
   ('22023', 'invite has expired') => const DuoFailure(DuoProblem.inviteExpired),
   ('22023', "you can't accept your own invite") => const DuoFailure(DuoProblem.ownInvite),
