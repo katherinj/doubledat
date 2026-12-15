@@ -162,6 +162,14 @@
   "makeDuoGetCode": "Get an invite code",
   "makeDuoCodeLabel": "Your invite code",
   "makeDuoCopy": "Copy code",
+  "makeDuoCodeSpoken": "Invite code {code}",
+  "@makeDuoCodeSpoken": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
   "makeDuoCopied": "Code copied",
   "makeDuoExpires": "Works once. Expires {date}.",
   "@makeDuoExpires": {
@@ -211,7 +219,8 @@
   "joinTitle": "Join a duo",
   "joinBody": "Enter the code your friend sent you.",
   "joinCodeLabel": "Invite code",
-  "joinCodeHint": "10 letters and numbers",
+  "errorTooManyCodeTries": "That's a lot of codes tried. Wait an hour, then try again.",
+  "joinCodeHint": "XO and 6 numbers, like XO482913",
   "joinSubmit": "Join duo",
   "joinContinue": "Continue",
   "joinSignedOutHelp": "We'll keep your code while you sign up.",
@@ -224,7 +233,7 @@
       }
     }
   },
-  "joinCodeInvalidFormat": "Codes are 10 letters and numbers.",
+  "joinCodeInvalidFormat": "Codes are XO and 6 numbers.",
   "unlockedOverline": "NEW COLOR",
   "unlockedTitle": "{color} unlocked!",
   "@unlockedTitle": {

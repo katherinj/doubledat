@@ -104,8 +104,8 @@ select throws_ok($$ select public.create_invite() $$, '42501', 'complete your pr
 
 :as_kat
 select set_config('test.code', (select code from public.create_invite()), true);
-select matches(current_setting('test.code'), '^[A-HJ-NP-Z2-9]{10}$',
-  'an invite code is 10 characters with no look-alike letters or digits');
+select matches(current_setting('test.code'), '^XO[0-9]{6}$',
+  'an invite code is XO followed by 6 digits');
 select is((select count(*)::int from public.duo_invites), 1, 'the inviter can see their own invite');
 
 :as_owner
@@ -132,8 +132,8 @@ select throws_ok(format('select public.accept_invite(%L)', current_setting('test
 :as_maya
 select throws_ok($$ select public.accept_invite('not a code') $$, '22023', 'invite code is invalid',
   'a malformed code is rejected');
-select throws_ok($$ select public.accept_invite('ABCDEFGHJK') $$, '22023', 'invite code is invalid',
-  'a well-formed code that doesn''t exist is rejected');
+select is(public.accept_invite('XO000000'), null,
+  'a well-formed code that doesn''t exist joins nothing');
 select set_config('test.duo', public.accept_invite(lower(current_setting('test.code')))::text, true);
 select isnt(current_setting('test.duo'), '', 'a friend can accept an invite, and codes are not case sensitive');
 
@@ -280,8 +280,8 @@ select set_config('test.code_block', (select code from public.create_invite()), 
 :as_owner
 insert into public.blocks (blocker, blocked) values (:theo, :priya);
 :as_theo
-select throws_ok(format('select public.accept_invite(%L)', current_setting('test.code_block')), '22023', 'invite code is invalid',
-  'a blocked pair cannot form a duo');
+select is(public.accept_invite(current_setting('test.code_block')), null,
+  'a blocked pair cannot form a duo, and gets the same answer as a wrong code');
 
 select * from finish();
 rollback;

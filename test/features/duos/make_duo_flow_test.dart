@@ -29,12 +29,17 @@ void main() {
       await pumpRouted(tester, location: Routes.makeDuo);
       await tester.tap(find.text('Get an invite code'));
       await tester.pumpAndSettle();
-      expect(find.text('ABCDEFGHJ1'), findsOneWidget);
+      final semantics = tester.ensureSemantics();
+      expect(find.bySemanticsLabel('Invite code X O 4 8 2 9 1 1'), findsOneWidget);
+      semantics.dispose();
+      for (final tile in ['X', 'O', '4', '8', '2', '9']) {
+        expect(find.text(tile), findsWidgets);
+      }
       expect(find.text('Waiting for your friend to join'), findsOneWidget);
 
       await tester.tap(find.text('Copy code'));
       await tester.pumpAndSettle();
-      expect(copied, 'ABCDEFGHJ1');
+      expect(copied, 'XO482911');
       expect(find.text('Code copied'), findsOneWidget);
     });
 
@@ -171,16 +176,16 @@ void main() {
       await tester.enterText(find.byType(TextField), 'abc');
       await tester.tap(find.text('Join duo'));
       await tester.pumpAndSettle();
-      expect(find.text('Codes are 10 letters and numbers.'), findsOneWidget);
+      expect(find.text('Codes are XO and 6 numbers.'), findsOneWidget);
       expect(fakes.duos.acceptedCodes, isEmpty);
     });
 
     testWidgets("joins with a friend's code and says who sets it up", (tester) async {
       final fakes = await pumpRouted(tester, location: Routes.join);
-      await tester.enterText(find.byType(TextField), 'abcd-efgh jk');
+      await tester.enterText(find.byType(TextField), 'xo 482-913');
       await tester.tap(find.text('Join duo'));
       await tester.pumpAndSettle();
-      expect(fakes.duos.acceptedCodes, ['ABCDEFGHJK']);
+      expect(fakes.duos.acceptedCodes, ['XO482913']);
       expect(find.text("You're in! Maya will name your duo and pick its color."), findsOneWidget);
       expect(find.text('Waiting for Maya to name your duo and pick its color.'), findsOneWidget);
     });
@@ -188,10 +193,19 @@ void main() {
     testWidgets('explains a used code', (tester) async {
       final duos = FakeDuosRepository()..nextFailure = const DuoFailure(DuoProblem.inviteUsed);
       await pumpRouted(tester, duos: duos, location: Routes.join);
-      await tester.enterText(find.byType(TextField), 'ABCDEFGHJK');
+      await tester.enterText(find.byType(TextField), 'XO482913');
       await tester.tap(find.text('Join duo'));
       await tester.pumpAndSettle();
       expect(find.text('That code was already used. Ask your friend for a new one.'), findsOneWidget);
+    });
+
+    testWidgets('asks to wait after too many code tries', (tester) async {
+      final duos = FakeDuosRepository()..nextFailure = const DuoFailure(DuoProblem.tooManyCodeTries);
+      await pumpRouted(tester, duos: duos, location: Routes.join);
+      await tester.enterText(find.byType(TextField), 'XO482913');
+      await tester.tap(find.text('Join duo'));
+      await tester.pumpAndSettle();
+      expect(find.text("That's a lot of codes tried. Wait an hour, then try again."), findsOneWidget);
     });
 
     testWidgets('a code entered before sign-up is used once the profile exists', (tester) async {
@@ -203,7 +217,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('A friend invited me'));
       await tester.pumpAndSettle();
-      await tester.enterText(find.byType(TextField), 'ABCDEFGHJK');
+      await tester.enterText(find.byType(TextField), 'XO482913');
       await tester.tap(find.text('Continue'));
       await tester.pumpAndSettle();
       expect(find.text("What's your email?"), findsOneWidget);
@@ -217,11 +231,11 @@ void main() {
       await tester.tap(find.text('Continue'));
       await tester.pumpAndSettle();
       expect(find.text('Join a duo'), findsOneWidget);
-      expect(find.text('ABCDEFGHJK'), findsOneWidget);
+      expect(find.text('XO482913'), findsOneWidget);
 
       await tester.tap(find.text('Join duo'));
       await tester.pumpAndSettle();
-      expect(fakes.duos.acceptedCodes, ['ABCDEFGHJK']);
+      expect(fakes.duos.acceptedCodes, ['XO482913']);
       expect(find.text('Your duos'), findsOneWidget);
     });
   });

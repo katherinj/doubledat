@@ -39,6 +39,10 @@ void main() {
       expect(map('42501', 'not signed in'), isA<NotSignedInFailure>());
     });
 
+    test('too many code tries is its own problem', () {
+      expect(map('54000', 'daily limit reached'), const DuoFailure(DuoProblem.tooManyCodeTries));
+    });
+
     test('anything unexpected is an unknown failure, never raw text', () {
       expect(map('22023', 'some new message'), isA<UnknownFailure>());
       expect(map('XX000', 'internal error'), isA<UnknownFailure>());
@@ -47,14 +51,20 @@ void main() {
 
   group('invite codes', () {
     test('are normalized from what people type or paste', () {
-      expect(normalizeInviteCode(' abcd-efgh jk '), 'ABCDEFGHJK');
+      expect(normalizeInviteCode(' xo 482-913 '), 'XO482913');
     });
 
-    test('must be 10 characters without I, O, 0 or 1', () {
+    test('are XO followed by 6 digits', () {
+      expect(isValidInviteCode('XO482913'), isTrue);
+      expect(isValidInviteCode('XO48291'), isFalse);
+      expect(isValidInviteCode('XO4829130'), isFalse);
+      expect(isValidInviteCode('XA482913'), isFalse);
+      expect(isValidInviteCode('482913'), isFalse);
+    });
+
+    test('made before XO codes still pass until they expire', () {
       expect(isValidInviteCode('ABCDEFGHJK'), isTrue);
-      expect(isValidInviteCode('ABCDEFGHJ'), isFalse);
       expect(isValidInviteCode('ABCDEFGHIO'), isFalse);
-      expect(isValidInviteCode('ABCDEFGH01'), isFalse);
     });
   });
 

@@ -691,6 +691,12 @@ abstract class AppLocalizations {
   /// **'Copy code'**
   String get makeDuoCopy;
 
+  /// No description provided for @makeDuoCodeSpoken.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite code {code}'**
+  String makeDuoCodeSpoken(String code);
+
   /// No description provided for @makeDuoCopied.
   ///
   /// In en, this message translates to:
@@ -817,10 +823,16 @@ abstract class AppLocalizations {
   /// **'Invite code'**
   String get joinCodeLabel;
 
+  /// No description provided for @errorTooManyCodeTries.
+  ///
+  /// In en, this message translates to:
+  /// **'That\'s a lot of codes tried. Wait an hour, then try again.'**
+  String get errorTooManyCodeTries;
+
   /// No description provided for @joinCodeHint.
   ///
   /// In en, this message translates to:
-  /// **'10 letters and numbers'**
+  /// **'XO and 6 numbers, like XO482913'**
   String get joinCodeHint;
 
   /// No description provided for @joinSubmit.
@@ -856,7 +868,7 @@ abstract class AppLocalizations {
   /// No description provided for @joinCodeInvalidFormat.
   ///
   /// In en, this message translates to:
-  /// **'Codes are 10 letters and numbers.'**
+  /// **'Codes are XO and 6 numbers.'**
   String get joinCodeInvalidFormat;
 
   /// No description provided for @unlockedOverline.
