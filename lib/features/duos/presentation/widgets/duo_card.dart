@@ -5,6 +5,7 @@ import '../../../../core/theme/dd_spacing.dart';
 import '../../../../core/theme/dd_typography.dart';
 import '../../../../core/widgets/dd_round_icon_button.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../photos/presentation/widgets/hidden_duo_notice.dart';
 import '../../domain/duo.dart';
 import 'avatar_pair.dart';
 
@@ -92,6 +93,7 @@ class DuoCard extends StatelessWidget {
               ],
             ),
           ],
+          HiddenDuoNotice(myDuo: myDuo, compact: true),
           if (pending) ...[
             const SizedBox(height: DdSpace.s3),
             Text(

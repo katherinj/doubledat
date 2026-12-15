@@ -325,6 +325,66 @@ abstract class AppLocalizations {
   /// **'Profile saved'**
   String get profileSaved;
 
+  /// No description provided for @profileBio.
+  ///
+  /// In en, this message translates to:
+  /// **'About you'**
+  String get profileBio;
+
+  /// No description provided for @profileBioHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A line or two about you. Optional.'**
+  String get profileBioHint;
+
+  /// No description provided for @profileSkipPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip photos for now'**
+  String get profileSkipPhotos;
+
+  /// No description provided for @profilePhotosHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional for now. Other duos see you two once you both have a photo.'**
+  String get profilePhotosHint;
+
+  /// No description provided for @profileEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit profile'**
+  String get profileEditTitle;
+
+  /// No description provided for @profileEditSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes show on every duo you\'re in.'**
+  String get profileEditSubtitle;
+
+  /// No description provided for @profileEditSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get profileEditSave;
+
+  /// No description provided for @hiddenNeedsYourPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Other duos can\'t see you two until you add a photo.'**
+  String get hiddenNeedsYourPhoto;
+
+  /// No description provided for @hiddenNeedsFriendPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Other duos can\'t see you two until {name} adds a photo.'**
+  String hiddenNeedsFriendPhoto(String name);
+
+  /// No description provided for @hiddenAddPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a photo'**
+  String get hiddenAddPhoto;
+
   /// No description provided for @genderWoman.
   ///
   /// In en, this message translates to:
@@ -462,6 +522,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pick an age range between 18 and 99.'**
   String get errorAgeRange;
+
+  /// No description provided for @errorBio.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep your bio to 300 characters or fewer.'**
+  String get errorBio;
+
+  /// No description provided for @errorPhotosNotSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile is saved, but a photo didn\'t upload. Try again, or skip it and add photos later from Me.'**
+  String get errorPhotosNotSaved;
 
   /// No description provided for @errorNotSignedIn.
   ///

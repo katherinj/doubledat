@@ -32,7 +32,7 @@ final class ProfileSetupControllerProvider extends $AsyncNotifierProvider<Profil
   ProfileSetupController create() => ProfileSetupController();
 }
 
-String _$profileSetupControllerHash() => r'7fae7f00e43b30b9bcade3a50b0c457ae1b951d7';
+String _$profileSetupControllerHash() => r'fc8b4691a648003ff9d4e7e986e590b73d61ffab';
 
 abstract class _$ProfileSetupController extends $AsyncNotifier<void> {
   FutureOr<void> build();
@@ -42,6 +42,49 @@ abstract class _$ProfileSetupController extends $AsyncNotifier<void> {
     final ref = this.ref as $Ref<AsyncValue<void>, void>;
     final element =
         ref.element as $ClassProviderElement<AnyNotifier<AsyncValue<void>, void>, AsyncValue<void>, Object?, Object?>;
+    return element.handleCreate(ref, build);
+  }
+}
+
+/// Edit profile (from Me): saves through `update_profile`. Data(true) means saved.
+
+@ProviderFor(EditProfileController)
+final editProfileControllerProvider = EditProfileControllerProvider._();
+
+/// Edit profile (from Me): saves through `update_profile`. Data(true) means saved.
+final class EditProfileControllerProvider extends $AsyncNotifierProvider<EditProfileController, bool> {
+  /// Edit profile (from Me): saves through `update_profile`. Data(true) means saved.
+  EditProfileControllerProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'editProfileControllerProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$editProfileControllerHash();
+
+  @$internal
+  @override
+  EditProfileController create() => EditProfileController();
+}
+
+String _$editProfileControllerHash() => r'731585136d83cacffa7581e6f027e5e818638fc2';
+
+/// Edit profile (from Me): saves through `update_profile`. Data(true) means saved.
+
+abstract class _$EditProfileController extends $AsyncNotifier<bool> {
+  FutureOr<bool> build();
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref = this.ref as $Ref<AsyncValue<bool>, bool>;
+    final element =
+        ref.element as $ClassProviderElement<AnyNotifier<AsyncValue<bool>, bool>, AsyncValue<bool>, Object?, Object?>;
     return element.handleCreate(ref, build);
   }
 }

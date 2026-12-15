@@ -333,7 +333,8 @@ The app gets plain reads through PostgREST under RLS; every write that touches m
 
 | Function | Does | Guards |
 | --- | --- | --- |
-| `complete_profile(...)` | Saves profile and private birthdate, orientation, location | Age 18+; location rounded to \~100 m before storing |
+| `complete_profile(...)` | Saves profile and private birthdate, orientation, location | Age 18+; location rounded to \~100 m before storing; a stored birthdate can't be changed |
+| `update_profile(...)` | Edits name, pronouns, gender identity, interested in, age range and bio | Own profile only; never touches birthdate, orientation or location; 30 per day |
 | `create_invite()` | Returns a one-time duo invite code | 5 open invites per user; 20 per day |
 | `accept_invite(code)` | Creates a pending duo with the inviter | Hash match, not expired, not used, not your own, not already a duo, both under 3 live duos, no block |
 | `create_duo(duo_id, name, color)` | Inviter names the duo and picks its color; activates it and unlocks the color for both | Inviter only; duo pending; one of the 6 duo colors; color not in another live duo of either friend |

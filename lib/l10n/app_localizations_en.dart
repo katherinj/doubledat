@@ -131,6 +131,38 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profileSaved => 'Profile saved';
 
   @override
+  String get profileBio => 'About you';
+
+  @override
+  String get profileBioHint => 'A line or two about you. Optional.';
+
+  @override
+  String get profileSkipPhotos => 'Skip photos for now';
+
+  @override
+  String get profilePhotosHint => 'Optional for now. Other duos see you two once you both have a photo.';
+
+  @override
+  String get profileEditTitle => 'Edit profile';
+
+  @override
+  String get profileEditSubtitle => 'Changes show on every duo you\'re in.';
+
+  @override
+  String get profileEditSave => 'Save changes';
+
+  @override
+  String get hiddenNeedsYourPhoto => 'Other duos can\'t see you two until you add a photo.';
+
+  @override
+  String hiddenNeedsFriendPhoto(String name) {
+    return 'Other duos can\'t see you two until $name adds a photo.';
+  }
+
+  @override
+  String get hiddenAddPhoto => 'Add a photo';
+
+  @override
   String get genderWoman => 'Woman';
 
   @override
@@ -200,6 +232,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errorAgeRange => 'Pick an age range between 18 and 99.';
+
+  @override
+  String get errorBio => 'Keep your bio to 300 characters or fewer.';
+
+  @override
+  String get errorPhotosNotSaved =>
+      'Your profile is saved, but a photo didn\'t upload. Try again, or skip it and add photos later from Me.';
 
   @override
   String get errorNotSignedIn => 'You\'ve been signed out. Sign in again to continue.';

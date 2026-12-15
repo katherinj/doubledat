@@ -33,6 +33,8 @@ void main() {
   group('Account rows on Me', () {
     testWidgets('Me offers Download my data and Delete my account', (tester) async {
       await pumpRouted(tester, location: Routes.me);
+      await tester.drag(find.byType(Scrollable).first, const Offset(0, -2000));
+      await tester.pumpAndSettle();
 
       expect(find.text('Download my data'), findsOneWidget);
       expect(find.text('Delete my account'), findsOneWidget);

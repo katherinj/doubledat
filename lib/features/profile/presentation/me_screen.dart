@@ -95,6 +95,9 @@ class _ProfileCard extends StatelessWidget {
           ],
           const SizedBox(height: DdSpace.s3),
           Text(l10n.meAgeRange(profile.ageMin, profile.ageMax), style: DdText.bodyText),
+          if (profile.bio case final bio?) ...[const SizedBox(height: DdSpace.s3), Text(bio, style: DdText.bodyText)],
+          const SizedBox(height: DdSpace.s4),
+          OutlinedButton(onPressed: () => context.pushNamed(RouteNames.editProfile), child: Text(l10n.meEditProfile)),
         ],
       ),
     );

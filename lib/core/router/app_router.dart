@@ -17,6 +17,7 @@ import '../../features/matching/presentation/inbox_screen.dart';
 import '../../features/matching/presentation/match_screen.dart';
 import '../../features/notifications/presentation/notifications_screen.dart';
 import '../../features/profile/data/profile_repository.dart';
+import '../../features/profile/presentation/edit_profile_screen.dart';
 import '../../features/profile/presentation/loading_screen.dart';
 import '../../features/profile/presentation/me_screen.dart';
 import '../../features/profile/presentation/profile_setup_screen.dart';
@@ -82,6 +83,7 @@ GoRouter appRouter(Ref ref) {
         builder: (_, state) => ColorUnlockedScreen(duoId: state.pathParameters['duoId'] ?? ''),
       ),
       GoRoute(path: Routes.background, name: RouteNames.background, builder: (_, _) => const BackgroundScreen()),
+      GoRoute(path: Routes.editProfile, name: RouteNames.editProfile, builder: (_, _) => const EditProfileScreen()),
       GoRoute(
         path: Routes.deleteAccount,
         name: RouteNames.deleteAccount,
