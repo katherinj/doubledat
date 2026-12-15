@@ -2,9 +2,12 @@ name: CI
 
 on:
   # Every pull request, whatever its base, so stacked PRs (feature on feature) are checked too.
+  # A change that touches only the website runs website.yml instead.
   pull_request:
+    paths-ignore: ["website/**", ".github/workflows/website.yml"]
   push:
     branches: [dev, main]
+    paths-ignore: ["website/**", ".github/workflows/website.yml"]
 
 permissions:
   contents: read
