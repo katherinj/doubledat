@@ -27,7 +27,7 @@ function fromBase64Url(part: string): Uint8Array<ArrayBuffer> {
 }
 
 const message: PushMessage = {
-  device: { token: "device-token", platform: "ios" },
+  device: { token: "device-fid", platform: "ios" },
   text: { title: "It's a double!", body: "You two matched with Jess & Priya." },
   data: { kind: "match", notification_id: "n1" },
 };
@@ -73,10 +73,12 @@ Deno.test("a push goes to the project's FCM endpoint with a cached access token"
   const send = calls[1];
   assertEquals(send.url, "https://fcm.googleapis.com/v1/projects/double-dat-test/messages:send");
   assertEquals(new Headers(send.init?.headers).get("Authorization"), "Bearer access-1");
-  assertEquals(JSON.parse(String(send.init?.body)).message.token, "device-token");
+  const sent = JSON.parse(String(send.init?.body)).message;
+  assertEquals(sent.fid, "device-fid");
+  assertEquals("token" in sent, false, "the deprecated token target is not sent");
 });
 
-Deno.test("FCM errors become dead tokens or retries", () => {
+Deno.test("FCM errors become dead devices or retries", () => {
   const unregistered = JSON.stringify({
     error: {
       status: "NOT_FOUND",

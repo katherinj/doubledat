@@ -5,7 +5,7 @@ import type { PushText } from "./text.ts";
 /** One push to one device. [data] is ids and the kind only, so the app can open the right screen. */
 export type PushMessage = { device: Device; text: PushText; data: Record<string, string>; thread?: string };
 
-/** sent: delivered to FCM. dead: the token is gone for good. retry: try again later. */
+/** sent: delivered to FCM. dead: the device registration is gone for good. retry: try again later. */
 export type SendResult = "sent" | "dead" | "retry";
 
 export interface FcmClient {
@@ -86,7 +86,8 @@ export class HttpFcmClient implements FcmClient {
 
 export function fcmBody(message: PushMessage): Record<string, unknown> {
   return {
-    token: message.device.token,
+    // The stored device token is a Firebase Installation ID; FCM rejects legacy registration tokens here.
+    fid: message.device.token,
     notification: { title: message.text.title, body: message.text.body },
     data: message.data,
     ...(message.thread
@@ -105,7 +106,10 @@ const errorSchema = z.object({
   }),
 });
 
-/** FCM says a token is gone with UNREGISTERED (404) or, for a malformed token, INVALID_ARGUMENT (400). */
+/**
+ * FCM says an installation is gone with UNREGISTERED (404) or INVALID_ARGUMENT (400). The second also covers a bad
+ * payload, so it only means a dead device because fcmBody always builds a valid one.
+ */
 export function classifyError(status: number, body: string): SendResult {
   let parsed: z.infer<typeof errorSchema> | undefined;
   try {
