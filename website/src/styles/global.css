@@ -1,0 +1,292 @@
+/* Big type, few words. Flat pastel bands, no outlines, no card grids. Values come from tokens.css. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  background: var(--dd-surface);
+  color: var(--dd-ink);
+  font-family: var(--dd-font-body);
+  font-size: 1rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--dd-font-display);
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--dd-blue-text);
+  outline-offset: 3px;
+}
+
+.pink-text {
+  color: var(--dd-pink-text);
+}
+
+/* Every block shares the same side margins. */
+.header,
+.hero,
+.block,
+.band-inner,
+.closing,
+.footer {
+  width: 100%;
+  max-width: var(--dd-content-width);
+  margin-inline: auto;
+  padding-inline: var(--dd-space-6);
+}
+
+/* Header */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: var(--dd-space-6);
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-word {
+  font-family: var(--dd-font-display);
+  font-weight: 700;
+  font-size: 1.625rem;
+  letter-spacing: -0.5px;
+}
+
+.header-status {
+  font-family: var(--dd-font-display);
+  font-weight: 500;
+  font-size: 1.0625rem;
+  color: var(--dd-ink-muted);
+}
+
+/* Hero: the headline is the design. */
+.hero {
+  position: relative;
+  padding-block: var(--dd-space-16) var(--dd-space-24);
+}
+
+.hero h1 {
+  max-width: 11ch;
+  font-weight: 700;
+  font-size: clamp(3.5rem, 11vw, 8.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+
+.hero-subtitle {
+  margin-top: var(--dd-space-8);
+  max-width: 26rem;
+  font-size: clamp(1.125rem, 2vw, 1.375rem);
+  color: var(--dd-ink-muted);
+}
+
+.hero-pair {
+  position: absolute;
+  right: var(--dd-space-6);
+  bottom: var(--dd-space-16);
+  width: clamp(120px, 22vw, 260px);
+  height: auto;
+}
+
+@media (max-width: 700px) {
+  .hero-pair {
+    position: static;
+    display: block;
+    margin: var(--dd-space-12) 0 0 auto;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-pair circle:last-child {
+    animation: nudge 4s ease-in-out infinite;
+  }
+
+  @keyframes nudge {
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+    50% {
+      transform: translateX(-2px);
+    }
+  }
+}
+
+/* Full-width pastel bands */
+.band {
+  padding-block: var(--dd-space-24);
+}
+
+.band-pink {
+  background: var(--dd-pink-soft);
+}
+
+.band-blue {
+  background: var(--dd-blue-soft);
+}
+
+.statement {
+  font-family: var(--dd-font-display);
+  font-weight: 600;
+  font-size: clamp(2.5rem, 7vw, 5.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+
+/* How it works: a typographic list */
+.block {
+  padding-block: var(--dd-space-24);
+}
+
+.block-label {
+  font-family: var(--dd-font-body);
+  font-weight: 700;
+  font-size: 0.875rem;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--dd-ink-muted);
+}
+
+.steps {
+  margin-top: var(--dd-space-8);
+}
+
+.step {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--dd-space-6);
+  align-items: baseline;
+  padding-block: var(--dd-space-8);
+  border-top: 1px solid var(--dd-border);
+}
+
+.step:last-child {
+  border-bottom: 1px solid var(--dd-border);
+}
+
+.step-number {
+  min-width: 1.2ch;
+  font-family: var(--dd-font-display);
+  font-weight: 700;
+  font-size: clamp(3rem, 8vw, 5.5rem);
+  line-height: 0.9;
+}
+
+.step:nth-child(1) .step-number {
+  color: var(--dd-pink-strong);
+}
+
+.step:nth-child(2) .step-number {
+  color: var(--dd-blue-strong);
+}
+
+.step:nth-child(3) .step-number {
+  color: var(--dd-lavender);
+}
+
+.step h3 {
+  font-weight: 600;
+  font-size: clamp(1.75rem, 4.5vw, 3rem);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+.step p {
+  margin-top: var(--dd-space-2);
+  font-size: 1.125rem;
+  color: var(--dd-ink-muted);
+}
+
+/* Promises */
+.promises-title {
+  max-width: 14ch;
+  font-weight: 600;
+  font-size: clamp(2.25rem, 6vw, 4.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+
+.promises {
+  margin-top: var(--dd-space-12);
+  display: grid;
+  gap: var(--dd-space-5);
+}
+
+.promises li {
+  display: flex;
+  align-items: center;
+  gap: var(--dd-space-4);
+  font-size: clamp(1.125rem, 2.2vw, 1.5rem);
+  font-weight: 600;
+}
+
+.promise-mark {
+  flex: none;
+}
+
+/* Closing */
+.closing {
+  padding-block: var(--dd-space-24);
+  text-align: center;
+}
+
+.closing h2 {
+  font-weight: 700;
+  font-size: clamp(3rem, 10vw, 7.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+
+.closing p {
+  margin-top: var(--dd-space-6);
+  font-size: 1.25rem;
+  color: var(--dd-ink-muted);
+}
+
+/* Footer */
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--dd-space-4);
+  padding-block: var(--dd-space-8);
+  border-top: 1px solid var(--dd-border);
+  font-size: 0.875rem;
+  color: var(--dd-ink-muted);
+}
+
+.footer .logo {
+  color: var(--dd-ink);
+}
