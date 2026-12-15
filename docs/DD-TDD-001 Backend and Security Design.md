@@ -6,7 +6,7 @@ Dec 13, 2026 · @Katherin
 | --- | --- |
 | Document ID | DD-TDD-001 |
 | Document type | Technical design document (backend and security) |
-| Version | 1.3 |
+| Version | 1.6 |
 | Status | Draft, in review |
 | Owner | Katherin, founding engineer |
 | Reviewers | Security reviewer (to be named), mobile engineer (to be named) |
@@ -17,6 +17,7 @@ Dec 13, 2026 · @Katherin
 
 | Version | Date | Author | Changes |
 | --- | --- | --- | --- |
+| 1.6 | 2026-12-15 | Katherin | Device check: `attest-device` verifies a Firebase App Check token (App Attest / Play Integrity) and records it; while the per-project `attestation_required` setting is on, a new profile needs one. Checked at profile creation rather than before sign-up, because Supabase's sign-up hook can't receive a token and the check must also cover Apple and Google sign-in |
 | 1.5 | 2026-12-15 | Katherin | Staging deploys: merge to `main` applies migrations and deploys Edge Functions to `doubledat-staging` from GitHub Actions; one-time setup in `docs/staging.md` |
 | 1.4 | 2026-12-14 | Katherin | Invite codes are "XO" + 6 digits to match the D03 design; `accept_invite` allows 10 tries an hour and codes are unique among open invites only |
 | 1.3 | 2026-12-14 | Katherin | Photos no longer wait for review: an uploaded photo is visible at once to the people allowed to see that person; moderation, when added, can reject a photo, which hides it again. Discover needs one photo per person that isn't rejected |
@@ -363,6 +364,7 @@ The app gets plain reads through PostgREST under RLS; every write that touches m
 | `billing-webhook` | RevenueCat webhook (shared secret) | Upserts `entitlements` for the duo |
 | `delete-account` | Queue job | Erases profile, photos, messages, tokens; files audit entry |
 | `register-device` | HTTPS POST (user JWT) | Stores a push token in `private.device_tokens` |
+| `attest-device` | HTTPS POST (user JWT + `X-Firebase-AppCheck`) | Verifies a Firebase App Check token (RS256, Firebase's JWKS, project issuer and audience, app ID allow list) and records the device check in `private.device_attestations` |
 
 All Edge Functions verify the caller's JWT or a webhook signature first, validate input with a schema (Zod), and return generic errors (no stack traces, no database messages).
 
@@ -461,7 +463,7 @@ RPC rules: every `security definer` function sets `search_path = ''`, checks `au
 ### Abuse controls
 
 - Rate limits in RPCs (per user per minute/day counters in `private.rate_limits`) plus Supabase's built-in auth limits.
-- App Attest (iOS) and Play Integrity (Android) tokens checked by an Edge Function before sign-up, to block scripted account farms.
+- App Attest (iOS) and Play Integrity (Android), through Firebase App Check, checked by the `attest-device` Edge Function before a person's profile is created, to block scripted account farms. A script can still create a sign-in, but without a profile it can't be seen, like or message. The rule is enforced in the database (a trigger on new profiles) while the per-project `attestation_required` setting is on; it is off on local stacks, where simulators can't pass the check. App Check's one-time token consumption needs Google's server SDKs, so a token copied from a real device could be replayed until it expires (about an hour); one record per account and a limit of 10 checks an hour bound this.
 - New accounts get lower daily like limits for their first 3 days.
 
 ## 11. Threat model (STRIDE)

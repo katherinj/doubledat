@@ -247,6 +247,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errorUnknown => 'Something went wrong on our side. Try again.';
 
   @override
+  String get errorDeviceNotVerified =>
+      'We couldn\'t confirm this phone is running the Double Dat app. Update the app from the App Store or Google Play, then try again.';
+
+  @override
   String get welcomeInvited => 'A friend invited me';
 
   @override

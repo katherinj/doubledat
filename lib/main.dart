@@ -10,6 +10,7 @@ import 'core/storage/secure_session_storage.dart';
 import 'core/telemetry/analytics.dart';
 import 'core/telemetry/crash_reports.dart';
 import 'core/telemetry/error_observer.dart';
+import 'features/attestation/data/device_check.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -21,6 +22,7 @@ Future<void> main() async {
     publishableKey: Env.supabasePublishableKey,
     authOptions: FlutterAuthClientOptions(localStorage: SecureSessionStorage()),
   );
+  await startDeviceCheck();
   if (Env.analyticsOn) {
     await Posthog().setup(PostHogAnalytics.config());
   }

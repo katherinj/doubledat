@@ -110,6 +110,7 @@
   "errorPhotosNotSaved": "Your profile is saved, but a photo didn't upload. Try again, or skip it and add photos later from Me.",
   "errorNotSignedIn": "You've been signed out. Sign in again to continue.",
   "errorUnknown": "Something went wrong on our side. Try again.",
+  "errorDeviceNotVerified": "We couldn't confirm this phone is running the Double Dat app. Update the app from the App Store or Google Play, then try again.",
   "welcomeInvited": "A friend invited me",
   "tabDuos": "Duos",
   "tabMe": "Me",

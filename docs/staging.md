@@ -8,7 +8,7 @@ Staging is a hosted Supabase project (`doubledat-staging`, Free plan) with synth
 - **Merge to `main`:** once every check passes, the `Deploy to staging` job in `.github/workflows/ci.yml`:
   1. lists the migrations staging doesn't have yet (`supabase db push --dry-run`);
   2. applies them (`supabase db push`);
-  3. deploys `push-dispatch` (`supabase functions deploy`).
+  3. deploys `push-dispatch` and `attest-device` (`supabase functions deploy`).
 - Seed data never goes to staging. Runs on `main` are never cancelled mid-deploy, and only one deploy runs at a time.
 - The job is skipped until the repository variable `STAGING_PROJECT_REF` is set, so CI stays green before setup.
 
@@ -42,6 +42,30 @@ Do these in order. Never paste tokens or keys into chat, issues or files in the 
    ```bash
    flutter run --dart-define-from-file=.env.staging.json
    ```
+
+## Device check (Firebase App Check)
+
+New profiles can be made to require a passed device check (App Attest on iOS, Play Integrity on Android) through the `attest-device` function. It is **off** until Firebase is set up; turn it on only after a real device passes.
+
+1. **Firebase project.** In the Firebase console, create a project (or use the one for push) and register the iOS app (`app.doubledat.doubleDat` bundle ID from Xcode) and the Android app (`app.doubledat.double_dat`).
+2. **Providers.** Firebase console > App Check:
+   - iOS: register with **App Attest** (needs your Apple team ID). In Xcode, add the **App Attest** capability to the Runner target.
+   - Android: register with **Play Integrity**. This needs the app in the Play Console (an internal testing upload is enough) and its SHA-256 signing fingerprint.
+   - For simulators and emulators, add a **debug token** under App Check > Apps > Manage debug tokens.
+3. **App config.** Fill the `FIREBASE_*` values in `.env.staging.json` from Project settings > General (project number, app IDs, Web API key). Put the debug token in `APP_CHECK_DEBUG_TOKEN` only for simulator builds; release builds ignore it.
+4. **Function secrets.** Write a temporary env file outside the repo with `FIREBASE_PROJECT_NUMBER=<number>` and `FIREBASE_APP_IDS=<ios app id>,<android app id>`, then:
+
+   ```bash
+   supabase secrets set --remote=<ref> --env-file <that file> --agent no
+   ```
+
+5. **Check it, then require it.** Sign up a new test account from a device or a simulator with the debug token, and check the function logs show `attested`. Then turn the requirement on:
+
+   ```bash
+   supabase db query --remote=<ref> --agent no --yes "update private.settings set enabled = true, updated_at = now() where key = 'attestation_required'"
+   ```
+
+   To turn it off again, run the same with `enabled = false`.
 
 ## Limits to know
 

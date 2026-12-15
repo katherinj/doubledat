@@ -547,6 +547,12 @@ abstract class AppLocalizations {
   /// **'Something went wrong on our side. Try again.'**
   String get errorUnknown;
 
+  /// No description provided for @errorDeviceNotVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t confirm this phone is running the Double Dat app. Update the app from the App Store or Google Play, then try again.'**
+  String get errorDeviceNotVerified;
+
   /// No description provided for @welcomeInvited.
   ///
   /// In en, this message translates to:

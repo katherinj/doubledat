@@ -2,6 +2,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/errors/failure.dart';
 import '../../../core/telemetry/analytics.dart';
+import '../../attestation/data/attestation_repository.dart';
 import '../../photos/data/photos_repository.dart';
 import '../data/profile_repository.dart';
 import '../domain/profile.dart';
@@ -46,6 +47,7 @@ class ProfileSetupController extends _$ProfileSetupController {
   Future<void> save(ProfileDraft draft) async {
     state = const AsyncLoading();
     try {
+      if (!_profileSaved) await _attest();
       await ref.read(profileRepositoryProvider).completeProfile(draft);
       if (!_profileSaved) ref.read(analyticsProvider).track(AnalyticsEvent.profileCompleted);
       _profileSaved = true;
@@ -69,6 +71,19 @@ class ProfileSetupController extends _$ProfileSetupController {
       return;
     }
     finish();
+  }
+
+  /// Proves this is a genuine device before the profile is made. The server decides whether that's required, so
+  /// a failed check doesn't stop here: if it's required, `complete_profile` refuses with [DeviceNotVerifiedFailure].
+  /// A network failure stops here, because saving the profile would fail the same way.
+  Future<void> _attest() async {
+    try {
+      await ref.read(attestationRepositoryProvider).attest();
+    } on NetworkFailure {
+      rethrow;
+    } on Failure {
+      return;
+    }
   }
 
   /// Leaves setup: the router moves on once the profile provider sees the saved profile.

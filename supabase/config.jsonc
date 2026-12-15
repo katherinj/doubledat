@@ -473,6 +473,11 @@
   "functions": {
     "push-dispatch": {
       "verify_jwt": false
+    },
+    // attest-device is called by the signed-in app: the gateway checks the user's JWT, and the function checks
+    // it again to learn who is calling.
+    "attest-device": {
+      "verify_jwt": true
     }
   },
 

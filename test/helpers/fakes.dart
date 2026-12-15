@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:typed_data';
 import 'dart:ui' show Rect;
 
+import 'package:double_dat/features/attestation/data/attestation_repository.dart';
 import 'package:double_dat/core/errors/failure.dart';
 import 'package:double_dat/core/telemetry/analytics.dart';
 import 'package:double_dat/features/account/data/account_repository.dart';
@@ -75,6 +76,19 @@ class FakeAuthRepository implements AuthRepository {
     _failIfSet();
     _userId = null;
     _changes.add(null);
+  }
+}
+
+/// Records each device check; [failure] makes the next ones fail.
+class FakeAttestationRepository implements AttestationRepository {
+  Failure? failure;
+  var calls = 0;
+
+  @override
+  Future<void> attest() async {
+    calls++;
+    final f = failure;
+    if (f != null) throw f;
   }
 }
 

@@ -107,6 +107,13 @@ void main() {
       );
     });
 
+    test('a profile refused for lack of a device check maps to DeviceNotVerifiedFailure', () {
+      expect(
+        mapProfileException(const PostgrestException(message: 'device not verified', code: '42501')),
+        isA<DeviceNotVerifiedFailure>(),
+      );
+    });
+
     test('a permission error means the person is not signed in', () {
       expect(
         mapProfileException(const PostgrestException(message: 'not signed in', code: '42501')),
