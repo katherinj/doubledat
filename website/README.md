@@ -30,18 +30,18 @@ npm run dev
 
 CI runs `.github/workflows/website.yml` for changes under `website/`; the app's CI skips changes that touch only the website.
 
-## Hosting (one-time setup, Cloudflare Pages)
+## Hosting (one-time setup, Cloudflare Workers)
 
-1. In Cloudflare, Workers & Pages > Create > Pages > Connect to Git, and pick `katherinj/doubledat`.
-2. Build settings:
+`wrangler.jsonc` tells Cloudflare to serve `dist` as static files from the `doubledat` Worker.
+
+1. In Cloudflare, Workers & Pages > `doubledat` > Settings > Build, connected to `katherinj/doubledat`:
    - Production branch: `main`
-   - Root directory: `website`
+   - Root directory: `website` (the repo root has no `package.json`, so the build fails without this)
    - Build command: `npm run build`
-   - Build output directory: `dist`
-   - Environment variable: `NODE_VERSION` = `24`
-3. After the first deploy, Custom domains > add `doubledat.co` (and `www.doubledat.co` if you want it to redirect). If the domain's DNS is already on Cloudflare, the records are added for you.
+   - Deploy command: `npx wrangler deploy`
+2. After the first deploy, Settings > Domains & Routes > Add > Custom domain: `doubledat.co`. The domain's DNS must be on Cloudflare; remove old parking records for the same name first.
 
-Pull requests get preview URLs; merging to `main` publishes the site.
+Merging to `main` publishes the site.
 
 ## Later
 
