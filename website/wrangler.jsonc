@@ -1,0 +1,7 @@
+// Cloudflare Workers: serves the built site as static files, with no Worker script.
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "doubledat",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist" }
+}
