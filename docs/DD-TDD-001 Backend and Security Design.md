@@ -17,6 +17,7 @@ Dec 13, 2026 · @Katherin
 
 | Version | Date | Author | Changes |
 | --- | --- | --- | --- |
+| 1.5 | 2026-12-15 | Katherin | Staging deploys: merge to `main` applies migrations and deploys Edge Functions to `doubledat-staging` from GitHub Actions; one-time setup in `docs/staging.md` |
 | 1.4 | 2026-12-14 | Katherin | Invite codes are "XO" + 6 digits to match the D03 design; `accept_invite` allows 10 tries an hour and codes are unique among open invites only |
 | 1.3 | 2026-12-14 | Katherin | Photos no longer wait for review: an uploaded photo is visible at once to the people allowed to see that person; moderation, when added, can reject a photo, which hides it again. Discover needs one photo per person that isn't rejected |
 | 1.2 | 2026-12-13 | Katherin | Duo flow matches the D03 design: `accept_invite(code)` creates a pending duo, then the inviter calls `create_duo(duo_id, name, color)`. Mixed colors (DD-UXD-001 v2.1): new `colors` reference table with all 22 colors, matches unlock their mix for all four members, background enforced by foreign key + `set_background()` |
@@ -526,7 +527,7 @@ Every change ships through GitHub Actions; nothing reaches production by hand ex
 2. **Database tests:** spin up local Supabase in CI, apply all migrations, run pgTAP tests. Every RLS policy has tests proving a stranger, a duo partner and a match member each see exactly what they should, and every RPC has a test for each guard. The `colors` seed is tested against the averaging rule: every mix's hex must equal the rounded channel average of its two parents.
 3. **Integration tests:** Edge Functions tested with mocked vendors; webhook tests include bad signatures and replayed events.
 4. **End-to-end:** Flutter integration tests (Patrol) run the main path on Android emulator and iOS simulator against staging: sign up → invite → duo → color unlock → like → veto → match → mix unlock → message.
-5. **Merge to main:** migrations and functions deploy to staging; TestFlight and Play internal builds via Fastlane.
+5. **Merge to main:** migrations and functions deploy to staging (the `Deploy to staging` job: `supabase db push`, then `supabase functions deploy`, never the seed; setup and limits in `docs/staging.md`); TestFlight and Play internal builds via Fastlane (not set up yet).
 6. **Release tag:** manual approval, then migrations and functions deploy to production; app store submission.
 
 Migration rules: additive changes first (new columns nullable), backfill, then enforce; never drop a column in the same release that stops using it. Dependabot keeps packages current; a monthly security review checks Supabase advisors (RLS disabled, exposed functions, leaked-password and auth settings).
