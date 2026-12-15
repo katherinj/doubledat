@@ -8,16 +8,16 @@ part of 'photo_providers.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// The path of [userId]'s main approved photo, or null.
+/// The path of [userId]'s main photo, or null.
 
 @ProviderFor(mainPhotoPath)
 final mainPhotoPathProvider = MainPhotoPathFamily._();
 
-/// The path of [userId]'s main approved photo, or null.
+/// The path of [userId]'s main photo, or null.
 
 final class MainPhotoPathProvider extends $FunctionalProvider<AsyncValue<String?>, String?, FutureOr<String?>>
     with $FutureModifier<String?>, $FutureProvider<String?> {
-  /// The path of [userId]'s main approved photo, or null.
+  /// The path of [userId]'s main photo, or null.
   MainPhotoPathProvider._({required MainPhotoPathFamily super.from, required String super.argument})
     : super(
         retry: null,
@@ -60,7 +60,7 @@ final class MainPhotoPathProvider extends $FunctionalProvider<AsyncValue<String?
 
 String _$mainPhotoPathHash() => r'641ac17cf3c70ba8565111812e3af2108cffb5ba';
 
-/// The path of [userId]'s main approved photo, or null.
+/// The path of [userId]'s main photo, or null.
 
 final class MainPhotoPathFamily extends $Family with $FunctionalFamilyOverride<FutureOr<String?>, String> {
   MainPhotoPathFamily._()
@@ -72,7 +72,7 @@ final class MainPhotoPathFamily extends $Family with $FunctionalFamilyOverride<F
         isAutoDispose: true,
       );
 
-  /// The path of [userId]'s main approved photo, or null.
+  /// The path of [userId]'s main photo, or null.
 
   MainPhotoPathProvider call(String userId) => MainPhotoPathProvider._(argument: userId, from: this);
 

@@ -47,7 +47,7 @@ final class MakeDuoControllerProvider extends $AsyncNotifierProvider<MakeDuoCont
   }
 }
 
-String _$makeDuoControllerHash() => r'92680fd410919362f81f32185297e782784d19a1';
+String _$makeDuoControllerHash() => r'67e10ef6c5f9ec3d2199e72afd6665dfd1b9fd79';
 
 final class MakeDuoControllerFamily extends $Family
     with

@@ -40,7 +40,7 @@ final class DeleteAccountControllerProvider extends $NotifierProvider<DeleteAcco
   }
 }
 
-String _$deleteAccountControllerHash() => r'96b5c704e5ce63cadaddfff9443617bb5d509607';
+String _$deleteAccountControllerHash() => r'034f754355ed53745c21f1ceb89062078c04a228';
 
 /// D14 delete account: explain, email a fresh code to prove it's you, then delete.
 

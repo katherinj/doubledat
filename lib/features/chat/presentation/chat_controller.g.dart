@@ -53,7 +53,7 @@ final class ChatThreadProvider extends $AsyncNotifierProvider<ChatThread, ChatTh
   }
 }
 
-String _$chatThreadHash() => r'ded3e21aaa061f12cc7d6c3ee5431096742f1160';
+String _$chatThreadHash() => r'a6d4524a33584b7dd3351d2967a2e7c86331d80c';
 
 /// One open chat. Lives while the chat screen is open: it listens for new messages, and everything it shows
 /// counts as read.

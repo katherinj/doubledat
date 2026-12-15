@@ -148,3 +148,33 @@ Deno.test("secrets are compared exactly", () => {
   assert(!sameSecret(null, "abc"));
   assert(!sameSecret("", ""), "an empty configured secret never matches");
 });
+
+Deno.test("reports a fixed problem code when claiming fails, and nothing else", async () => {
+  const problems: string[] = [];
+  const store = new FakeStore([]);
+  store.claim = () => Promise.reject(new Error("token t1 for user u1"));
+  const response = await handle(request({ secret }), {
+    ...deps(store, new FakeFcm()),
+    report: (p) => problems.push(p),
+  });
+  assertEquals(response.status, 502);
+  assertEquals(problems, ["claim_failed"]);
+});
+
+Deno.test("reports FCM errors and invalid rows but not ordinary retries", async () => {
+  const problems: string[] = [];
+  const store = new FakeStore([row(ids.message, "message", ["t1", "t2"]), { id: "not-a-row" }]);
+  const response = await handle(request({ secret }), {
+    ...deps(store, new FakeFcm({ t1: "retry", t2: "throw" })),
+    report: (p) => problems.push(p),
+  });
+  assertEquals(response.status, 200);
+  assertEquals(problems, ["invalid_rows", "fcm_error"]);
+});
+
+Deno.test("a clean batch reports nothing", async () => {
+  const problems: string[] = [];
+  const store = new FakeStore([row(ids.match, "match", ["t1"])]);
+  await handle(request({ secret }), { ...deps(store, new FakeFcm()), report: (p) => problems.push(p) });
+  assertEquals(problems, []);
+});

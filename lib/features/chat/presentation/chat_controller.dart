@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/errors/failure.dart';
+import '../../../core/telemetry/analytics.dart';
 import '../data/chat_repository.dart';
 import '../domain/chat.dart';
 
@@ -89,6 +90,7 @@ class ChatThread extends _$ChatThread {
   Future<Failure?> send(String body) async {
     try {
       final sent = await ref.read(chatRepositoryProvider).send(matchId, body);
+      ref.read(analyticsProvider).track(AnalyticsEvent.messageSent);
       _onNew(sent);
       return null;
     } on Failure catch (failure) {

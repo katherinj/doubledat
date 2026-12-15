@@ -4,6 +4,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/errors/failure.dart';
+import '../../../core/telemetry/error_reporter.dart';
 
 part 'auth_repository.g.dart';
 
@@ -73,7 +74,7 @@ Failure mapAuthException(AuthException e, {required bool isVerify}) {
   if (isVerify && (code == ErrorCode.otpExpired.code || e.statusCode == '403' || e.statusCode == '400')) {
     return const InvalidCodeFailure();
   }
-  return const UnknownFailure();
+  return unexpected(e);
 }
 
 @Riverpod(keepAlive: true)

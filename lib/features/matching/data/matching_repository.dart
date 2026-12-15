@@ -4,6 +4,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/errors/failure.dart';
+import '../../../core/telemetry/error_reporter.dart';
 import '../../auth/data/auth_repository.dart';
 import '../../duos/data/duos_repository.dart';
 import '../../duos/domain/duo.dart';
@@ -140,7 +141,7 @@ Failure mapMatchingException(PostgrestException e) => switch ((e.code, e.message
   ('22023', 'your duo already liked this duo') => const MatchingFailure(MatchingProblem.alreadyLiked),
   ('22023', 'you already matched with this duo') => const MatchingFailure(MatchingProblem.alreadyMatched),
   ('22023', 'the veto window has closed') => const MatchingFailure(MatchingProblem.vetoWindowClosed),
-  _ => const UnknownFailure(),
+  _ => unexpected(e),
 };
 
 @Riverpod(keepAlive: true)

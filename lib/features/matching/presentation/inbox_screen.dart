@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/errors/failure.dart';
 import '../../../core/errors/failure_messages.dart';
 import '../../../core/router/routes.dart';
+import '../../../core/telemetry/analytics.dart';
 import '../../../core/theme/dd_colors.dart';
 import '../../../core/theme/dd_spacing.dart';
 import '../../../core/theme/dd_typography.dart';
@@ -70,15 +71,18 @@ class _InboxScreenState extends ConsumerState<InboxScreen> {
     final l10n = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.of(context);
     final repo = ref.read(matchingRepositoryProvider);
+    final analytics = ref.read(analyticsProvider);
     setState(() => _busy.add(like.likeId));
     String? message;
     String? matchId;
     try {
       if (approve) {
         matchId = await repo.approve(like.likeId);
+        analytics.track(AnalyticsEvent.likeApproved);
         message = matchId == null ? l10n.inboxApproved : null;
       } else {
         await repo.veto(like.likeId);
+        analytics.track(AnalyticsEvent.likeVetoed);
         message = l10n.inboxVetoed;
       }
     } on Failure catch (failure) {

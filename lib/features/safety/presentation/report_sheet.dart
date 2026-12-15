@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/errors/failure.dart';
 import '../../../core/errors/failure_messages.dart';
+import '../../../core/telemetry/analytics.dart';
 import '../../../core/theme/dd_colors.dart';
 import '../../../core/theme/dd_spacing.dart';
 import '../../../core/theme/dd_typography.dart';
@@ -52,6 +53,7 @@ class _ReportSheetState extends ConsumerState<ReportSheet> {
     });
     try {
       await ref.read(safetyRepositoryProvider).report(widget.target, reason, block: _block);
+      ref.read(analyticsProvider).track(AnalyticsEvent.reportFiled);
       if (mounted) setState(() => _sentWithBlock = _block);
     } on Failure catch (failure) {
       if (mounted) setState(() => _failure = failure);

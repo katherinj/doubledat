@@ -1,6 +1,7 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/errors/failure.dart';
+import '../../../core/telemetry/analytics.dart';
 import '../data/duos_repository.dart';
 import 'pending_invite.dart';
 
@@ -29,6 +30,7 @@ class JoinDuoController extends _$JoinDuoController {
     state = const AsyncLoading();
     try {
       final duoId = await ref.read(duosRepositoryProvider).acceptInvite(code);
+      ref.read(analyticsProvider).track(AnalyticsEvent.inviteAccepted);
       ref
         ..invalidate(myDuosProvider)
         ..read(pendingInviteCodeProvider.notifier).clear();

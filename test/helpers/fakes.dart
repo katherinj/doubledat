@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'dart:ui' show Rect;
 
 import 'package:double_dat/core/errors/failure.dart';
+import 'package:double_dat/core/telemetry/analytics.dart';
 import 'package:double_dat/features/account/data/account_repository.dart';
 import 'package:double_dat/features/account/data/export_sharer.dart';
 import 'package:double_dat/features/auth/data/auth_repository.dart';
@@ -21,6 +22,9 @@ import 'package:double_dat/features/profile/data/profile_repository.dart';
 import 'package:double_dat/features/profile/domain/profile.dart';
 import 'package:double_dat/features/safety/data/safety_repository.dart';
 import 'package:double_dat/features/safety/domain/safety.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart' show MaterialApp;
 
 /// In-memory auth. Tests set [nextFailure] to make the next call fail.
 class FakeAuthRepository implements AuthRepository {
@@ -553,4 +557,18 @@ class FakeNotificationsRepository implements NotificationsRepository {
       if (ids == null || ids.contains(n.id)) items[i] = n.copyWith(readAt: n.readAt ?? now);
     }
   }
+}
+
+/// Records analytics events instead of sending them.
+class FakeAnalytics implements Analytics {
+  final events = <AnalyticsEvent>[];
+
+  @override
+  void track(AnalyticsEvent event) => events.add(event);
+}
+
+/// The analytics events the app under test has sent so far.
+List<AnalyticsEvent> trackedEvents(WidgetTester tester) {
+  final analytics = ProviderScope.containerOf(tester.element(find.byType(MaterialApp).first)).read(analyticsProvider);
+  return analytics is FakeAnalytics ? analytics.events : throw StateError('analytics is not faked');
 }

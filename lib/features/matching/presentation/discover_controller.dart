@@ -1,6 +1,7 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/errors/failure.dart';
+import '../../../core/telemetry/analytics.dart';
 import '../../duos/data/duos_repository.dart';
 import '../../duos/domain/duo.dart';
 import '../data/matching_repository.dart';
@@ -43,16 +44,23 @@ class DiscoverDeck extends _$DiscoverDeck {
   Future<List<DiscoverDuo>> build(String myDuoId) => ref.watch(matchingRepositoryProvider).discover(myDuoId);
 
   /// Likes the card for my duo. Returns the failure to show, or null on success.
-  Future<Failure?> like(DiscoverDuo card) =>
-      _decide(card, () => ref.read(matchingRepositoryProvider).like(fromDuo: myDuoId, toDuo: card.duoId));
+  Future<Failure?> like(DiscoverDuo card) => _decide(
+    card,
+    AnalyticsEvent.duoLiked,
+    () => ref.read(matchingRepositoryProvider).like(fromDuo: myDuoId, toDuo: card.duoId),
+  );
 
   /// Passes on the card. Returns the failure to show, or null on success.
-  Future<Failure?> pass(DiscoverDuo card) =>
-      _decide(card, () => ref.read(matchingRepositoryProvider).pass(fromDuo: myDuoId, toDuo: card.duoId));
+  Future<Failure?> pass(DiscoverDuo card) => _decide(
+    card,
+    AnalyticsEvent.duoPassed,
+    () => ref.read(matchingRepositoryProvider).pass(fromDuo: myDuoId, toDuo: card.duoId),
+  );
 
-  Future<Failure?> _decide(DiscoverDuo card, Future<void> Function() call) async {
+  Future<Failure?> _decide(DiscoverDuo card, AnalyticsEvent event, Future<void> Function() call) async {
     try {
       await call();
+      ref.read(analyticsProvider).track(event);
       _remove(card);
       return null;
     } on MatchingFailure catch (failure) {

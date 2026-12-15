@@ -32,7 +32,7 @@ final class JoinDuoControllerProvider extends $AsyncNotifierProvider<JoinDuoCont
   JoinDuoController create() => JoinDuoController();
 }
 
-String _$joinDuoControllerHash() => r'52afc9e7fde41d814439ff7ade9faa967bdb171c';
+String _$joinDuoControllerHash() => r'c20f4482b69673d7369fa46fe8d9f717a0e7f542';
 
 abstract class _$JoinDuoController extends $AsyncNotifier<String?> {
   FutureOr<String?> build();

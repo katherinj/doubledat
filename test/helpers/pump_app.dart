@@ -1,5 +1,6 @@
 import 'dart:typed_data';
 
+import 'package:double_dat/core/telemetry/analytics.dart';
 import 'package:double_dat/core/theme/dd_theme.dart';
 import 'package:double_dat/features/account/data/account_repository.dart';
 import 'package:double_dat/features/account/data/export_sharer.dart';
@@ -36,6 +37,7 @@ List<Override> fakeOverrides({
   FakePhotoPicker? picker,
   FakeNotificationsRepository? notifications,
 }) => [
+  analyticsProvider.overrideWith((ref) => FakeAnalytics()),
   authRepositoryProvider.overrideWith((ref) => auth),
   profileRepositoryProvider.overrideWith((ref) => profiles),
   duosRepositoryProvider.overrideWith((ref) => duos ?? FakeDuosRepository(profiles: profiles)),

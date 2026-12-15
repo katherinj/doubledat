@@ -6,6 +6,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/errors/failure.dart';
+import '../../../core/telemetry/error_reporter.dart';
 import '../domain/photo.dart';
 
 part 'photos_repository.g.dart';
@@ -147,14 +148,14 @@ Failure mapPhotoException(PostgrestException e) => switch ((e.code, e.message)) 
   ('22023', _) => const PhotoFailure(PhotoProblem.invalid),
   ('42501', 'photo not found') => const PhotoFailure(PhotoProblem.notFound),
   ('42501', _) => const NotSignedInFailure(),
-  _ => const UnknownFailure(),
+  _ => unexpected(e),
 };
 
 /// Storage refuses a file that is too big or not a JPEG/WebP with a 4xx; anything else is unexpected.
 Failure mapStorageException(StorageException e) => switch (int.tryParse(e.statusCode ?? '')) {
   401 || 403 => const NotSignedInFailure(),
   final int code when code >= 400 && code < 500 => const PhotoFailure(PhotoProblem.invalid),
-  _ => const UnknownFailure(),
+  _ => unexpected(e),
 };
 
 @Riverpod(keepAlive: true)

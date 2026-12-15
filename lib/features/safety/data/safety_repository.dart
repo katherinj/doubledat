@@ -4,6 +4,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/errors/failure.dart';
+import '../../../core/telemetry/error_reporter.dart';
 import '../domain/safety.dart';
 
 part 'safety_repository.g.dart';
@@ -70,7 +71,7 @@ Failure mapSafetyException(PostgrestException e) => switch ((e.code, e.message))
     SafetyProblem.notFound,
   ),
   ('22023', _) => const SafetyFailure(SafetyProblem.invalidReport),
-  _ => const UnknownFailure(),
+  _ => unexpected(e),
 };
 
 @Riverpod(keepAlive: true)

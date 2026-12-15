@@ -4,6 +4,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/errors/failure.dart';
+import '../../../core/telemetry/error_reporter.dart';
 import '../domain/app_notification.dart';
 
 part 'notifications_repository.g.dart';
@@ -48,7 +49,7 @@ class SupabaseNotificationsRepository implements NotificationsRepository {
     } on PostgrestException catch (e) {
       throw switch (e.code) {
         '42501' => const NotSignedInFailure(),
-        _ => const UnknownFailure(),
+        _ => unexpected(e),
       };
     } on SocketException {
       throw const NetworkFailure();

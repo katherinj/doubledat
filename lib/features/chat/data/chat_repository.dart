@@ -5,6 +5,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/errors/failure.dart';
+import '../../../core/telemetry/error_reporter.dart';
 import '../../auth/data/auth_repository.dart';
 import '../domain/chat.dart';
 
@@ -112,7 +113,7 @@ Failure mapChatException(PostgrestException e) => switch ((e.code, e.message)) {
   ('42501', _) => const NotSignedInFailure(),
   ('22023', _) => const ChatFailure(ChatProblem.invalidMessage),
   ('54000', _) => const ChatFailure(ChatProblem.slowDown),
-  _ => const UnknownFailure(),
+  _ => unexpected(e),
 };
 
 @Riverpod(keepAlive: true)

@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/errors/failure.dart';
 import '../../../core/errors/failure_messages.dart';
+import '../../../core/telemetry/analytics.dart';
 import '../../../core/widgets/dd_action_sheet.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../chat/data/chat_repository.dart';
@@ -31,6 +32,7 @@ Future<void> openDuoMenu(BuildContext context, WidgetRef ref, MyDuo myDuo) async
 
   try {
     await ref.read(safetyRepositoryProvider).leaveDuo(myDuo.duo.id);
+    ref.read(analyticsProvider).track(AnalyticsEvent.duoLeft);
     ref
       ..invalidate(myDuosProvider)
       ..invalidate(myMatchesProvider)

@@ -4,6 +4,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/errors/failure.dart';
+import '../../../core/telemetry/error_reporter.dart';
 import '../../auth/data/auth_repository.dart';
 import '../../profile/domain/profile.dart';
 import '../domain/duo.dart';
@@ -133,7 +134,7 @@ Failure mapDuoException(PostgrestException e) => switch ((e.code, e.message)) {
   ('22023', 'duo name must be 40 characters or fewer') => const DuoFailure(DuoProblem.nameTooLong),
   ('22023', 'one of you already has a duo in this color') => const DuoFailure(DuoProblem.colorTaken),
   ('22023', "that color isn't unlocked yet") => const DuoFailure(DuoProblem.colorLocked),
-  _ => const UnknownFailure(),
+  _ => unexpected(e),
 };
 
 @Riverpod(keepAlive: true)
