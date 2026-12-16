@@ -8,7 +8,7 @@ Staging is a hosted Supabase project (`doubledat-staging`, Free plan) with synth
 - **Merge to `main`:** once every check passes, the `Deploy to staging` job in `.github/workflows/ci.yml`:
   1. lists the migrations staging doesn't have yet (`supabase db push --dry-run`);
   2. applies them (`supabase db push`);
-  3. deploys `push-dispatch` and `attest-device` (`supabase functions deploy`).
+  3. deploys `push-dispatch`, `attest-device` and `report-alert` (`supabase functions deploy`).
 - Seed data never goes to staging. Runs on `main` are never cancelled mid-deploy, and only one deploy runs at a time.
 - The job is skipped until the repository variable `STAGING_PROJECT_REF` is set, so CI stays green before setup.
 
@@ -66,6 +66,20 @@ New profiles can be made to require a passed device check (App Attest on iOS, Pl
    ```
 
    To turn it off again, run the same with `enabled = false`.
+
+## Report alerts
+
+`report-alert` emails you when someone files a report. Until this is set up, reports are saved and wait.
+
+1. **Postmark:** create a server, and verify the address or domain alerts come from (Sender Signatures). A new account can only send to its own domain until Postmark approves it.
+2. **Turn it on.** After the function is deployed, on your Mac, after `supabase login`:
+
+   ```bash
+   PROJECT_REF=<ref> bash supabase/scripts/report_alert_setup.sh
+   ```
+
+   It asks for the two addresses and the Postmark server token (hidden), and shows what it will change first.
+3. **Check it.** File a test report in the app. The email should arrive within a minute. If it doesn't, look at the `report-alert` logs; it keeps trying, at least once an hour.
 
 ## Limits to know
 

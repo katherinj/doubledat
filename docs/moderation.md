@@ -4,6 +4,8 @@ How to work through reports. Run these in the Supabase dashboard's SQL editor fo
 
 Aim for under-18 and safety reports the same day, and everything else within 24 hours.
 
+You get an email for each new report, with urgent ones marked, once alerts are set up (`docs/staging.md`). It has only the reason and the report ID, so follow the steps below to see the rest.
+
 ## 1. See what's open
 
 ```sql
