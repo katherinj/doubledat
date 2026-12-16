@@ -1,12 +1,12 @@
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { App } from "./App";
 
 describe("landing page", () => {
-  it("leads with the welcome headline and says the app is coming soon", () => {
+  it("leads with the headline and says when the app is coming", () => {
     render(<App year={2026} />);
-    expect(screen.getByRole("heading", { level: 1, name: "Better dates come in pairs." })).toBeInTheDocument();
-    expect(screen.getByText("Coming soon")).toBeInTheDocument();
-    expect(screen.getByText("Coming soon to iPhone and Android.")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "Connections come in pairs." })).toBeInTheDocument();
+    expect(screen.getByText("Coming February 2027")).toBeInTheDocument();
+    expect(screen.getByText(/Coming to iPhone and Android in February 2027/)).toBeInTheDocument();
   });
 
   it("explains the three steps in order", () => {
@@ -25,13 +25,43 @@ describe("landing page", () => {
     expect(within(section).getAllByRole("listitem")).toHaveLength(5);
   });
 
-  it("doesn't sell the color mixing", () => {
+  it("shows Michelle and Kat in the phone", () => {
     render(<App year={2026} />);
-    expect(screen.queryByText(/colou?r/i)).not.toBeInTheDocument();
+    expect(screen.getByRole("img", { name: /Michelle and Kat/ })).toHaveTextContent("Michelle & Kat");
+  });
+
+  it("links the menu to sections that exist", () => {
+    const { container } = render(<App year={2026} />);
+    const targets = [...container.querySelectorAll('header a[href^="#"]')].map((link) => link.getAttribute("href"));
+    expect(targets).toHaveLength(4);
+    for (const target of targets) expect(container.querySelector(String(target))).toBeInTheDocument();
+  });
+
+  it("says the waitlist isn't open instead of pretending to save an email", () => {
+    render(<App year={2026} />);
+    const hero = within(screen.getByRole("region", { name: "Connections come in pairs." }));
+    const email = hero.getByRole("textbox", { name: "Your email" });
+    fireEvent.change(email, { target: { value: "friend@example.com" } });
+    expect(screen.queryByText(/we didn't save your email/)).not.toBeInTheDocument();
+    fireEvent.submit(email);
+    expect(screen.getByText(/we didn't save your email/)).toBeInTheDocument();
+  });
+
+  it("can't put a typed email in the URL if the form is sent before the page loads", () => {
+    render(<App year={2026} />);
+    for (const email of screen.getAllByRole("textbox")) expect(email).not.toHaveAttribute("name");
+  });
+
+  it("links to our Instagram", () => {
+    render(<App year={2026} />);
+    expect(screen.getByRole("link", { name: "Instagram" })).toHaveAttribute(
+      "href",
+      "https://www.instagram.com/doubledatco/",
+    );
   });
 
   it("shows the year in the footer", () => {
     render(<App year={2026} />);
-    expect(screen.getByText("© 2026 Double Dat")).toBeInTheDocument();
+    expect(screen.getByText(/© 2026 Double Dat/)).toBeInTheDocument();
   });
 });

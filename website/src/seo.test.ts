@@ -13,7 +13,7 @@ const publicFiles = Object.keys(import.meta.glob("../public/*", { query: "?url" 
 
 describe("search and share metadata", () => {
   it("has a title, a description and one canonical URL", () => {
-    expect(doc.title).toBe("Double Dat: better dates come in pairs");
+    expect(doc.title).toBe("Double Dat: connections come in pairs");
     expect(meta("description")).toContain("two friends at a time");
     expect(doc.querySelector('link[rel="canonical"]')?.getAttribute("href")).toBe(site);
     expect(meta("og:url")).toBe(site);
@@ -23,7 +23,7 @@ describe("search and share metadata", () => {
     expect(meta("og:title")).toBe(doc.title);
     expect(meta("og:description")).toBeTruthy();
     expect(meta("og:image")).toBe(`${site}share.png`);
-    expect(meta("og:image:alt")).toContain("Better dates come in pairs.");
+    expect(meta("og:image:alt")).toContain("Connections come in pairs.");
     expect(meta("twitter:card")).toBe("summary_large_image");
   });
 

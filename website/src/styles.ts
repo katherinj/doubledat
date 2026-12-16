@@ -5,5 +5,6 @@ import "@fontsource/fredoka/700.css";
 import "@fontsource/nunito/400.css";
 import "@fontsource/nunito/600.css";
 import "@fontsource/nunito/700.css";
+import "@fontsource/nunito/800.css";
 import "./styles/tokens.css";
 import "./styles/global.css";
