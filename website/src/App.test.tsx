@@ -52,6 +52,14 @@ describe("landing page", () => {
     for (const email of screen.getAllByRole("textbox")) expect(email).not.toHaveAttribute("name");
   });
 
+  it("links to our Instagram", () => {
+    render(<App year={2026} />);
+    expect(screen.getByRole("link", { name: "Instagram" })).toHaveAttribute(
+      "href",
+      "https://www.instagram.com/doubledatco/",
+    );
+  });
+
   it("shows the year in the footer", () => {
     render(<App year={2026} />);
     expect(screen.getByText(/© 2026 Double Dat/)).toBeInTheDocument();

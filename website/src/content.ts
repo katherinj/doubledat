@@ -82,6 +82,7 @@ export const closing = {
 
 export const footer = {
   links: [
+    { label: "Instagram", href: "https://www.instagram.com/doubledatco/" },
     { label: "Privacy", href: "/privacy/" },
     { label: "Contact", href: "mailto:privacy@doubledat.co" },
   ],
