@@ -1,5 +1,6 @@
 /// Why someone is reporting (DD-UXD-001 D12). [wire] is the value `public.report()` accepts.
 enum ReportReason {
+  underage('underage'),
   fakeProfile('fake_profile'),
   harassment('harassment'),
   inappropriate('inappropriate'),

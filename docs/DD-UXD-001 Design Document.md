@@ -6,7 +6,7 @@ Dec 13, 2026 · @Katherin
 | --- | --- |
 | Document ID | DD-UXD-001 |
 | Document type | UX/UI design specification |
-| Version | 2.1 |
+| Version | 2.2 |
 | Status | Draft, in review |
 | Owner | Katherin, founding engineer and designer |
 | Reviewers | Mobile engineer (to be named), accessibility reviewer (to be named) |
@@ -17,6 +17,7 @@ Dec 13, 2026 · @Katherin
 
 | Version | Date | Author | Changes |
 | --- | --- | --- | --- |
+| 2.2 | 2026-12-15 | Katherin | Report reasons (D12): added "Seems under 18" |
 | 2.1 | 2026-12-13 | Katherin | Mixed colors: named all 15 two-color mixes, made matching unlock the mix as a background, added mix background tints |
 | 2.0 | 2026-12-12 | Katherin | Rewritten for duos (two friends double dating with another pair) and the color-unlock system; restructured to standard specification format with requirements, user stories, metrics, approvals and glossary |
 | 1.0 | 2026-12-12 | Katherin | Initial version for couples meeting couples (now planned as a later mode) |
@@ -423,7 +424,7 @@ Safety tools are one tap from every other duo, and sensitive identity details ar
 - **Verification:** 18+ check at sign-up and a selfie liveness check before a user can like or message; verified profiles show a small check badge.
 - **Two friends, one voice:** a like only counts after the partner's 24-hour veto window; either friend can pause or leave a duo instantly, which hides it everywhere.
 - **Identity privacy:** orientation is optional and hidden by default; pronouns and gender can each be hidden in Me and settings (D14). Compatibility is applied silently; the app never shows who is paired with whom.
-- **Report and block (D12):** from any duo card, duo profile, chat header or long-pressed message. Reasons: fake profile, harassment or hate (including homophobic or transphobic messages), inappropriate content, safety concern, something else. Blocking a person hides every duo they are in, for all of your duos, without notifying them.
+- **Report and block (D12):** from any duo card, duo profile, chat header or long-pressed message. Reasons: seems under 18, fake profile, harassment or hate (including homophobic or transphobic messages), inappropriate content, safety concern, something else. Blocking a person hides every duo they are in, for all of your duos, without notifying them.
 - **Chat safety:** messages that look like slurs trigger an "Are you sure?" prompt before sending; the first meetup prompt in the planner suggests a public place.
 - **Location:** only approximate distance ("2 mi") is shown, never a map pin or neighborhood.
 - **Data deletion:** delete account in Me and settings removes that person; their duos dissolve and their friends keep any unlocked colors.

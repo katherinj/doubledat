@@ -1579,6 +1579,12 @@ abstract class AppLocalizations {
   /// **'Why are you reporting?'**
   String get reportReasonsLabel;
 
+  /// No description provided for @reportReasonUnderage.
+  ///
+  /// In en, this message translates to:
+  /// **'Seems under 18'**
+  String get reportReasonUnderage;
+
   /// No description provided for @reportReasonFakeProfile.
   ///
   /// In en, this message translates to:
