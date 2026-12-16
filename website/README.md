@@ -7,7 +7,34 @@ Colors, fonts and copy follow `docs/DD-UXD-001 Design Document.md`:
 - design tokens in `src/styles/tokens.css` (sections 6–8 and 15); components use only these variables;
 - every string in `src/content.ts`, in the voice from section 13.
 
-Fonts (Fredoka, Nunito) are self-hosted through Fontsource, so visitors never load anything from Google. The only decoration is the logo's two circles. There is no sign-up form, no analytics and no cookies.
+Fonts (Fredoka, Nunito) are self-hosted through Fontsource, so the page never loads fonts from Google. The only decoration is the logo's two circles. There is no sign-up form.
+
+## Search and sharing
+
+- Title, description, share tags and structured data are in `index.html`. Keep them in step with `src/content.ts`.
+- `public/` holds `robots.txt`, `sitemap.xml`, the icons and `share.png` (1200×630, shown in link previews).
+- `npm run build` writes the page's HTML into `dist/index.html` (`src/prerender.tsx`), so crawlers that don't run JavaScript can read it. React then takes over the same HTML in the browser.
+
+## Google Analytics
+
+`src/analytics.ts` loads Google Analytics 4 when the build has `VITE_GA_MEASUREMENT_ID`. Without it, nothing loads from Google and there are no cookies; that is the case locally, in tests and in CI.
+
+With it, analytics runs for every visitor from the first page view and sets `_ga` cookies. There is no consent banner. Advertising storage, ad personalization and Google signals are off, and the code sends no personal data.
+
+The privacy notice at `/privacy/` (text in `src/content.ts`) describes this, as Google's terms (section 7) require. That page doesn't load analytics. Update the notice and its date whenever what we collect changes.
+
+**Before setting the ID:**
+
+- Make sure `privacy@doubledat.co`, the contact address in the notice, receives mail.
+- Decide about consent again. The same terms require it where the law asks for it, which generally includes EU and UK visitors.
+
+To turn it on:
+
+1. In [Google Analytics](https://analytics.google.com): Admin > Create > Account, then Create > Property. Under Data collection and modification > Data streams, choose Add stream > Web and enter `https://doubledat.co`. Copy the Measurement ID (`G-...`) from Stream details. Google's install snippet may show a `GTM-...` ID instead; the site ignores that one, so use the `G-...` ID.
+2. In Cloudflare: Workers & Pages > `doubledat` > Settings > Build > Build variables and secrets. Add `VITE_GA_MEASUREMENT_ID` with that ID. A runtime variable (Settings > Variables and Secrets) does not work, because the ID is read while building.
+3. Retry the latest build or push to `main`. The ID only takes effect in a new build.
+
+The ID is public (it's in the page), so it isn't a secret. Don't commit it anyway: forks and local builds would count as visits.
 
 ## Run it
 
@@ -46,4 +73,4 @@ Merging to `main` publishes the site.
 ## Later
 
 - `/.well-known/apple-app-site-association` and `/.well-known/assetlinks.json` in `public/` so invite links open the app (needs the Apple team ID and Android signing fingerprint).
-- A waitlist needs somewhere to store emails and a privacy notice first.
+- A waitlist needs somewhere to store emails, and the privacy notice updated first.
