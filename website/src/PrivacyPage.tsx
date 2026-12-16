@@ -1,15 +1,11 @@
 import { Footer } from "./components/Footer";
-import { Logo } from "./components/Logo";
+import { Header } from "./components/Header";
 import { privacy } from "./content";
 
 export function PrivacyPage({ year }: { year: number }) {
   return (
     <>
-      <header className="header">
-        <a className="home-link" href="/" aria-label={privacy.homeLabel}>
-          <Logo />
-        </a>
-      </header>
+      <Header />
       <main className="notice">
         <h1>{privacy.title}</h1>
         <p>{privacy.updated}</p>

@@ -1,61 +1,103 @@
 // Every string on the page. Short on purpose: big type, few words. Voice from DD-UXD-001 section 13.
 
 export const header = {
-  status: "Coming soon",
+  homeLabel: "Double Dat home",
+  navLabel: "On this page",
+  links: [
+    { label: "How it works", href: "#how-it-works" },
+    { label: "Why duos", href: "#why-duos" },
+    { label: "Where", href: "#where" },
+  ],
+  button: "Join the waitlist",
 };
 
 export const hero = {
-  titleStart: "Better dates come in",
-  titleHighlight: "pairs.",
-  subtitle: "Grab a friend, match with another pair, and plan a night out together.",
+  date: "Coming February 2027",
+  title: ["Connections", "come in pairs."],
+  subtitle: "Grab your bestie, match with another pair of friends, and make it a double.",
 };
 
-export const statement = {
-  lineOne: "You bring a friend.",
-  lineTwo: "They bring a friend.",
+export const waitlist = {
+  label: "Your email",
+  placeholder: "you@email.com",
+  button: "Save our spot",
+  note: "Waitlist opens soon. No spam, just one email when we launch near you.",
+  notOpen: "The waitlist isn't open yet, so we didn't save your email. Come back soon!",
 };
+
+export const phone = {
+  label: "The Double Dat app showing a duo, Michelle and Kat, with buttons to pass, like or save them.",
+  friends: [
+    { name: "Michelle", age: 27 },
+    { name: "Kat", age: 26 },
+  ],
+  bio: "We pick the karaoke song, you pick the tacos.",
+  tags: ["Karaoke", "Tacos"],
+  badge: ["Make it", "a double"],
+};
+
+export const ticker = ["Make it a double", "Connections come in pairs", "No third wheels"];
 
 export const steps = {
   title: "How it works",
+  veto: "24h veto",
   items: [
     { title: "Grab a friend.", body: "Make a duo with your best friend, roommate or gym buddy." },
-    { title: "Like as a team.", body: "Either of you can like. Your friend has 24 hours to veto." },
-    { title: "Meet as four.", body: "Like each other back and plan the night in one group chat." },
+    { title: "Like as a team.", body: "Either of you can like a duo. Your friend gets 24 hours to veto." },
+    { title: "Meet as four.", body: "Like each other back, then plan the night in one group chat." },
   ],
 };
 
 export const promises = {
-  title: "Any pair of friends. No third wheels.",
+  title: ["Any pair of friends.", "No third wheels."],
   items: [
     "Any mix of genders and orientations.",
-    "You only see duos where it works for everyone.",
+    "You only see duos where it works for all four of you.",
     "Your friend always gets a say.",
     "Not dating? Turn on group hangs.",
     "Report or block in one tap.",
   ],
 };
 
+export const mix = {
+  label: "Every match gets its own color",
+  name: "Coral crush",
+  body: "Your duo color mixes with theirs, and that becomes your group chat color. Make more duos to unlock more colors.",
+};
+
+export const where = {
+  title: "Starting close to home",
+  body: "We're launching across New York, New Jersey and Pennsylvania first, so there are plenty of duos near you on day one.",
+  admit: "Admit four",
+  states: "NY • NJ • PA",
+  start: "First nights out start February 2027",
+  stub: "2+2",
+  number: "No. 0001",
+};
+
 export const closing = {
   title: "See you two soon.",
-  body: "Coming soon to iPhone and Android.",
+  body: "Coming to iPhone and Android in February 2027. Get on the list and bring your plus one.",
 };
 
 export const footer = {
-  copyright: (year: number) => `© ${year} Double Dat`,
-  privacy: "Privacy",
+  links: [
+    { label: "Privacy", href: "/privacy/" },
+    { label: "Contact", href: "mailto:privacy@doubledat.co" },
+  ],
+  copyright: (year: number) => `© ${year} Double Dat · Connections come in pairs`,
 };
 
 export const privacy = {
-  homeLabel: "Double Dat home",
   title: "Privacy notice",
-  updated: "Last updated December 15, 2026",
+  updated: "Last updated December 16, 2026",
   intro: "This notice covers the doubledat.co website. The app isn't out yet and will have its own.",
   sections: [
     {
       title: "What we collect",
       body: [
-        "We use Google Analytics to see how many people visit and how they found us. It records the page you open, the site that sent you, whether you scroll to the end, links you follow to other sites, and your browser and device type. Your browser also sends Google your IP address, which is used to estimate your general location.",
-        "There are no forms or accounts here, so we never ask for your name, email or dating preferences. Advertising features are turned off.",
+        "We use Google Analytics to see how many people visit and how they found us. It records the page you open, the site that sent you, whether you scroll to the end, links you follow to other sites, whether you use the waitlist box (not what you type in it), and your browser and device type. Your browser also sends Google your IP address, which is used to estimate your general location.",
+        "The waitlist isn't open yet. If you type your email in the waitlist box, it stays in your browser: we don't receive or save it. There are no accounts here, and we never ask for your name or dating preferences. Advertising features are turned off.",
         "Cloudflare hosts this site, so it handles your IP address to deliver the page to you.",
       ],
     },

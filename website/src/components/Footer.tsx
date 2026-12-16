@@ -4,11 +4,17 @@ import { Logo } from "./Logo";
 export function Footer({ year }: { year: number }) {
   return (
     <footer className="footer">
-      <Logo />
-      <a className="footer-link" href="/privacy/">
-        {footer.privacy}
-      </a>
-      <p>{footer.copyright(year)}</p>
+      <div className="inner footer-inner">
+        <Logo />
+        <div className="footer-links">
+          {footer.links.map((link) => (
+            <a key={link.href} href={link.href}>
+              {link.label}
+            </a>
+          ))}
+        </div>
+        <p>{footer.copyright(year)}</p>
+      </div>
     </footer>
   );
 }

@@ -1,31 +1,17 @@
-/* Design tokens from DD-UXD-001 sections 6–8 and 15. Components use these variables only. */
+/* Tokens for doubledat.co: loud color, navy outlines, hard shadows. The app keeps the pastels in DD-UXD-001; only the
+   fonts and the voice are shared. Components use these variables only. */
 :root {
-  --dd-bg: #fff8fb;
-  --dd-surface: #ffffff;
-  --dd-ink: #2b2d42;
-  --dd-ink-muted: #5c5f73;
-  --dd-pink: #f8c8dc;
-  --dd-pink-soft: #fde7ef;
-  --dd-pink-strong: #f4b6c9;
-  --dd-pink-text: #c9507f;
-  --dd-blue: #bfddf5;
-  --dd-blue-soft: #e4f1fb;
-  --dd-blue-strong: #a9d1f0;
-  --dd-blue-text: #3d7db5;
-  --dd-lavender: #dcd2e8;
-  --dd-lavender-bg: #f3eef8;
-  --dd-border: #f1e4ea;
-
-  /* The other duo colors and their background tints (section 6.2). */
-  --dd-mint: #c8ebd9;
-  --dd-mint-soft: #e6f6ee;
-  --dd-peach: #fbd9c4;
-  --dd-peach-soft: #fdede3;
-  --dd-lilac: #dcd2f0;
-  --dd-lilac-soft: #efeaf9;
-  --dd-butter: #fbefb8;
-  --dd-butter-soft: #fdf7dc;
-  --dd-border-dashed: #e7d3dc;
+  --dd-blue: #2f6bff;
+  --dd-pink: #ff2e92;
+  --dd-yellow: #ffd340;
+  --dd-cream: #fff6ec;
+  --dd-white: #ffffff;
+  --dd-ink: #15172b;
+  --dd-ink-muted: #4d4f63;
+  --dd-coral: #ff7f69;
+  --dd-pink-soft: #ffb3d6;
+  --dd-yellow-soft: #ffe68a;
+  --dd-blue-soft: #c2d7ff;
 
   --dd-font-display: "Fredoka", sans-serif;
   --dd-font-body: "Nunito", sans-serif;
@@ -40,16 +26,16 @@
   --dd-space-12: 48px;
   --dd-space-16: 64px;
   --dd-space-24: 96px;
+  --dd-space-32: 128px;
 
-  --dd-radius-sm: 14px;
-  --dd-radius-md: 16px;
+  --dd-radius-md: 18px;
   --dd-radius-lg: 24px;
   --dd-radius-pill: 999px;
 
-  --dd-shadow-1: 0 2px 10px rgba(43, 45, 66, 0.08);
-  --dd-shadow-card: 0 6px 20px rgba(43, 45, 66, 0.07);
-  --dd-shadow-3: 0 10px 30px rgba(43, 45, 66, 0.1);
+  --dd-outline: 3px solid var(--dd-ink);
+  --dd-shadow-sm: 3px 4px 0 var(--dd-ink);
+  --dd-shadow-md: 6px 8px 0 var(--dd-ink);
 
-  --dd-content-width: 1080px;
+  --dd-content-width: 1296px;
   --dd-touch-target: 44px;
 }

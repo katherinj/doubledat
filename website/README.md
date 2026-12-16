@@ -1,13 +1,15 @@
 # doubledat.co
 
-The "coming soon" landing page: what Double Dat is and how it works, in big type and few words. React 19 + TypeScript, built with Vite into static files.
+The "coming soon" landing page: what Double Dat is, how it works and where it launches, as sticker headlines on loud color bands. React 19 + TypeScript, built with Vite into static files.
 
-Colors, fonts and copy follow `docs/DD-UXD-001 Design Document.md`:
+The site has its own bright palette; the app keeps the pastels in `docs/DD-UXD-001 Design Document.md`. Fonts and voice (section 13) are shared.
 
-- design tokens in `src/styles/tokens.css` (sections 6–8 and 15); components use only these variables;
-- every string in `src/content.ts`, in the voice from section 13.
+- Design tokens are in `src/styles/tokens.css`; components use only these variables.
+- Every string is in `src/content.ts`.
 
-Fonts (Fredoka, Nunito) are self-hosted through Fontsource, so the page never loads fonts from Google. The only decoration is the logo's two circles. There is no sign-up form.
+Fonts (Fredoka, Nunito) are self-hosted through Fontsource, so the page never loads fonts from Google. The drawings are inline SVG in `src/components/Art.tsx`.
+
+**The waitlist isn't open.** The email boxes (`src/components/Waitlist.tsx`) don't send or save anything, and say so when someone submits one.
 
 ## Search and sharing
 
@@ -73,4 +75,4 @@ Merging to `main` publishes the site.
 ## Later
 
 - `/.well-known/apple-app-site-association` and `/.well-known/assetlinks.json` in `public/` so invite links open the app (needs the Apple team ID and Android signing fingerprint).
-- A waitlist needs somewhere to store emails, and the privacy notice updated first.
+- Opening the waitlist needs somewhere to store emails, and the privacy notice updated first.
