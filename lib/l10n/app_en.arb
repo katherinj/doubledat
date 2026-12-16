@@ -605,6 +605,7 @@
   "@reportReasonsLabel": {
     "description": "Screen reader label for the reason list."
   },
+  "reportReasonUnderage": "Seems under 18",
   "reportReasonFakeProfile": "Fake profile",
   "reportReasonHarassment": "Harassment or hate",
   "reportReasonInappropriate": "Inappropriate content",

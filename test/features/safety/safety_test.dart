@@ -327,7 +327,7 @@ void main() {
     test('report reasons use the values the database accepts', () {
       expect(
         [for (final r in ReportReason.values) r.wire],
-        ['fake_profile', 'harassment', 'inappropriate', 'safety', 'other'],
+        ['underage', 'fake_profile', 'harassment', 'inappropriate', 'safety', 'other'],
       );
     });
 

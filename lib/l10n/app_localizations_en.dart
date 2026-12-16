@@ -847,6 +847,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportReasonsLabel => 'Why are you reporting?';
 
   @override
+  String get reportReasonUnderage => 'Seems under 18';
+
+  @override
   String get reportReasonFakeProfile => 'Fake profile';
 
   @override

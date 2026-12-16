@@ -62,7 +62,8 @@ class SupabaseSafetyRepository implements SafetyRepository {
 }
 
 /// Converts a safety RPC error into a typed failure. The messages are the guard messages raised in
-/// supabase/migrations/20261213020000_discover_likes_matches.sql (unmatch) and 20261215000000_safety.sql.
+/// supabase/migrations/20261213020000_discover_likes_matches.sql (unmatch), 20261215000000_safety.sql and
+/// 20261223000000_moderation.sql.
 Failure mapSafetyException(PostgrestException e) => switch ((e.code, e.message)) {
   ('54000', _) => const SafetyFailure(SafetyProblem.dailyLimit),
   ('42501', 'match not found' || 'duo not found') => const SafetyFailure(SafetyProblem.notFound),

@@ -145,6 +145,7 @@ class _ReportSheetState extends ConsumerState<ReportSheet> {
 }
 
 String reasonLabel(AppLocalizations l10n, ReportReason reason) => switch (reason) {
+  ReportReason.underage => l10n.reportReasonUnderage,
   ReportReason.fakeProfile => l10n.reportReasonFakeProfile,
   ReportReason.harassment => l10n.reportReasonHarassment,
   ReportReason.inappropriate => l10n.reportReasonInappropriate,
