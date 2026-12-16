@@ -6,7 +6,7 @@ Dec 13, 2026 · @Katherin
 | --- | --- |
 | Document ID | DD-TDD-001 |
 | Document type | Technical design document (backend and security) |
-| Version | 1.9 |
+| Version | 1.10 |
 | Status | Draft, in review |
 | Owner | Katherin, founding engineer |
 | Reviewers | Security reviewer (to be named), mobile engineer (to be named) |
@@ -17,6 +17,7 @@ Dec 13, 2026 · @Katherin
 
 | Version | Date | Author | Changes |
 | --- | --- | --- | --- |
+| 1.10 | 2026-12-15 | Katherin | Moderation, part 2: `report-alert` emails the safety team about new reports through Postmark, with the report ID and reason only |
 | 1.9 | 2026-12-15 | Katherin | Moderation, part 1: an under-18 report reason; one under-18 report or 3 different reporters hide someone until reviewed; staff functions to close reports, hide, suspend, restore and keep evidence (`docs/moderation.md`); a photo's file can't be replaced while the photo exists |
 | 1.8 | 2026-12-15 | Katherin | `push-dispatch` sends to FCM's `message.fid` target instead of the deprecated `message.token` |
 | 1.7 | 2026-12-15 | Katherin | Push registration: the app registers through the `register_device` / `unregister_device` RPCs (not an Edge Function), asks for notification permission once the person has a live duo, and unregisters before sign-out. Devices are addressed by Firebase Installation ID, since FCM deprecated registration tokens |
@@ -364,6 +365,7 @@ The app gets plain reads through PostgREST under RLS; every write that touches m
 | --- | --- | --- |
 | `invite-link` | HTTPS GET | Deep link landing page for `doubledat.app/i/<code>` |
 | `push-dispatch` | Database webhook on `notifications_outbox` | Sends FCM/APNs pushes; removes dead tokens |
+| `report-alert` | Database (pg_net) after each report, and every minute while one waits | Emails the safety team the IDs and reasons of new reports; retried until sent or the report is closed |
 | `photo-moderate` | Storage upload webhook | Runs image moderation; sets `approved` or `rejected` (rejected photos are hidden) |
 | `verify-callback` | Verification provider webhook (signed) | Marks `verified_at`; flags age mismatches |
 | `billing-webhook` | RevenueCat webhook (shared secret) | Upserts `entitlements` for the duo |

@@ -81,7 +81,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        function: [push-dispatch, attest-device]
+        function: [push-dispatch, attest-device, report-alert]
     defaults:
       run:
         working-directory: supabase/functions/${{ matrix.function }}
@@ -147,6 +147,7 @@ jobs:
       - name: Apply new migrations
         run: supabase db push --remote="$PROJECT_REF" --yes --agent no
 
-      # verify_jwt stays false for push-dispatch, from supabase/config.jsonc: the database calls it with a shared secret.
+      # verify_jwt stays false for push-dispatch and report-alert, from supabase/config.jsonc: the database calls
+      # them with a shared secret.
       - name: Deploy Edge Functions
-        run: supabase functions deploy push-dispatch attest-device --remote="$PROJECT_REF" --use-api --yes --agent no
+        run: supabase functions deploy push-dispatch attest-device report-alert --remote="$PROJECT_REF" --use-api --yes --agent no
