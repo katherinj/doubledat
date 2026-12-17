@@ -147,8 +147,10 @@ jobs:
       - name: Apply new migrations
         run: supabase db push --remote="$PROJECT_REF" --yes --agent no
 
-      # verify_jwt stays false for push-dispatch and report-alert, from supabase/config.jsonc: the database calls
-      # them with a shared secret.
+      # verify_jwt stays false for every function but attest-device, from supabase/config.jsonc: each checks its
+      # callers itself. The waitlist functions don't start until supabase/scripts/waitlist_setup.sh has run.
       - name: Deploy Edge Functions
-        # The three waitlist functions are left out on purpose until the website waitlist opens (docs/waitlist.md).
-        run: supabase functions deploy push-dispatch attest-device report-alert --remote="$PROJECT_REF" --use-api --yes --agent no
+        run: >-
+          supabase functions deploy push-dispatch attest-device report-alert
+          waitlist waitlist-dispatch waitlist-postmark
+          --remote="$PROJECT_REF" --use-api --yes --agent no

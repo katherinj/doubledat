@@ -1,6 +1,6 @@
 # Website waitlist
 
-How signups from the doubledat.co form are received and stored. **The waitlist is closed.** The database, three Edge Functions and the website's side exist, but the functions aren't deployed, the website is built without them, and no email goes out.
+How signups from the doubledat.co form are received and stored. **The waitlist is closed.** The database, three Edge Functions and the website's side exist, but the functions run on staging only, the website is built without them, and no email goes out.
 
 ## How it works
 
@@ -97,8 +97,7 @@ Do these in order. Opening means collecting real people's data, so it needs a pr
 
 ## Before the functions go to production
 
-- Add `waitlist`, `waitlist-dispatch` and `waitlist-postmark` to the staging deploy step in `.github/workflows/ci.yml`, and run the setup script for staging.
-- On staging, send requests with a made-up `cf-connecting-ip` header and check that they still share one limit. The limits trust that header to be set by Cloudflare in front of Supabase, which Supabase doesn't document.
+Set them up on staging and run `supabase/scripts/waitlist_limit_check.sh` there ([steps](staging.md#website-waitlist)). The limits trust the `cf-connecting-ip` header to be set by Cloudflare in front of Supabase, which Supabase doesn't document. The check shows that making the header up doesn't get around the limit, and that two networks have separate limits.
 
 ## How long data is kept
 

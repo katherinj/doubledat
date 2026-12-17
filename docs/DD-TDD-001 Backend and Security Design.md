@@ -6,7 +6,7 @@ Dec 13, 2026 · @Katherin
 | --- | --- |
 | Document ID | DD-TDD-001 |
 | Document type | Technical design document (backend and security) |
-| Version | 1.12 |
+| Version | 1.13 |
 | Status | Draft, in review |
 | Owner | Katherin, founding engineer |
 | Reviewers | Security reviewer (to be named), mobile engineer (to be named) |
@@ -17,6 +17,7 @@ Dec 13, 2026 · @Katherin
 
 | Version | Date | Author | Changes |
 | --- | --- | --- | --- |
+| 1.13 | 2026-12-17 | Katherin | Website waitlist: the three functions deploy to staging, with a script that checks the per-network limit there (`docs/staging.md`) |
 | 1.12 | 2026-12-17 | Katherin | Website waitlist, parts 1 to 4: private signup, consent, city and notice tables, `join_waitlist` for the server only, daily deletion, the public `waitlist` Edge Function with a bot check and per-network limits, confirmation emails (`waitlist-dispatch`) with confirm and leave links, bounce reports (`waitlist-postmark`), and the website's form and link pages. The form is closed and none of the functions is deployed yet (`docs/waitlist.md`); threats T-15 to T-18 |
 | 1.11 | 2026-12-15 | Katherin | Moderation, part 3: a filter for slurs and explicit terms on first names, bios, cities, custom labels and duo names, checked by triggers on save |
 | 1.10 | 2026-12-15 | Katherin | Moderation, part 2: `report-alert` emails the safety team about new reports through Postmark, with the report ID and reason only |
@@ -376,9 +377,9 @@ The app gets plain reads through PostgREST under RLS; every write that touches m
 | `invite-link` | HTTPS GET | Deep link landing page for `doubledat.app/i/<code>` |
 | `push-dispatch` | Database webhook on `notifications_outbox` | Sends FCM/APNs pushes; removes dead tokens |
 | `report-alert` | Database (pg_net) after each report, and every minute while one waits | Emails the safety team the IDs and reasons of new reports; retried until sent or the report is closed |
-| `waitlist` | Visitors of doubledat.co | Saves a waitlist signup after the bot check and limits, always giving the same answer; uses confirm and leave links. Not deployed yet |
-| `waitlist-dispatch` | Database (pg_net) after each signup, and every minute while an email waits | Sends waitlist confirmation emails, 500 an hour at most. Not deployed yet |
-| `waitlist-postmark` | Postmark webhook (Basic Auth) | Takes addresses off the waitlist after a permanent bounce, spam complaint or opt-out. Not deployed yet |
+| `waitlist` | Visitors of doubledat.co | Saves a waitlist signup after the bot check and limits, always giving the same answer; uses confirm and leave links. On staging only |
+| `waitlist-dispatch` | Database (pg_net) after each signup, and every minute while an email waits | Sends waitlist confirmation emails, 500 an hour at most. On staging only |
+| `waitlist-postmark` | Postmark webhook (Basic Auth) | Takes addresses off the waitlist after a permanent bounce, spam complaint or opt-out. On staging only |
 | `photo-moderate` | Storage upload webhook | Runs image moderation; sets `approved` or `rejected` (rejected photos are hidden) |
 | `verify-callback` | Verification provider webhook (signed) | Marks `verified_at`; flags age mismatches |
 | `billing-webhook` | RevenueCat webhook (shared secret) | Upserts `entitlements` for the duo |
