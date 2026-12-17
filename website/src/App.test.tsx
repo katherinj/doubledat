@@ -30,6 +30,33 @@ describe("landing page", () => {
     expect(screen.getByRole("img", { name: /Michelle and Kat/ })).toHaveTextContent("Michelle & Kat");
   });
 
+  it("shows only pass and like in the phone", () => {
+    const { container } = render(<App year={2026} />);
+    expect(container.querySelectorAll(".phone-actions .round")).toHaveLength(2);
+    expect(screen.getByRole("img", { name: /Michelle and Kat/ })).not.toHaveAccessibleName(/save/i);
+  });
+
+  it("picks one of the bios at random on each load", () => {
+    const random = vi.spyOn(Math, "random");
+    for (const [value, bio] of [
+      [0, "The groupchat needs new characters"],
+      [0.5, "Dating for the plot staying for the lore"],
+      [0.99, "Currently accepting double date applications"],
+    ] as const) {
+      random.mockReturnValue(value);
+      const { unmount } = render(<App year={2026} />);
+      expect(screen.getByRole("img", { name: /Michelle and Kat/ })).toHaveTextContent(bio);
+      unmount();
+    }
+    random.mockRestore();
+  });
+
+  it("offers to share under both waitlist forms", () => {
+    render(<App year={2026} />);
+    expect(screen.getAllByRole("button", { name: "Save my spot" })).toHaveLength(2);
+    expect(screen.getAllByRole("button", { name: "Send to your bestie" })).toHaveLength(2);
+  });
+
   it("links the menu to sections that exist", () => {
     const { container } = render(<App year={2026} />);
     const targets = [...container.querySelectorAll('header a[href^="#"]')].map((link) => link.getAttribute("href"));

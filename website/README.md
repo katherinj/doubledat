@@ -2,7 +2,7 @@
 
 The "coming soon" landing page: what Double Dat is, how it works and where it launches, as sticker headlines on loud color bands. React 19 + TypeScript, built with Vite into static files.
 
-The site has its own bright palette; the app keeps the pastels in `docs/DD-UXD-001 Design Document.md`. Fonts and voice (section 13) are shared.
+The look follows the v3 sticker design (DD-DSS-003), which the app is moving to. Headings and the logo are drawn from letter outlines in `src/sticker-glyphs.json`, made by `tool/sticker_glyphs.py`, so letter holes stay filled and the font can't be swapped.
 
 - Design tokens are in `src/styles/tokens.css`; components use only these variables.
 - Every string is in `src/content.ts`.
@@ -16,6 +16,11 @@ Fonts (Fredoka, Nunito) are self-hosted through Fontsource, so the page never lo
 - Title, description, share tags and structured data are in `index.html`. Keep them in step with `src/content.ts`.
 - `public/` holds `robots.txt`, `sitemap.xml`, the icons and `share.png` (1200×630, shown in link previews).
 - `npm run build` writes the page's HTML into `dist/index.html` (`src/prerender.tsx`), so crawlers that don't run JavaScript can read it. React then takes over the same HTML in the browser.
+
+## Unknown addresses and errors
+
+- **Unknown addresses go to the home page.** Cloudflare serves `index.html` for any address without a file (`not_found_handling` in `wrangler.jsonc`), and `src/home-address.ts` changes the address bar to `/`. Invite links under `/i/` will need their own page before they ship.
+- **Technical difficulties page.** If the landing page crashes in the browser, `src/TroublePage.tsx` replaces it and offers a Try again button. The same page is built as `404.html`, a backup for hosts or settings that don't send unknown addresses home. It can't show when the visitor is offline or Cloudflare itself is down, because nothing from this site reaches them.
 
 ## Google Analytics
 
