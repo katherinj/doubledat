@@ -53,7 +53,7 @@ describe("landing page", () => {
 
   it("offers to share under both waitlist forms", () => {
     render(<App year={2026} />);
-    expect(screen.getAllByRole("button", { name: "Save my spot" })).toHaveLength(2);
+    expect(screen.getAllByRole("button", { name: "Next" })).toHaveLength(2);
     expect(screen.getAllByRole("button", { name: "Send to your bestie" })).toHaveLength(2);
   });
 
@@ -64,14 +64,33 @@ describe("landing page", () => {
     for (const target of targets) expect(container.querySelector(String(target))).toBeInTheDocument();
   });
 
-  it("says the waitlist isn't open instead of pretending to save an email", () => {
+  it("takes the header button to the closing form's first field", () => {
+    const scrollIntoView = vi.fn();
+    Element.prototype.scrollIntoView = scrollIntoView;
     render(<App year={2026} />);
+    const closing = within(screen.getByRole("region", { name: "See you two soon." }));
+    fireEvent.click(screen.getByRole("link", { name: "Join the waitlist" }));
+    expect(scrollIntoView).toHaveBeenCalledOnce();
+    expect(closing.getByRole("textbox", { name: "Email" })).toHaveFocus();
+  });
+
+  it("keeps the two waitlist forms apart", () => {
+    const { container } = render(<App year={2026} />);
     const hero = within(screen.getByRole("region", { name: "Connections come in pairs." }));
-    const email = hero.getByRole("textbox", { name: "Your email" });
-    fireEvent.change(email, { target: { value: "friend@example.com" } });
-    expect(screen.queryByText(/we didn't save your email/)).not.toBeInTheDocument();
-    fireEvent.submit(email);
-    expect(screen.getByText(/we didn't save your email/)).toBeInTheDocument();
+    const closing = within(screen.getByRole("region", { name: "See you two soon." }));
+    for (const [form, email] of [[hero, "one@example.test"], [closing, "two@example.test"]] as const) {
+      fireEvent.change(form.getByRole("textbox", { name: "Email" }), { target: { value: email } });
+      fireEvent.click(form.getByRole("button", { name: "Next" }));
+    }
+    expect(hero.getByText("one@example.test")).toBeInTheDocument();
+    expect(closing.getByText("two@example.test")).toBeInTheDocument();
+
+    fireEvent.click(hero.getByRole("button", { name: "Save my spot" }));
+    expect(hero.getByRole("combobox", { name: "State" })).toBeInvalid();
+    expect(closing.getByRole("combobox", { name: "State" })).not.toHaveAttribute("aria-invalid");
+
+    const ids = [...container.querySelectorAll("[id]")].map((element) => element.id);
+    expect(new Set(ids).size).toBe(ids.length);
   });
 
   it("can't put a typed email in the URL if the form is sent before the page loads", () => {

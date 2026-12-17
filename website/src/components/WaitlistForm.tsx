@@ -1,0 +1,157 @@
+import { type FormEvent, useRef, useState } from "react";
+import { waitlist } from "../content";
+import {
+  checkWaitlist,
+  emptyValues,
+  isEmail,
+  maxLength,
+  type WaitlistErrors,
+  type WaitlistSubmission,
+  type WaitlistValues,
+} from "../waitlist-form";
+import { Field } from "./Field";
+import { WaitlistDetails } from "./WaitlistDetails";
+
+type Status = "idle" | "fix" | "sending" | "sent" | "failed" | "notOpen";
+
+/** Sends one signup; resolves to whether it was saved. */
+export type SendWaitlist = (submission: WaitlistSubmission) => Promise<boolean>;
+
+/**
+ * The two-step waitlist form. Answers stay in memory: nothing is stored in the browser, logged or sent to analytics.
+ * Without `send` the waitlist is closed, and the form says nothing was saved instead of pretending.
+ */
+export function WaitlistForm({ send }: { send?: SendWaitlist }) {
+  const [step, setStep] = useState<1 | 2>(1);
+  const [edited, setEdited] = useState(false);
+  const [values, setValues] = useState(emptyValues);
+  const [errors, setErrors] = useState<WaitlistErrors>({});
+  const [status, setStatus] = useState<Status>("idle");
+  // State updates wait for the next render, so a quick second press could slip past `status`.
+  const sending = useRef(false);
+
+  function change(changes: Partial<WaitlistValues>) {
+    setValues((current) => ({ ...current, ...changes }));
+    const answered = Object.keys(changes);
+    setErrors((current) => Object.fromEntries(Object.entries(current).filter(([name]) => !answered.includes(name))));
+    if (status !== "sending") setStatus("idle");
+  }
+
+  function handleNext(form: HTMLFormElement) {
+    if (isEmail(values.email)) {
+      setErrors({});
+      setStep(2);
+    } else {
+      setErrors({ email: waitlist.email.error });
+      form.querySelector("input")?.focus();
+    }
+  }
+
+  async function handleSave(form: HTMLFormElement) {
+    if (sending.current) return;
+    const result = checkWaitlist(values);
+    if ("errors" in result) {
+      setErrors(result.errors);
+      setStatus("fix");
+      const first = [...form.elements].find((field) => (field.getAttribute("name") ?? "") in result.errors);
+      if (first instanceof HTMLElement) first.focus();
+      return;
+    }
+    setErrors({});
+    if (!send) {
+      setStatus("notOpen");
+      return;
+    }
+    sending.current = true;
+    setStatus("sending");
+    const saved = await send(result.submission).catch(() => false);
+    sending.current = false;
+    setStatus(saved ? "sent" : "failed");
+  }
+
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (step === 1) handleNext(event.currentTarget);
+    else void handleSave(event.currentTarget);
+  }
+
+  function handleEdit() {
+    if (sending.current) return;
+    setEdited(true);
+    setStatus("idle");
+    setStep(1);
+  }
+
+  if (status === "sent") {
+    // The form is gone, so move focus here: that is also what makes screen readers read it.
+    return (
+      <p ref={(message) => message?.focus()} tabIndex={-1} className="waitlist waitlist-sent">
+        {waitlist.sent}
+      </p>
+    );
+  }
+
+  return (
+    <form className="waitlist" onSubmit={handleSubmit} noValidate>
+      {step === 1 ? (
+        <EmailStep
+          email={values.email}
+          error={errors.email}
+          autoFocus={edited}
+          onChange={(email) => change({ email })}
+        />
+      ) : (
+        <WaitlistDetails
+          values={values}
+          errors={errors}
+          sending={status === "sending"}
+          note={status === "idle" ? "" : waitlist[status]}
+          onChange={change}
+          onEdit={handleEdit}
+        />
+      )}
+    </form>
+  );
+}
+
+function EmailStep({
+  email,
+  error,
+  autoFocus,
+  onChange,
+}: {
+  email: string;
+  error?: string;
+  autoFocus: boolean;
+  onChange: (email: string) => void;
+}) {
+  return (
+    <>
+      <Field label={waitlist.email.label} required error={error}>
+        {(control) => (
+          <div className="waitlist-row">
+            {/* No `name` on purpose: if the form is sent before React loads, the email can't end up in the URL. */}
+            <input
+              {...control}
+              className="control"
+              type="email"
+              required
+              autoComplete="email"
+              autoFocus={autoFocus}
+              maxLength={maxLength.email}
+              placeholder={waitlist.email.placeholder}
+              value={email}
+              onChange={(event) => onChange(event.target.value)}
+            />
+            <button className="button" type="submit">
+              <span>
+                {waitlist.next} <span aria-hidden="true">→</span>
+              </span>
+            </button>
+          </div>
+        )}
+      </Field>
+      <p className="waitlist-note">{waitlist.stepOne}</p>
+    </>
+  );
+}

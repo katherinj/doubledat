@@ -35,6 +35,22 @@ export function Share() {
   );
 }
 
+/** The arrow on dropdowns. */
+export function Chevron() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        d="M5 9l7 7 7-7"
+        fill="none"
+        stroke={ink}
+        strokeWidth="3.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 export function Check() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">

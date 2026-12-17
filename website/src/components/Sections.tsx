@@ -3,7 +3,7 @@ import { Check, Envelope, Heart, Pin, Spark, Star } from "./Art";
 import { Phone } from "./Phone";
 import { ShareButton } from "./ShareButton";
 import { Sticker } from "./Sticker";
-import { Waitlist } from "./Waitlist";
+import { WaitlistForm } from "./WaitlistForm";
 
 export function Hero() {
   return (
@@ -17,7 +17,7 @@ export function Hero() {
             <Sticker lines={hero.title} />
           </h1>
           <p className="hero-subtitle">{hero.subtitle}</p>
-          <Waitlist />
+          <WaitlistForm />
           <ShareButton color="yellow" />
           <p className="hero-where">
             <Pin />
@@ -164,7 +164,7 @@ export function Closing() {
             <Sticker className="sticker-cream" lines={[closing.title]} />
           </h2>
           <p className="closing-text">{closing.body}</p>
-          <Waitlist />
+          <WaitlistForm />
           <ShareButton color="blue" />
         </div>
         <Envelope className="closing-envelope" />
