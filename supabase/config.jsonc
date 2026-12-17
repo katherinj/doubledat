@@ -478,6 +478,19 @@
     "report-alert": {
       "verify_jwt": false
     },
+    // waitlist is called by visitors of doubledat.co, who have no account. It checks the website's origin, a
+    // Turnstile token and per-network limits itself (docs/waitlist.md).
+    "waitlist": {
+      "verify_jwt": false
+    },
+    // Called by the database with its own shared secret.
+    "waitlist-dispatch": {
+      "verify_jwt": false
+    },
+    // Called by Postmark with a username and password (Basic Auth): it doesn't sign its webhooks.
+    "waitlist-postmark": {
+      "verify_jwt": false
+    },
     // attest-device is called by the signed-in app: the gateway checks the user's JWT, and the function checks
     // it again to learn who is calling.
     "attest-device": {
