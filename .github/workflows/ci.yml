@@ -81,7 +81,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        function: [push-dispatch, attest-device, report-alert]
+        function: [push-dispatch, attest-device, report-alert, waitlist, waitlist-dispatch, waitlist-postmark]
     defaults:
       run:
         working-directory: supabase/functions/${{ matrix.function }}
@@ -150,4 +150,5 @@ jobs:
       # verify_jwt stays false for push-dispatch and report-alert, from supabase/config.jsonc: the database calls
       # them with a shared secret.
       - name: Deploy Edge Functions
+        # The three waitlist functions are left out on purpose until the website waitlist opens (docs/waitlist.md).
         run: supabase functions deploy push-dispatch attest-device report-alert --remote="$PROJECT_REF" --use-api --yes --agent no

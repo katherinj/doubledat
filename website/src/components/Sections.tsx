@@ -1,9 +1,12 @@
-import { closing, faq, hero, mix, promises, steps, ticker, where } from "../content";
+import { closing, hero, mix, promises, steps, ticker, where } from "../content";
+import { waitlistSender } from "../waitlist-api";
 import { Check, Envelope, Heart, Pin, Spark, Star } from "./Art";
 import { Phone } from "./Phone";
 import { ShareButton } from "./ShareButton";
 import { Sticker } from "./Sticker";
 import { WaitlistForm } from "./WaitlistForm";
+
+const sendWaitlist = waitlistSender(import.meta.env);
 
 export function Hero() {
   return (
@@ -17,7 +20,7 @@ export function Hero() {
             <Sticker lines={hero.title} />
           </h1>
           <p className="hero-subtitle">{hero.subtitle}</p>
-          <WaitlistForm />
+          <WaitlistForm send={sendWaitlist} />
           <ShareButton color="yellow" />
           <p className="hero-where">
             <Pin />
@@ -184,7 +187,7 @@ export function Closing() {
             <Sticker className="sticker-cream" lines={[closing.title]} />
           </h2>
           <p className="closing-text">{closing.body}</p>
-          <WaitlistForm />
+          <WaitlistForm send={sendWaitlist} />
           <ShareButton color="blue" />
         </div>
         <Envelope className="closing-envelope" />

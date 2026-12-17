@@ -18,6 +18,8 @@ export const hero = {
 };
 
 export const waitlist = {
+  /** The date of the wording in `adult` and `consent`, also saved in the database (docs/waitlist.md). */
+  consentVersion: "2026-12-17",
   email: {
     label: "Email",
     placeholder: "you@email.com",
@@ -67,7 +69,7 @@ export const waitlist = {
   },
   adult: { label: "I'm 18 or older.", error: "Double Dat is for ages 18 and up. Check this box to join." },
   consent: {
-    label: "Email me when Double Dat launches in my state. I can unsubscribe anytime.",
+    label: "Email me when Double Dat launches near me. I can unsubscribe anytime.",
     error: "Check this box so we can email you at launch.",
   },
   button: "Save my spot",
@@ -75,10 +77,34 @@ export const waitlist = {
   newTab: "(opens in a new tab)",
   fix: "Almost there! Fix the answers marked above.",
   sending: "Saving your spot...",
+  asking: "One quick check: finish the box above to save your spot.",
   sent: "Almost there! Check your email and tap the link to save your spot.",
   failed: "That didn't go through. Your answers are still here, so try again in a minute.",
   notOpen: "The waitlist isn't open yet, so we didn't save anything you entered. Come back soon!",
 } as const;
+
+/** The pages the confirmation email links to. */
+export const links = {
+  confirm: {
+    title: ["One more", "tap."],
+    body: "Confirm your email to save your spot on the Double Dat waitlist.",
+    button: "Save my spot",
+    done: { title: ["You’re on", "the list!"], body: "We'll email you when Double Dat launches near you." },
+    dead: "It has expired, or we sent you a newer one. Check for our latest email, or join again from the home page.",
+  },
+  leave: {
+    title: ["Leave the", "list?"],
+    body: "We'll erase your email address and answers, and won't email you about the launch.",
+    button: "Leave the list",
+    done: { title: ["You’re off", "the list."], body: "Your email address and answers are erased." },
+    dead: "Email privacy@doubledat.co and we'll take you off the list.",
+  },
+  sending: "One moment...",
+  failed: "That didn't go through. Try again in a minute, or email privacy@doubledat.co.",
+  badTitle: ["This link", "isn’t working."],
+  missing: "Part of it is missing. Open it again from our email.",
+  home: "Go to the home page",
+};
 
 export const share = {
   button: "Send to your bestie",
@@ -189,36 +215,9 @@ export const footer = {
   copyright: (year: number) => `© ${year} Double Dat · Connections come in pairs`,
 };
 
-export const privacy = {
+const privacyBase = {
   title: "Privacy notice",
-  updated: "Last updated December 16, 2026",
   intro: "This notice covers the doubledat.co website. The app isn't out yet and will have its own.",
-  sections: [
-    {
-      title: "What we collect",
-      body: [
-        "We use Google Analytics to see how many people visit and how they found us. It records the page you open, the site that sent you, whether you scroll to the end, links you follow to other sites, whether you use the waitlist box (not what you type in it), and your browser and device type. Your browser also sends Google your IP address, which is used to estimate your general location.",
-        "The waitlist isn't open yet. If you type your email in the waitlist box, it stays in your browser: we don't receive or save it. There are no accounts here, and we never ask for your name or dating preferences. Advertising features are turned off.",
-        "Cloudflare hosts this site, so it handles your IP address to deliver the page to you.",
-      ],
-    },
-    {
-      title: "Cookies",
-      body: [
-        "Google Analytics sets two cookies, _ga and one starting with _ga_. They tell visits apart and last up to two years. This privacy page doesn't load Google Analytics.",
-      ],
-    },
-    {
-      title: "How long it's kept",
-      body: ["Google Analytics deletes data about individual visits after 14 months at most. We keep totals, like visits per month, for longer."],
-    },
-    {
-      title: "How to opt out",
-      body: [
-        "Block or delete cookies for doubledat.co in your browser settings, or install Google's opt-out add-on. The site works the same either way.",
-      ],
-    },
-  ],
   contact: {
     title: "Questions",
     body: "Email us about this notice or your data:",
@@ -231,5 +230,83 @@ export const privacy = {
       href: "https://policies.google.com/technologies/partner-sites",
     },
     { label: "Google Analytics opt-out add-on", href: "https://tools.google.com/dlpage/gaoptout" },
+  ],
+};
+
+const analyticsNotice =
+  "We use Google Analytics to see how many people visit and how they found us. It records the page you open, the site that sent you, whether you scroll to the end, links you follow to other sites, whether you use the waitlist box (not what you type in it), and your browser and device type. Your browser also sends Google your IP address, which is used to estimate your general location.";
+const hostingNotice = "Cloudflare hosts this site, so it handles your IP address to deliver the page to you.";
+const analyticsKept =
+  "Google Analytics deletes data about individual visits after 14 months at most. We keep totals, like visits per month, for longer.";
+const analyticsOptOut =
+  "Block or delete cookies for doubledat.co in your browser settings, or install Google's opt-out add-on. The site works the same either way.";
+
+/** The notice while the waitlist is closed. */
+export const privacy = {
+  ...privacyBase,
+  updated: "Last updated December 16, 2026",
+  sections: [
+    {
+      title: "What we collect",
+      body: [
+        analyticsNotice,
+        "The waitlist isn't open yet. If you type your email in the waitlist box, it stays in your browser: we don't receive or save it. There are no accounts here, and we never ask for your name or dating preferences. Advertising features are turned off.",
+        hostingNotice,
+      ],
+    },
+    {
+      title: "Cookies",
+      body: [
+        "Google Analytics sets two cookies, _ga and one starting with _ga_. They tell visits apart and last up to two years. This privacy page doesn't load Google Analytics.",
+      ],
+    },
+    { title: "How long it's kept", body: [analyticsKept] },
+    { title: "How to opt out", body: [analyticsOptOut] },
+  ],
+};
+
+const longDate = new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "UTC" });
+
+/**
+ * The notice once the waitlist is open. A build that opens the form shows this one instead (vite.config.ts). Keep it
+ * in step with docs/waitlist.md, and give it a new date, through `consentVersion`, whenever it changes.
+ */
+export const openPrivacy: typeof privacy = {
+  ...privacyBase,
+  updated: `Last updated ${longDate.format(new Date(waitlist.consentVersion))}`,
+  sections: [
+    {
+      title: "If you join the waitlist",
+      body: [
+        "We save your email address, your state, and anything optional you tell us: your city, your phone type and how you heard about us. We also save that you said you're 18 or older, the wording you agreed to, and when you joined, confirmed or left. We never ask for your name, birthdate, exact location or dating preferences.",
+        "We use your email address to ask you to confirm it and to tell you when Double Dat launches. We use the other answers to plan where to launch and to see how people find us. We don't sell any of it or use it for ads, and Google Analytics never gets it.",
+        "Supabase stores the waitlist and Postmark delivers our emails. Cloudflare Turnstile checks that signups come from people, not bots, which includes looking at your browser and IP address. To stop abuse we also count signups from each network, using a scrambled version of your IP address that changes daily and is deleted within about two hours.",
+      ],
+    },
+    {
+      title: "How to leave the waitlist",
+      body: [
+        "Use the Leave the list link in our email, or write to us at the address below. You can also ask us what we have about you, or to correct it.",
+        "When you leave, or if our email to you bounces or is reported as spam, we erase your email address and answers right away. For 12 months we keep the dates and a scrambled code that stands for your address, so we can respect your choice. Copies in our email service and backups can take a little longer to be deleted.",
+      ],
+    },
+    {
+      title: "What we collect when you visit",
+      body: [analyticsNotice, `There are no accounts here. Advertising features are turned off. ${hostingNotice}`],
+    },
+    {
+      title: "Cookies",
+      body: [
+        "Google Analytics sets two cookies, _ga and one starting with _ga_. They tell visits apart and last up to two years. This privacy page and the pages our emails link to don't load Google Analytics.",
+      ],
+    },
+    {
+      title: "How long it's kept",
+      body: [
+        "If you don't confirm your email address, we delete your signup after 14 days. If you do, we delete it 30 days after our launch email, or 12 months after you joined if that comes first.",
+        analyticsKept,
+      ],
+    },
+    { title: "How to opt out of Google Analytics", body: [analyticsOptOut] },
   ],
 };

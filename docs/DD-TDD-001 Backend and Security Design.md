@@ -6,7 +6,7 @@ Dec 13, 2026 · @Katherin
 | --- | --- |
 | Document ID | DD-TDD-001 |
 | Document type | Technical design document (backend and security) |
-| Version | 1.11 |
+| Version | 1.12 |
 | Status | Draft, in review |
 | Owner | Katherin, founding engineer |
 | Reviewers | Security reviewer (to be named), mobile engineer (to be named) |
@@ -17,6 +17,7 @@ Dec 13, 2026 · @Katherin
 
 | Version | Date | Author | Changes |
 | --- | --- | --- | --- |
+| 1.12 | 2026-12-17 | Katherin | Website waitlist, parts 1 to 4: private signup, consent, city and notice tables, `join_waitlist` for the server only, daily deletion, the public `waitlist` Edge Function with a bot check and per-network limits, confirmation emails (`waitlist-dispatch`) with confirm and leave links, bounce reports (`waitlist-postmark`), and the website's form and link pages. The form is closed and none of the functions is deployed yet (`docs/waitlist.md`); threats T-15 to T-18 |
 | 1.11 | 2026-12-15 | Katherin | Moderation, part 3: a filter for slurs and explicit terms on first names, bios, cities, custom labels and duo names, checked by triggers on save |
 | 1.10 | 2026-12-15 | Katherin | Moderation, part 2: `report-alert` emails the safety team about new reports through Postmark, with the report ID and reason only |
 | 1.9 | 2026-12-15 | Katherin | Moderation, part 1: an under-18 report reason; one under-18 report or 3 different reporters hide someone until reviewed; staff functions to close reports, hide, suspend, restore and keep evidence (`docs/moderation.md`); a photo's file can't be replaced while the photo exists |
@@ -137,7 +138,7 @@ Rules: no production data ever copied to staging; schema changes go local → st
 
 ## 5. Data model
 
-Twenty-two tables in two schemas: `public` (reachable from the app through RLS) and `private` (no API access at all; only database functions read it). Sensitive personal fields live in `private.profile_sensitive`, so a misconfigured policy on a public table can never expose them.
+Twenty-nine tables in two schemas: `public` (reachable from the app through RLS) and `private` (no API access at all; only database functions read it). Sensitive personal fields live in `private.profile_sensitive`, so a misconfigured policy on a public table can never expose them.
 
 | Table | Schema | Holds | Key rules |
 | --- | --- | --- | --- |
@@ -161,6 +162,13 @@ Twenty-two tables in two schemas: `public` (reachable from the app through RLS) 
 | `blocked_terms` | private | Words and phrases the text filter refuses | Staff edit it; never shown |
 | `evidence` | private | A preserved copy of an account, for legal reports | Staff only; outlives the account; deleted after 1 year |
 | `audit_log` | private | Security-relevant events, including every staff decision | Append-only |
+| `waitlist_signups` | private | Website visitors' email, area, optional phone and referral source, status and dates | `join_waitlist` (service role) only; keeps only a keyed hash once someone leaves; deleted on the schedule in `docs/waitlist.md` |
+| `waitlist_consents` | private | Consent given, confirmed, withdrawn or suppressed, with the notice version | Never edited; deleted with the signup |
+| `waitlist_notices` | private | Versions of the age and consent wording | A version's wording never changes |
+| `waitlist_cities` | private | City codes the website form offers | Must match the website's list (tested) |
+| `waitlist_emails` | private | Outbox of confirmation emails: attempts and when sent or refused | Holds no address or link |
+| `waitlist_links` | private | SHA-256 hashes of confirm and leave links | The links themselves are never stored; deleted with the signup |
+| `waitlist_webhook_events` | private | IDs of handled Postmark reports | Deleted after 7 days |
 
 Core schema (abridged; full migrations live in `supabase/migrations`):
 
@@ -368,13 +376,16 @@ The app gets plain reads through PostgREST under RLS; every write that touches m
 | `invite-link` | HTTPS GET | Deep link landing page for `doubledat.app/i/<code>` |
 | `push-dispatch` | Database webhook on `notifications_outbox` | Sends FCM/APNs pushes; removes dead tokens |
 | `report-alert` | Database (pg_net) after each report, and every minute while one waits | Emails the safety team the IDs and reasons of new reports; retried until sent or the report is closed |
+| `waitlist` | Visitors of doubledat.co | Saves a waitlist signup after the bot check and limits, always giving the same answer; uses confirm and leave links. Not deployed yet |
+| `waitlist-dispatch` | Database (pg_net) after each signup, and every minute while an email waits | Sends waitlist confirmation emails, 500 an hour at most. Not deployed yet |
+| `waitlist-postmark` | Postmark webhook (Basic Auth) | Takes addresses off the waitlist after a permanent bounce, spam complaint or opt-out. Not deployed yet |
 | `photo-moderate` | Storage upload webhook | Runs image moderation; sets `approved` or `rejected` (rejected photos are hidden) |
 | `verify-callback` | Verification provider webhook (signed) | Marks `verified_at`; flags age mismatches |
 | `billing-webhook` | RevenueCat webhook (shared secret) | Upserts `entitlements` for the duo |
 | `delete-account` | Queue job | Erases profile, photos, messages, tokens; files audit entry |
 | `attest-device` | HTTPS POST (user JWT + `X-Firebase-AppCheck`) | Verifies a Firebase App Check token (RS256, Firebase's JWKS, project issuer and audience, app ID allow list) and records the device check in `private.device_attestations` |
 
-All Edge Functions verify the caller's JWT or a webhook signature first, validate input with a schema (Zod), and return generic errors (no stack traces, no database messages).
+All Edge Functions verify the caller's JWT or a webhook signature first, validate input with a schema (Zod), and return generic errors (no stack traces, no database messages). There are two exceptions, both for the waitlist. `waitlist`: website visitors have no account, so it requires the website's origin and per-network limits, plus a single-use Turnstile token to join, or the 256-bit token from an email to confirm or leave. `waitlist-postmark`: Postmark doesn't sign webhooks, so it requires Basic Auth over HTTPS.
 
 ## 8. Realtime chat, notifications and planning
 
@@ -500,6 +511,10 @@ The highest risks for a dating app are people, not servers: stalkers, catfish, h
 | T-12 | Elevation of privilege | Leaked service-role key | Low | Critical | Secret scanning, keys only in managed secrets, 90-day rotation, alerts on unusual service-role use |
 | T-13 | Abuse (beyond STRIDE) | Harassment, slurs or threats in chat | High | High | No image sending in v1, report and block everywhere, slur detection, auto-hide on repeated reports |
 | T-14 | Abuse (beyond STRIDE) | A friend refuses to leave a duo after a fallout | Medium | Low | Either member can leave instantly; leaving hides the duo everywhere |
+| T-15 | Information disclosure | Finding out whether someone is on the waitlist of a dating app | Medium | High | `join_waitlist` returns nothing and public answers never differ; list in `private`; addresses kept as keyed hashes after leaving |
+| T-16 | Denial of service / Abuse | Using the waitlist form to flood someone with email, or to run up cost | Medium | Medium | At most one request per address every 10 minutes and 5 until it is confirmed, enforced under a row lock; Turnstile check and 20 signups an hour per network (`take_waitlist_slot`, which stores only a daily keyed hash of the address); at most 500 emails an hour in all, the rest wait |
+| T-17 | Spoofing / Repudiation | Signing up someone else, or disputing that consent was given | Medium | Medium | Only addresses confirmed from their own inbox get the launch email; a link confirms only the answers it was sent for, for 7 days, after a button press (mail scanners open links), and only its hash is stored; confirmed answers can't be changed by a new signup; consent history with the exact wording |
+| T-18 | Spoofing / Tampering | Forged or repeated bounce reports take people off the waitlist | Low | Low | Basic Auth with a long random password, compared in constant time; each report's ID handled once; a report can only remove an address, never add, confirm or reveal one |
 
 ## 12. Privacy and compliance
 

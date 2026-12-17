@@ -1,3 +1,4 @@
+import { waitlist } from "./content";
 import { checkWaitlist, emptyValues, isEmail, pickCity, pickState, type WaitlistValues } from "./waitlist-form";
 import { citiesIn, states } from "./waitlist-locations";
 
@@ -62,6 +63,7 @@ describe("waitlist submission", () => {
       referral_source: null,
       adult_confirmed: true,
       email_consent: true,
+      consent_version: waitlist.consentVersion,
     });
   });
 

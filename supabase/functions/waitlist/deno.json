@@ -1,0 +1,20 @@
+{
+  "imports": {
+    "@sentry/deno": "npm:@sentry/deno@11.27.0",
+    "@std/assert": "jsr:@std/assert@1.0.19",
+    "@supabase/supabase-js": "jsr:@supabase/supabase-js@2.120.0",
+    "zod": "npm:zod@4.6.7"
+  },
+  "compilerOptions": {
+    "strict": true,
+    "noImplicitAny": true
+  },
+  "fmt": {
+    "lineWidth": 120
+  },
+  "lint": {
+    "rules": {
+      "include": ["no-explicit-any"]
+    }
+  }
+}

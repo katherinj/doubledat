@@ -1,13 +1,14 @@
 name: Website
 
 # The doubledat.co landing page in website/. Hosting (Cloudflare Pages) builds and deploys it on its own;
-# this workflow only checks it. See website/README.md.
+# this workflow only checks it. See website/README.md. Waitlist migrations run it too: a website test compares the
+# form's choices with the database's.
 on:
   pull_request:
-    paths: ["website/**", ".github/workflows/website.yml"]
+    paths: ["website/**", "supabase/migrations/*waitlist*", ".github/workflows/website.yml"]
   push:
     branches: [dev, main]
-    paths: ["website/**", ".github/workflows/website.yml"]
+    paths: ["website/**", "supabase/migrations/*waitlist*", ".github/workflows/website.yml"]
 
 permissions:
   contents: read

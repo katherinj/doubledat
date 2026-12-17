@@ -4,6 +4,9 @@ import { App } from "./App";
 import { PrivacyPage } from "./PrivacyPage";
 import { TroublePage } from "./TroublePage";
 
+// For vite.config.ts.
+export { isWaitlistOpen } from "./waitlist-api";
+
 const emptyRoot = '<div id="root"></div>';
 
 /** Puts the page's HTML inside #root at build time, so crawlers that don't run JavaScript can read it. */
@@ -17,10 +20,11 @@ export function prerender(html: string, year = new Date().getFullYear()): string
   return html.replace(emptyRoot, () => `<div id="root" data-year="${year}">${page}</div>`);
 }
 
-/** The privacy notice is plain HTML: no React in the browser and no analytics. */
-export function prerenderPrivacy(html: string, year = new Date().getFullYear()): string {
+/** The privacy notice is plain HTML: no React in the browser and no analytics. It says whether the waitlist is open. */
+export function prerenderPrivacy(html: string, waitlistOpen: boolean, year = new Date().getFullYear()): string {
   if (!html.includes(emptyRoot)) throw new Error(`privacy/index.html must contain ${emptyRoot}`);
-  return html.replace(emptyRoot, () => `<div id="root">${renderToStaticMarkup(<PrivacyPage year={year} />)}</div>`);
+  const page = renderToStaticMarkup(<PrivacyPage year={year} waitlistOpen={waitlistOpen} />);
+  return html.replace(emptyRoot, () => `<div id="root">${page}</div>`);
 }
 
 /** 404.html is plain HTML too. It's a backup: unknown addresses normally get the home page (wrangler.jsonc). */

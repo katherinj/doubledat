@@ -32,8 +32,24 @@ describe("privacy notice", () => {
     );
   });
 
+  it("says the waitlist is closed until a build opens it", () => {
+    const closed = prerenderPrivacy(privacyHtml, false, 2026);
+    expect(closed).toContain("The waitlist isn&#x27;t open yet");
+    expect(closed).toContain("Last updated December 16, 2026");
+
+    const open = prerenderPrivacy(privacyHtml, true, 2026);
+    expect(open).not.toContain("isn&#x27;t open yet");
+    for (const text of ["How to leave the waitlist", "Supabase", "Postmark", "Cloudflare Turnstile", "after 14 days"]) {
+      expect(open).toContain(text);
+    }
+    // Still says everything about analytics.
+    for (const text of ["We use Google Analytics", "two cookies, _ga", "opt-out add-on", "14 months"]) {
+      expect(open).toContain(text);
+    }
+  });
+
   it("is readable without JavaScript and doesn't start analytics", () => {
-    const html = prerenderPrivacy(privacyHtml, 2026);
+    const html = prerenderPrivacy(privacyHtml, false, 2026);
     expect(html).toContain("How to opt out");
     expect(html).not.toContain("main.tsx");
   });

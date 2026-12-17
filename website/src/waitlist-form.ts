@@ -29,6 +29,8 @@ export type WaitlistSubmission = {
   referral_source: ReferralSource | null;
   adult_confirmed: true;
   email_consent: true;
+  /** Which wording they agreed to. */
+  consent_version: string;
 };
 
 export type WaitlistErrors = Partial<Record<keyof WaitlistValues, string>>;
@@ -90,6 +92,7 @@ export function checkWaitlist(values: WaitlistValues): WaitlistCheck {
         referral_source: values.referral_source || null,
         adult_confirmed,
         email_consent,
+        consent_version: waitlist.consentVersion,
       },
     };
   }

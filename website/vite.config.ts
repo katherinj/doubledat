@@ -2,22 +2,39 @@
 import react from "@vitejs/plugin-react";
 import { defineConfig, type Plugin, runnerImport } from "vite";
 
+let env: Record<string, string> = {};
+
 /** Writes each page's HTML into its index.html. On the dev server, the landing page renders in the browser instead. */
 const prerenderPages: Plugin = {
   name: "prerender-pages",
+  configResolved(config) {
+    env = config.env;
+  },
   async transformIndexHtml(html, { path, server }) {
+    // Confirm and leave pages render in the browser: they do nothing without it.
+    if (path.startsWith("/waitlist/")) return html;
     const isPrivacy = path.startsWith("/privacy/");
     const isTrouble = path === "/404.html";
     if (server && !isPrivacy && !isTrouble) return html;
     const { module } = await runnerImport<typeof import("./src/prerender")>("./src/prerender.tsx");
     if (isTrouble) return module.prerenderTrouble(html);
-    return isPrivacy ? module.prerenderPrivacy(html) : module.prerender(html);
+    return isPrivacy ? module.prerenderPrivacy(html, module.isWaitlistOpen(env)) : module.prerender(html);
   },
 };
 
 export default defineConfig({
   plugins: [react(), prerenderPages],
-  build: { rolldownOptions: { input: ["index.html", "privacy/index.html", "404.html"] } },
+  build: {
+    rolldownOptions: {
+      input: [
+        "index.html",
+        "privacy/index.html",
+        "waitlist/confirm/index.html",
+        "waitlist/leave/index.html",
+        "404.html",
+      ],
+    },
+  },
   test: {
     environment: "jsdom",
     globals: true,

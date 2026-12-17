@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef } from "react";
+import { type Ref, useEffect, useId, useRef } from "react";
 import { waitlist } from "../content";
 import { maxLength, pickCity, pickState, type WaitlistErrors, type WaitlistValues } from "../waitlist-form";
 import { citiesIn, otherCity, states } from "../waitlist-locations";
@@ -9,6 +9,7 @@ export function WaitlistDetails({
   values,
   errors,
   sending,
+  challenge,
   note,
   onChange,
   onEdit,
@@ -16,6 +17,8 @@ export function WaitlistDetails({
   values: WaitlistValues;
   errors: WaitlistErrors;
   sending: boolean;
+  /** Where the bot check shows its box, if it needs one. */
+  challenge: Ref<HTMLDivElement>;
   note: string;
   onChange: (change: Partial<WaitlistValues>) => void;
   onEdit: () => void;
@@ -70,6 +73,7 @@ export function WaitlistDetails({
           checked={values.email_consent}
           onChange={(email_consent) => onChange({ email_consent })}
         />
+        <div ref={challenge} className="waitlist-challenge" />
         <button className="button" type="submit" aria-disabled={sending}>
           {waitlist.button}
         </button>
