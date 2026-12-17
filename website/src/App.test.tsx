@@ -25,6 +25,17 @@ describe("landing page", () => {
     expect(within(section).getAllByRole("listitem")).toHaveLength(5);
   });
 
+  it("answers common questions", () => {
+    render(<App year={2026} />);
+    const section = within(screen.getByRole("region", { name: "Good questions" }));
+    expect(section.getAllByRole("heading", { level: 3 }).map((h) => h.textContent)).toEqual([
+      "What is a double dating app?",
+      "Do we have to be a couple?",
+      "Can we just hang out as friends?",
+      "Where and when is Double Dat launching?",
+    ]);
+  });
+
   it("shows Michelle and Kat in the phone", () => {
     render(<App year={2026} />);
     expect(screen.getByRole("img", { name: /Michelle and Kat/ })).toHaveTextContent("Michelle & Kat");

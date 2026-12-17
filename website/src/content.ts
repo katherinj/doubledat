@@ -14,7 +14,7 @@ export const header = {
 export const hero = {
   date: "Coming February 2027",
   title: ["Connections", "come in pairs."],
-  subtitle: "Grab your bestie, match with another pair of friends, and make it a double.",
+  subtitle: "The double dating app for you and your bestie. Match with another pair of friends and make it a double.",
 };
 
 export const waitlist = {
@@ -94,6 +94,30 @@ export const where = {
   start: "First nights out start February 2027",
   stub: "2+2",
   number: "No. 0001",
+};
+
+export const faq = {
+  title: "Good questions",
+  items: [
+    {
+      question: "What is a double dating app?",
+      answer:
+        "It's a dating app you join with a friend. On Double Dat, the two of you form a duo, match with another duo, and go on a double date as a group of four.",
+    },
+    {
+      question: "Do we have to be a couple?",
+      answer:
+        "No. Double Dat is for two friends who want to meet new people together. Any mix of genders and orientations works, as long as you're both 18 or older.",
+    },
+    {
+      question: "Can we just hang out as friends?",
+      answer: "Yes. Turn on group hangs to meet other duos who are also up for a night out with no dating involved.",
+    },
+    {
+      question: "Where and when is Double Dat launching?",
+      answer: "We're starting in New York, New Jersey and Pennsylvania in February 2027, on iPhone and Android.",
+    },
+  ],
 };
 
 export const closing = {
