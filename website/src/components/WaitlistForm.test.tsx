@@ -1,5 +1,7 @@
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { startAnalytics } from "../analytics";
+import { waitlist } from "../content";
+import type { SendWaitlist } from "../waitlist-api";
 import { WaitlistForm } from "./WaitlistForm";
 
 const emailBox = () => screen.getByRole("textbox", { name: "Email" });
@@ -172,17 +174,38 @@ describe("sending the waitlist form", () => {
     expect(screen.getByRole("status")).toHaveTextContent("Saving your spot");
     expect(screen.getByRole("button", { name: "Save my spot" })).toHaveAttribute("aria-disabled", "true");
     expect(send).toHaveBeenCalledOnce();
-    expect(send).toHaveBeenCalledWith({
-      email: "friend@example.test",
-      state_code: "NY",
-      city_code: "other",
-      custom_state: null,
-      custom_city: "Ithaca",
-      platform: null,
-      referral_source: "friend",
-      adult_confirmed: true,
-      email_consent: true,
-    });
+    expect(send).toHaveBeenCalledWith(
+      {
+        email: "friend@example.test",
+        state_code: "NY",
+        city_code: "other",
+        custom_state: null,
+        custom_city: "Ithaca",
+        platform: null,
+        referral_source: "friend",
+        adult_confirmed: true,
+        email_consent: true,
+        consent_version: waitlist.consentVersion,
+      },
+      expect.any(HTMLElement),
+      expect.any(Function),
+    );
+    await act(async () => finish(true));
+    expect(screen.getByText(/Check your email and tap the link/)).toHaveFocus();
+  });
+
+  it("says what to do when the bot check needs the visitor", async () => {
+    let finish = (_saved: boolean) => {};
+    const send: SendWaitlist = (_submission, _challenge, onAsk) => {
+      onAsk();
+      return new Promise<boolean>((resolve) => (finish = resolve));
+    };
+    render(<WaitlistForm send={send} />);
+    openStepTwo();
+    answerRequired();
+    press("Save my spot");
+    expect(screen.getByRole("status")).toHaveTextContent("finish the box above");
+    expect(screen.getByRole("button", { name: "Save my spot" })).toHaveAttribute("aria-disabled", "true");
     await act(async () => finish(true));
     expect(screen.getByText(/Check your email and tap the link/)).toHaveFocus();
   });

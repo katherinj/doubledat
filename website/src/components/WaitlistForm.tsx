@@ -6,16 +6,13 @@ import {
   isEmail,
   maxLength,
   type WaitlistErrors,
-  type WaitlistSubmission,
   type WaitlistValues,
 } from "../waitlist-form";
+import type { SendWaitlist } from "../waitlist-api";
 import { Field } from "./Field";
 import { WaitlistDetails } from "./WaitlistDetails";
 
-type Status = "idle" | "fix" | "sending" | "sent" | "failed" | "notOpen";
-
-/** Sends one signup; resolves to whether it was saved. */
-export type SendWaitlist = (submission: WaitlistSubmission) => Promise<boolean>;
+type Status = "idle" | "fix" | "sending" | "asking" | "sent" | "failed" | "notOpen";
 
 /**
  * The two-step waitlist form. Answers stay in memory: nothing is stored in the browser, logged or sent to analytics.
@@ -29,12 +26,13 @@ export function WaitlistForm({ send }: { send?: SendWaitlist }) {
   const [status, setStatus] = useState<Status>("idle");
   // State updates wait for the next render, so a quick second press could slip past `status`.
   const sending = useRef(false);
+  const challenge = useRef<HTMLDivElement>(null);
 
   function change(changes: Partial<WaitlistValues>) {
     setValues((current) => ({ ...current, ...changes }));
     const answered = Object.keys(changes);
     setErrors((current) => Object.fromEntries(Object.entries(current).filter(([name]) => !answered.includes(name))));
-    if (status !== "sending") setStatus("idle");
+    if (!sending.current) setStatus("idle");
   }
 
   function handleNext(form: HTMLFormElement) {
@@ -58,13 +56,13 @@ export function WaitlistForm({ send }: { send?: SendWaitlist }) {
       return;
     }
     setErrors({});
-    if (!send) {
+    if (!send || !challenge.current) {
       setStatus("notOpen");
       return;
     }
     sending.current = true;
     setStatus("sending");
-    const saved = await send(result.submission).catch(() => false);
+    const saved = await send(result.submission, challenge.current, () => setStatus("asking")).catch(() => false);
     sending.current = false;
     setStatus(saved ? "sent" : "failed");
   }
@@ -104,7 +102,8 @@ export function WaitlistForm({ send }: { send?: SendWaitlist }) {
         <WaitlistDetails
           values={values}
           errors={errors}
-          sending={status === "sending"}
+          sending={status === "sending" || status === "asking"}
+          challenge={challenge}
           note={status === "idle" ? "" : waitlist[status]}
           onChange={change}
           onEdit={handleEdit}

@@ -1,8 +1,9 @@
 import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
-import { privacy } from "./content";
+import { openPrivacy, privacy as closedPrivacy } from "./content";
 
-export function PrivacyPage({ year }: { year: number }) {
+export function PrivacyPage({ year, waitlistOpen = false }: { year: number; waitlistOpen?: boolean }) {
+  const privacy = waitlistOpen ? openPrivacy : closedPrivacy;
   return (
     <>
       <Header />

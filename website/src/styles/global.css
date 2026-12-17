@@ -552,6 +552,11 @@ main {
   margin-top: calc(-1 * var(--dd-space-3));
 }
 
+/* Empty unless the bot check needs the visitor to do something. */
+.waitlist-challenge:empty {
+  display: none;
+}
+
 /* Takes no room while empty, but stays on the page: screen readers only announce changes to text already there. */
 .waitlist-status:empty {
   margin-top: calc(-1 * var(--dd-space-5));
@@ -1351,7 +1356,7 @@ main {
   }
 }
 
-/* Trouble page */
+/* Trouble page, and the confirm and leave pages */
 .trouble {
   display: grid;
   align-items: center;
@@ -1363,4 +1368,14 @@ main {
   flex-wrap: wrap;
   gap: var(--dd-space-4);
   margin-top: var(--dd-space-8);
+}
+
+.link-result:focus {
+  outline: none;
+}
+
+.link-status {
+  min-height: 1.5em;
+  margin-top: var(--dd-space-4);
+  font-weight: 700;
 }

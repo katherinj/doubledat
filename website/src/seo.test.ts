@@ -4,11 +4,13 @@ import privacyHtml from "../privacy/index.html?raw";
 import robots from "../public/robots.txt?raw";
 import manifest from "../public/site.webmanifest?raw";
 import sitemap from "../public/sitemap.xml?raw";
+import confirmHtml from "../waitlist/confirm/index.html?raw";
+import leaveHtml from "../waitlist/leave/index.html?raw";
 import { closing, footer, hero, promises, steps } from "./content";
 import { prerender } from "./prerender";
 
 const site = "https://doubledat.co/";
-const pages = { home: indexHtml, privacy: privacyHtml, "404": notFoundHtml };
+const pages = { home: indexHtml, privacy: privacyHtml, confirm: confirmHtml, leave: leaveHtml, "404": notFoundHtml };
 const parse = (html: string) => new DOMParser().parseFromString(html, "text/html");
 const doc = parse(indexHtml);
 const meta = (name: string) =>
@@ -76,6 +78,14 @@ describe("search and share metadata", () => {
     expect(robots).not.toContain("Disallow");
     expect(robots).toContain(`Sitemap: ${site}sitemap.xml`);
     expect(sitemap).toContain(`<loc>${site}</loc>`);
+  });
+});
+
+describe("confirm and leave pages", () => {
+  it.each([confirmHtml, leaveHtml])("stay out of search, and tell no other site where you came from", (html) => {
+    expect(html).toContain('<meta name="robots" content="noindex" />');
+    expect(html).toContain('<meta name="referrer" content="no-referrer" />');
+    expect(sitemap).not.toContain("/waitlist/");
   });
 });
 
