@@ -1,4 +1,4 @@
-import { closing, hero, mix, promises, steps, ticker, where } from "../content";
+import { closing, faq, hero, mix, promises, steps, ticker, where } from "../content";
 import { Check, Envelope, Heart, Pin, Spark, Star } from "./Art";
 import { Phone } from "./Phone";
 import { ShareButton } from "./ShareButton";
@@ -150,6 +150,26 @@ export function Where() {
             <p>{where.number}</p>
           </div>
         </div>
+      </div>
+    </section>
+  );
+}
+
+export function Faq() {
+  return (
+    <section id="faq" className="band" aria-labelledby="faq-title">
+      <div className="inner">
+        <h2 id="faq-title" className="title">
+          <Sticker lines={[faq.title]} />
+        </h2>
+        <ul className="faq">
+          {faq.items.map((item) => (
+            <li key={item.question}>
+              <h3>{item.question}</h3>
+              <p>{item.answer}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
