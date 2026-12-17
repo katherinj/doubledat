@@ -1,10 +1,14 @@
+import notFoundHtml from "../404.html?raw";
 import indexHtml from "../index.html?raw";
+import privacyHtml from "../privacy/index.html?raw";
 import robots from "../public/robots.txt?raw";
+import manifest from "../public/site.webmanifest?raw";
 import sitemap from "../public/sitemap.xml?raw";
 import { closing, footer, hero, promises, steps } from "./content";
 import { prerender } from "./prerender";
 
 const site = "https://doubledat.co/";
+const pages = { home: indexHtml, privacy: privacyHtml, "404": notFoundHtml };
 const parse = (html: string) => new DOMParser().parseFromString(html, "text/html");
 const doc = parse(indexHtml);
 const meta = (name: string) =>
@@ -33,14 +37,38 @@ describe("search and share metadata", () => {
     expect(JSON.stringify(data)).not.toMatch(/rating|review|offers|datePublished/i);
   });
 
-  it("only points to images and icons that exist", () => {
-    const icons = [...doc.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"]')].map((link) =>
-      link.getAttribute("href"),
-    );
-    expect(icons).toHaveLength(3);
-    for (const path of [...icons, "/share.png", "/icon-512.png"]) {
-      expect(publicFiles).toContain(`../public${path}`);
-    }
+  it.each(Object.entries(pages))("uses the same icons on the %s page, and each file exists", (_, html) => {
+    const head = parse(html).head;
+    const links = [...head.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"], link[rel="manifest"]')];
+    const paths = links.map((link) => link.getAttribute("href"));
+    expect(paths).toEqual([
+      "/favicon.svg",
+      "/favicon.ico",
+      "/favicon-32x32.png",
+      "/favicon-16x16.png",
+      "/apple-touch-icon.png",
+      "/site.webmanifest",
+    ]);
+    for (const path of [...paths, "/share.png", "/icon-512.png"]) expect(publicFiles).toContain(`../public${path}`);
+    const themeColors = [...head.querySelectorAll('meta[name="theme-color"]')].map((tag) => tag.getAttribute("content"));
+    expect(themeColors).toEqual(["#2F6BFF"]);
+  });
+
+  it("has a web manifest whose icons exist", () => {
+    const data = JSON.parse(manifest);
+    expect(data).toMatchObject({
+      name: "Double Dat",
+      short_name: "Double Dat",
+      start_url: "/",
+      display: "standalone",
+      theme_color: "#2F6BFF",
+      background_color: "#2F6BFF",
+    });
+    expect(data.icons).toEqual([
+      { src: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      { src: "/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any maskable" },
+    ]);
+    for (const { src } of data.icons) expect(publicFiles).toContain(`../public${src}`);
   });
 
   it("lets crawlers in and points them to the sitemap", () => {
