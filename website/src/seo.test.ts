@@ -19,8 +19,9 @@ const publicFiles = Object.keys(import.meta.glob("../public/*", { query: "?url" 
 
 describe("search and share metadata", () => {
   it("has a title, a description and one canonical URL", () => {
-    expect(doc.title).toBe("Double Dat: connections come in pairs");
-    expect(meta("description")).toContain("two friends at a time");
+    expect(doc.title).toBe("Double Dat: the double date app for you and a friend");
+    expect(meta("description")).toContain("double dating app");
+    expect(meta("description")).toContain("New York, New Jersey and Pennsylvania");
     expect(doc.querySelector('link[rel="canonical"]')?.getAttribute("href")).toBe(site);
     expect(meta("og:url")).toBe(site);
   });
@@ -36,6 +37,7 @@ describe("search and share metadata", () => {
   it("describes the site and organization, with no ratings, offers or launch date", () => {
     const data = JSON.parse(doc.querySelector('script[type="application/ld+json"]')?.textContent ?? "");
     expect(data["@graph"].map((item: { "@type": string }) => item["@type"])).toEqual(["Organization", "WebSite"]);
+    expect(data["@graph"][0].sameAs).toEqual([footer.links.find((link) => link.label === "Instagram")?.href]);
     expect(JSON.stringify(data)).not.toMatch(/rating|review|offers|datePublished/i);
   });
 
@@ -93,7 +95,14 @@ describe("prerendered page", () => {
   it("has the page's text without running JavaScript", () => {
     const text = parse(prerender(indexHtml, 2026)).getElementById("root")?.textContent;
     const strings = [hero.subtitle, ...steps.items.map((step) => step.body), ...promises.items, closing.body];
-    for (const string of [...strings, footer.copyright(2026)]) expect(text).toContain(string);
+    const questions = faq.items.flatMap((item) => [item.question, item.answer]);
+    for (const string of [...strings, ...questions, footer.copyright(2026)]) expect(text).toContain(string);
+  });
+
+  it("says in visible text that this is a double dating app", () => {
+    const page = parse(prerender(indexHtml, 2026));
+    expect(page.querySelector(".hero-subtitle")?.textContent).toContain("double dating app");
+    expect(page.querySelector("#faq")?.textContent).toContain("go on a double date");
   });
 
   it("fails the build if index.html has nowhere to put the page", () => {

@@ -1,6 +1,6 @@
 import { Footer } from "./components/Footer";
 import { LandingHeader } from "./components/Header";
-import { Closing, Hero, Promises, Steps, Ticker, Where } from "./components/Sections";
+import { Closing, Faq, Hero, Promises, Steps, Ticker, Where } from "./components/Sections";
 
 export function App({ year = new Date().getFullYear() }: { year?: number }) {
   return (
@@ -12,6 +12,7 @@ export function App({ year = new Date().getFullYear() }: { year?: number }) {
         <Steps />
         <Promises />
         <Where />
+        <Faq />
         <Closing />
       </main>
       <Footer year={year} />

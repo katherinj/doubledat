@@ -158,6 +158,26 @@ export function Where() {
   );
 }
 
+export function Faq() {
+  return (
+    <section id="faq" className="band" aria-labelledby="faq-title">
+      <div className="inner">
+        <h2 id="faq-title" className="title">
+          <Sticker lines={[faq.title]} />
+        </h2>
+        <ul className="faq">
+          {faq.items.map((item) => (
+            <li key={item.question}>
+              <h3>{item.question}</h3>
+              <p>{item.answer}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
 export function Closing() {
   return (
     <section id="waitlist" className="band band-yellow" aria-labelledby="closing-title">
