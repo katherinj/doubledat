@@ -18,12 +18,67 @@ export const hero = {
 };
 
 export const waitlist = {
-  label: "Your email",
-  placeholder: "you@email.com",
+  email: {
+    label: "Email",
+    placeholder: "you@email.com",
+    error: "Check your email address. It should look like you@email.com.",
+  },
+  next: "Next",
+  stepOne: "Step 1 of 2 · Choose your area next.",
+  title: "Where would you use Double Dat?",
+  stepTwo: { short: "2 / 2", full: "Step 2 of 2" },
+  edit: "Edit",
+  editLabel: "Edit your email",
+  state: { label: "State", placeholder: "Select state", error: "Pick your state, or Other if it isn't listed." },
+  customState: {
+    label: "Which state or region?",
+    placeholder: "e.g. Connecticut",
+    error: "Tell us your state or region.",
+  },
+  city: { label: "City or borough", placeholder: "Select city" },
+  customCity: { label: "City or town", placeholder: "Enter your city or town" },
+  platform: {
+    label: "Which phone do you use?",
+    placeholder: "Select phone",
+    options: [
+      { value: "ios", label: "iPhone" },
+      { value: "android", label: "Android" },
+      { value: "both", label: "Both" },
+    ],
+  },
+  referral: {
+    label: "How did you hear about us?",
+    placeholder: "Select source",
+    options: [
+      { value: "tiktok", label: "TikTok" },
+      { value: "instagram", label: "Instagram" },
+      { value: "facebook", label: "Facebook" },
+      { value: "snapchat", label: "Snapchat" },
+      { value: "reddit", label: "Reddit" },
+      { value: "youtube", label: "YouTube" },
+      { value: "google", label: "Google search" },
+      { value: "friend", label: "A friend" },
+      { value: "college", label: "College or university" },
+      { value: "event", label: "Event" },
+      { value: "flyer", label: "Flyer or QR code" },
+      { value: "advertisement", label: "Online advertisement" },
+      { value: "other", label: "Other" },
+    ],
+  },
+  adult: { label: "I'm 18 or older.", error: "Double Dat is for ages 18 and up. Check this box to join." },
+  consent: {
+    label: "Email me when Double Dat launches in my state. I can unsubscribe anytime.",
+    error: "Check this box so we can email you at launch.",
+  },
   button: "Save my spot",
-  note: "Waitlist opens soon. No spam, just one email when we launch near you.",
-  notOpen: "The waitlist isn't open yet, so we didn't save your email. Come back soon!",
-};
+  privacy: "Privacy notice",
+  newTab: "(opens in a new tab)",
+  fix: "Almost there! Fix the answers marked above.",
+  sending: "Saving your spot...",
+  sent: "Almost there! Check your email and tap the link to save your spot.",
+  failed: "That didn't go through. Your answers are still here, so try again in a minute.",
+  notOpen: "The waitlist isn't open yet, so we didn't save anything you entered. Come back soon!",
+} as const;
 
 export const share = {
   button: "Send to your bestie",
