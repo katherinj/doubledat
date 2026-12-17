@@ -29,8 +29,11 @@ final class TooManyRequestsFailure extends Failure {
 enum ProfileField { firstName, birthday, under18, labels, ageRange, bio }
 
 final class ValidationFailure extends Failure {
-  const ValidationFailure(this.field);
+  const ValidationFailure(this.field, {this.wordNotAllowed = false});
   final ProfileField field;
+
+  /// The text has a word the server's filter refuses, rather than being the wrong length or shape.
+  final bool wordNotAllowed;
 }
 
 /// Something about a duo, invite or color the server refused (slice 2 RPC guards).
@@ -51,6 +54,9 @@ enum DuoProblem {
   onlyInviterCanSetUp,
   alreadySetUp,
   nameTooLong,
+
+  /// The duo name has a word the server's filter refuses.
+  nameNotAllowed,
   colorTaken,
   colorLocked,
 }

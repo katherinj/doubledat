@@ -122,6 +122,21 @@ void main() {
     expect(find.byType(EditProfileScreen), findsOneWidget);
   });
 
+  testWidgets('a refused word shows a friendly message and keeps what was typed', (tester) async {
+    const messages = {
+      ProfileField.bio: "That has a word we don't allow. Try saying it another way.",
+      ProfileField.labels: "One of your pronouns or identity labels has a word we don't allow. Try another one.",
+    };
+    final repo = await openEdit(tester);
+    await tester.enterText(find.byKey(const ValueKey('firstName')), 'Katie');
+    for (final MapEntry(key: field, value: message) in messages.entries) {
+      repo.saveFailure = ValidationFailure(field, wordNotAllowed: true);
+      await _tapText(tester, 'Save changes');
+      expect(find.text(message), findsOneWidget, reason: field.name);
+    }
+    expect(find.widgetWithText(TextField, 'Katie'), findsOneWidget);
+  });
+
   testWidgets('too many edits in a day shows the limit message', (tester) async {
     final repo = await openEdit(tester);
     repo.saveFailure = const TooManyRequestsFailure();
