@@ -1,13 +1,13 @@
 // Drawn decoration. All of it is hidden from screen readers.
 
 const ink = "var(--dd-ink)";
-const heartPath = "M12 20.5C5 15.5 3 12 3 8.700a4.7 4.7 0 0 1 9-2 4.7 4.7 0 0 1 9 2c0 3.3-2 6.8-9 11.800Z";
+const heartPath = "M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z";
 const sparkPath = "M12 1c1 7 4 10 11 11-7 1-10 4-11 11-1-7-4-10-11-11 7-1 10-4 11-11Z";
 
-export function Heart() {
+export function Heart({ color = "yellow" }: { color?: "yellow" | "pink" }) {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d={heartPath} fill="var(--dd-yellow)" stroke={ink} strokeWidth="2.5" strokeLinejoin="round" />
+      <path d={heartPath} fill={`var(--dd-${color})`} stroke={ink} strokeWidth="2.2" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -20,10 +20,17 @@ export function Cross() {
   );
 }
 
-export function Bookmark() {
+export function Share() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M5 3h14v18l-7-5-7 5Z" fill="none" stroke={ink} strokeWidth="3" strokeLinejoin="round" />
+      <path
+        d="M12 15V4M7 9l5-5 5 5M5 13v6a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </svg>
   );
 }
@@ -67,15 +74,21 @@ export function Pin() {
   );
 }
 
+/** The heart is a stamp sealing the envelope: centered on the flap's tip (57, 48), 115% size, tilted -12 degrees. */
 export function Envelope({ className }: { className: string }) {
   return (
-    <svg className={className} viewBox="0 0 130 100" aria-hidden="true">
-      <rect x="8" y="10" width="118" height="86" rx="10" fill={ink} />
-      <rect x="3" y="3" width="118" height="86" rx="10" fill="var(--dd-cream)" stroke={ink} strokeWidth="5" />
-      <path d="M5 7l57 43 57-43" fill="none" stroke={ink} strokeWidth="5" strokeLinejoin="round" />
-      <g transform="translate(47 52) scale(1.25)">
-        <path d={heartPath} fill="var(--dd-pink)" stroke={ink} strokeWidth="3.5" strokeLinejoin="round" />
-      </g>
+    <svg className={className} viewBox="0 0 120 90" aria-hidden="true">
+      <rect x="9" y="9" width="104" height="74" rx="8" fill={ink} />
+      <rect x="5" y="5" width="104" height="74" rx="8" fill="var(--dd-cream)" stroke={ink} strokeWidth="4" />
+      <path d="M7 9 57 48 107 9" fill="none" stroke={ink} strokeWidth="4" strokeLinejoin="round" />
+      <path
+        transform="rotate(-12 57 48) translate(57 48) scale(1.15) translate(-57 -63)"
+        d="M57 58C48 50 40 58 49 66L57 73 65 66C74 58 66 50 57 58Z"
+        fill="var(--dd-pink)"
+        stroke={ink}
+        strokeWidth="3.5"
+        strokeLinejoin="round"
+      />
     </svg>
   );
 }

@@ -4,6 +4,10 @@ import { StrictMode } from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import { App } from "./App";
 import { startAnalytics } from "./analytics";
+import { showHomeAddress } from "./home-address";
+import { TroubleBoundary } from "./TroublePage";
+
+showHomeAddress();
 
 const root = document.getElementById("root");
 if (!root) throw new Error("missing #root");
@@ -11,7 +15,9 @@ if (!root) throw new Error("missing #root");
 const year = new Date().getFullYear();
 const page = (
   <StrictMode>
-    <App year={year} />
+    <TroubleBoundary year={year}>
+      <App year={year} />
+    </TroubleBoundary>
   </StrictMode>
 );
 

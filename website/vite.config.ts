@@ -7,15 +7,17 @@ const prerenderPages: Plugin = {
   name: "prerender-pages",
   async transformIndexHtml(html, { path, server }) {
     const isPrivacy = path.startsWith("/privacy/");
-    if (server && !isPrivacy) return html;
+    const isTrouble = path === "/404.html";
+    if (server && !isPrivacy && !isTrouble) return html;
     const { module } = await runnerImport<typeof import("./src/prerender")>("./src/prerender.tsx");
+    if (isTrouble) return module.prerenderTrouble(html);
     return isPrivacy ? module.prerenderPrivacy(html) : module.prerender(html);
   },
 };
 
 export default defineConfig({
   plugins: [react(), prerenderPages],
-  build: { rolldownOptions: { input: ["index.html", "privacy/index.html"] } },
+  build: { rolldownOptions: { input: ["index.html", "privacy/index.html", "404.html"] } },
   test: {
     environment: "jsdom",
     globals: true,

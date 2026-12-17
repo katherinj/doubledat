@@ -1,14 +1,13 @@
-/* Tokens for doubledat.co: loud color, navy outlines, hard shadows. The app keeps the pastels in DD-UXD-001; only the
-   fonts and the voice are shared. Components use these variables only. */
+/* Tokens for doubledat.co, with the color values of DD-DSS-003 section 4. Components use these variables only. */
 :root {
   --dd-blue: #2f6bff;
-  --dd-pink: #ff2e92;
-  --dd-yellow: #ffd340;
+  --dd-pink: #ff2e93;
+  --dd-yellow: #ffd23f;
   --dd-cream: #fff6ec;
   --dd-white: #ffffff;
-  --dd-ink: #15172b;
-  --dd-ink-muted: #4d4f63;
-  --dd-coral: #ff7f69;
+  --dd-ink: #16172b;
+  --dd-ink-muted: #4a4c63;
+  --dd-coral: #ff8069;
   --dd-pink-soft: #ffb3d6;
   --dd-yellow-soft: #ffe68a;
   --dd-blue-soft: #c2d7ff;

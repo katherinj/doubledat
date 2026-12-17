@@ -20,20 +20,41 @@ export const hero = {
 export const waitlist = {
   label: "Your email",
   placeholder: "you@email.com",
-  button: "Save our spot",
+  button: "Save my spot",
   note: "Waitlist opens soon. No spam, just one email when we launch near you.",
   notOpen: "The waitlist isn't open yet, so we didn't save your email. Come back soon!",
 };
 
+export const share = {
+  button: "Send to your bestie",
+  title: "Double Dat",
+  text: "Be my plus one on Double Dat? Join the waitlist with me.",
+  url: "https://doubledat.co",
+  copied: "Link copied!",
+  failed: "Send them to doubledat.co",
+};
+
 export const phone = {
-  label: "The Double Dat app showing a duo, Michelle and Kat, with buttons to pass, like or save them.",
+  label: "The Double Dat app showing a duo, Michelle and Kat, with buttons to pass or like them.",
   friends: [
-    { name: "Michelle", age: 27 },
-    { name: "Kat", age: 26 },
+    { name: "Michelle", age: 24 },
+    { name: "Kat", age: 25 },
   ],
-  bio: "We pick the karaoke song, you pick the tacos.",
+  /** One is picked at random each time the page loads. */
+  bios: [
+    "The groupchat needs new characters",
+    "Dating for the plot staying for the lore",
+    "Currently accepting double date applications",
+  ],
   tags: ["Karaoke", "Tacos"],
   badge: ["Make it", "a double"],
+};
+
+export const trouble = {
+  title: ["Technical", "difficulties"],
+  body: "This page isn't loading right now. Please try again later.",
+  retry: "Try again",
+  home: "Go to the home page",
 };
 
 export const ticker = ["Make it a double", "Connections come in pairs", "No third wheels"];

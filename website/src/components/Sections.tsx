@@ -1,6 +1,7 @@
 import { closing, hero, mix, promises, steps, ticker, where } from "../content";
 import { Check, Envelope, Heart, Pin, Spark, Star } from "./Art";
 import { Phone } from "./Phone";
+import { ShareButton } from "./ShareButton";
 import { Sticker } from "./Sticker";
 import { Waitlist } from "./Waitlist";
 
@@ -17,6 +18,7 @@ export function Hero() {
           </h1>
           <p className="hero-subtitle">{hero.subtitle}</p>
           <Waitlist />
+          <ShareButton color="yellow" />
           <p className="hero-where">
             <Pin />
             {where.states}
@@ -46,26 +48,27 @@ export function Ticker() {
   );
 }
 
-function Friend({ initial, color }: { initial: string; color?: "yellow" | "pink" }) {
-  return <span className={`round friend ${color ? `friend-${color}` : ""}`.trim()}>{initial}</span>;
+/** Friends in the same duo share a color. */
+function Friend({ initial, duo }: { initial: string; duo: "pink" | "blue" }) {
+  return <span className={`round friend friend-${duo}`}>{initial}</span>;
 }
 
 const stepArt = [
   <span key="two" className="friends-two">
-    <Friend initial="K" />
-    <Friend initial="M" color="yellow" />
+    <Friend initial="K" duo="pink" />
+    <Friend initial="M" duo="pink" />
   </span>,
   <span key="like" style={{ display: "contents" }}>
-    <span className="round round-like">
-      <Heart />
+    <span className="round round-heart">
+      <Heart color="pink" />
     </span>
     <span className="pill">{steps.veto}</span>
   </span>,
   <span key="four" className="friends-four">
-    <Friend initial="K" />
-    <Friend initial="M" color="yellow" />
-    <Friend initial="J" />
-    <Friend initial="P" color="pink" />
+    <Friend initial="K" duo="pink" />
+    <Friend initial="M" duo="pink" />
+    <Friend initial="A" duo="blue" />
+    <Friend initial="J" duo="blue" />
   </span>,
 ];
 
@@ -162,6 +165,7 @@ export function Closing() {
           </h2>
           <p className="closing-text">{closing.body}</p>
           <Waitlist />
+          <ShareButton color="blue" />
         </div>
         <Envelope className="closing-envelope" />
       </div>

@@ -86,18 +86,42 @@ main {
   background: var(--dd-yellow);
 }
 
-/* Sticker text. Back to front: hard shadow, colored border, navy line, fat letters. */
+/* Sticker lettering. Back to front: hard shadow, colored edge, then letters with a navy line. Strokes are in
+   thousandths of the font size, like the outlines. */
 .sticker {
   --fill: var(--dd-pink);
-  --border: var(--dd-yellow);
+  --edge: var(--dd-yellow);
   display: inline-block;
-  color: var(--fill);
-  font-family: var(--dd-font-display);
-  font-weight: 700;
-  line-height: 1.12;
-  letter-spacing: 0.015em;
-  filter: drop-shadow(0.05em 0.06em 0 var(--dd-ink));
+  max-width: 100%;
+  line-height: 1;
   transform: rotate(-2.5deg);
+}
+
+.sticker svg {
+  display: block;
+  max-width: 100%;
+  overflow: visible;
+  stroke-linejoin: round;
+}
+
+.sticker-shadow {
+  fill: var(--dd-ink);
+  stroke: var(--dd-ink);
+  stroke-width: 320;
+  transform: translate(45px, 45px);
+}
+
+.sticker-edge {
+  fill: var(--edge);
+  stroke: var(--edge);
+  stroke-width: 300;
+}
+
+.sticker-letters {
+  fill: var(--fill);
+  stroke: var(--dd-ink);
+  stroke-width: 50;
+  paint-order: stroke;
 }
 
 .sticker-blue {
@@ -105,34 +129,16 @@ main {
 }
 
 .sticker-cream {
-  --border: var(--dd-cream);
+  --edge: var(--dd-cream);
 }
 
-.sticker-line {
-  position: relative;
-  display: block;
-  width: fit-content;
-  isolation: isolate;
-  -webkit-text-stroke: 0.065em var(--dd-ink);
-}
-
-.sticker-line::before,
-.sticker-line::after {
+.visually-hidden {
   position: absolute;
-  inset: 0;
-  content: attr(data-text);
-  /* Where supported, keeps screen readers from reading the copies. */
-  content: attr(data-text) / "";
-}
-
-.sticker-line::before {
-  z-index: -1;
-  color: var(--border);
-  -webkit-text-stroke: 0.3em var(--border);
-}
-
-.sticker-line::after {
-  -webkit-text-stroke: 0.03em var(--fill);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .logo {
@@ -211,6 +217,22 @@ main {
   background: var(--dd-yellow);
 }
 
+.button-blue {
+  background: var(--dd-blue);
+  color: var(--dd-white);
+}
+
+.share-button {
+  gap: var(--dd-space-2);
+  margin-top: var(--dd-space-4);
+}
+
+.share-button svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
 .button:hover {
   transform: translate(-1px, -1px);
 }
@@ -264,10 +286,6 @@ main {
 .hero h1 {
   margin-top: var(--dd-space-8);
   font-size: clamp(2.75rem, 6.9vw, 6.1rem);
-}
-
-.hero h1 .sticker-line + .sticker-line {
-  margin-left: 0.06em;
 }
 
 .hero-subtitle {
@@ -339,36 +357,71 @@ main {
   color: var(--dd-ink);
 }
 
+/* At 16px: 300 x 620, 11px bezel, 52px outer and 42px screen corners, shadow 10px right and down. */
 .phone {
   position: absolute;
-  top: 0.8em;
-  left: 8.2em;
-  display: flex;
-  flex-direction: column;
-  width: 19.2em;
-  height: 38.5em;
-  padding: 3.9em 1.1em 1.1em;
-  border: var(--dd-outline);
-  border-radius: 3.2em;
-  box-shadow: 0.75em 0.8em 0 var(--dd-ink);
-  background: var(--dd-blue);
+  top: 1.2em;
+  left: 8em;
+  width: 18.75em;
+  height: 38.75em;
+  padding: 0.6875em;
+  border-radius: 3.25em;
+  box-shadow: 0.625em 0.625em 0 var(--dd-cream);
+  background: var(--dd-ink);
   transform: rotate(5deg);
 }
 
-.phone-notch {
+.phone-key {
   position: absolute;
-  top: 1.2em;
-  left: 50%;
-  width: 5.8em;
-  height: 1.7em;
+  left: -0.4em;
+  width: 0.8em;
+  border-radius: 0.25em;
+  background: var(--dd-ink);
+}
+
+.phone-key-silent {
+  top: 6.9em;
+  height: 2.5em;
+}
+
+.phone-key-up {
+  top: 10.6em;
+  height: 4em;
+}
+
+.phone-key-down {
+  top: 15.6em;
+  height: 4em;
+}
+
+.phone-key-power {
+  top: 11.25em;
+  right: -0.4em;
+  left: auto;
+  height: 5.6em;
+}
+
+.phone-screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0.75em 0.7em;
+  border-radius: 2.625em;
+  background: var(--dd-blue);
+}
+
+.phone-island {
+  align-self: center;
+  width: 5.5em;
+  height: 1.5em;
   border-radius: var(--dd-radius-pill);
   background: var(--dd-ink);
-  transform: translateX(-50%);
 }
 
 .phone .logo {
   align-self: flex-start;
-  margin-left: 0.5em;
+  margin: 0.6em 0 0 0.4em;
   font-size: 1.7em;
 }
 
@@ -390,8 +443,9 @@ main {
 .phone-photo {
   display: flex;
   align-items: flex-end;
+  justify-content: center;
   height: 13.2em;
-  padding: 0.5em;
+  padding-bottom: 0.5em;
   border: 2px solid var(--dd-ink);
   border-radius: 1em;
   background: var(--dd-pink-soft);
@@ -415,6 +469,8 @@ main {
 }
 
 .phone-bio {
+  /* Always two lines tall, so the card is the same size for every bio. */
+  min-height: 2.7em;
   font-size: 0.8em;
   font-weight: 600;
   line-height: 1.35;
@@ -577,18 +633,20 @@ main {
   border: var(--dd-outline);
   border-radius: var(--dd-radius-lg);
   box-shadow: var(--dd-shadow-md);
-  background: var(--dd-pink);
+  background: var(--dd-blue);
+  color: var(--dd-white);
   transform: rotate(-1.5deg);
 }
 
 .step:nth-child(2) {
-  background: var(--dd-yellow);
+  background: var(--dd-pink);
+  color: var(--dd-ink);
   transform: rotate(1.2deg);
 }
 
 .step:nth-child(3) {
-  background: var(--dd-blue);
-  color: var(--dd-white);
+  background: var(--dd-yellow);
+  color: var(--dd-ink);
   transform: rotate(-1deg);
 }
 
@@ -618,9 +676,10 @@ main {
   font-size: 0.875rem;
 }
 
-.step-art .round-like {
+.round-heart {
   width: 56px;
   height: 56px;
+  background: var(--dd-yellow);
 }
 
 .friend {
@@ -632,12 +691,12 @@ main {
   font-size: 1.375rem;
 }
 
-.friend-yellow {
-  background: var(--dd-yellow);
-}
-
 .friend-pink {
   background: var(--dd-pink);
+}
+
+.friend-blue {
+  background: var(--dd-blue);
 }
 
 .friends-two {
@@ -1023,4 +1082,18 @@ main {
     border-left: 0;
     border-radius: 0 0 20px 20px;
   }
+}
+
+/* Trouble page */
+.trouble {
+  display: grid;
+  align-items: center;
+  min-height: 70vh;
+}
+
+.trouble-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--dd-space-4);
+  margin-top: var(--dd-space-8);
 }
