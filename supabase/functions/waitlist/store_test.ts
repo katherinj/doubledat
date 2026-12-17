@@ -57,7 +57,8 @@ Deno.test("a link reaches the database only as a hash", async () => {
   const t = setUp({ data: true });
   assertEquals(await t.store.useLink("confirm", "abc"), true);
   await t.store.useLink("leave", "abc");
-  const p_token_hash = "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad";
+  // SHA-256 of "abc", from the standard.
+  const p_token_hash = "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"; // gitleaks:allow
   assertEquals(t.calls, [["confirm_waitlist", { p_token_hash }], ["leave_waitlist", { p_token_hash }]]);
 
   assertEquals(await setUp({ data: false }).store.useLink("leave", "abc"), false);

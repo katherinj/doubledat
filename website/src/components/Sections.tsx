@@ -1,4 +1,4 @@
-import { closing, hero, mix, promises, steps, ticker, where } from "../content";
+import { closing, faq, hero, mix, promises, steps, ticker, where } from "../content";
 import { waitlistSender } from "../waitlist-api";
 import { Check, Envelope, Heart, Pin, Spark, Star } from "./Art";
 import { Phone } from "./Phone";
