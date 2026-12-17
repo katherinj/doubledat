@@ -6,7 +6,7 @@ import manifest from "../public/site.webmanifest?raw";
 import sitemap from "../public/sitemap.xml?raw";
 import confirmHtml from "../waitlist/confirm/index.html?raw";
 import leaveHtml from "../waitlist/leave/index.html?raw";
-import { closing, footer, hero, promises, steps } from "./content";
+import { closing, faq, footer, hero, promises, steps } from "./content";
 import { prerender } from "./prerender";
 
 const site = "https://doubledat.co/";
