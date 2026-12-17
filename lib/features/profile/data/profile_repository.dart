@@ -88,7 +88,8 @@ class SupabaseProfileRepository implements ProfileRepository {
 }
 
 /// Converts a `complete_profile` or `update_profile` error into a typed failure. The messages are the guard
-/// messages raised in supabase/migrations/20261213000000_profiles_foundation.sql and 20261220000000_profile_edit.sql.
+/// messages raised in supabase/migrations/20261213000000_profiles_foundation.sql, 20261220000000_profile_edit.sql and
+/// 20261225000000_text_filter.sql.
 Failure mapProfileException(PostgrestException e) {
   // From 20261222000000_device_attestation.sql: a new profile needs a passed device check.
   if (e.code == '42501' && e.message == 'device not verified') return const DeviceNotVerifiedFailure();
@@ -102,6 +103,9 @@ Failure mapProfileException(PostgrestException e) {
     'age range must be within 18 to 99' => const ValidationFailure(ProfileField.ageRange),
     'each list allows up to 10 labels of 1 to 40 characters' => const ValidationFailure(ProfileField.labels),
     'bio must be 300 characters or fewer' => const ValidationFailure(ProfileField.bio),
+    "first name has a word that isn't allowed" => const ValidationFailure(ProfileField.firstName, wordNotAllowed: true),
+    "bio has a word that isn't allowed" => const ValidationFailure(ProfileField.bio, wordNotAllowed: true),
+    "a label has a word that isn't allowed" => const ValidationFailure(ProfileField.labels, wordNotAllowed: true),
     'birthdate cannot be changed' => const ValidationFailure(ProfileField.birthday),
     _ => unexpected(e),
   };

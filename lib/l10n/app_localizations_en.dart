@@ -237,6 +237,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errorBio => 'Keep your bio to 300 characters or fewer.';
 
   @override
+  String get errorWordNotAllowed => 'That has a word we don\'t allow. Try saying it another way.';
+
+  @override
+  String get errorLabelNotAllowed =>
+      'One of your pronouns or identity labels has a word we don\'t allow. Try another one.';
+
+  @override
   String get errorPhotosNotSaved =>
       'Your profile is saved, but a photo didn\'t upload. Try again, or skip it and add photos later from Me.';
 
@@ -540,6 +547,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errorDuoNameTooLong => 'Keep the duo name to 40 characters or fewer.';
+
+  @override
+  String get errorDuoNameNotAllowed => 'That duo name has a word we don\'t allow. Try another one.';
 
   @override
   String get errorColorTaken => 'One of you already has a duo in this color. Pick another.';

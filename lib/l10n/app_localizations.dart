@@ -529,6 +529,18 @@ abstract class AppLocalizations {
   /// **'Keep your bio to 300 characters or fewer.'**
   String get errorBio;
 
+  /// No description provided for @errorWordNotAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'That has a word we don\'t allow. Try saying it another way.'**
+  String get errorWordNotAllowed;
+
+  /// No description provided for @errorLabelNotAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'One of your pronouns or identity labels has a word we don\'t allow. Try another one.'**
+  String get errorLabelNotAllowed;
+
   /// No description provided for @errorPhotosNotSaved.
   ///
   /// In en, this message translates to:
@@ -1062,6 +1074,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Keep the duo name to 40 characters or fewer.'**
   String get errorDuoNameTooLong;
+
+  /// No description provided for @errorDuoNameNotAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'That duo name has a word we don\'t allow. Try another one.'**
+  String get errorDuoNameNotAllowed;
 
   /// No description provided for @errorColorTaken.
   ///

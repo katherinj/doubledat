@@ -136,6 +136,7 @@ Failure mapDuoException(PostgrestException e) => switch ((e.code, e.message)) {
   ('22023', 'you two are already a duo') => const DuoFailure(DuoProblem.alreadyADuo),
   ('22023', 'duo is already set up') => const DuoFailure(DuoProblem.alreadySetUp),
   ('22023', 'duo name must be 40 characters or fewer') => const DuoFailure(DuoProblem.nameTooLong),
+  ('22023', "duo name has a word that isn't allowed") => const DuoFailure(DuoProblem.nameNotAllowed),
   ('22023', 'one of you already has a duo in this color') => const DuoFailure(DuoProblem.colorTaken),
   ('22023', "that color isn't unlocked yet") => const DuoFailure(DuoProblem.colorLocked),
   _ => unexpected(e),

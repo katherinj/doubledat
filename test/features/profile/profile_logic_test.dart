@@ -92,6 +92,23 @@ void main() {
       );
     });
 
+    test('maps a refused word to the field it is in', () {
+      const cases = {
+        "first name has a word that isn't allowed": ProfileField.firstName,
+        "bio has a word that isn't allowed": ProfileField.bio,
+        "a label has a word that isn't allowed": ProfileField.labels,
+      };
+      for (final MapEntry(key: message, value: field) in cases.entries) {
+        expect(
+          mapProfileException(PostgrestException(message: message, code: '22023')),
+          isA<ValidationFailure>()
+              .having((f) => f.field, 'field', field)
+              .having((f) => f.wordNotAllowed, 'wordNotAllowed', true),
+          reason: message,
+        );
+      }
+    });
+
     test('maps the edit guards: bio length, a changed birthday, and the daily limit', () {
       expect(
         mapProfileException(const PostgrestException(message: 'bio must be 300 characters or fewer', code: '22023')),

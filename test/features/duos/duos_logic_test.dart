@@ -22,6 +22,7 @@ void main() {
         'you two are already a duo': DuoProblem.alreadyADuo,
         'duo is already set up': DuoProblem.alreadySetUp,
         'duo name must be 40 characters or fewer': DuoProblem.nameTooLong,
+        "duo name has a word that isn't allowed": DuoProblem.nameNotAllowed,
         'one of you already has a duo in this color': DuoProblem.colorTaken,
         "that color isn't unlocked yet": DuoProblem.colorLocked,
       };

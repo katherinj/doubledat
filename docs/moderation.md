@@ -38,6 +38,26 @@ select private.close_report('REPORT_ID', 'action_taken', 'why');   -- you did so
 
 Dismissing the last open report about someone lifts an automatic hide. `action_taken` doesn't lift anything, so restore the person yourself if they should come back.
 
+## Change the word filter
+
+Names, bios, cities, custom labels and duo names are refused if they have a word from `private.blocked_terms`. Terms are lower-case letters, and match whole words and their plurals.
+
+```sql
+insert into private.blocked_terms (term) values ('the term');
+delete from private.blocked_terms where term = 'the term';
+select private.text_allowed('some text');   -- try it: true means allowed
+```
+
+- Set `anywhere` to true to match inside longer words too, only if no ordinary word contains the term.
+- Set `allowed_in_names` to true for a term that is also a real first name.
+- Don't add words people use for themselves, such as "queer".
+- A new term only stops text saved from then on. To find what's already there:
+
+  ```sql
+  select id, first_name, bio, city from public.profiles
+  where not private.text_allowed(first_name, true) or not private.text_allowed(bio) or not private.text_allowed(city);
+  ```
+
 ## If you find child sexual abuse material
 
 US law (18 U.S.C. 2258A) requires a report to [NCMEC's CyberTipline](https://report.cybertip.org/) as soon as reasonably possible, and the reported material must be preserved for a year. Have a lawyer confirm this process before launch.
