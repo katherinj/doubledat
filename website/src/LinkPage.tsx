@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { BusyLabel } from "./components/BusyLabel";
 import { Envelope } from "./components/Art";
 import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
@@ -83,17 +84,7 @@ export function LinkPage({
               ) : action === "leave" || confirmFailed ? (
                 <>
                   <button type="button" className="button" aria-disabled={status === "sending"} onClick={submit}>
-                    {/* While sending, dots stand in for the label; the label stays in place as the button's name. */}
-                    <span className={status === "sending" ? "button-label is-loading" : "button-label"}>
-                      {text.button}
-                    </span>
-                    {status === "sending" && (
-                      <span className="loading-dots" aria-hidden="true">
-                        <span />
-                        <span />
-                        <span />
-                      </span>
-                    )}
+                    <BusyLabel busy={status === "sending"} label={text.button} />
                   </button>
                   <a className="button button-cream" href="/">
                     {links.home}

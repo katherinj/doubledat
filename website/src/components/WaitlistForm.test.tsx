@@ -194,6 +194,31 @@ describe("sending the waitlist form", () => {
     expect(screen.getByRole("heading", { name: "Check your inbox!" })).toHaveFocus();
   });
 
+  it("shows loading dots in the button while saving, and keeps its name", async () => {
+    let finish = (_saved: boolean) => {};
+    let ask = () => {};
+    const send: SendWaitlist = (_submission, _challenge, onAsk) => {
+      ask = onAsk;
+      return new Promise((resolve) => (finish = resolve));
+    };
+    render(<WaitlistForm send={send} />);
+    openStepTwo();
+    answerRequired();
+    press("Save my spot");
+    const button = screen.getByRole("button", { name: "Save my spot" });
+    expect(button.querySelector(".loading-dots")).toHaveAttribute("aria-hidden", "true");
+    expect(screen.getByRole("status")).toHaveClass("visually-hidden");
+
+    act(() => ask());
+    expect(screen.getByRole("status")).toHaveTextContent(waitlist.asking);
+    expect(screen.getByRole("status")).not.toHaveClass("visually-hidden");
+
+    await act(async () => finish(false));
+    expect(button.querySelector(".loading-dots")).toBeNull();
+    expect(screen.getByRole("status")).toHaveTextContent(waitlist.failed);
+    expect(screen.getByRole("status")).not.toHaveClass("visually-hidden");
+  });
+
   it("gives the same new and returning signup guidance without exposing the submitted address", async () => {
     render(<WaitlistForm send={async () => true} />);
     openStepTwo();
