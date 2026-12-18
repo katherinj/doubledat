@@ -61,33 +61,29 @@ export function confirmationEmail(claim: Claim, context: { siteUrl: string; appE
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Double Dat waitlist</title>
 </head>
-<body style="margin:0;padding:0;background:#f3f5fc;">
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f3f5fc">
-    <tr><td align="center" style="padding:24px 10px;">
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#fff6ec"
-        style="max-width:540px;border-radius:18px;color:#16172b;font-family:Nunito,Arial,sans-serif;">
-        <tr><td align="center" bgcolor="#2f6bff" style="padding:26px 0 12px;border-radius:18px 18px 0 0;border-bottom:3px solid #16172b;">
-          <img src="${context.siteUrl}/email/logo.png" width="212" height="56" alt="Double Dat"
-            style="display:block;color:#ffffff;font-size:24px;font-weight:bold;">
-          <img src="${context.siteUrl}/email/envelope.png" width="144" height="90" alt=""
-            style="display:block;margin-top:10px;">
-        </td></tr>
-        <tr><td align="center" style="padding:32px 24px 24px;">
-          <h1 style="margin:0 0 12px;font:700 32px/38px Fredoka,'Arial Rounded MT Bold',Arial,sans-serif;letter-spacing:-1px;">${title}</h1>
-          <p style="margin:0 auto;max-width:360px;text-wrap:balance;font-size:16px;line-height:24px;">${message}</p>
-          <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:0 auto;">
-            <tr><td style="padding:24px 0 20px;">
-              <a href="${confirm}" style="display:inline-block;background:#ff2e93;color:#16172b;border:3px solid #16172b;border-radius:18px;box-shadow:3px 5px #16172b;padding:14px 24px;mso-padding-alt:14px 24px;font:700 18px/22px Fredoka,Arial,sans-serif;text-decoration:none;">Confirm my email</a>
-            </td></tr>
-          </table>
-          <p style="margin:0;color:#4a4c63;font-size:14px;line-height:21px;">${expiry}</p>
-        </td></tr>
-        <tr><td align="center" style="border-top:1px solid #e4d9ce;padding:18px 22px;color:#4a4c63;font-size:14px;line-height:22px;">
-          <p style="margin:0;font-weight:bold;color:#16172b;">${follow}</p>
-          <p style="margin:0 0 10px;">${socialLinks}</p>
-          ${footer} <a href="${leave}" style="color:#16172b;text-decoration:underline;font-weight:bold;white-space:nowrap;">Leave the list</a>
+<body style="margin:0;padding:0;background:#fff6ec;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#fff6ec"
+    style="width:100%;border-collapse:collapse;color:#16172b;font-family:Nunito,Arial,sans-serif;">
+    <tr><td align="center" bgcolor="#2f6bff" style="padding:26px 0 12px;border-bottom:3px solid #16172b;">
+      <img src="${context.siteUrl}/email/logo.png" width="212" height="56" alt="Double Dat"
+        style="display:block;color:#ffffff;font-size:24px;font-weight:bold;">
+      <img src="${context.siteUrl}/email/envelope.png" width="144" height="90" alt=""
+        style="display:block;margin-top:10px;">
+    </td></tr>
+    <tr><td align="center" style="padding:32px 24px 24px;">
+      <h1 style="margin:0 0 12px;font:700 32px/38px Fredoka,'Arial Rounded MT Bold',Arial,sans-serif;letter-spacing:-1px;">${title}</h1>
+      <p style="margin:0 auto;max-width:600px;text-wrap:balance;font-size:16px;line-height:24px;">${message}</p>
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:0 auto;">
+        <tr><td style="padding:24px 0 20px;">
+          <a href="${confirm}" style="display:inline-block;background:#ff2e93;color:#16172b;border:3px solid #16172b;border-radius:18px;box-shadow:3px 5px #16172b;padding:14px 24px;mso-padding-alt:14px 24px;font:700 18px/22px Fredoka,Arial,sans-serif;text-decoration:none;">Confirm my email</a>
         </td></tr>
       </table>
+      <p style="margin:0;color:#4a4c63;font-size:14px;line-height:21px;">${expiry}</p>
+    </td></tr>
+    <tr><td align="center" style="border-top:1px solid #e4d9ce;padding:18px 22px;color:#4a4c63;font-size:14px;line-height:22px;">
+      <p style="margin:0;font-weight:bold;color:#16172b;">${follow}</p>
+      <p style="margin:0 0 10px;">${socialLinks}</p>
+      ${footer} <a href="${leave}" style="color:#16172b;text-decoration:underline;font-weight:bold;white-space:nowrap;">Leave the list</a>
     </td></tr>
   </table>
 </body>
