@@ -2,6 +2,7 @@ import { type Ref, useEffect, useId, useRef } from "react";
 import { waitlist } from "../content";
 import { maxLength, pickCity, pickState, type WaitlistErrors, type WaitlistValues } from "../waitlist-form";
 import { citiesIn, otherCity, states } from "../waitlist-locations";
+import { BusyLabel } from "./BusyLabel";
 import { CheckField, SelectField, TextField } from "./Field";
 
 /** Step 2 of the waitlist form. The fields' names are the keys of WaitlistValues. */
@@ -75,9 +76,10 @@ export function WaitlistDetails({
         />
         <div ref={challenge} className="waitlist-challenge" />
         <button className="button" type="submit" aria-disabled={sending}>
-          {waitlist.button}
+          <BusyLabel busy={sending} label={waitlist.button} />
         </button>
-        <p className="waitlist-status" role="status">
+        {/* The dots show progress; screen readers hear it from here. */}
+        <p className={note === waitlist.sending ? "visually-hidden" : "waitlist-status"} role="status">
           {note}
         </p>
         {/* A new tab, because the answers are only in this page's memory. */}

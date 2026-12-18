@@ -249,7 +249,7 @@ main {
 
 .button[aria-disabled="true"] {
   background: var(--dd-pink-soft);
-  cursor: progress;
+  cursor: default;
   transform: none;
 }
 
