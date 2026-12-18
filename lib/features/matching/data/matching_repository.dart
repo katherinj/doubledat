@@ -130,7 +130,7 @@ class SupabaseMatchingRepository implements MatchingRepository {
 }
 
 /// Converts a Discover, like or match RPC error into a typed failure. The messages are the guard messages
-/// raised in supabase/migrations/20261213020000_discover_likes_matches.sql.
+/// raised in supabase/migrations/20261213020000_discover_likes_matches.sql and 20261231000000_discover_distance.sql.
 Failure mapMatchingException(PostgrestException e) => switch ((e.code, e.message)) {
   ('54000', _) => const MatchingFailure(MatchingProblem.dailyLimit),
   ('42501', 'duo not found') => const MatchingFailure(MatchingProblem.duoNotFound),
@@ -141,6 +141,7 @@ Failure mapMatchingException(PostgrestException e) => switch ((e.code, e.message
   ('22023', 'your duo already liked this duo') => const MatchingFailure(MatchingProblem.alreadyLiked),
   ('22023', 'you already matched with this duo') => const MatchingFailure(MatchingProblem.alreadyMatched),
   ('22023', 'the veto window has closed') => const MatchingFailure(MatchingProblem.vetoWindowClosed),
+  ('22023', 'location needed') => const MatchingFailure(MatchingProblem.locationNeeded),
   _ => unexpected(e),
 };
 

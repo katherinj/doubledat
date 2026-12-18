@@ -33,6 +33,10 @@
 	<string>Take a photo for your Double Dat profile.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Choose photos for your Double Dat profile.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Double Dat uses your approximate location to show duos nearby and how far away they are.</string>
+	<key>NSLocationDefaultAccuracyReduced</key>
+	<true/>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>Double Dat connects to a test server on your local network during development.</string>
 	<key>LSRequiresIPhoneOS</key>

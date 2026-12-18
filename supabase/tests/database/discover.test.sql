@@ -64,9 +64,10 @@ select id, (current_date - interval '25 years')::date, null
 from unnest(array[:ana, :ben, :cal, :dee, :eve, :fay, :ivy, :jay]::uuid[]) as id;
 insert into private.profile_sensitive (user_id, birthdate)
 select id, (current_date - interval '40 years')::date from unnest(array[:gus, :hal]::uuid[]) as id;
--- Ana and Cal have locations about 2.1 miles apart.
+-- Ana and Cal have locations about 2.1 miles apart, and Jay is about 4.8 miles from Ana. Their partners have none.
 update private.profile_sensitive set location = 'SRID=4326;POINT(-97.743 30.267)' where user_id = :ana;
 update private.profile_sensitive set location = 'SRID=4326;POINT(-97.743 30.297)' where user_id = :cal;
+update private.profile_sensitive set location = 'SRID=4326;POINT(-97.743 30.337)' where user_id = :jay;
 
 insert into public.duos (id, member_a, member_b, invited_by, name, color, status, activated_at) values
   (:duo_a, :ana, :ben, :ana, 'Duo A', 'pink', 'active', now() - interval '5 days'),
@@ -109,8 +110,8 @@ select is(
 );
 select is(
   (select distance_miles from public.discover_duos(:duo_a) where duo_id = :duo_e),
-  null,
-  'distance is empty when either person has no location'
+  5,
+  'a duo shows when only one of its people has a location'
 );
 select is(
   (select duo_id from public.discover_duos(:duo_a, 1)),

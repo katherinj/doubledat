@@ -6,7 +6,7 @@ Dec 13, 2026 · @Katherin
 | --- | --- |
 | Document ID | DD-UXD-001 |
 | Document type | UX/UI design specification |
-| Version | 2.2 |
+| Version | 2.3 |
 | Status | Draft, in review |
 | Owner | Katherin, founding engineer and designer |
 | Reviewers | Mobile engineer (to be named), accessibility reviewer (to be named) |
@@ -17,6 +17,7 @@ Dec 13, 2026 · @Katherin
 
 | Version | Date | Author | Changes |
 | --- | --- | --- | --- |
+| 2.3 | 2026-12-18 | Katherin | Location and distance: Discover (D06) asks for an approximate location before showing duos and suggests a wider distance when empty; Me (D14) sets the distance and can delete the location |
 | 2.2 | 2026-12-15 | Katherin | Report reasons (D12): added "Seems under 18" |
 | 2.1 | 2026-12-13 | Katherin | Mixed colors: named all 15 two-color mixes, made matching unlock the mix as a background, added mix background tints |
 | 2.0 | 2026-12-12 | Katherin | Rewritten for duos (two friends double dating with another pair) and the color-unlock system; restructured to standard specification format with requirements, user stories, metrics, approvals and glossary |
@@ -116,7 +117,7 @@ The app has 16 screens. D01–D08 and D15 are designed on the canvas's "Duos (v2
 | D03 | Make a duo | Invite a friend, name the duo, pick its color | Friend status row, duo-name input, 6 color swatches, live duo preview card | Waiting for friend, friend joined, invite expired, 3-duo limit reached | D04 | Designed |
 | D04 | Color unlocked | Celebrate the unlock; offer it as background | Full-screen tint, lock-open badge, "1 of 3 colors" progress pill, two buttons | Default | D05 | Designed |
 | D05 | Your duos | Manage up to 3 duos | Duo cards in their colors with stats, locked third slot, tab bar | 1, 2 or 3 duos; duo paused | D06, D03 | Designed |
-| D06 | Discover | Browse duos while "swiping as" one of your duos | Duo switcher pills, duo card (two photos, names, ages, pronouns, bio, tags), pass / heart / save, tab bar | Default, empty (no duos nearby), loading, daily limit | D07, D11 | Designed |
+| D06 | Discover | Browse duos while "swiping as" one of your duos | Duo switcher pills, duo card (two photos, names, ages, pronouns, bio, tags), pass / heart / save, tab bar | Default, empty (no duos nearby), loading, daily limit, location not shared, location blocked, location off on the phone | D07, D11 | Designed |
 | D07 | Inbox | Approve or veto a friend's like; see waiting likes and chats | Veto card with countdown, "Veto" / "I'm in" buttons, waiting rows, chat rows | Has pending veto, nothing pending | D08, D09 | Designed |
 | D08 | It's a double! | Celebrate a match | Tilted duo cards, heart badge, color-mix card with the mix name, "New color unlocked" badge, primary button, text link | Default, mix already unlocked, same color (no mix) | D09, D06 | Designed |
 | D09 | Group chat | Four-person chat in the mixed color | Header with 4 avatars, color-mix pill, icebreaker, bubbles in each duo's color, quick actions, composer | Default, typing, unread, new match | D10 | Adapt from S09 |
@@ -124,7 +125,7 @@ The app has 16 screens. D01–D08 and D15 are designed on the canvas's "Duos (v2
 | D11 | Duo profile | Full view of another duo | Two photos, names, ages, pronouns, prompts, tags, overflow menu, invite button | Default | D08, D12 | Adapt from S12 |
 | D12 | Report or block | Safety actions | Bottom sheet, reason radio list, block toggle, destructive button | Default, submitted | Back | Adapt from S13 |
 | D13 | Notifications | Likes, vetoes, matches, messages, plan updates | Grouped rows, unread dots | Default, empty | D07, D08, D09, D10 | Adapt from S14 |
-| D14 | Me and settings | Profile, privacy, duos, account | Profile card, settings rows, toggles, leave-duo and delete actions | Default, profile paused | D02, D05, D15 | Adapt from S15 |
+| D14 | Me and settings | Profile, privacy, duos, account | Profile card, settings rows (including the Discover distance: up to 5, 10, 25, 50 or 100 miles, 25 to start; and "Stop using my location"), toggles, leave-duo and delete actions | Default, profile paused | D02, D05, D15 | Adapt from S15 |
 | D15 | App background | Choose white or an unlocked color | Radio list with swatches in two groups (Duo colors, Mixes), locked slot, "still to discover" placeholders, "x of 15 mixes" counter, live background | White, duo color, mix | Back | Designed |
 | D16 | Date recap | Rate the night, plan another | Avatars, reaction chips, "double again?" chips, private note | Default, submitted | D10, D05 | Adapt from S16 |
 
@@ -426,7 +427,7 @@ Safety tools are one tap from every other duo, and sensitive identity details ar
 - **Identity privacy:** orientation is optional and hidden by default; pronouns and gender can each be hidden in Me and settings (D14). Compatibility is applied silently; the app never shows who is paired with whom.
 - **Report and block (D12):** from any duo card, duo profile, chat header or long-pressed message. Reasons: seems under 18, fake profile, harassment or hate (including homophobic or transphobic messages), inappropriate content, safety concern, something else. Blocking a person hides every duo they are in, for all of your duos, without notifying them.
 - **Chat safety:** messages that look like slurs trigger an "Are you sure?" prompt before sending; the first meetup prompt in the planner suggests a public place.
-- **Location:** only approximate distance ("2 mi") is shown, never a map pin or neighborhood.
+- **Location:** only approximate distance ("2 mi") is shown, never a map pin or neighborhood. Discover explains why it needs a location before the system prompt appears, asks for an approximate one only, and reads it only while the app is open. Me has "Stop using my location", which deletes it.
 - **Data deletion:** delete account in Me and settings removes that person; their duos dissolve and their friends keep any unlocked colors.
 
 ## 15. Engineering handoff

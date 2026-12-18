@@ -46,8 +46,9 @@ insert into public.profiles (id, first_name, gender_identity, interested_in) val
   (:cal, 'Cal', '{man}', '{woman}'), (:dee, 'Dee', '{woman}', '{man}'),
   (:eve, 'Eve', '{woman}', '{woman}'), (:fay, 'Fay', '{woman}', '{woman}'), (:zed, 'Zed', '{man}', '{woman}');
 
-insert into private.profile_sensitive (user_id, birthdate)
-select id, (current_date - interval '25 years')::date
+-- Everyone is in the same place, since Discover needs a location.
+insert into private.profile_sensitive (user_id, birthdate, location)
+select id, (current_date - interval '25 years')::date, 'SRID=4326;POINT(-97.743 30.267)'
 from unnest(array[:ana, :ben, :cal, :dee, :eve, :fay, :zed]::uuid[]) as id;
 
 insert into public.duos (id, member_a, member_b, invited_by, name, color, status, activated_at) values
