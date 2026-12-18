@@ -57,6 +57,44 @@ describe("confirm page", () => {
     expect(follow).toHaveBeenCalledTimes(2);
   });
 
+  it("explains a failed confirmation without pointing to the privacy address", async () => {
+    open("confirm", "failed");
+    expect(await screen.findByText(links.confirm.failed)).toBeInTheDocument();
+    expect(heading()).toBe(links.confirm.failedTitle.join(" "));
+    expect(screen.queryByText(/privacy@/)).not.toBeInTheDocument();
+  });
+
+  it("keeps the Try again button, its focus and the heading while retrying", async () => {
+    let finish = (_result: LinkResult) => {};
+    const follow = open("confirm", "failed");
+    const retry = await screen.findByRole("button", { name: "Try again" });
+    retry.focus();
+    follow.mockReturnValueOnce(new Promise<LinkResult>((resolve) => (finish = resolve)));
+    fireEvent.click(retry);
+    expect(retry).toBeInTheDocument();
+    expect(retry).toHaveFocus();
+    expect(retry).toHaveAttribute("aria-disabled", "true");
+    expect(heading()).toBe(links.confirm.failedTitle.join(" "));
+    expect(screen.getByRole("status")).toHaveTextContent(links.sending);
+    fireEvent.click(retry);
+    expect(follow).toHaveBeenCalledTimes(2);
+    await act(async () => finish("failed"));
+    expect(retry).toHaveFocus();
+    expect(retry).not.toHaveAttribute("aria-disabled", "true");
+    expect(screen.getByRole("status")).toHaveTextContent(links.confirm.stillFailed);
+  });
+
+  it("makes sharing the main action after success, with the home link secondary", async () => {
+    open("confirm");
+    const send = await screen.findByRole("button", { name: share.button });
+    const home = screen.getByRole("link", { name: links.home });
+    expect(send.parentElement).toBe(home.parentElement);
+    expect(send.compareDocumentPosition(home) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(send).toHaveClass("button-yellow");
+    expect(home).toHaveClass("button-cream");
+    expect(home).not.toHaveClass("button-yellow");
+  });
+
   it("shows an expired link without sharing", async () => {
     open("confirm", "dead");
     expect(await screen.findByText(links.confirm.dead)).toBeInTheDocument();
