@@ -14,7 +14,7 @@ const signup: WaitlistSubmission = {
   referral_source: null,
   adult_confirmed: true,
   email_consent: true,
-  consent_version: "2026-12-18",
+  consent_version: "2026-12-19",
 };
 const token = "ab".repeat(32);
 

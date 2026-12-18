@@ -107,7 +107,7 @@ Done on 2026-12-17: the check passed on staging. Run it again if the functions o
 | Status | Deleted |
 | --- | --- |
 | `pending` | 14 days after the last request |
-| `confirmed` | 12 months after joining, or 30 days after the launch email if sooner |
+| `confirmed` | 12 months after the last request, or 30 days after the launch email if sooner |
 | `unsubscribed`, `suppressed` | Address and answers at once; the keyed hash and dates after 12 months |
 
 ## The hash key

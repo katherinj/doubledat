@@ -3,9 +3,9 @@ create extension if not exists pgtap with schema extensions;
 select plan(5);
 
 select results_eq(
-  $$ select version, privacy_updated_on from private.waitlist_notices where accepted order by version $$,
-  $$ values ('2026-12-18'::text, date '2026-12-18'), ('2026-12-19'::text, date '2026-12-19') $$,
-  'the current and the December 19 notice accept signups while the website switches, each dated as its version'
+  $$ select version, privacy_updated_on from private.waitlist_notices where accepted $$,
+  $$ values ('2026-12-19'::text, date '2026-12-19') $$,
+  'only the December 19 notice accepts signups and its privacy date matches its version'
 );
 select is(
   (select accepted from private.waitlist_notices where version = '2026-12-17'),
@@ -20,10 +20,10 @@ select throws_ok(
     true, true, '2026-12-17') $$,
   '22023', 'invalid consent version', 'a stale website cannot enroll subscribers'
 );
-select lives_ok(
+select throws_ok(
   $$ select public.join_waitlist('notice@example.test', 'NY', null, null, null, null, null,
     true, true, '2026-12-18') $$,
-  'the service can submit a signup using the open notice'
+  '22023', 'invalid consent version', 'the retired December 18 notice cannot enroll subscribers'
 );
 select lives_ok(
   $$ select public.join_waitlist('notice-19@example.test', 'NY', null, null, null, null, null,
