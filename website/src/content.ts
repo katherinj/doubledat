@@ -19,7 +19,7 @@ export const hero = {
 
 export const waitlist = {
   /** The date of the wording in `adult` and `consent`, also saved in the database (docs/waitlist.md). */
-  consentVersion: "2026-12-17",
+  consentVersion: "2026-12-18",
   email: {
     label: "Email",
     placeholder: "you@email.com",
@@ -287,7 +287,7 @@ export const openPrivacy: typeof privacy = {
       title: "How to leave the waitlist",
       body: [
         "Use the Leave the list link in our email, or write to us at the address below. You can also ask us what we have about you, or to correct it.",
-        "When you leave, or if our email to you bounces or is reported as spam, we erase your email address and answers right away. For 12 months we keep the dates and a scrambled code that stands for your address, so we can respect your choice. Copies in our email service and backups can take a little longer to be deleted.",
+        "We erase your email address and answers right away if you leave, we receive a permanent bounce, or our email is reported as spam. A temporary delivery problem won’t remove you from the list. For 12 months we keep the dates and a scrambled code that stands for your address, so we can respect your choice. Copies in our email service and backups can take a little longer to be deleted.",
       ],
     },
     {
@@ -303,7 +303,7 @@ export const openPrivacy: typeof privacy = {
     {
       title: "How long it's kept",
       body: [
-        "If you don't confirm your email address, we delete your signup after 14 days. If you do, we delete it 30 days after our launch email, or 12 months after you joined if that comes first.",
+        "If you don't confirm your email address, we delete your signup after 14 days have passed since your last request. If you do, we delete it 30 days after our launch email, or 12 months after you joined if that comes first.",
         analyticsKept,
       ],
     },

@@ -1,4 +1,4 @@
-import { waitlist } from "./content";
+import { openPrivacy, waitlist } from "./content";
 import { citiesIn, states } from "./waitlist-locations";
 
 // Every waitlist migration, so codes and wording added later count too.
@@ -30,10 +30,19 @@ describe("waitlist form and database", () => {
     expect(allowed("referral_source")).toEqual(waitlist.referral.options.map((option) => option.value));
   });
 
-  it("use the same age and consent wording", () => {
-    const [version, adult, consent] = quoted(inserts("waitlist_notices").at(-1));
+  it("use the same age, consent wording and privacy date for the accepted version", () => {
+    const notice = inserts("waitlist_notices").at(-1);
+    const [version, adult, consent, privacyDate] = quoted(notice);
     expect(version).toBe(waitlist.consentVersion);
     expect(adult).toBe(waitlist.adult.label);
     expect(consent).toBe(waitlist.consent.label);
+    expect(privacyDate).toBe(waitlist.consentVersion);
+    expect(notice).toMatch(/,\s*true\s*\)\s*$/i);
+  });
+
+  it("explains permanent bounces and the retention period after the last request", () => {
+    const copy = openPrivacy.sections.flatMap((section) => section.body).join(" ");
+    expect(copy).toContain("permanent bounce");
+    expect(copy).toContain("14 days have passed since your last request");
   });
 });
