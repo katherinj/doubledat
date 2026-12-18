@@ -211,8 +211,13 @@ export const closing = {
 };
 
 export const footer = {
-  links: [
+  socials: [
     { label: "Instagram", href: "https://www.instagram.com/doubledatco/" },
+    { label: "Facebook", href: "https://www.facebook.com/profile.php?id=61597789678327" },
+    { label: "Threads", href: "https://www.threads.com/@doubledatco" },
+    { label: "TikTok", href: "https://www.tiktok.com/@doubledatco" },
+  ] as const,
+  links: [
     { label: "Privacy", href: "/privacy/" },
     { label: "Contact", href: "mailto:privacy@doubledat.co" },
   ],

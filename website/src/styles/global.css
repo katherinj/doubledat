@@ -1254,6 +1254,30 @@ main {
   padding-block: var(--dd-space-12);
 }
 
+.footer-socials {
+  display: flex;
+  gap: var(--dd-space-1);
+}
+
+.footer-socials a {
+  justify-content: center;
+  min-width: var(--dd-touch-target);
+}
+
+.footer-socials a:hover,
+.footer-socials a:focus-visible {
+  color: var(--dd-pink);
+}
+
+@media (max-width: 64rem) {
+  .footer-inner {
+    flex-direction: column;
+    text-align: center;
+    gap: var(--dd-space-2);
+    padding-block: var(--dd-space-8);
+  }
+}
+
 .footer-links {
   display: flex;
   gap: var(--dd-space-6);

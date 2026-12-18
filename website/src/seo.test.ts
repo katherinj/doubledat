@@ -37,7 +37,7 @@ describe("search and share metadata", () => {
   it("describes the site and organization, with no ratings, offers or launch date", () => {
     const data = JSON.parse(doc.querySelector('script[type="application/ld+json"]')?.textContent ?? "");
     expect(data["@graph"].map((item: { "@type": string }) => item["@type"])).toEqual(["Organization", "WebSite"]);
-    expect(data["@graph"][0].sameAs).toEqual([footer.links.find((link) => link.label === "Instagram")?.href]);
+    expect(data["@graph"][0].sameAs).toEqual(footer.socials.map((link) => link.href));
     expect(JSON.stringify(data)).not.toMatch(/rating|review|offers|datePublished/i);
   });
 
