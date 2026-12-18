@@ -78,7 +78,12 @@ export const waitlist = {
   fix: "Almost there! Fix the answers marked above.",
   sending: "Saving your spot...",
   asking: "One quick check: finish the box above to save your spot.",
-  sent: "Almost there! Check your email and tap the link to save your spot.",
+  sent: {
+    title: "Check your inbox!",
+    first: "If you're new here, tap the link in your email to save your spot.",
+    returning: "Already confirmed? You're all set! We'll let you know when Double Dat launches near you.",
+    help: "Didn't receive an email? Check your spam folder or try again in 10 minutes.",
+  },
   failed: "That didn't go through. Your answers are still here, so try again in a minute.",
   notOpen: "The waitlist isn't open yet, so we didn't save anything you entered. Come back soon!",
 } as const;

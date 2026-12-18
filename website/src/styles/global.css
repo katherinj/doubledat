@@ -465,7 +465,7 @@ main {
 
 /* Focused by script, only so screen readers announce step 2. */
 .waitlist-details:focus,
-.waitlist-sent:focus {
+.waitlist-sent h3:focus {
   outline: none;
   box-shadow: none;
 }
@@ -563,8 +563,31 @@ main {
 }
 
 .waitlist-sent {
-  font-family: var(--dd-font-display);
-  font-size: 1.375rem;
+  background: var(--dd-cream);
+  color: var(--dd-ink);
+  padding: clamp(var(--dd-space-4), 4vw, var(--dd-space-6));
+  border: var(--dd-outline);
+  border-radius: var(--dd-radius-lg);
+  box-shadow: var(--dd-shadow-sm);
+  font-size: 1.0625rem;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.waitlist-sent h3 {
+  font: 700 1.75rem/1.2 var(--dd-font-display);
+  margin: 0 0 var(--dd-space-3);
+}
+
+.waitlist-sent p + p {
+  margin-top: var(--dd-space-3);
+}
+
+.waitlist-help {
+  border-top: 1px solid var(--dd-ink-muted);
+  padding-top: var(--dd-space-3);
+  color: var(--dd-ink-muted);
+  font-size: 0.9375rem;
 }
 
 @media (prefers-reduced-motion: no-preference) {
