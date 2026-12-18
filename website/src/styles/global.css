@@ -217,6 +217,10 @@ main {
   background: var(--dd-yellow);
 }
 
+.button-cream {
+  background: var(--dd-cream);
+}
+
 .button-blue {
   background: var(--dd-blue);
   color: var(--dd-white);
@@ -1444,6 +1448,11 @@ main {
   flex-wrap: wrap;
   gap: var(--dd-space-4);
   margin-top: var(--dd-space-8);
+}
+
+/* The row's gap spaces the buttons, so the share button's own top margin isn't needed here. */
+.trouble-actions .share-button {
+  margin-top: 0;
 }
 
 .link-result:focus {

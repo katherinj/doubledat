@@ -20,12 +20,14 @@ export function LinkPage({
   year: number;
 }) {
   const [status, setStatus] = useState<"idle" | "sending" | LinkResult>("idle");
+  // Once a confirmation fails, its Try again button and heading stay put while it retries, so focus isn't lost.
+  const [failures, setFailures] = useState(0);
   const sending = useRef(false);
   const message = useRef<HTMLDivElement>(null);
   const text = links[action];
   const isOver = token === null || status === "done" || status === "dead";
-
   const confirmed = action === "confirm" && status === "done";
+  const confirmFailed = action === "confirm" && failures > 0 && !isOver;
 
   useEffect(() => {
     if (status === "done" || status === "dead") message.current?.focus();
@@ -36,7 +38,9 @@ export function LinkPage({
     if (token === null || sending.current) return;
     sending.current = true;
     setStatus("sending");
-    setStatus(await follow(action, token));
+    const result = await follow(action, token);
+    if (result === "failed") setFailures((count) => count + 1);
+    setStatus(result);
     sending.current = false;
   }, [action, token, follow]);
 
@@ -48,7 +52,13 @@ export function LinkPage({
   if (token === null) [title, body] = [links.badTitle, links.missing];
   else if (status === "done") ({ title, body } = text.done);
   else if (status === "dead") [title, body] = [links.badTitle, text.dead];
-  else if (action === "confirm" && status === "failed") [title, body] = [links.confirm.failedTitle, links.failed];
+  else if (confirmFailed) [title, body] = [links.confirm.failedTitle, links.confirm.failed];
+
+  let statusLine = "";
+  if (status === "sending" && (action === "leave" || confirmFailed)) statusLine = links.sending;
+  else if (status === "failed" && action === "leave") statusLine = links.failed;
+  // The failure text is already on the page, so only a repeat failure needs announcing.
+  else if (status === "failed" && failures > 1) statusLine = links.confirm.stillFailed;
 
   return (
     <>
@@ -64,20 +74,20 @@ export function LinkPage({
                 {body}
               </p>
             </div>
-            {confirmed && <ShareButton color="yellow" />}
             <div className="trouble-actions">
+              {confirmed && <ShareButton color="yellow" />}
               {isOver ? (
-                <a className="button button-yellow" href="/">
+                <a className={`button ${confirmed ? "button-cream" : "button-yellow"}`} href="/">
                   {links.home}
                 </a>
-              ) : action === "leave" || status === "failed" ? (
+              ) : action === "leave" || confirmFailed ? (
                 <button type="button" className="button" aria-disabled={status === "sending"} onClick={submit}>
                   {text.button}
                 </button>
               ) : null}
             </div>
             <p className="link-status" role="status">
-              {action === "leave" && (status === "sending" || status === "failed") ? links[status] : ""}
+              {statusLine}
             </p>
           </div>
           <Envelope className="closing-envelope" />

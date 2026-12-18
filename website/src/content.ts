@@ -94,6 +94,8 @@ export const links = {
     title: ["Confirming", "your email..."],
     body: "Just a moment while we save your spot.",
     failedTitle: ["We couldn’t", "confirm yet."],
+    failed: "That didn't go through. Try again in a minute, or open the link in our latest email again.",
+    stillFailed: "Still not through. Wait a minute, then try again.",
     button: "Try again",
     done: {
       title: ["You’re on", "the list!"],
