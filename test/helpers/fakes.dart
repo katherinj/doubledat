@@ -12,6 +12,9 @@ import 'package:double_dat/features/chat/data/chat_repository.dart';
 import 'package:double_dat/features/chat/domain/chat.dart';
 import 'package:double_dat/features/duos/data/duos_repository.dart';
 import 'package:double_dat/features/duos/domain/duo.dart';
+import 'package:double_dat/features/location/data/device_location.dart';
+import 'package:double_dat/features/location/data/discovery_settings_repository.dart';
+import 'package:double_dat/features/location/domain/discovery_settings.dart';
 import 'package:double_dat/features/matching/data/matching_repository.dart';
 import 'package:double_dat/features/matching/domain/matching.dart';
 import 'package:double_dat/features/notifications/data/notifications_repository.dart';
@@ -334,6 +337,89 @@ class FakeMatchingRepository implements MatchingRepository {
     if (fetchFailure case final failure?) throw failure;
     return List.of(matches);
   }
+}
+
+/// The server's copy of my location and distance. Starts with a location, so Discover opens straight away.
+class FakeDiscoverySettingsRepository implements DiscoverySettingsRepository {
+  FakeDiscoverySettingsRepository({this.settings = const DiscoverySettings(hasLocation: true)});
+
+  DiscoverySettings settings;
+
+  /// Thrown by every fetch while set.
+  Failure? fetchFailure;
+
+  /// Thrown once by the next change.
+  Failure? nextFailure;
+
+  /// Set when the last change was under 15 minutes ago.
+  bool tooSoon = false;
+
+  final updates = <Coordinates>[];
+
+  void _failIfSet() {
+    final failure = nextFailure;
+    nextFailure = null;
+    if (failure != null) throw failure;
+  }
+
+  @override
+  Future<DiscoverySettings> fetch() async {
+    if (fetchFailure case final failure?) throw failure;
+    return settings;
+  }
+
+  @override
+  Future<bool> updateLocation(Coordinates coordinates) async {
+    _failIfSet();
+    if (tooSoon) return false;
+    updates.add(coordinates);
+    settings = settings.copyWith(hasLocation: true);
+    return true;
+  }
+
+  @override
+  Future<void> clearLocation() async {
+    _failIfSet();
+    settings = settings.copyWith(hasLocation: false);
+  }
+
+  @override
+  Future<void> setMaxDistance(int miles) async {
+    _failIfSet();
+    settings = settings.copyWith(maxDistanceMiles: miles);
+  }
+}
+
+/// A phone that is always in Austin. [answer] is what the person picks in the system prompt.
+class FakeDeviceLocation implements DeviceLocation {
+  FakeDeviceLocation({this.state = LocationAccess.allowed, this.answer = LocationAccess.allowed});
+
+  LocationAccess state;
+  LocationAccess answer;
+
+  /// Thrown by every reading while set.
+  Failure? readFailure;
+
+  int asked = 0;
+  final openedSettings = <LocationAccess>[];
+
+  @override
+  Future<LocationAccess> access() async => state;
+
+  @override
+  Future<LocationAccess> ask() async {
+    asked++;
+    return state = answer;
+  }
+
+  @override
+  Future<Coordinates> current({required Duration timeLimit}) async {
+    if (readFailure case final failure?) throw failure;
+    return (latitude: 30.267153, longitude: -97.743057);
+  }
+
+  @override
+  Future<void> openSettings(LocationAccess access) async => openedSettings.add(access);
 }
 
 /// In-memory group chats. [receive] delivers a message as Realtime would.

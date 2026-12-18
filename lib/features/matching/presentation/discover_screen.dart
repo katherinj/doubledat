@@ -12,6 +12,8 @@ import '../../../core/widgets/dd_primary_button.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../duos/data/duos_repository.dart';
 import '../../duos/domain/duo.dart';
+import '../../location/data/discovery_settings_repository.dart';
+import '../../location/presentation/widgets/discover_location_gate.dart';
 import '../../photos/presentation/widgets/hidden_duo_notice.dart';
 import '../../safety/domain/safety.dart';
 import '../../safety/presentation/report_sheet.dart';
@@ -21,6 +23,7 @@ import 'discover_controller.dart';
 import 'duo_names.dart';
 import 'widgets/discover_actions.dart';
 import 'widgets/discover_card.dart';
+import 'widgets/discover_empty.dart';
 import 'widgets/duo_switcher.dart';
 import 'widgets/swipe_card.dart';
 
@@ -48,7 +51,7 @@ class DiscoverScreen extends ConsumerWidget {
                 ),
                 const SizedBox(height: DdSpace.s4),
                 HiddenDuoNotice(myDuo: myDuo),
-                _Deck(myDuo: myDuo),
+                DiscoverLocationGate(child: _Deck(myDuo: myDuo)),
               ],
               AsyncData() => [
                 DdMessageState(
@@ -142,15 +145,20 @@ class _DeckState extends ConsumerState<_Deck> {
           ),
         ],
       ),
-      AsyncData() => DdMessageState(
-        title: l10n.discoverEmptyTitle,
-        body: l10n.discoverEmptyBody,
-        action: OutlinedButton(onPressed: reload, child: Text(l10n.discoverLookAgain)),
-      ),
+      AsyncData() => DiscoverEmpty(onLookAgain: reload),
       AsyncError(error: MatchingFailure(problem: MatchingProblem.dailyLimit), isLoading: false) => DdMessageState(
         title: l10n.discoverLimitTitle,
         body: l10n.discoverLimitBody,
       ),
+      // My location was deleted somewhere else: the retry brings back the screen that asks for it.
+      AsyncError(error: MatchingFailure(problem: MatchingProblem.locationNeeded) && final error, isLoading: false) =>
+        DdErrorState(
+          error: error,
+          onRetry: () {
+            ref.invalidate(discoverySettingsProvider);
+            reload();
+          },
+        ),
       AsyncError(:final error, isLoading: false) => DdErrorState(error: error, onRetry: reload),
       _ => const DdLoadingState(),
     };

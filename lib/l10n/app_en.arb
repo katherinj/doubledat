@@ -816,5 +816,35 @@
         "format": "MMMd"
       }
     }
-  }
+  },
+  "errorLocationNeeded": "Share your location to see duos nearby.",
+  "errorLocationUnavailable": "We couldn't find your location. Try again in a moment.",
+  "errorLocationTooSoon": "Your location changed a moment ago. Try again in about 15 minutes.",
+  "locationShareTitle": "See duos near you",
+  "locationShareBody": "Share your approximate location and we'll show you duos nearby. Other people only ever see a rough distance, like 2 mi.",
+  "locationShareButton": "Share my location",
+  "locationBlockedTitle": "Location is off for Double Dat",
+  "locationBlockedBody": "To see duos nearby, allow location for Double Dat in your phone's settings.",
+  "locationServicesOffTitle": "Location is off on your phone",
+  "locationServicesOffBody": "To see duos nearby, turn on location in your phone's settings.",
+  "locationOpenSettings": "Open settings",
+  "discoverEmptyWiden": "Try widening your distance, or check back soon.",
+  "discoverChangeDistance": "Change distance",
+  "meDistance": "Distance",
+  "meDiscoveryRetry": "We couldn't load this. Tap to try again.",
+  "meStopLocation": "Stop using my location",
+  "meStopLocationHint": "Deletes the location we have for you",
+  "distanceTitle": "How far should we look?",
+  "distanceUpTo": "Up to {miles} miles",
+  "@distanceUpTo": {
+    "placeholders": {
+      "miles": {
+        "type": "int"
+      }
+    }
+  },
+  "stopLocationTitle": "Stop using your location?",
+  "stopLocationBody": "We'll delete it, and you won't see duos in Discover until you share it again. You may need to wait 15 minutes to do that.",
+  "stopLocationConfirm": "Stop using it",
+  "stopLocationDone": "Your location is deleted."
 }

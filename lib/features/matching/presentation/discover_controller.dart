@@ -4,6 +4,7 @@ import '../../../core/errors/failure.dart';
 import '../../../core/telemetry/analytics.dart';
 import '../../duos/data/duos_repository.dart';
 import '../../duos/domain/duo.dart';
+import '../../location/data/discovery_settings_repository.dart';
 import '../data/matching_repository.dart';
 import '../domain/matching.dart';
 
@@ -41,7 +42,12 @@ Future<MyDuo?> swipingAs(Ref ref) async {
 @riverpod
 class DiscoverDeck extends _$DiscoverDeck {
   @override
-  Future<List<DiscoverDuo>> build(String myDuoId) => ref.watch(matchingRepositoryProvider).discover(myDuoId);
+  Future<List<DiscoverDuo>> build(String myDuoId) async {
+    final matching = ref.watch(matchingRepositoryProvider);
+    // A new distance means a new deck.
+    await ref.watch(discoverySettingsProvider.future);
+    return matching.discover(myDuoId);
+  }
 
   /// Likes the card for my duo. Returns the failure to show, or null on success.
   Future<Failure?> like(DiscoverDuo card) => _decide(

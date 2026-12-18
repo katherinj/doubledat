@@ -17,7 +17,7 @@ Dec 13, 2026 · @Katherin
 
 | Version | Date | Author | Changes |
 | --- | --- | --- | --- |
-| 1.15 | 2026-12-18 | Katherin | Distance in Discover: `update_location`, `clear_location`, `set_max_distance` (5, 10, 25, 50 or 100 miles; 25 by default) and `my_discovery_settings`. `discover_duos` needs the caller's location and shows only duos within their distance; `complete_profile` no longer takes a location |
+| 1.15 | 2026-12-18 | Katherin | Distance in Discover: `update_location`, `clear_location`, `set_max_distance` (5, 10, 25, 50 or 100 miles; 25 by default) and `my_discovery_settings`. `discover_duos` needs the caller's location and shows only duos within their distance; `complete_profile` no longer takes a location. The app asks for approximate location only |
 | 1.14 | 2026-12-17 | Katherin | Production releases: a `v*` tag on `main` reruns the tests, waits for approval, then applies migrations and deploys the waitlist functions (`docs/production.md`); threat T-19 |
 | 1.13 | 2026-12-17 | Katherin | Website waitlist: the three functions deploy to staging, with a script that checks the per-network limit there (`docs/staging.md`) |
 | 1.12 | 2026-12-17 | Katherin | Website waitlist, parts 1 to 4: private signup, consent, city and notice tables, `join_waitlist` for the server only, daily deletion, the public `waitlist` Edge Function with a bot check and per-network limits, confirmation emails (`waitlist-dispatch`) with confirm and leave links, bounce reports (`waitlist-postmark`), and the website's form and link pages. The form is closed and none of the functions is deployed yet (`docs/waitlist.md`); threats T-15 to T-18 |
@@ -530,7 +530,7 @@ The highest risks for a dating app are people, not servers: stalkers, catfish, h
 
 Double Dat collects sensitive data (sexual orientation, gender identity, precise location), so privacy law and app-store rules shape the design from day one. This section is an engineering checklist, not legal advice; have a lawyer review the privacy policy and terms before launch.
 
-- **Consent:** orientation is optional and collected with a separate, explicit consent toggle; location permission is requested only when the user opens Discover, with "while using the app" scope.
+- **Consent:** orientation is optional and collected with a separate, explicit consent toggle; location permission is requested only from Discover, after a screen that explains why, with "while using the app" scope and approximate accuracy (`ACCESS_COARSE_LOCATION` on Android, `NSLocationDefaultAccuracyReduced` on iOS). The app rounds it to \~100 m before sending it. "Stop using my location" in Me deletes it. iOS builds for the App Store set `BYPASS_PERMISSION_LOCATION_ALWAYS=1`, so the `geolocator` plugin leaves out the "always" permission the app never uses.
 - **Data minimization:** no contacts upload, no background location, no advertising IDs, no third-party ad SDKs.
 - **User rights:** in-app "Download my data" (JSON export by email within 7 days) and "Delete my account" (personal data erased within 30 days; backups age out within 30 days).
 - **Duo data on deletion:** the deleted person's messages are replaced with "Deleted user"; their duos dissolve; partners keep their unlocked colors.

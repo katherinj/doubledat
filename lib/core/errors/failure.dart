@@ -77,11 +77,28 @@ enum MatchingProblem {
   likeNotFound,
   notYourDecision,
   vetoWindowClosed,
+
+  /// Discover has no location for me (`22023` "location needed").
+  locationNeeded,
 }
 
 final class MatchingFailure extends Failure {
   const MatchingFailure(this.problem);
   final MatchingProblem problem;
+}
+
+/// Something about sharing a location that the device or the server couldn't do.
+enum LocationProblem {
+  /// The device couldn't say where it is.
+  unavailable,
+
+  /// The location changed less than 15 minutes ago (`update_location` returned false).
+  tooSoon,
+}
+
+final class LocationFailure extends Failure {
+  const LocationFailure(this.problem);
+  final LocationProblem problem;
 }
 
 /// Something about a group chat the server refused (slice 7 RPC guards).

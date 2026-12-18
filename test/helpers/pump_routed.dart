@@ -39,6 +39,8 @@ pumpRouted(
   FakeExportSharer? sharer,
   FakePhotosRepository? photos,
   FakeNotificationsRepository? notifications,
+  FakeDiscoverySettingsRepository? discovery,
+  FakeDeviceLocation? device,
   bool settle = true,
 }) async {
   final authFake = auth ?? FakeAuthRepository(signedInAs: FakeAuthRepository.userIdForEmail);
@@ -65,6 +67,8 @@ pumpRouted(
         sharer: sharerFake,
         photos: photosFake,
         notifications: notificationsFake,
+        discovery: discovery,
+        device: device,
       ),
       child: const DoubleDatApp(),
     ),

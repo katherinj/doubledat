@@ -45,7 +45,10 @@ String failureMessage(AppLocalizations l10n, Failure failure) => switch (failure
     MatchingProblem.likeNotFound => l10n.errorLikeGone,
     MatchingProblem.notYourDecision => l10n.errorNotYourDecision,
     MatchingProblem.vetoWindowClosed => l10n.errorVetoClosed,
+    MatchingProblem.locationNeeded => l10n.errorLocationNeeded,
   },
+  LocationFailure(problem: LocationProblem.unavailable) => l10n.errorLocationUnavailable,
+  LocationFailure(problem: LocationProblem.tooSoon) => l10n.errorLocationTooSoon,
   ChatFailure(:final problem) => switch (problem) {
     ChatProblem.matchGone => l10n.errorChatGone,
     ChatProblem.invalidMessage => l10n.errorMessageLength,

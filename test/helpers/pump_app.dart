@@ -8,6 +8,8 @@ import 'package:double_dat/features/attestation/data/attestation_repository.dart
 import 'package:double_dat/features/auth/data/auth_repository.dart';
 import 'package:double_dat/features/chat/data/chat_repository.dart';
 import 'package:double_dat/features/duos/data/duos_repository.dart';
+import 'package:double_dat/features/location/data/device_location.dart';
+import 'package:double_dat/features/location/data/discovery_settings_repository.dart';
 import 'package:double_dat/features/matching/data/matching_repository.dart';
 import 'package:double_dat/features/notifications/data/notifications_repository.dart';
 import 'package:double_dat/features/photos/data/photo_picker.dart';
@@ -38,6 +40,8 @@ List<Override> fakeOverrides({
   FakePhotoPicker? picker,
   FakeNotificationsRepository? notifications,
   FakeAttestationRepository? attestation,
+  FakeDiscoverySettingsRepository? discovery,
+  FakeDeviceLocation? device,
 }) => [
   analyticsProvider.overrideWith((ref) => FakeAnalytics()),
   authRepositoryProvider.overrideWith((ref) => auth),
@@ -52,6 +56,8 @@ List<Override> fakeOverrides({
   photoPickerProvider.overrideWith((ref) => picker ?? FakePhotoPicker()),
   notificationsRepositoryProvider.overrideWith((ref) => notifications ?? FakeNotificationsRepository()),
   attestationRepositoryProvider.overrideWith((ref) => attestation ?? FakeAttestationRepository()),
+  discoverySettingsRepositoryProvider.overrideWith((ref) => discovery ?? FakeDiscoverySettingsRepository()),
+  deviceLocationProvider.overrideWith((ref) => device ?? FakeDeviceLocation()),
   // A blank in-memory image instead of a download.
   photoImageProvider.overrideWithValue((_) => MemoryImage(transparentPixel)),
 ];
@@ -81,6 +87,8 @@ Future<void> pumpScreen(
   FakePhotoPicker? picker,
   FakeNotificationsRepository? notifications,
   FakeAttestationRepository? attestation,
+  FakeDiscoverySettingsRepository? discovery,
+  FakeDeviceLocation? device,
   List<Override> extraOverrides = const [],
 }) async {
   await tester.pumpWidget(
@@ -100,6 +108,8 @@ Future<void> pumpScreen(
           picker: picker,
           notifications: notifications,
           attestation: attestation,
+          discovery: discovery,
+          device: device,
         ),
         ...extraOverrides,
       ],
