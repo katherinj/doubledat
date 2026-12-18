@@ -12,7 +12,7 @@ Staging is a hosted Supabase project (`doubledat-staging`, Free plan) with synth
 - Seed data never goes to staging. Runs on `main` are never cancelled mid-deploy, and only one deploy runs at a time.
 - The job is skipped until the repository variable `STAGING_PROJECT_REF` is set, so CI stays green before setup.
 
-Production comes later (Pro plan, release tag with manual approval); it is not set up yet.
+Production deploys only through an approved release tag: see [production.md](production.md).
 
 ## One-time setup
 

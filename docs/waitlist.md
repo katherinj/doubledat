@@ -79,13 +79,13 @@ A problem on our side gets a 502, which Postmark retries for about an hour. A wr
 
 Do these in order. Opening means collecting real people's data, so it needs a production project: staging holds made-up data only.
 
-1. **Build the production deploy.** It doesn't exist yet: CI deploys to staging only. DD-TDD-001 section 14 plans a release tag with manual approval.
-2. **Create the production Supabase project** (`doubledat-prod`) and apply every migration through that deploy. Set `APP_ENV` to `production` in its Edge Function secrets.
+1. **Set up production releases** and make the first one ([production.md](production.md)). It applies every migration and deploys the three functions, and the project moves to the Pro plan.
+2. **Set `APP_ENV`** to `production` in its Edge Function secrets (same page).
 3. **Check the open privacy notice** (`openPrivacy` in `website/src/content.ts`) still matches what we do, and that `privacy@doubledat.co` receives mail.
 4. **Accept the wording.** In one change, set `consentVersion` in `website/src/content.ts` to the release date, and add a migration that inserts that version in `private.waitlist_notices` with `accepted` set to true and the same date as `privacy_updated_on`. Until then the database refuses every signup.
 5. **Cloudflare Turnstile:** add a widget in Managed mode for `doubledat.co`. Keep its secret key for the next step.
 6. **Postmark:** verify the address the emails come from, and get the account approved for sending to anyone.
-7. **Deploy the three functions to production** (first see below), then run the setup script on your Mac, after `supabase login`:
+7. **Run the setup script for production** on your Mac, after `supabase login` (the limit check below must have passed):
 
    ```bash
    PROJECT_REF=<ref> bash supabase/scripts/waitlist_setup.sh
@@ -97,7 +97,7 @@ Do these in order. Opening means collecting real people's data, so it needs a pr
 
 ## Before the functions go to production
 
-Set them up on staging and run `supabase/scripts/waitlist_limit_check.sh` there ([steps](staging.md#website-waitlist)). The limits trust the `cf-connecting-ip` header to be set by Cloudflare in front of Supabase, which Supabase doesn't document. The check shows that making the header up doesn't get around the limit, and that two networks have separate limits.
+Done on 2026-12-17: the check passed on staging. Run it again if the functions or Supabase's gateway change ([steps](staging.md#website-waitlist)). The limits trust the `cf-connecting-ip` header to be set by Cloudflare in front of Supabase, which Supabase doesn't document. The check shows that making the header up doesn't get around the limit, and that two networks have separate limits.
 
 ## How long data is kept
 
