@@ -191,7 +191,17 @@ describe("sending the waitlist form", () => {
       expect.any(Function),
     );
     await act(async () => finish(true));
-    expect(screen.getByText(/Check your email and tap the link/)).toHaveFocus();
+    expect(screen.getByRole("heading", { name: "Check your inbox!" })).toHaveFocus();
+  });
+
+  it("gives the same new and returning signup guidance without exposing the submitted address", async () => {
+    render(<WaitlistForm send={async () => true} />);
+    openStepTwo();
+    answerRequired();
+    press("Save my spot");
+    const heading = await screen.findByRole("heading", { name: "Check your inbox!" });
+    expect(heading).toHaveAccessibleDescription(/tap the link.*Already confirmed.*spam folder.*10 minutes/);
+    expect(screen.queryByText(/friend@example.test/)).not.toBeInTheDocument();
   });
 
   it("says what to do when the bot check needs the visitor", async () => {
@@ -207,7 +217,7 @@ describe("sending the waitlist form", () => {
     expect(screen.getByRole("status")).toHaveTextContent("finish the box above");
     expect(screen.getByRole("button", { name: "Save my spot" })).toHaveAttribute("aria-disabled", "true");
     await act(async () => finish(true));
-    expect(screen.getByText(/Check your email and tap the link/)).toHaveFocus();
+    expect(screen.getByRole("heading", { name: "Check your inbox!" })).toHaveFocus();
   });
 
   it.each([

@@ -109,12 +109,14 @@ describe("landing page", () => {
     for (const email of screen.getAllByRole("textbox")) expect(email).not.toHaveAttribute("name");
   });
 
-  it("links to our Instagram", () => {
+  it.each([
+    ["Instagram", "https://www.instagram.com/doubledatco/"],
+    ["Facebook", "https://www.facebook.com/profile.php?id=61597789678327"],
+    ["Threads", "https://www.threads.com/@doubledatco"],
+    ["TikTok", "https://www.tiktok.com/@doubledatco"],
+  ])("links to the official %s profile", (name, href) => {
     render(<App year={2026} />);
-    expect(screen.getByRole("link", { name: "Instagram" })).toHaveAttribute(
-      "href",
-      "https://www.instagram.com/doubledatco/",
-    );
+    expect(screen.getByRole("link", { name })).toHaveAttribute("href", href);
   });
 
   it("shows the year in the footer", () => {

@@ -1,4 +1,4 @@
-import { type FormEvent, useRef, useState } from "react";
+import { type FormEvent, useId, useRef, useState } from "react";
 import { waitlist } from "../content";
 import {
   checkWaitlist,
@@ -19,6 +19,7 @@ type Status = "idle" | "fix" | "sending" | "asking" | "sent" | "failed" | "notOp
  * Without `send` the waitlist is closed, and the form says nothing was saved instead of pretending.
  */
 export function WaitlistForm({ send }: { send?: SendWaitlist }) {
+  const guidanceId = useId();
   const [step, setStep] = useState<1 | 2>(1);
   const [edited, setEdited] = useState(false);
   const [values, setValues] = useState(emptyValues);
@@ -83,9 +84,16 @@ export function WaitlistForm({ send }: { send?: SendWaitlist }) {
   if (status === "sent") {
     // The form is gone, so move focus here: that is also what makes screen readers read it.
     return (
-      <p ref={(message) => message?.focus()} tabIndex={-1} className="waitlist waitlist-sent">
-        {waitlist.sent}
-      </p>
+      <div className="waitlist waitlist-sent">
+        <h3 ref={(heading) => heading?.focus()} tabIndex={-1} aria-describedby={guidanceId}>
+          {waitlist.sent.title}
+        </h3>
+        <div id={guidanceId}>
+          <p>{waitlist.sent.first}</p>
+          <p>{waitlist.sent.returning}</p>
+          <p className="waitlist-help">{waitlist.sent.help}</p>
+        </div>
+      </div>
     );
   }
 
