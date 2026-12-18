@@ -1455,8 +1455,10 @@ main {
   margin-top: 0;
 }
 
+/* Focused by script, only so screen readers announce the result. Clears both rings of :focus-visible. */
 .link-result:focus {
   outline: none;
+  box-shadow: none;
 }
 
 .link-status {

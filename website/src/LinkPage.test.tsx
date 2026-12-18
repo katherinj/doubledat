@@ -2,6 +2,7 @@ import { StrictMode } from "react";
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { links, share } from "./content";
 import { LinkPage } from "./LinkPage";
+import css from "./styles/global.css?raw";
 import type { LinkAction, LinkResult } from "./waitlist-api";
 
 const token = "ab".repeat(32);
@@ -153,5 +154,14 @@ describe("leave page", () => {
     open(action, "done", null);
     expect(screen.getByText(links.missing)).toBeInTheDocument();
     expect(button(action)).not.toBeInTheDocument();
+  });
+});
+
+describe("result focus", () => {
+  // jsdom doesn't apply :focus-visible, so check the rule itself: the global ring is an outline plus a box-shadow.
+  it("draws no focus ring around the result the page focuses by script", () => {
+    const rule = /\.link-result:focus\s*\{([^}]*)\}/.exec(css)?.[1] ?? "";
+    expect(rule).toMatch(/outline:\s*none/);
+    expect(rule).toMatch(/box-shadow:\s*none/);
   });
 });

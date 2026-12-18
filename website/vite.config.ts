@@ -39,5 +39,7 @@ export default defineConfig({
     environment: "jsdom",
     globals: true,
     setupFiles: ["./src/test-setup.ts"],
+    // Vitest replaces CSS with an empty string unless told otherwise; tests read this file's rules.
+    css: { include: [/global\.css/] },
   },
 });
