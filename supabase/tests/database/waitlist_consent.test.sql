@@ -1,0 +1,30 @@
+begin;
+create extension if not exists pgtap with schema extensions;
+select plan(4);
+
+select results_eq(
+  $$ select version, privacy_updated_on from private.waitlist_notices where accepted $$,
+  $$ values ('2026-12-18'::text, date '2026-12-18') $$,
+  'only the open notice accepts signups and its privacy date matches its version'
+);
+select is(
+  (select accepted from private.waitlist_notices where version = '2026-12-17'),
+  false, 'the closed notice remains on record and disabled'
+);
+
+delete from vault.secrets where name = 'waitlist_email_key';
+select vault.create_secret(repeat('k', 64), 'waitlist_email_key');
+set local role service_role;
+select throws_ok(
+  $$ select public.join_waitlist('notice@example.test', 'NY', null, null, null, null, null,
+    true, true, '2026-12-17') $$,
+  '22023', 'invalid consent version', 'a stale website cannot enroll subscribers'
+);
+select lives_ok(
+  $$ select public.join_waitlist('notice@example.test', 'NY', null, null, null, null, null,
+    true, true, '2026-12-18') $$,
+  'the service can submit a signup using the open notice'
+);
+reset role;
+select * from finish();
+rollback;
