@@ -86,10 +86,14 @@ export const waitlist = {
 /** The pages the confirmation email links to. */
 export const links = {
   confirm: {
-    title: ["One more", "tap."],
-    body: "Confirm your email to save your spot on the Double Dat waitlist.",
-    button: "Save my spot",
-    done: { title: ["You’re on", "the list!"], body: "We'll email you when Double Dat launches near you." },
+    title: ["Confirming", "your email..."],
+    body: "Just a moment while we save your spot.",
+    failedTitle: ["We couldn’t", "confirm yet."],
+    button: "Try again",
+    done: {
+      title: ["You’re on", "the list!"],
+      body: "Your spot is saved. We'll email you when Double Dat launches near you.",
+    },
     dead: "It has expired, or we sent you a newer one. Check for our latest email, or join again from the home page.",
   },
   leave: {

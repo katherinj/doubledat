@@ -1,5 +1,6 @@
+import { StrictMode } from "react";
 import { act, fireEvent, render, screen } from "@testing-library/react";
-import { links } from "./content";
+import { links, share } from "./content";
 import { LinkPage } from "./LinkPage";
 import type { LinkAction, LinkResult } from "./waitlist-api";
 
@@ -7,13 +8,70 @@ const token = "ab".repeat(32);
 
 function open(action: LinkAction, result: LinkResult | Promise<LinkResult> = "done", given: string | null = token) {
   const follow = vi.fn(async () => result);
-  render(<LinkPage action={action} token={given} follow={follow} year={2026} />);
+  render(
+    <StrictMode>
+      <LinkPage action={action} token={given} follow={follow} year={2026} />
+    </StrictMode>,
+  );
   return follow;
 }
 const heading = () => screen.getByRole("heading", { level: 1 }).textContent;
 const button = (action: LinkAction) => screen.queryByRole("button", { name: links[action].button });
 
-describe.each(["confirm", "leave"] as const)("%s page", (action) => {
+describe("confirm page", () => {
+  it("submits once in Strict Mode and shares only the public invitation after success", async () => {
+    let resolve: (result: LinkResult) => void;
+    const promise = new Promise<LinkResult>((finish) => (resolve = finish));
+    const follow = open("confirm", promise);
+    expect(follow).toHaveBeenCalledExactlyOnceWith("confirm", token);
+    expect(screen.getByText(links.confirm.body)).toBeInTheDocument();
+    expect(screen.queryByText(links.confirm.done.body)).not.toBeInTheDocument();
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
+    await act(async () => resolve("done"));
+    expect(screen.getByText(links.confirm.done.body).parentElement).toHaveFocus();
+    expect(screen.getByRole("link", { name: links.home })).toHaveAttribute("href", "/");
+    const send = vi.fn().mockResolvedValue(undefined);
+    const original = Object.getOwnPropertyDescriptor(navigator, "share");
+    Object.defineProperty(navigator, "share", { value: send, configurable: true });
+    try {
+      fireEvent.click(screen.getByRole("button", { name: share.button }));
+      expect(send).toHaveBeenCalledExactlyOnceWith({
+        title: share.title,
+        text: share.text,
+        url: "https://doubledat.co",
+      });
+    } finally {
+      if (original) Object.defineProperty(navigator, "share", original);
+      else Reflect.deleteProperty(navigator, "share");
+    }
+  });
+
+  it("only retries a failed confirmation when requested", async () => {
+    const follow = open("confirm", "failed");
+    const retry = await screen.findByRole("button", { name: "Try again" });
+    expect(follow).toHaveBeenCalledOnce();
+    expect(screen.queryByText(share.button)).not.toBeInTheDocument();
+    follow.mockResolvedValueOnce("done");
+    fireEvent.click(retry);
+    expect(await screen.findByText(links.confirm.done.body)).toBeInTheDocument();
+    expect(follow).toHaveBeenCalledTimes(2);
+  });
+
+  it("shows an expired link without sharing", async () => {
+    open("confirm", "dead");
+    expect(await screen.findByText(links.confirm.dead)).toBeInTheDocument();
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
+  });
+
+  it("never submits a missing token", () => {
+    expect(open("confirm", "done", null)).not.toHaveBeenCalled();
+    expect(screen.getByText(links.missing)).toBeInTheDocument();
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
+  });
+});
+
+describe("leave page", () => {
+  const action = "leave";
   it("does nothing until the button is pressed, because mail scanners open links", async () => {
     const follow = open(action);
     expect(screen.getByText(links[action].body)).toBeInTheDocument();
@@ -24,6 +82,7 @@ describe.each(["confirm", "leave"] as const)("%s page", (action) => {
     expect(heading()).toBe(links[action].done.title.join(" "));
     expect(screen.getByText(links[action].done.body).parentElement).toHaveFocus();
     expect(button(action)).not.toBeInTheDocument();
+    expect(screen.queryByText(share.button)).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: links.home })).toHaveAttribute("href", "/");
   });
 

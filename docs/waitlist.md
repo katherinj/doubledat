@@ -53,7 +53,8 @@ A signup puts an email in `private.waitlist_emails` and wakes `waitlist-dispatch
 
 - **Confirm link:** works for 7 days, and only for the answers it was sent for.
 - **Leave link:** works for as long as we remember the address, so keep telling people to use it.
-- The links open `/waitlist/confirm/#token` and `/waitlist/leave/#token`. Those pages wait for a button press before calling the function: mail scanners open links by themselves.
+- Opening `/waitlist/confirm/#token` automatically posts the token to the waitlist function. A GET alone cannot confirm a signup, but an email scanner that follows the full link and runs JavaScript can. Only a successful response shows “You’re on the list!” and a button to share the public homepage. A temporary failure offers a manual retry.
+- Opening `/waitlist/leave/#token` still requires pressing “Leave the list” before the page submits the token.
 - New links are made for every attempt, and only their hashes are stored.
 - The email never repeats what was typed into the form: anyone can enter anyone's address.
 
