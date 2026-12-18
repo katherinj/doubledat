@@ -6,7 +6,7 @@ Dec 13, 2026 · @Katherin
 | --- | --- |
 | Document ID | DD-TDD-001 |
 | Document type | Technical design document (backend and security) |
-| Version | 1.14 |
+| Version | 1.15 |
 | Status | Draft, in review |
 | Owner | Katherin, founding engineer |
 | Reviewers | Security reviewer (to be named), mobile engineer (to be named) |
@@ -17,6 +17,7 @@ Dec 13, 2026 · @Katherin
 
 | Version | Date | Author | Changes |
 | --- | --- | --- | --- |
+| 1.15 | 2026-12-18 | Katherin | Distance in Discover: `update_location`, `clear_location`, `set_max_distance` (5, 10, 25, 50 or 100 miles; 25 by default) and `my_discovery_settings`. `discover_duos` needs the caller's location and shows only duos within their distance; `complete_profile` no longer takes a location |
 | 1.14 | 2026-12-17 | Katherin | Production releases: a `v*` tag on `main` reruns the tests, waits for approval, then applies migrations and deploys the waitlist functions (`docs/production.md`); threat T-19 |
 | 1.13 | 2026-12-17 | Katherin | Website waitlist: the three functions deploy to staging, with a script that checks the per-network limit there (`docs/staging.md`) |
 | 1.12 | 2026-12-17 | Katherin | Website waitlist, parts 1 to 4: private signup, consent, city and notice tables, `join_waitlist` for the server only, daily deletion, the public `waitlist` Edge Function with a bot check and per-network limits, confirmation emails (`waitlist-dispatch`) with confirm and leave links, bounce reports (`waitlist-postmark`), and the website's form and link pages. The form is closed and none of the functions is deployed yet (`docs/waitlist.md`); threats T-15 to T-18 |
@@ -217,6 +218,8 @@ create table private.profile_sensitive (
   birthdate date not null check (birthdate <= current_date - interval '18 years'),
   orientation text[],
   location geography(point, 4326),
+  location_updated_at timestamptz, -- kept when the location is cleared
+  max_distance_miles int not null default 25 check (max_distance_miles in (5, 10, 25, 50, 100)),
   verified_at timestamptz
 );
 
@@ -344,7 +347,7 @@ language sql stable set search_path = '' as $$
 $$;
 ```
 
-The query also drops duos that are paused, already liked or passed, blocked by any of the four people, missing a photo for either person, or farther than the caller's distance (PostGIS `ST_DWithin` on the private location). Results are ordered by a simple score: shared interests, distance, recent activity. Distance is returned rounded to whole miles.
+The query also drops duos that are paused, already liked or passed, blocked by any of the four people, missing a photo for either person, or farther than the caller's distance (PostGIS `ST_DWithin` on the private location). A duo is as near as its nearer member, and one where neither person has a location isn't shown. Someone without a location of their own can't browse until they share one. Distance is returned rounded to whole miles. Results are ordered by those whole miles, then newest duo first, so the order doesn't give away finer distances. Distance limits only what Discover shows: existing likes, matches and chats don't change when someone moves.
 
 ## 7. API specification
 
@@ -354,14 +357,18 @@ The app gets plain reads through PostgREST under RLS; every write that touches m
 
 | Function | Does | Guards |
 | --- | --- | --- |
-| `complete_profile(...)` | Saves profile and private birthdate, orientation, location | Age 18+; location rounded to \~100 m before storing; a stored birthdate can't be changed |
+| `complete_profile(...)` | Saves profile and private birthdate, orientation | Age 18+; a stored birthdate can't be changed; refuses a location (use `update_location`) |
 | `update_profile(...)` | Edits name, pronouns, gender identity, interested in, age range and bio | Own profile only; never touches birthdate, orientation or location; 30 per day |
+| `update_location(latitude, longitude)` | Saves the caller's location; returns false, changing nothing, when called too soon | Rounded to \~100 m before storing; at most every 15 minutes, even after `clear_location` |
+| `clear_location()` | Deletes the caller's stored location | Self only |
+| `set_max_distance(miles)` | Sets how far Discover looks | Must be 5, 10, 25, 50 or 100 |
+| `my_discovery_settings()` | Returns whether the caller has a location, and their distance | Self only; never the coordinates |
 | `create_invite()` | Returns a one-time duo invite code | 5 open invites per user; 20 per day |
 | `accept_invite(code)` | Creates a pending duo with the inviter; returns null for a code that matches no invite (or a blocked inviter), so the try still counts | 10 tries per hour per user (1 million codes, so guessing an open one is impractical); hash match, not expired, not used, not your own, not already a duo, both under 3 live duos, no block |
 | `create_duo(duo_id, name, color)` | Inviter names the duo and picks its color; activates it and unlocks the color for both | Inviter only; duo pending; one of the 6 duo colors; color not in another live duo of either friend |
 | `set_background(color)` | Changes app background | Must be `white` or a duo color or mix in the caller's `unlocked_colors` |
 | `leave_duo(duo_id)` | Dissolves the duo, closes its chats | Member only; duo colors and mixes stay unlocked |
-| `discover_duos(duo_id, limit)` | Returns compatible duo cards with rounded distance | Member of `duo_id`; max 50 per call; 300 cards per day |
+| `discover_duos(duo_id, limit)` | Returns compatible duo cards within the caller's distance, with whole miles | Member of `duo_id`; needs a location; max 50 per call; 300 cards per day |
 | `like_duo(from_duo, to_duo)` / `pass_duo(...)` | Records a like or pass | Member of `from_duo`; 200 likes per duo per day |
 | `veto_like(like_id)` / `approve_like(like_id)` | Partner decision | Other member only; before deadline |
 | `send_message(match_id, body)` | Inserts a message | One of the 4 members; 30 messages per minute; not blocked |
@@ -499,7 +506,7 @@ The highest risks for a dating app are people, not servers: stalkers, catfish, h
 
 | ID | STRIDE category | Threat | Likelihood | Impact | Mitigation |
 | --- | --- | --- | --- | --- | --- |
-| T-01 | Information disclosure | Location stalking: repeated distance checks from fake locations to triangulate someone | Medium | High | Location rounded to \~100 m; distance in whole miles with a 1-mile floor; distance queries rate-limited; location updates at most every 15 minutes |
+| T-01 | Information disclosure | Location stalking: repeated distance checks from fake locations to triangulate someone | Medium | High | Location rounded to \~100 m; distance in whole miles with a 1-mile floor, and results sorted by whole miles; fixed distance choices; 300 cards a day; location updates at most every 15 minutes |
 | T-02 | Information disclosure | Outing someone by reading their orientation or gender identity | Low | High | Orientation in `private` schema with opt-in display; no orientation in analytics, logs or push |
 | T-03 | Information disclosure | Profile scraping by paging through all users | Medium | Medium | No open profile reads; Discover returns 20 at a time, 300 per day; photo URLs expire in 1 hour |
 | T-04 | Spoofing | Catfishing and bot accounts using stolen photos | High | High | Selfie liveness, face match to photos, App Attest / Play Integrity, new-account limits |

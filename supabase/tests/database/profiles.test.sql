@@ -1,7 +1,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(28);
+select plan(26);
 
 -- ---------------------------------------------------------------------------
 -- Fixtures: three fake users. Dates are relative to today so tests don't age.
@@ -49,9 +49,7 @@ select is(
     p_age_max => 32,
     p_bio => 'Tacos and trivia',
     p_city => 'Austin',
-    p_orientation => '{queer}',
-    p_latitude => 30.267153,
-    p_longitude => -97.743057
+    p_orientation => '{queer}'
   )),
   'Kat',
   'a signed-in adult can complete their profile, and the name is trimmed'
@@ -118,14 +116,9 @@ select throws_ok(
   'an empty pronoun label is rejected'
 );
 select throws_ok(
-  $$ select public.complete_profile(p_first_name => 'Kat', p_birthdate => (current_date - interval '25 years')::date, p_latitude => 30.2) $$,
-  '22023', 'latitude and longitude must be given together',
-  'a latitude without a longitude is rejected'
-);
-select throws_ok(
-  $$ select public.complete_profile(p_first_name => 'Kat', p_birthdate => (current_date - interval '25 years')::date, p_latitude => 91, p_longitude => 0) $$,
-  '22023', 'location is out of range',
-  'an out-of-range latitude is rejected'
+  $$ select public.complete_profile(p_first_name => 'Kat', p_birthdate => (current_date - interval '25 years')::date, p_latitude => 30.267, p_longitude => -97.743) $$,
+  '22023', 'set your location with update_location',
+  'a location is refused here, so it can''t get around the limit in update_location'
 );
 
 -- ---------------------------------------------------------------------------
@@ -182,27 +175,15 @@ select throws_ok(
 -- Stored data (checked as the database owner)
 -- ---------------------------------------------------------------------------
 reset role;
-select ok(
-  (select location is null from private.profile_sensitive where user_id = '11111111-1111-1111-1111-111111111111'),
-  'a later edit without a location clears the stored location'
-);
-
--- Location rounding: set it again with precise coordinates and check what was stored.
-reset role;
+update private.profile_sensitive set location = 'SRID=4326;POINT(-97.743 30.267)'
+where user_id = '11111111-1111-1111-1111-111111111111';
 select set_config('request.jwt.claims', '{"sub":"11111111-1111-1111-1111-111111111111","role":"authenticated"}', true);
 set local role authenticated;
-select public.complete_profile(
-  p_first_name => 'Kat',
-  p_birthdate => (current_date - interval '25 years')::date,
-  p_latitude => 30.267153,
-  p_longitude => -97.743057
-);
+select public.complete_profile(p_first_name => 'Kat', p_birthdate => (current_date - interval '25 years')::date);
 reset role;
-select is(
-  (select array[extensions.st_y(location::extensions.geometry), extensions.st_x(location::extensions.geometry)]
-   from private.profile_sensitive where user_id = '11111111-1111-1111-1111-111111111111'),
-  array[30.267, -97.743]::double precision [],
-  'location is stored rounded to about 100 meters'
+select ok(
+  (select location is not null from private.profile_sensitive where user_id = '11111111-1111-1111-1111-111111111111'),
+  'completing the profile again keeps the stored location'
 );
 
 select * from finish();
