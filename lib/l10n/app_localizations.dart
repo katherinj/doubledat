@@ -2124,6 +2124,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{date}'**
   String notificationDate(DateTime date);
+
+  /// No description provided for @errorLocationNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Share your location to see duos nearby.'**
+  String get errorLocationNeeded;
+
+  /// No description provided for @errorLocationUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t find your location. Try again in a moment.'**
+  String get errorLocationUnavailable;
+
+  /// No description provided for @errorLocationTooSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Your location changed a moment ago. Try again in about 15 minutes.'**
+  String get errorLocationTooSoon;
+
+  /// No description provided for @locationShareTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'See duos near you'**
+  String get locationShareTitle;
+
+  /// No description provided for @locationShareBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Share your approximate location and we\'ll show you duos nearby. Other people only ever see a rough distance, like 2 mi.'**
+  String get locationShareBody;
+
+  /// No description provided for @locationShareButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Share my location'**
+  String get locationShareButton;
+
+  /// No description provided for @locationBlockedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Location is off for Double Dat'**
+  String get locationBlockedTitle;
+
+  /// No description provided for @locationBlockedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'To see duos nearby, allow location for Double Dat in your phone\'s settings.'**
+  String get locationBlockedBody;
+
+  /// No description provided for @locationServicesOffTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Location is off on your phone'**
+  String get locationServicesOffTitle;
+
+  /// No description provided for @locationServicesOffBody.
+  ///
+  /// In en, this message translates to:
+  /// **'To see duos nearby, turn on location in your phone\'s settings.'**
+  String get locationServicesOffBody;
+
+  /// No description provided for @locationOpenSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get locationOpenSettings;
+
+  /// No description provided for @discoverEmptyWiden.
+  ///
+  /// In en, this message translates to:
+  /// **'Try widening your distance, or check back soon.'**
+  String get discoverEmptyWiden;
+
+  /// No description provided for @discoverChangeDistance.
+  ///
+  /// In en, this message translates to:
+  /// **'Change distance'**
+  String get discoverChangeDistance;
+
+  /// No description provided for @meDistance.
+  ///
+  /// In en, this message translates to:
+  /// **'Distance'**
+  String get meDistance;
+
+  /// No description provided for @meDiscoveryRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t load this. Tap to try again.'**
+  String get meDiscoveryRetry;
+
+  /// No description provided for @meStopLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop using my location'**
+  String get meStopLocation;
+
+  /// No description provided for @meStopLocationHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Deletes the location we have for you'**
+  String get meStopLocationHint;
+
+  /// No description provided for @distanceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How far should we look?'**
+  String get distanceTitle;
+
+  /// No description provided for @distanceUpTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to {miles} miles'**
+  String distanceUpTo(int miles);
+
+  /// No description provided for @stopLocationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop using your location?'**
+  String get stopLocationTitle;
+
+  /// No description provided for @stopLocationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll delete it, and you won\'t see duos in Discover until you share it again. You may need to wait 15 minutes to do that.'**
+  String get stopLocationBody;
+
+  /// No description provided for @stopLocationConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop using it'**
+  String get stopLocationConfirm;
+
+  /// No description provided for @stopLocationDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Your location is deleted.'**
+  String get stopLocationDone;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

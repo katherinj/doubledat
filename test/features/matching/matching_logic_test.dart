@@ -1,4 +1,6 @@
 import 'package:double_dat/core/errors/failure.dart';
+import 'package:double_dat/features/auth/data/auth_repository.dart';
+import 'package:double_dat/features/location/data/discovery_settings_repository.dart';
 import 'package:double_dat/features/matching/data/matching_repository.dart';
 import 'package:double_dat/features/matching/domain/matching.dart';
 import 'package:double_dat/features/matching/presentation/discover_controller.dart';
@@ -148,7 +150,11 @@ void main() {
     ProviderContainer container(FakeMatchingRepository fake) {
       final c = ProviderContainer(
         retry: (_, _) => null,
-        overrides: [matchingRepositoryProvider.overrideWith((ref) => fake)],
+        overrides: [
+          matchingRepositoryProvider.overrideWith((ref) => fake),
+          authRepositoryProvider.overrideWith((ref) => FakeAuthRepository(signedInAs: 'u1')),
+          discoverySettingsRepositoryProvider.overrideWith((ref) => FakeDiscoverySettingsRepository()),
+        ],
       );
       addTearDown(c.dispose);
       return c;

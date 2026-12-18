@@ -9,6 +9,7 @@ import '../../../core/theme/dd_typography.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../account/presentation/widgets/account_section.dart';
 import '../../auth/data/auth_repository.dart';
+import '../../location/presentation/widgets/discovery_section.dart';
 import '../../notifications/data/push_registration.dart';
 import '../../photos/presentation/widgets/my_photo_slots.dart';
 import '../data/profile_repository.dart';
@@ -48,6 +49,8 @@ class MeScreen extends ConsumerWidget {
                 onTap: () => context.pushNamed(RouteNames.background),
               ),
             ),
+            const SizedBox(height: DdSpace.s6),
+            const DiscoverySection(),
             const SizedBox(height: DdSpace.s6),
             const AccountSection(),
             const SizedBox(height: DdSpace.s6),

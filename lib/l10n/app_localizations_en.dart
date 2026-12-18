@@ -1158,4 +1158,77 @@ class AppLocalizationsEn extends AppLocalizations {
 
     return '$dateString';
   }
+
+  @override
+  String get errorLocationNeeded => 'Share your location to see duos nearby.';
+
+  @override
+  String get errorLocationUnavailable => 'We couldn\'t find your location. Try again in a moment.';
+
+  @override
+  String get errorLocationTooSoon => 'Your location changed a moment ago. Try again in about 15 minutes.';
+
+  @override
+  String get locationShareTitle => 'See duos near you';
+
+  @override
+  String get locationShareBody =>
+      'Share your approximate location and we\'ll show you duos nearby. Other people only ever see a rough distance, like 2 mi.';
+
+  @override
+  String get locationShareButton => 'Share my location';
+
+  @override
+  String get locationBlockedTitle => 'Location is off for Double Dat';
+
+  @override
+  String get locationBlockedBody => 'To see duos nearby, allow location for Double Dat in your phone\'s settings.';
+
+  @override
+  String get locationServicesOffTitle => 'Location is off on your phone';
+
+  @override
+  String get locationServicesOffBody => 'To see duos nearby, turn on location in your phone\'s settings.';
+
+  @override
+  String get locationOpenSettings => 'Open settings';
+
+  @override
+  String get discoverEmptyWiden => 'Try widening your distance, or check back soon.';
+
+  @override
+  String get discoverChangeDistance => 'Change distance';
+
+  @override
+  String get meDistance => 'Distance';
+
+  @override
+  String get meDiscoveryRetry => 'We couldn\'t load this. Tap to try again.';
+
+  @override
+  String get meStopLocation => 'Stop using my location';
+
+  @override
+  String get meStopLocationHint => 'Deletes the location we have for you';
+
+  @override
+  String get distanceTitle => 'How far should we look?';
+
+  @override
+  String distanceUpTo(int miles) {
+    return 'Up to $miles miles';
+  }
+
+  @override
+  String get stopLocationTitle => 'Stop using your location?';
+
+  @override
+  String get stopLocationBody =>
+      'We\'ll delete it, and you won\'t see duos in Discover until you share it again. You may need to wait 15 minutes to do that.';
+
+  @override
+  String get stopLocationConfirm => 'Stop using it';
+
+  @override
+  String get stopLocationDone => 'Your location is deleted.';
 }
