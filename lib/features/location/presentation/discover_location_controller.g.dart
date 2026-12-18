@@ -32,7 +32,7 @@ final class DiscoverLocationProvider extends $AsyncNotifierProvider<DiscoverLoca
   DiscoverLocation create() => DiscoverLocation();
 }
 
-String _$discoverLocationHash() => r'f4c462d1ecdc17fc5289fb291597453345efa6f2';
+String _$discoverLocationHash() => r'a08aab016ab52231f267fcd88e5206b4f679fd16';
 
 abstract class _$DiscoverLocation extends $AsyncNotifier<DiscoverLocationState> {
   FutureOr<DiscoverLocationState> build();
