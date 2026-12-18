@@ -81,12 +81,28 @@ export function LinkPage({
                   {links.home}
                 </a>
               ) : action === "leave" || confirmFailed ? (
-                <button type="button" className="button" aria-disabled={status === "sending"} onClick={submit}>
-                  {text.button}
-                </button>
+                <>
+                  <button type="button" className="button" aria-disabled={status === "sending"} onClick={submit}>
+                    {/* While sending, dots stand in for the label; the label stays in place as the button's name. */}
+                    <span className={status === "sending" ? "button-label is-loading" : "button-label"}>
+                      {text.button}
+                    </span>
+                    {status === "sending" && (
+                      <span className="loading-dots" aria-hidden="true">
+                        <span />
+                        <span />
+                        <span />
+                      </span>
+                    )}
+                  </button>
+                  <a className="button button-cream" href="/">
+                    {links.home}
+                  </a>
+                </>
               ) : null}
             </div>
-            <p className="link-status" role="status">
+            {/* The dots show progress; screen readers hear it from here. */}
+            <p className={status === "sending" ? "link-status visually-hidden" : "link-status"} role="status">
               {statusLine}
             </p>
           </div>

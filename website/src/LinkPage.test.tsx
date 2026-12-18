@@ -61,6 +61,7 @@ describe("confirm page", () => {
   it("explains a failed confirmation without pointing to the privacy address", async () => {
     open("confirm", "failed");
     expect(await screen.findByText(links.confirm.failed)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: links.home })).toHaveClass("button-cream");
     expect(heading()).toBe(links.confirm.failedTitle.join(" "));
     expect(screen.queryByText(/privacy@/)).not.toBeInTheDocument();
   });
@@ -148,6 +149,26 @@ describe("leave page", () => {
     expect(button(action)).toHaveAttribute("aria-disabled", "true");
     expect(follow).toHaveBeenCalledOnce();
     await act(async () => finish("done"));
+  });
+
+  it("offers a way home without leaving", () => {
+    const follow = open(action);
+    expect(screen.getByRole("link", { name: links.home })).toHaveAttribute("href", "/");
+    expect(screen.getByRole("link", { name: links.home })).toHaveClass("button-cream");
+    expect(follow).not.toHaveBeenCalled();
+  });
+
+  it("shows loading dots in the button while sending, and keeps its name", async () => {
+    let finish = (_result: LinkResult) => {};
+    open(action, new Promise<LinkResult>((resolve) => (finish = resolve)));
+    fireEvent.click(button(action)!);
+    const sending = button(action)!;
+    expect(sending.querySelector(".loading-dots")).toHaveAttribute("aria-hidden", "true");
+    expect(screen.getByRole("status")).toHaveTextContent(links.sending);
+    expect(screen.getByRole("status")).toHaveClass("visually-hidden");
+    await act(async () => finish("failed"));
+    expect(button(action)!.querySelector(".loading-dots")).toBeNull();
+    expect(screen.getByRole("status")).not.toHaveClass("visually-hidden");
   });
 
   it("says so when the link was cut off", () => {

@@ -195,6 +195,7 @@ main {
 
 /* Buttons and pills */
 .button {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -298,11 +299,12 @@ main {
   font-size: clamp(2.75rem, 6.9vw, 6.1rem);
 }
 
+/* White on blue is about 4.5:1, so text on blue is bold (DD-DSS-003 section 4.2). */
 .hero-subtitle {
   margin-top: var(--dd-space-8);
   max-width: 22em;
   font-family: var(--dd-font-display);
-  font-weight: 500;
+  font-weight: 700;
   font-size: clamp(1.25rem, 2vw, 1.625rem);
   line-height: 1.35;
 }
@@ -1257,6 +1259,11 @@ main {
   line-height: 1.35;
 }
 
+/* White on blue is about 4.5:1, so text on blue is bold (DD-DSS-003 section 4.2). */
+.band-blue .closing-text {
+  font-weight: 700;
+}
+
 .closing-envelope {
   flex: none;
   width: 226px;
@@ -1459,6 +1466,65 @@ main {
 .link-result:focus {
   outline: none;
   box-shadow: none;
+}
+
+/* Loading state of a button (DD-DSS-003 section 7.1): three dots stand in for the label, which keeps its width. */
+.button-label.is-loading {
+  opacity: 0;
+}
+
+.loading-dots {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--dd-space-2);
+  animation: dots-fade 150ms ease-out;
+}
+
+.loading-dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--dd-radius-pill);
+  background: currentColor;
+}
+
+/* Reduce Motion keeps the 150 ms fade; otherwise the dots bounce. */
+@media (prefers-reduced-motion: no-preference) {
+  .loading-dots {
+    animation: none;
+  }
+
+  .loading-dots span {
+    animation: dot-bounce 900ms ease-in-out infinite;
+  }
+
+  .loading-dots span:nth-child(2) {
+    animation-delay: 150ms;
+  }
+
+  .loading-dots span:nth-child(3) {
+    animation-delay: 300ms;
+  }
+
+  @keyframes dot-bounce {
+    0%,
+    60%,
+    100% {
+      transform: translateY(0);
+    }
+
+    30% {
+      transform: translateY(-5px);
+    }
+  }
+}
+
+@keyframes dots-fade {
+  from {
+    opacity: 0;
+  }
 }
 
 .link-status {
