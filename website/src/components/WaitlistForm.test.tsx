@@ -1,5 +1,6 @@
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { startAnalytics } from "../analytics";
+import { turnstileScript } from "../turnstile";
 import { waitlist } from "../content";
 import type { SendWaitlist } from "../waitlist-api";
 import { WaitlistForm } from "./WaitlistForm";
@@ -26,6 +27,25 @@ function answerRequired() {
 }
 
 describe("waitlist step 1", () => {
+  it("starts loading Turnstile only after a valid Next on an open form", () => {
+    const script = () => document.querySelector(`script[src="${turnstileScript}"]`);
+    const closed = render(<WaitlistForm />);
+    openStepTwo();
+    expect(script()).toBeNull();
+    closed.unmount();
+
+    const send = vi.fn();
+    render(<WaitlistForm send={send} />);
+    expect(script()).toBeNull();
+    openStepTwo("friend@example");
+    expect(script()).toBeNull();
+    openStepTwo();
+    expect(script()).not.toBeNull();
+    expect(send).not.toHaveBeenCalled();
+    script()?.dispatchEvent(new Event("error"));
+    expect(screen.getByRole("button", { name: "Save my spot" })).toBeEnabled();
+  });
+
   it("shows only the email, the Next button and what comes after", () => {
     render(<WaitlistForm />);
     expect(emailBox()).toBeRequired();

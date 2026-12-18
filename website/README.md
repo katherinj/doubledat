@@ -12,7 +12,7 @@ Fonts (Fredoka, Nunito) are self-hosted through Fontsource, so the page never lo
 **The waitlist isn't open.** The form (`src/components/WaitlistForm.tsx`) is used in the hero and the closing section. Step 1 takes an email; step 2 asks for a state and a few optional answers. Unless the build opens it, it doesn't send or save anything, and says so when someone presses Save my spot.
 
 - `src/waitlist-locations.ts` lists the states and cities. `src/waitlist-form.ts` checks the answers and builds the typed `WaitlistSubmission`.
-- `src/waitlist-api.ts` sends signups to the `waitlist` Edge Function ([how the backend works](../docs/waitlist.md)), after `src/turnstile.ts` gets a Cloudflare Turnstile token. Turnstile's script loads only when someone presses Save my spot.
+- `src/waitlist-api.ts` sends signups to the `waitlist` Edge Function ([how the backend works](../docs/waitlist.md)), after `src/turnstile.ts` gets a Cloudflare Turnstile token. When the waitlist is open, Turnstile’s script starts loading after a valid email advances the form to step 2. Only pressing Save my spot with valid answers starts the check and requests a fresh token.
 - `/waitlist/confirm/` confirms automatically and offers to share the public homepage after success. `/waitlist/leave/` still requires a button press. Both pages clear the private token from the address bar and skip analytics. See [the waitlist guide](../docs/waitlist.md) for the email scanner trade-off.
 
 Two build variables control it. Both are public, so neither is a secret:

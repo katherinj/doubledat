@@ -1,4 +1,4 @@
-import { turnstileScript } from "./turnstile";
+import { preloadTurnstile, turnstileScript } from "./turnstile";
 import { isWaitlistOpen, linkFollower, readLinkToken, waitlistSender } from "./waitlist-api";
 import type { WaitlistSubmission } from "./waitlist-form";
 
@@ -51,6 +51,23 @@ describe("sending a signup", () => {
   const box = document.createElement("div");
   const onAsk = vi.fn();
 
+  it("reuses a pending download and retries a failed preload without starting a challenge", async () => {
+    preloadTurnstile();
+    const pending = script();
+    expect(pending).not.toBeNull();
+    preloadTurnstile();
+    expect(document.querySelectorAll(`script[src="${turnstileScript}"]`)).toHaveLength(1);
+    pending?.dispatchEvent(new Event("error"));
+    await Promise.resolve();
+    expect(turnstile.render).not.toHaveBeenCalled();
+    expect(fetchMock).not.toHaveBeenCalled();
+
+    const retry = expect(send(signup, box, onAsk)).rejects.toThrow();
+    expect(script()).not.toBe(pending);
+    script()?.dispatchEvent(new Event("error"));
+    await retry;
+  });
+
   it("fails without sending anything when the bot check can't load, and loads it again next time", async () => {
     expect(script()).toBeNull();
     const first = expect(send(signup, box, onAsk)).rejects.toThrow();
@@ -60,7 +77,10 @@ describe("sending a signup", () => {
     expect(fetchMock).not.toHaveBeenCalled();
 
     answer(202);
+    preloadTurnstile();
+    const pending = script();
     const second = send(signup, box, onAsk);
+    expect(script()).toBe(pending);
     vi.stubGlobal("turnstile", turnstile);
     script()?.dispatchEvent(new Event("load"));
     expect(await second).toBe(true);
