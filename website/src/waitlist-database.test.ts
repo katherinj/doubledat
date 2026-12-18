@@ -30,14 +30,16 @@ describe("waitlist form and database", () => {
     expect(allowed("referral_source")).toEqual(waitlist.referral.options.map((option) => option.value));
   });
 
+  // The database can accept a newer version before the website switches to it, so look up the website's own version.
   it("use the same age, consent wording and privacy date for the accepted version", () => {
-    const notice = inserts("waitlist_notices").at(-1);
+    const notice = inserts("waitlist_notices").find((values) => quoted(values)[0] === waitlist.consentVersion);
     const [version, adult, consent, privacyDate] = quoted(notice);
     expect(version).toBe(waitlist.consentVersion);
     expect(adult).toBe(waitlist.adult.label);
     expect(consent).toBe(waitlist.consent.label);
     expect(privacyDate).toBe(waitlist.consentVersion);
     expect(notice).toMatch(/,\s*true\s*\)\s*$/i);
+    expect(sql).not.toMatch(new RegExp(`accepted\\s*=\\s*false[^;]*'${waitlist.consentVersion}'`, "i"));
   });
 
   it("explains permanent bounces and the retention period after the last request", () => {
