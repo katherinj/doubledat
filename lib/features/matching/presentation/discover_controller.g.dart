@@ -169,7 +169,7 @@ final class DiscoverDeckProvider extends $AsyncNotifierProvider<DiscoverDeck, Li
   }
 }
 
-String _$discoverDeckHash() => r'aa28a436f52fb6c4e4b20c4feea40c7191fb7f97';
+String _$discoverDeckHash() => r'0de7d53b49622b2453375313bcfc69a0a90daec0';
 
 /// The cards left to decide on for one of my duos. A card leaves the deck once a like or pass succeeds.
 
