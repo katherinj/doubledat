@@ -6,7 +6,7 @@ Dec 13, 2026 · @Katherin
 | --- | --- |
 | Document ID | DD-TDD-001 |
 | Document type | Technical design document (backend and security) |
-| Version | 1.13 |
+| Version | 1.14 |
 | Status | Draft, in review |
 | Owner | Katherin, founding engineer |
 | Reviewers | Security reviewer (to be named), mobile engineer (to be named) |
@@ -17,6 +17,7 @@ Dec 13, 2026 · @Katherin
 
 | Version | Date | Author | Changes |
 | --- | --- | --- | --- |
+| 1.14 | 2026-12-17 | Katherin | Production releases: a `v*` tag on `main` reruns the tests, waits for approval, then applies migrations and deploys the waitlist functions (`docs/production.md`); threat T-19 |
 | 1.13 | 2026-12-17 | Katherin | Website waitlist: the three functions deploy to staging, with a script that checks the per-network limit there (`docs/staging.md`) |
 | 1.12 | 2026-12-17 | Katherin | Website waitlist, parts 1 to 4: private signup, consent, city and notice tables, `join_waitlist` for the server only, daily deletion, the public `waitlist` Edge Function with a bot check and per-network limits, confirmation emails (`waitlist-dispatch`) with confirm and leave links, bounce reports (`waitlist-postmark`), and the website's form and link pages. The form is closed and none of the functions is deployed yet (`docs/waitlist.md`); threats T-15 to T-18 |
 | 1.11 | 2026-12-15 | Katherin | Moderation, part 3: a filter for slurs and explicit terms on first names, bios, cities, custom labels and duo names, checked by triggers on save |
@@ -516,6 +517,7 @@ The highest risks for a dating app are people, not servers: stalkers, catfish, h
 | T-16 | Denial of service / Abuse | Using the waitlist form to flood someone with email, or to run up cost | Medium | Medium | At most one request per address every 10 minutes and 5 until it is confirmed, enforced under a row lock; Turnstile check and 20 signups an hour per network (`take_waitlist_slot`, which stores only a daily keyed hash of the address); at most 500 emails an hour in all, the rest wait |
 | T-17 | Spoofing / Repudiation | Signing up someone else, or disputing that consent was given | Medium | Medium | Only addresses confirmed from their own inbox get the launch email; a link confirms only the answers it was sent for, for 7 days, after a button press (mail scanners open links), and only its hash is stored; confirmed answers can't be changed by a new signup; consent history with the exact wording |
 | T-18 | Spoofing / Tampering | Forged or repeated bounce reports take people off the waitlist | Low | Low | Basic Auth with a long random password, compared in constant time; each report's ID handled once; a report can only remove an address, never add, confirm or reveal one |
+| T-19 | Tampering / Elevation of privilege | A mistaken or malicious change reaches production through CI, or a workflow misuses the production token | Low | Critical | Only `v*` tags on commits in `main` deploy, after every test passes and the owner approves; the token lives only in the `production` environment, limited to `main` and `v*` tags; the deploy refuses staging's ref; account-wide Supabase tokens rotate every 90 days |
 
 ## 12. Privacy and compliance
 
@@ -560,7 +562,7 @@ Every change ships through GitHub Actions; nothing reaches production by hand ex
 3. **Integration tests:** Edge Functions tested with mocked vendors; webhook tests include bad signatures and replayed events.
 4. **End-to-end:** Flutter integration tests (Patrol) run the main path on Android emulator and iOS simulator against staging: sign up → invite → duo → color unlock → like → veto → match → mix unlock → message.
 5. **Merge to main:** migrations and functions deploy to staging (the `Deploy to staging` job: `supabase db push`, then `supabase functions deploy`, never the seed; setup and limits in `docs/staging.md`); TestFlight and Play internal builds via Fastlane (not set up yet).
-6. **Release tag:** manual approval, then migrations and functions deploy to production; app store submission.
+6. **Release tag:** a `v*` tag on a commit in `main` reruns every test, lists the changes, then waits for approval in the `production` environment before `supabase db push` and `supabase functions deploy` (`.github/workflows/release.yml`, setup in `docs/production.md`). Until the app launches only the waitlist functions go to production. App store submission comes later.
 
 Migration rules: additive changes first (new columns nullable), backfill, then enforce; never drop a column in the same release that stops using it. Dependabot keeps packages current; a monthly security review checks Supabase advisors (RLS disabled, exposed functions, leaked-password and auth settings).
 

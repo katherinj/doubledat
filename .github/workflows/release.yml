@@ -1,0 +1,152 @@
+name: Release
+
+# Production deploys (DD-TDD-001 section 14, step 6; setup in docs/production.md). Nothing reaches production
+# any other way.
+#   - Push a tag like v0.1.0 on a commit in main: the tests run again, the changes since the last release are
+#     listed, then the deploy waits for approval in the `production` environment.
+#   - Run this workflow by hand on main for a preview: it lists the migrations production doesn't have yet and
+#     changes nothing. It needs approval too, because it uses the production token.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One release at a time, and never cancelled mid-deploy. A newer release waiting to start replaces an older one
+# that is still waiting.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: Check the tag and list changes
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check the tag
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          if ! [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Release tags look like v1.2.3, not $TAG."
+            exit 1
+          fi
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+            echo "::error::$TAG isn't on main. Tag a commit that has been merged to main."
+            exit 1
+          fi
+
+      # Shown on the run's page, so you can read it before approving. What production actually lacks is listed
+      # again by the deploy job, before it changes anything.
+      - name: List changes since the last release
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          previous=$(git describe --tags --abbrev=0 --match 'v[0-9]*' "$GITHUB_SHA^" 2>/dev/null || true)
+          # With no earlier release, compare with an empty tree: everything is new.
+          base=${previous:-$(git hash-object -t tree /dev/null)}
+          {
+            echo "## ${previous:+Changes from $previous to }$TAG"
+            echo
+            echo "### New migrations"
+            git diff --name-only --diff-filter=A "$base" "$GITHUB_SHA" -- supabase/migrations | sed 's/^/- /'
+            echo
+            echo "### Changed functions and their config"
+            git diff --name-only "$base" "$GITHUB_SHA" -- supabase/functions/waitlist supabase/functions/waitlist-dispatch \
+              supabase/functions/waitlist-postmark supabase/config.jsonc | sed 's/^/- /'
+            echo
+            echo "### Commits (latest 100)"
+            git log -n 100 --format='- %h %s' "${previous:+$previous..}$GITHUB_SHA"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  tests:
+    name: Tests
+    needs: check
+    uses: ./.github/workflows/ci.yml
+
+  website-tests:
+    name: Website tests
+    needs: check
+    uses: ./.github/workflows/website.yml
+
+  deploy:
+    name: Deploy to production
+    needs: [check, tests, website-tests]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: production
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      PROJECT_REF: ${{ vars.PRODUCTION_PROJECT_REF }}
+      STAGING_REF: ${{ vars.STAGING_PROJECT_REF }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the project ref
+        run: |
+          if ! [[ "$PROJECT_REF" =~ ^[a-z]{20}$ ]]; then
+            echo "::error::Set PRODUCTION_PROJECT_REF in the production environment (docs/production.md)."
+            exit 1
+          fi
+          if [ "$PROJECT_REF" = "$STAGING_REF" ]; then
+            echo "::error::PRODUCTION_PROJECT_REF is staging's ref."
+            exit 1
+          fi
+
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 3.6.0
+
+      - name: Show pending migrations
+        run: supabase db push --remote="$PROJECT_REF" --dry-run --agent no
+
+      # Seed data is never pushed.
+      - name: Apply new migrations
+        run: supabase db push --remote="$PROJECT_REF" --yes --agent no
+
+      # Only the waitlist functions until the app launches. verify_jwt stays false for them, from
+      # supabase/config.jsonc: each checks its callers itself. They don't start until
+      # supabase/scripts/waitlist_setup.sh has run for production.
+      - name: Deploy Edge Functions
+        run: >-
+          supabase functions deploy waitlist waitlist-dispatch waitlist-postmark
+          --remote="$PROJECT_REF" --use-api --yes --agent no
+
+  preview:
+    name: Preview production migrations
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: production
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      PROJECT_REF: ${{ vars.PRODUCTION_PROJECT_REF }}
+      STAGING_REF: ${{ vars.STAGING_PROJECT_REF }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the project ref
+        run: |
+          if ! [[ "$PROJECT_REF" =~ ^[a-z]{20}$ ]]; then
+            echo "::error::Set PRODUCTION_PROJECT_REF in the production environment (docs/production.md)."
+            exit 1
+          fi
+          if [ "$PROJECT_REF" = "$STAGING_REF" ]; then
+            echo "::error::PRODUCTION_PROJECT_REF is staging's ref."
+            exit 1
+          fi
+
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 3.6.0
+
+      - name: Show pending migrations
+        run: supabase db push --remote="$PROJECT_REF" --dry-run --agent no
