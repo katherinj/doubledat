@@ -1,6 +1,4 @@
-// Cloudflare Turnstile, the check that a signup comes from a person. Its script loads only when someone presses
-// Save my spot, so visitors who don't join never contact it.
-
+// Start downloading on step two. Only a submission renders the widget and requests a token.
 type TurnstileOptions = {
   sitekey: string;
   action: string;
@@ -47,6 +45,11 @@ function loadTurnstile(): Promise<Turnstile> {
     throw error;
   });
   return loading;
+}
+
+export function preloadTurnstile(): void {
+  // Best effort. A failed download clears the cache so submission can try again.
+  void loadTurnstile().catch(() => undefined);
 }
 
 /**

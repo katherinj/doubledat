@@ -1,5 +1,6 @@
 import { type FormEvent, useId, useRef, useState } from "react";
 import { waitlist } from "../content";
+import { preloadTurnstile } from "../turnstile";
 import {
   checkWaitlist,
   emptyValues,
@@ -40,6 +41,7 @@ export function WaitlistForm({ send }: { send?: SendWaitlist }) {
     if (isEmail(values.email)) {
       setErrors({});
       setStep(2);
+      if (send) preloadTurnstile();
     } else {
       setErrors({ email: waitlist.email.error });
       form.querySelector("input")?.focus();
