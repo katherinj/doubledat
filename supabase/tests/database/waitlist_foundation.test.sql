@@ -132,6 +132,15 @@ select pg_temp.sign_up('upstate@example.test', p_city => 'other', p_custom_city 
 select results_eq($$ select city_code, custom_city from pg_temp.saved('upstate@example.test') $$,
   $$ values ('other', null::text) $$, 'Other city needs no name');
 
+select pg_temp.sign_up(c || '@example.test', 'NJ', c, p_referral => 'founders')
+from unnest(array['east_windsor', 'hightstown']) as c;
+select results_eq(
+  $$ select city_code, referral_source from private.waitlist_signups where referral_source = 'founders' order by city_code $$,
+  $$ values ('east_windsor', 'founders'), ('hightstown', 'founders') $$,
+  'saves the founders'' home towns, and hearing about us from them');
+select throws_ok($$ select pg_temp.sign_up(p_state => 'NY', p_city => 'hightstown') $$, '22023', 'invalid city',
+  'but not in another state');
+
 select throws_ok($$ select pg_temp.sign_up(p_platform => 'windows') $$, '22023', 'invalid platform', 'refuses other phones');
 select throws_ok($$ select pg_temp.sign_up(p_referral => 'TikTok') $$, '22023', 'invalid referral source',
   'refuses other sources');
