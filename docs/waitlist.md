@@ -123,7 +123,10 @@ Never change it: every address would look new, including people who left.
 ## Changing the wording or choices
 
 - **Wording:** add a row to `private.waitlist_notices` in a new migration, with the privacy notice's date, and set `accepted` to false on versions no longer shown. Set `consentVersion` in `website/src/content.ts` to it. A signup needs an accepted version, and none is accepted yet: the current privacy notice says the waitlist is closed.
-- **Cities:** add a row to `private.waitlist_cities` in a new migration. Never rename a code; it is saved with signups.
+- **Cities:** add a row to `private.waitlist_cities` in a new migration. Never rename a code; it is saved with signups. In `website/src/waitlist-locations.ts`, keep each state's list alphabetical, with "Other city" last.
+- **How people heard about us:** in a new migration, allow the new code in both the `referral_source` check on `private.waitlist_signups` and the list in `public.join_waitlist`.
+
+Release the database change to production before merging the website change. The website deploys as soon as it is merged, and the database refuses choices it doesn't know, so the person wouldn't be signed up.
 
 Put `waitlist` in the migration's file name, so CI compares it with the website.
 

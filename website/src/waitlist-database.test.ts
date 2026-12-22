@@ -10,24 +10,35 @@ const sql = Object.entries(
   .join("\n");
 
 const quoted = (text = "") => [...text.matchAll(/'((?:[^']|'')*)'/g)].map((match) => (match[1] ?? "").replaceAll("''", "'"));
-/** The values a column may have, from its check. */
-const allowed = (column: string) => quoted(new RegExp(`${column} text check \\(${column} in \\(([^)]*)\\)`).exec(sql)?.[1]);
+const lastList = (pattern: string) => quoted([...sql.matchAll(new RegExp(`${pattern} \\(([^)]*)\\)`, "g"))].at(-1)?.[1]);
+/** The values a signup's column may have, from its latest check. */
+const allowed = (column: string) => lastList(`check \\(${column} in`);
+/** The values join_waitlist accepts, from its latest version. */
+const accepted = (column: string) => lastList(`p_${column} not in`);
 const inserts = (table: string) =>
   [...sql.matchAll(new RegExp(`insert into private\\.${table} \\([^)]*\\) values([^;]*);`, "g"))].map((match) => match[1]);
 
+// New choices reach the database first (docs/waitlist.md), so it may know some the form doesn't offer yet. The form
+// may never offer one the database refuses.
 describe("waitlist form and database", () => {
-  it("offer the same states and cities", () => {
-    expect(allowed("state_code")).toEqual(states.map((state) => state.value));
+  it("agree on the states and cities the form offers", () => {
+    const stateCodes = states.map((state) => state.value);
+    expect(allowed("state_code")).toEqual(expect.arrayContaining(stateCodes));
+    expect(accepted("state_code")).toEqual(expect.arrayContaining(stateCodes));
     const codes = inserts("waitlist_cities").flatMap(quoted);
     const saved = codes.flatMap((code, index) => (index % 2 === 0 ? [`${code} ${codes[index + 1]}`] : []));
     const offered = states.flatMap((state) => citiesIn(state.value).map((city) => `${state.value} ${city.value}`));
-    expect(offered).toHaveLength(42);
-    expect(saved.sort()).toEqual(offered.sort());
+    expect(offered).not.toHaveLength(0);
+    expect(saved).toEqual(expect.arrayContaining(offered));
   });
 
-  it("offer the same phones and referral sources", () => {
-    expect(allowed("platform")).toEqual(waitlist.platform.options.map((option) => option.value));
-    expect(allowed("referral_source")).toEqual(waitlist.referral.options.map((option) => option.value));
+  it("agree on the phones and referral sources the form offers", () => {
+    const phones = waitlist.platform.options.map((option) => option.value);
+    expect(allowed("platform")).toEqual(expect.arrayContaining(phones));
+    expect(accepted("platform")).toEqual(expect.arrayContaining(phones));
+    const sources = waitlist.referral.options.map((option) => option.value);
+    expect(allowed("referral_source")).toEqual(expect.arrayContaining(sources));
+    expect(accepted("referral_source")).toEqual(expect.arrayContaining(sources));
   });
 
   // The database can accept a newer version before the website switches to it, so look up the website's own version.
