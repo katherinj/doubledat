@@ -52,6 +52,7 @@ export const waitlist = {
     label: "How did you hear about us?",
     placeholder: "Select source",
     options: [
+      { value: "founders", label: "Michelle & Kat" },
       { value: "tiktok", label: "TikTok" },
       { value: "instagram", label: "Instagram" },
       { value: "facebook", label: "Facebook" },

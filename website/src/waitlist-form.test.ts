@@ -32,7 +32,7 @@ describe("waitlist locations", () => {
   it("offers the launch states and their cities", () => {
     expect(states.map((state) => state.value)).toEqual(["NY", "NJ", "PA", "OTHER"]);
     expect(citiesIn("NY")).toHaveLength(12);
-    expect(citiesIn("NJ")).toHaveLength(16);
+    expect(citiesIn("NJ")).toHaveLength(18);
     expect(citiesIn("PA")).toHaveLength(14);
     expect(citiesIn("")).toEqual([]);
     expect(citiesIn("OTHER")).toEqual([]);

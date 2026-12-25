@@ -116,6 +116,24 @@ describe("waitlist step 2", () => {
     expect(choices("City or borough")).not.toContain("Brooklyn");
   });
 
+  it.each(["NY", "NJ", "PA"])("lists the cities of %s alphabetically, with Other city last", (state) => {
+    render(<WaitlistForm />);
+    openStepTwo();
+    fill(select("State"), state);
+    const cities = choices("City or borough").slice(1);
+    expect(cities.at(-1)).toBe("Other city");
+    const names = cities.slice(0, -1).map((city) => city?.replace(/^The /, "") ?? "");
+    expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b)));
+  });
+
+  it("offers the founders first, and their home towns", () => {
+    render(<WaitlistForm />);
+    openStepTwo();
+    expect(choices("How did you hear about us?")[1]).toBe("Michelle & Kat");
+    fill(select("State"), "NJ");
+    expect(choices("City or borough")).toEqual(expect.arrayContaining(["East Windsor", "Hightstown"]));
+  });
+
   it("asks for a state by name when it isn't listed", () => {
     render(<WaitlistForm />);
     openStepTwo();
