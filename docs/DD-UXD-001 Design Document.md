@@ -235,7 +235,7 @@ Bright fills, thick ink outlines and hard shadows with no blur. Source: "App scr
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `sticker.blue` | #0A50FF | Background, native launch screens |
+| `sticker.blue` | #0A50FF | Background, native launch screens (with the heart badge; Android 12 and later show the app icon instead) |
 | `sticker.pink` | #FF2E93 | Primary button, logo letters, badge |
 | `sticker.yellow` | #FFD23F | Logo outline, heart, sparkles |
 | `sticker.cream` | #FFF6EC | Secondary button, tagline, sparkles |
@@ -524,7 +524,7 @@ export const mixColors = (a: string, b: string) => {
 };
 ```
 
-Assets: fonts from Google Fonts (Fredoka 500/600/700, Nunito 400/600/700); icons from Lucide; export logo as SVG plus 1024 pt app icon (pink background, heart + XO mark).
+Assets: fonts from Google Fonts (Fredoka 500/600/700, Nunito 400/600/700); icons from Lucide; export logo as SVG plus 1024 pt app icon (the pink heart button on a blue tile, `design/brand/app-icon/app-icon.svg`).
 
 ## 16. Assumptions, open questions and dependencies
 
