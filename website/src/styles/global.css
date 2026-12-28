@@ -1321,7 +1321,7 @@ main {
   outline-color: var(--dd-yellow);
 }
 
-/* Privacy notice: the one page meant for reading. */
+/* Terms, privacy and cookies: the pages meant for reading. */
 .notice {
   width: 100%;
   max-width: var(--dd-content-width);

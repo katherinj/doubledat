@@ -1,13 +1,21 @@
 {
   "@@locale": "en",
   "appName": "double dat",
-  "welcomeTitle": "Better dates come in pairs",
-  "welcomeSubtitle": "Grab a friend, match with another pair, and plan a night out together.",
-  "welcomeYouTwo": "You two",
-  "welcomeThemTwo": "Them two",
-  "welcomeTicket": "Sat · 7 PM · Tacos & trivia",
-  "welcomeGetStarted": "Get started",
-  "welcomeLogIn": "Log in",
+  "welcomeTagline": "Two Friends. Two Strangers\nOne Date",
+  "welcomeCreateAccount": "Create an account",
+  "welcomeSignIn": "Sign in",
+  "welcomeLegal": "By tapping Create an account or Sign in, you agree to our {terms}. Learn how we process your data in our {privacy} and {cookies}.",
+  "@welcomeLegal": {
+    "placeholders": {
+      "terms": {"type": "String"},
+      "privacy": {"type": "String"},
+      "cookies": {"type": "String"}
+    }
+  },
+  "welcomeTermsLink": "Terms",
+  "welcomePrivacyLink": "Privacy Policy",
+  "welcomeCookiesLink": "Cookies Policy",
+  "errorLinkNotOpened": "We couldn't open that page. Try again.",
   "signInTitle": "What's your email?",
   "signInSubtitle": "We'll send you a 6-digit code. No passwords to remember.",
   "signInEmailLabel": "Email",
@@ -113,7 +121,6 @@
   "errorNotSignedIn": "You've been signed out. Sign in again to continue.",
   "errorUnknown": "Something went wrong on our side. Try again.",
   "errorDeviceNotVerified": "We couldn't confirm this phone is running the Double Dat app. Update the app from the App Store or Google Play, then try again.",
-  "welcomeInvited": "A friend invited me",
   "tabDuos": "Duos",
   "tabMe": "Me",
   "duosTitle": "Your duos",

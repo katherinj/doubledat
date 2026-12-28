@@ -1,4 +1,10 @@
+import 'dart:async';
+
 import 'package:double_dat/core/errors/failure.dart';
+import 'package:double_dat/core/theme/dd_motion.dart';
+import 'package:double_dat/core/theme/dd_sticker.dart';
+import 'package:double_dat/core/widgets/sticker/dd_heart_badge.dart';
+import 'package:double_dat/features/profile/data/profile_repository.dart';
 import 'package:double_dat/features/profile/domain/profile.dart';
 import 'package:double_dat/features/profile/presentation/loading_screen.dart';
 import 'package:double_dat/features/profile/presentation/me_screen.dart';
@@ -10,9 +16,25 @@ import '../../helpers/pump_app.dart';
 
 void main() {
   group('LoadingScreen', () {
-    testWidgets('shows a spinner while loading', (tester) async {
-      await pumpScreen(tester, const LoadingScreen(), auth: FakeAuthRepository(signedInAs: 'u1'));
-      expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    final neverLoads = myProfileProvider.overrideWith((ref) => Completer<Profile?>().future);
+
+    testWidgets('shows the heart beating on blue, announced as loading', (tester) async {
+      final handle = tester.ensureSemantics();
+      await pumpScreen(tester, const LoadingScreen(), extraOverrides: [neverLoads]);
+      expect(find.bySemanticsLabel('Loading'), findsOneWidget);
+      expect(tester.widget<Scaffold>(find.byType(Scaffold)).backgroundColor, DdSticker.blue);
+
+      await tester.pump(DdMotion.heartbeat * 3);
+      expect(tester.binding.hasScheduledFrame, isTrue, reason: 'the heart keeps beating');
+      handle.dispose();
+    });
+
+    testWidgets('with Reduce Motion on, the heart holds still', (tester) async {
+      holdStill(tester);
+      await pumpScreen(tester, const LoadingScreen(), extraOverrides: [neverLoads]);
+      await tester.pumpAndSettle();
+      expect(find.byType(DdHeartBadge), findsOneWidget);
+      expect(tester.binding.hasScheduledFrame, isFalse);
     });
 
     testWidgets('shows a friendly error and retries when the profile fails to load', (tester) async {
@@ -29,7 +51,8 @@ void main() {
       profiles.fetchFailure = null;
       await tester.tap(find.text('Try again'));
       await tester.pump();
-      expect(find.byType(CircularProgressIndicator), findsOneWidget);
+      expect(find.text('Try again'), findsNothing);
+      expect(tester.widget<DdHeartBadge>(find.byType(DdHeartBadge)).beating, isTrue);
     });
   });
 

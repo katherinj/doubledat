@@ -1,24 +1,66 @@
-import 'package:double_dat/features/welcome/presentation/welcome_cards.dart';
+import 'package:double_dat/core/links/link_opener.dart';
+import 'package:double_dat/core/theme/dd_sticker.dart';
 import 'package:double_dat/features/welcome/presentation/welcome_screen.dart';
+import 'package:double_dat/features/welcome/presentation/widgets/welcome_legal.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../helpers/fakes.dart';
 import '../../helpers/pump_app.dart';
+import '../../helpers/pump_routed.dart';
+
+/// Taps a link in the legal line, which starts below the test screen's bottom edge.
+Future<void> _tapLink(WidgetTester tester, String label) async {
+  await tester.ensureVisible(find.byType(WelcomeLegal));
+  await tester.pump();
+  await tester.tapOnText(find.textRange.ofSubstring(label));
+}
 
 void main() {
-  testWidgets('shows the logo, headline and both ways in', (tester) async {
-    await pumpScreen(tester, const WelcomeScreen());
-    expect(find.text('double dat'), findsOneWidget);
-    expect(find.text('Better dates come in pairs'), findsOneWidget);
-    expect(find.text('Get started'), findsOneWidget);
-    expect(find.text('Log in'), findsOneWidget);
-  });
-
-  testWidgets('the decorative cards are hidden from screen readers', (tester) async {
+  testWidgets('shows the logo, tagline and both ways in, on blue', (tester) async {
     final handle = tester.ensureSemantics();
     await pumpScreen(tester, const WelcomeScreen());
-    expect(find.bySemanticsLabel('You two'), findsNothing);
+    expect(find.bySemanticsLabel('double dat'), findsOneWidget);
+    expect(find.text('Two Friends. Two Strangers\nOne Date'), findsOneWidget);
+    expect(find.text('Create an account'), findsOneWidget);
+    expect(find.text('Sign in'), findsOneWidget);
+    expect(tester.widget<Scaffold>(find.byType(Scaffold)).backgroundColor, DdSticker.blue);
     handle.dispose();
+  });
+
+  for (final button in ['Create an account', 'Sign in']) {
+    testWidgets('$button opens the email step', (tester) async {
+      await pumpRouted(tester, auth: FakeAuthRepository());
+      await tester.tap(find.text(button));
+      await tester.pumpAndSettle();
+      expect(find.text("What's your email?"), findsOneWidget);
+    });
+  }
+
+  final pages = {
+    'Terms': 'https://doubledat.co/terms/',
+    'Privacy Policy': 'https://doubledat.co/privacy/',
+    'Cookies Policy': 'https://doubledat.co/cookies/',
+  };
+  for (final MapEntry(key: label, value: url) in pages.entries) {
+    testWidgets('the $label link opens its page', (tester) async {
+      final links = FakeLinkOpener();
+      await pumpScreen(tester, const WelcomeScreen(), extraOverrides: [linkOpenerProvider.overrideWithValue(links)]);
+      await _tapLink(tester, label);
+      await tester.pump();
+      expect(links.opened, [Uri.parse(url)]);
+    });
+  }
+
+  testWidgets('says so when a page cannot be opened', (tester) async {
+    await pumpScreen(
+      tester,
+      const WelcomeScreen(),
+      extraOverrides: [linkOpenerProvider.overrideWithValue(FakeLinkOpener(opens: false))],
+    );
+    await _tapLink(tester, 'Terms');
+    await tester.pump();
+    expect(find.text("We couldn't open that page. Try again."), findsOneWidget);
   });
 
   testWidgets('fits a small phone with large text without overflowing', (tester) async {
@@ -29,31 +71,5 @@ void main() {
     addTearDown(tester.platformDispatcher.clearAllTestValues);
     await pumpScreen(tester, const WelcomeScreen());
     expect(tester.takeException(), isNull);
-  });
-
-  List<double> heroOpacities(WidgetTester tester) => tester
-      .widgetList<Opacity>(find.descendant(of: find.byType(WelcomeCards), matching: find.byType(Opacity)))
-      .map((o) => o.opacity)
-      .toList();
-
-  testWidgets('the sparkles twinkle on a loop, each at its own moment', (tester) async {
-    await pumpScreen(tester, const WelcomeScreen());
-
-    final before = heroOpacities(tester);
-    expect(before, hasLength(3));
-    expect(before.toSet(), hasLength(3), reason: 'the three sparkles start at different points of the loop');
-
-    await tester.pump(const Duration(milliseconds: 1200));
-    expect(heroOpacities(tester), isNot(before));
-    expect(tester.binding.hasScheduledFrame, isTrue, reason: 'the loop keeps going');
-  });
-
-  testWidgets('with Reduce Motion on, the sparkles and hearts hold still', (tester) async {
-    holdStill(tester);
-    await pumpScreen(tester, const WelcomeScreen());
-    await tester.pumpAndSettle();
-
-    expect(heroOpacities(tester), isEmpty);
-    expect(tester.binding.hasScheduledFrame, isFalse);
   });
 }

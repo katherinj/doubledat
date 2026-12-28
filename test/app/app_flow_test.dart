@@ -20,9 +20,8 @@ Future<void> _pumpApp(WidgetTester tester, FakeAuthRepository auth, FakeProfileR
 
 void main() {
   testWidgets('a signed-out person lands on Welcome', (tester) async {
-    holdStill(tester);
     await _pumpApp(tester, FakeAuthRepository(), FakeProfileRepository());
-    expect(find.text('Better dates come in pairs'), findsOneWidget);
+    expect(find.text('Create an account'), findsOneWidget);
   });
 
   testWidgets('a signed-in person without a profile lands on profile setup', (tester) async {
@@ -45,10 +44,9 @@ void main() {
   });
 
   testWidgets('sign in with a code, then land on profile setup', (tester) async {
-    holdStill(tester);
     final auth = FakeAuthRepository();
     await _pumpApp(tester, auth, FakeProfileRepository());
-    await tester.tap(find.text('Get started'));
+    await tester.tap(find.text('Create an account'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(EditableText), 'kat@example.test');
     await tester.tap(find.text('Send my code'));
@@ -60,7 +58,6 @@ void main() {
   });
 
   testWidgets('signing out returns to Welcome', (tester) async {
-    holdStill(tester);
     final auth = FakeAuthRepository(signedInAs: 'u1');
     await _pumpApp(
       tester,
@@ -76,6 +73,6 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Sign out'));
     await tester.pumpAndSettle();
-    expect(find.text('Better dates come in pairs'), findsOneWidget);
+    expect(find.text('Create an account'), findsOneWidget);
   });
 }

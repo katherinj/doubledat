@@ -44,6 +44,8 @@ With it, analytics runs for every visitor from the first page view and sets `_ga
 
 The privacy notice at `/privacy/` (text in `src/content.ts`) describes this, as Google's terms (section 7) require. That page doesn't load analytics. Update the notice and its date whenever what we collect changes.
 
+The terms at `/terms/` and the cookies policy at `/cookies/` (text in `src/legal.ts`) also cover the app, whose Welcome screen links to all three pages. They're drafts: have a lawyer review them before launch.
+
 **Before setting the ID:**
 
 - Make sure `privacy@doubledat.co`, the contact address in the notice, receives mail.

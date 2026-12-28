@@ -1,6 +1,8 @@
 import { StrictMode } from "react";
 import { renderToStaticMarkup, renderToString } from "react-dom/server";
 import { App } from "./App";
+import { Notice } from "./components/Notice";
+import { cookies, terms } from "./legal";
 import { PrivacyPage } from "./PrivacyPage";
 import { TroublePage } from "./TroublePage";
 
@@ -25,6 +27,15 @@ export function prerenderPrivacy(html: string, waitlistOpen: boolean, year = new
   if (!html.includes(emptyRoot)) throw new Error(`privacy/index.html must contain ${emptyRoot}`);
   const page = renderToStaticMarkup(<PrivacyPage year={year} waitlistOpen={waitlistOpen} />);
   return html.replace(emptyRoot, () => `<div id="root">${page}</div>`);
+}
+
+const legalPages = { terms, cookies };
+
+/** Terms and Cookies are plain HTML like the privacy notice. */
+export function prerenderLegal(html: string, page: keyof typeof legalPages, year = new Date().getFullYear()): string {
+  if (!html.includes(emptyRoot)) throw new Error(`${page}/index.html must contain ${emptyRoot}`);
+  const markup = renderToStaticMarkup(<Notice text={legalPages[page]} year={year} />);
+  return html.replace(emptyRoot, () => `<div id="root">${markup}</div>`);
 }
 
 /** 404.html is plain HTML too. It's a backup: unknown addresses normally get the home page (wrangler.jsonc). */
