@@ -2,7 +2,7 @@
 // Usage, from the repository root: swift tool/app_icon.swift   (macOS only)
 //
 // - iOS: square with no transparency, because iOS rounds the corners itself. The tile's outline runs to the edge.
-// - Android 8 and later: the button and badge alone, inside the part every launcher shape keeps, over the tile's
+// - Android 8 and later: the heart button alone, inside the part every launcher shape keeps, over the tile's
 //   blue (values/ic_launcher_background.xml).
 // - Older Android: the rounded tile as drawn.
 import AppKit
@@ -51,10 +51,10 @@ for entry in contents.images {
   try write(square, to: iosDir + entry.filename, side: Int((points * scale).rounded()), opaque: true)
 }
 
-// An adaptive icon is 108 dp with a 66 dp circle that is never cut off. The button and badge fit a circle of
-// radius 229 around (281.0, 236.0) in the 512-unit drawing.
-let artCenter = CGPoint(x: 281.0, y: 512 - 236.0)
-let unit = 33.0 / 108 / 229
+// An adaptive icon is 108 dp with a 66 dp circle that is never cut off. The heart button fits a circle of
+// radius 184 around (260.2, 260.2) in the 512-unit drawing.
+let artCenter = CGPoint(x: 260.2, y: 512 - 260.2)
+let unit = 33.0 / 108 / 184
 let art = CGRect(x: 0.5 - artCenter.x * unit, y: 0.5 - artCenter.y * unit, width: 512 * unit, height: 512 * unit)
 for (density, scale) in [("mdpi", 1.0), ("hdpi", 1.5), ("xhdpi", 2), ("xxhdpi", 3), ("xxxhdpi", 4)] {
   let dir = "android/app/src/main/res/mipmap-\(density)/"
