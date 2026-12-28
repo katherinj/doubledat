@@ -44,9 +44,10 @@ class SetupPhotosController extends _$SetupPhotosController {
 
   void remove(int index) => state = state.copyWith(photos: [...state.photos]..removeAt(index), failure: null);
 
-  void makeMain(int index) {
+  /// Moves a photo to another place; the first place is the main photo.
+  void move(int from, int to) {
     final photos = [...state.photos];
-    photos.insert(0, photos.removeAt(index));
+    photos.insert(to, photos.removeAt(from));
     state = state.copyWith(photos: photos, failure: null);
   }
 

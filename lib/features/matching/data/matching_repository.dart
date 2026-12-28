@@ -90,7 +90,7 @@ class SupabaseMatchingRepository implements MatchingRepository {
     };
     final memberIds = theirDuos.values.expand((d) => [d.memberA, d.memberB]).toSet().toList();
     final profiles = {
-      for (final row in await _client.from('profiles').select().inFilter('id', memberIds))
+      for (final row in await _client.from('profiles').select(sharedProfileColumns).inFilter('id', memberIds))
         row['id'] as String: Profile.fromJson(row),
     };
     final unlockedBy = {

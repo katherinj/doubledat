@@ -21,6 +21,8 @@ FakeDuosRepository _withPinkDuo(FakeProfileRepository profiles) => FakeDuosRepos
 void main() {
   testWidgets('Me links to the background picker', (tester) async {
     await pumpRouted(tester, location: Routes.me);
+    await tester.scrollUntilVisible(find.text('App background'), 200);
+    await tester.pumpAndSettle();
     await tester.tap(find.text('App background'));
     await tester.pumpAndSettle();
     expect(

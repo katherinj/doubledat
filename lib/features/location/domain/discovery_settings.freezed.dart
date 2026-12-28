@@ -16,7 +16,9 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$DiscoverySettings {
 
- bool get hasLocation; int get maxDistanceMiles;
+ bool get hasLocation; int get maxDistanceMiles;/// Discover may look a step farther when there's nobody within [maxDistanceMiles].
+ bool get lookFarther;/// One of `lookingForKeys`, or null for someone who signed up before it was asked.
+ String? get lookingFor;
 /// Create a copy of DiscoverySettings
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +32,20 @@ $DiscoverySettingsCopyWith<DiscoverySettings> get copyWith => _$DiscoverySetting
 @override
 bool operator ==(Object other) {
   final _this = this as DiscoverySettings;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is DiscoverySettings&&(identical(other.hasLocation, _this.hasLocation) || other.hasLocation == _this.hasLocation)&&(identical(other.maxDistanceMiles, _this.maxDistanceMiles) || other.maxDistanceMiles == _this.maxDistanceMiles));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is DiscoverySettings&&(identical(other.hasLocation, _this.hasLocation) || other.hasLocation == _this.hasLocation)&&(identical(other.maxDistanceMiles, _this.maxDistanceMiles) || other.maxDistanceMiles == _this.maxDistanceMiles)&&(identical(other.lookFarther, _this.lookFarther) || other.lookFarther == _this.lookFarther)&&(identical(other.lookingFor, _this.lookingFor) || other.lookingFor == _this.lookingFor));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as DiscoverySettings;
-  return Object.hash(runtimeType,_this.hasLocation,_this.maxDistanceMiles);
+  return Object.hash(runtimeType,_this.hasLocation,_this.maxDistanceMiles,_this.lookFarther,_this.lookingFor);
 }
 
 @override
 String toString() {
   final _this = this as DiscoverySettings;
-  return 'DiscoverySettings(hasLocation: ${_this.hasLocation}, maxDistanceMiles: ${_this.maxDistanceMiles})';
+  return 'DiscoverySettings(hasLocation: ${_this.hasLocation}, maxDistanceMiles: ${_this.maxDistanceMiles}, lookFarther: ${_this.lookFarther}, lookingFor: ${_this.lookingFor})';
 }
 
 
@@ -54,7 +56,7 @@ abstract mixin class $DiscoverySettingsCopyWith<$Res>  {
   factory $DiscoverySettingsCopyWith(DiscoverySettings value, $Res Function(DiscoverySettings) _then) = _$DiscoverySettingsCopyWithImpl;
 @useResult
 $Res call({
- bool hasLocation, int maxDistanceMiles
+ bool hasLocation, int maxDistanceMiles, bool lookFarther, String? lookingFor
 });
 
 
@@ -71,11 +73,13 @@ class _$DiscoverySettingsCopyWithImpl<$Res>
 
 /// Create a copy of DiscoverySettings
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? hasLocation = null,Object? maxDistanceMiles = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? hasLocation = null,Object? maxDistanceMiles = null,Object? lookFarther = null,Object? lookingFor = freezed,}) {
   return _then(DiscoverySettings(
 hasLocation: null == hasLocation ? _self.hasLocation : hasLocation // ignore: cast_nullable_to_non_nullable
 as bool,maxDistanceMiles: null == maxDistanceMiles ? _self.maxDistanceMiles : maxDistanceMiles // ignore: cast_nullable_to_non_nullable
-as int,
+as int,lookFarther: null == lookFarther ? _self.lookFarther : lookFarther // ignore: cast_nullable_to_non_nullable
+as bool,lookingFor: freezed == lookingFor ? _self.lookingFor : lookingFor // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 
@@ -160,10 +164,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool hasLocation,  int maxDistanceMiles)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool hasLocation,  int maxDistanceMiles,  bool lookFarther,  String? lookingFor)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _DiscoverySettings() when $default != null:
-return $default(_that.hasLocation,_that.maxDistanceMiles);case _:
+return $default(_that.hasLocation,_that.maxDistanceMiles,_that.lookFarther,_that.lookingFor);case _:
   return orElse();
 
 }
@@ -181,10 +185,10 @@ return $default(_that.hasLocation,_that.maxDistanceMiles);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool hasLocation,  int maxDistanceMiles)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool hasLocation,  int maxDistanceMiles,  bool lookFarther,  String? lookingFor)  $default,) {final _that = this;
 switch (_that) {
 case _DiscoverySettings():
-return $default(_that.hasLocation,_that.maxDistanceMiles);case _:
+return $default(_that.hasLocation,_that.maxDistanceMiles,_that.lookFarther,_that.lookingFor);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -201,10 +205,10 @@ return $default(_that.hasLocation,_that.maxDistanceMiles);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool hasLocation,  int maxDistanceMiles)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool hasLocation,  int maxDistanceMiles,  bool lookFarther,  String? lookingFor)?  $default,) {final _that = this;
 switch (_that) {
 case _DiscoverySettings() when $default != null:
-return $default(_that.hasLocation,_that.maxDistanceMiles);case _:
+return $default(_that.hasLocation,_that.maxDistanceMiles,_that.lookFarther,_that.lookingFor);case _:
   return null;
 
 }
@@ -216,11 +220,15 @@ return $default(_that.hasLocation,_that.maxDistanceMiles);case _:
 @JsonSerializable()
 
 class _DiscoverySettings implements DiscoverySettings {
-  const _DiscoverySettings({this.hasLocation = false, this.maxDistanceMiles = 25});
+  const _DiscoverySettings({this.hasLocation = false, this.maxDistanceMiles = 25, this.lookFarther = false, this.lookingFor});
   factory _DiscoverySettings.fromJson(Map<String, dynamic> json) => _$DiscoverySettingsFromJson(json);
 
 @override@JsonKey() final  bool hasLocation;
 @override@JsonKey() final  int maxDistanceMiles;
+/// Discover may look a step farther when there's nobody within [maxDistanceMiles].
+@override@JsonKey() final  bool lookFarther;
+/// One of `lookingForKeys`, or null for someone who signed up before it was asked.
+@override final  String? lookingFor;
 
 /// Create a copy of DiscoverySettings
 /// with the given fields replaced by the non-null parameter values.
@@ -235,18 +243,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _DiscoverySettings&&(identical(other.hasLocation, hasLocation) || other.hasLocation == hasLocation)&&(identical(other.maxDistanceMiles, maxDistanceMiles) || other.maxDistanceMiles == maxDistanceMiles));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _DiscoverySettings&&(identical(other.hasLocation, hasLocation) || other.hasLocation == hasLocation)&&(identical(other.maxDistanceMiles, maxDistanceMiles) || other.maxDistanceMiles == maxDistanceMiles)&&(identical(other.lookFarther, lookFarther) || other.lookFarther == lookFarther)&&(identical(other.lookingFor, lookingFor) || other.lookingFor == lookingFor));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,hasLocation,maxDistanceMiles);
+    return Object.hash(runtimeType,hasLocation,maxDistanceMiles,lookFarther,lookingFor);
 }
 
 @override
 String toString() {
-    return 'DiscoverySettings(hasLocation: $hasLocation, maxDistanceMiles: $maxDistanceMiles)';
+    return 'DiscoverySettings(hasLocation: $hasLocation, maxDistanceMiles: $maxDistanceMiles, lookFarther: $lookFarther, lookingFor: $lookingFor)';
 }
 
 
@@ -257,7 +265,7 @@ abstract mixin class _$DiscoverySettingsCopyWith<$Res> implements $DiscoverySett
   factory _$DiscoverySettingsCopyWith(_DiscoverySettings value, $Res Function(_DiscoverySettings) _then) = __$DiscoverySettingsCopyWithImpl;
 @override @useResult
 $Res call({
- bool hasLocation, int maxDistanceMiles
+ bool hasLocation, int maxDistanceMiles, bool lookFarther, String? lookingFor
 });
 
 
@@ -274,11 +282,13 @@ class __$DiscoverySettingsCopyWithImpl<$Res>
 
 /// Create a copy of DiscoverySettings
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? hasLocation = null,Object? maxDistanceMiles = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? hasLocation = null,Object? maxDistanceMiles = null,Object? lookFarther = null,Object? lookingFor = freezed,}) {
   return _then(_DiscoverySettings(
 hasLocation: null == hasLocation ? _self.hasLocation : hasLocation // ignore: cast_nullable_to_non_nullable
 as bool,maxDistanceMiles: null == maxDistanceMiles ? _self.maxDistanceMiles : maxDistanceMiles // ignore: cast_nullable_to_non_nullable
-as int,
+as int,lookFarther: null == lookFarther ? _self.lookFarther : lookFarther // ignore: cast_nullable_to_non_nullable
+as bool,lookingFor: freezed == lookingFor ? _self.lookingFor : lookingFor // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 

@@ -16,4 +16,4 @@ abstract class Photo with _$Photo {
 }
 
 /// Most photos a person can have (`public.photos` position check).
-const maxPhotos = 3;
+const maxPhotos = 6;

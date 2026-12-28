@@ -98,8 +98,19 @@ void main() {
       expect(find.bySemanticsLabel('Add a photo'), findsOneWidget);
     });
 
-    testWidgets('with three photos there is no + slot, and only a rejected one is marked', (tester) async {
-      await pumpScreen(tester, _slots(), photos: FakePhotosRepository(photos: [_pending, _approved, _rejected]));
+    testWidgets('with six photos there is no + slot, and only a rejected one is marked', (tester) async {
+      await pumpScreen(
+        tester,
+        _slots(),
+        photos: FakePhotosRepository(
+          photos: [
+            _pending,
+            _approved,
+            _rejected,
+            for (var i = 4; i <= maxPhotos; i++) _approved.copyWith(id: '$i', position: i),
+          ],
+        ),
+      );
 
       expect(find.bySemanticsLabel('Add a photo'), findsNothing);
       expect(find.bySemanticsLabel('Main photo'), findsOneWidget);

@@ -43,7 +43,7 @@ final class SetupPhotosControllerProvider extends $NotifierProvider<SetupPhotosC
   }
 }
 
-String _$setupPhotosControllerHash() => r'b3569c825f63cc42bc85cb02da315d3deab8ba81';
+String _$setupPhotosControllerHash() => r'70c01d56683b4889268ad7bcd07315dfe728a500';
 
 /// Photos chosen on D02 during profile setup. `add_photo` needs a saved profile, so they stay on the phone
 /// until the profile is saved; then [ProfileSetupController] uploads them in order.

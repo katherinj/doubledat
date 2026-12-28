@@ -13,6 +13,7 @@ import 'package:double_dat/features/chat/data/chat_repository.dart';
 import 'package:double_dat/features/chat/domain/chat.dart';
 import 'package:double_dat/features/duos/data/duos_repository.dart';
 import 'package:double_dat/features/duos/domain/duo.dart';
+import 'package:double_dat/features/location/data/city_lookup.dart';
 import 'package:double_dat/features/location/data/device_location.dart';
 import 'package:double_dat/features/location/data/discovery_settings_repository.dart';
 import 'package:double_dat/features/location/domain/discovery_settings.dart';
@@ -25,6 +26,7 @@ import 'package:double_dat/features/photos/data/photos_repository.dart';
 import 'package:double_dat/features/photos/domain/photo.dart';
 import 'package:double_dat/features/profile/data/profile_repository.dart';
 import 'package:double_dat/features/profile/domain/profile.dart';
+import 'package:double_dat/features/profile/domain/profile_answers.dart';
 import 'package:double_dat/features/safety/data/safety_repository.dart';
 import 'package:double_dat/features/safety/domain/safety.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -102,9 +104,12 @@ class FakeProfileRepository implements ProfileRepository {
   Profile? profile;
   Failure? fetchFailure;
   Failure? saveFailure;
-  final saved = <ProfileDraft>[];
 
-  /// When set, completeProfile waits for it, so tests can see the loading state.
+  /// What setup saved, and what Edit profile saved.
+  final saved = <ProfileAnswers>[];
+  final edits = <ProfileAnswers>[];
+
+  /// When set, saving waits for it, so tests can see the loading state.
   Completer<void>? saveGate;
 
   @override
@@ -115,41 +120,32 @@ class FakeProfileRepository implements ProfileRepository {
   }
 
   @override
-  Future<Profile> completeProfile(ProfileDraft draft) async {
-    await saveGate?.future;
-    final failure = saveFailure;
-    if (failure != null) throw failure;
-    saved.add(draft);
-    final result = Profile(
-      id: FakeAuthRepository.userIdForEmail,
-      firstName: draft.firstName,
-      pronouns: draft.pronouns,
-      genderIdentity: draft.genderIdentity,
-      interestedIn: draft.interestedIn,
-      ageMin: draft.ageMin,
-      ageMax: draft.ageMax,
-      bio: draft.bio,
-    );
-    profile = result;
-    return result;
-  }
-
-  final edits = <ProfileEdit>[];
+  Future<Profile> setUpProfile(ProfileAnswers answers) => _save(answers, saved);
 
   @override
-  Future<Profile> updateProfile(ProfileEdit edit) async {
+  Future<Profile> editProfile(ProfileAnswers answers) => _save(answers, edits);
+
+  Future<Profile> _save(ProfileAnswers answers, List<ProfileAnswers> into) async {
     await saveGate?.future;
     final failure = saveFailure;
     if (failure != null) throw failure;
-    edits.add(edit);
-    final result = (profile ?? Profile(id: FakeAuthRepository.userIdForEmail, firstName: edit.firstName)).copyWith(
-      firstName: edit.firstName,
-      pronouns: edit.pronouns,
-      genderIdentity: edit.genderIdentity,
-      interestedIn: edit.interestedIn,
-      ageMin: edit.ageMin,
-      ageMax: edit.ageMax,
-      bio: edit.bio,
+    into.add(answers);
+    final bio = answers.bio.trim();
+    final result = Profile(
+      id: profile?.id ?? FakeAuthRepository.userIdForEmail,
+      firstName: answers.firstName.trim(),
+      pronouns: answers.pronouns,
+      genderIdentity: answers.genderIdentity,
+      showGender: answers.showGender,
+      interestedIn: answers.interestedIn,
+      ageMin: answers.ageMin,
+      ageMax: answers.ageMax,
+      bio: bio.isEmpty ? null : bio,
+      city: answers.city,
+      heightCm: answers.heightCm,
+      interests: answers.interests,
+      prompts: answers.prompts,
+      backgroundColor: profile?.backgroundColor ?? 'white',
     );
     profile = result;
     return result;
@@ -421,6 +417,29 @@ class FakeDeviceLocation implements DeviceLocation {
 
   @override
   Future<void> openSettings(LocationAccess access) async => openedSettings.add(access);
+}
+
+/// Knows one city, wherever it's asked about.
+class FakeCityLookup implements CityLookup {
+  static const place = (name: 'Austin, TX', coordinates: (latitude: 30.267, longitude: -97.743));
+
+  /// Thrown by every lookup while set.
+  Failure? failure;
+
+  final searched = <String>[];
+
+  @override
+  Future<CityPlace> find(String city) async {
+    searched.add(city);
+    if (failure case final failure?) throw failure;
+    return place;
+  }
+
+  @override
+  Future<String> nameAt(Coordinates coordinates) async {
+    if (failure case final failure?) throw failure;
+    return place.name;
+  }
 }
 
 /// In-memory group chats. [receive] delivers a message as Realtime would.

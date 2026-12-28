@@ -7,8 +7,7 @@ import '../../../../core/widgets/dd_action_sheet.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/photo_picker.dart';
 
-/// The pieces of the three photo slots on D02 Your profile, shared by my saved photos (Me) and the photos
-/// chosen during profile setup, which upload when the profile is saved.
+/// The pieces of my photo slots on Me. The two menus are shared with the photos chosen during profile setup.
 
 /// What a tap on a filled slot offers.
 enum PhotoSlotAction { makeMain, remove }
@@ -31,24 +30,31 @@ Future<PhotoSlotAction?> askPhotoAction(BuildContext context, {required bool isM
   ]);
 }
 
-/// Three slots side by side, 8 apart.
-class PhotoSlotRow extends StatelessWidget {
-  const PhotoSlotRow({super.key, required this.children});
+/// Slots in rows of three, 8 apart.
+class PhotoSlotRows extends StatelessWidget {
+  const PhotoSlotRows({super.key, required this.children});
 
   final List<Widget> children;
 
   @override
-  Widget build(BuildContext context) => SizedBox(
-    height: DdSize.profilePhotoSlot,
-    child: Row(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        for (final (i, child) in children.indexed) ...[
-          if (i > 0) const SizedBox(width: DdSpace.s2),
-          Expanded(child: child),
-        ],
+  Widget build(BuildContext context) => Column(
+    children: [
+      for (var start = 0; start < children.length; start += 3) ...[
+        if (start > 0) const SizedBox(height: DdSpace.s2),
+        SizedBox(
+          height: DdSize.profilePhotoSlot,
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (final (i, child) in children.skip(start).take(3).indexed) ...[
+                if (i > 0) const SizedBox(width: DdSpace.s2),
+                Expanded(child: child),
+              ],
+            ],
+          ),
+        ),
       ],
-    ),
+    ],
   );
 }
 
