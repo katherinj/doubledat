@@ -9,7 +9,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../helpers/fakes.dart';
-import '../../helpers/pump_app.dart';
 import '../../helpers/pump_routed.dart';
 
 Finder get _codeField => find.byKey(const ValueKey('deleteCode'));
@@ -89,7 +88,6 @@ void main() {
     });
 
     testWidgets('the right code deletes the account and signs out to Welcome', (tester) async {
-      holdStill(tester); // ends on Welcome, whose sparkles loop forever
       final fakes = await pumpRouted(tester, location: Routes.deleteAccount);
       await toCodeStep(tester);
 
@@ -103,7 +101,6 @@ void main() {
     });
 
     testWidgets('a failure deleting photo files still finishes the deletion and signs out', (tester) async {
-      holdStill(tester); // ends on Welcome, whose sparkles loop forever
       final photos = FakePhotosRepository()..nextFailure = const NetworkFailure();
       final fakes = await pumpRouted(tester, location: Routes.deleteAccount, photos: photos);
       await toCodeStep(tester);
@@ -157,7 +154,6 @@ void main() {
     });
 
     testWidgets('after a dropped connection, trying again deletes without a new code', (tester) async {
-      holdStill(tester); // ends on Welcome, whose sparkles loop forever
       final account = FakeAccountRepository()..nextFailure = const NetworkFailure();
       final fakes = await pumpRouted(tester, location: Routes.deleteAccount, account: account);
       await toCodeStep(tester);

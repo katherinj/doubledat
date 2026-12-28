@@ -97,47 +97,53 @@ abstract class AppLocalizations {
   /// **'double dat'**
   String get appName;
 
-  /// No description provided for @welcomeTitle.
+  /// No description provided for @welcomeTagline.
   ///
   /// In en, this message translates to:
-  /// **'Better dates come in pairs'**
-  String get welcomeTitle;
+  /// **'Two Friends. Two Strangers\nOne Date'**
+  String get welcomeTagline;
 
-  /// No description provided for @welcomeSubtitle.
+  /// No description provided for @welcomeCreateAccount.
   ///
   /// In en, this message translates to:
-  /// **'Grab a friend, match with another pair, and plan a night out together.'**
-  String get welcomeSubtitle;
+  /// **'Create an account'**
+  String get welcomeCreateAccount;
 
-  /// No description provided for @welcomeYouTwo.
+  /// No description provided for @welcomeSignIn.
   ///
   /// In en, this message translates to:
-  /// **'You two'**
-  String get welcomeYouTwo;
+  /// **'Sign in'**
+  String get welcomeSignIn;
 
-  /// No description provided for @welcomeThemTwo.
+  /// No description provided for @welcomeLegal.
   ///
   /// In en, this message translates to:
-  /// **'Them two'**
-  String get welcomeThemTwo;
+  /// **'By tapping Create an account or Sign in, you agree to our {terms}. Learn how we process your data in our {privacy} and {cookies}.'**
+  String welcomeLegal(String terms, String privacy, String cookies);
 
-  /// No description provided for @welcomeTicket.
+  /// No description provided for @welcomeTermsLink.
   ///
   /// In en, this message translates to:
-  /// **'Sat · 7 PM · Tacos & trivia'**
-  String get welcomeTicket;
+  /// **'Terms'**
+  String get welcomeTermsLink;
 
-  /// No description provided for @welcomeGetStarted.
+  /// No description provided for @welcomePrivacyLink.
   ///
   /// In en, this message translates to:
-  /// **'Get started'**
-  String get welcomeGetStarted;
+  /// **'Privacy Policy'**
+  String get welcomePrivacyLink;
 
-  /// No description provided for @welcomeLogIn.
+  /// No description provided for @welcomeCookiesLink.
   ///
   /// In en, this message translates to:
-  /// **'Log in'**
-  String get welcomeLogIn;
+  /// **'Cookies Policy'**
+  String get welcomeCookiesLink;
+
+  /// No description provided for @errorLinkNotOpened.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t open that page. Try again.'**
+  String get errorLinkNotOpened;
 
   /// No description provided for @signInTitle.
   ///
@@ -564,12 +570,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'We couldn\'t confirm this phone is running the Double Dat app. Update the app from the App Store or Google Play, then try again.'**
   String get errorDeviceNotVerified;
-
-  /// No description provided for @welcomeInvited.
-  ///
-  /// In en, this message translates to:
-  /// **'A friend invited me'**
-  String get welcomeInvited;
 
   /// No description provided for @tabDuos.
   ///

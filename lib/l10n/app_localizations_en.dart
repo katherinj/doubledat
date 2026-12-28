@@ -13,25 +13,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appName => 'double dat';
 
   @override
-  String get welcomeTitle => 'Better dates come in pairs';
+  String get welcomeTagline => 'Two Friends. Two Strangers\nOne Date';
 
   @override
-  String get welcomeSubtitle => 'Grab a friend, match with another pair, and plan a night out together.';
+  String get welcomeCreateAccount => 'Create an account';
 
   @override
-  String get welcomeYouTwo => 'You two';
+  String get welcomeSignIn => 'Sign in';
 
   @override
-  String get welcomeThemTwo => 'Them two';
+  String welcomeLegal(String terms, String privacy, String cookies) {
+    return 'By tapping Create an account or Sign in, you agree to our $terms. Learn how we process your data in our $privacy and $cookies.';
+  }
 
   @override
-  String get welcomeTicket => 'Sat · 7 PM · Tacos & trivia';
+  String get welcomeTermsLink => 'Terms';
 
   @override
-  String get welcomeGetStarted => 'Get started';
+  String get welcomePrivacyLink => 'Privacy Policy';
 
   @override
-  String get welcomeLogIn => 'Log in';
+  String get welcomeCookiesLink => 'Cookies Policy';
+
+  @override
+  String get errorLinkNotOpened => 'We couldn\'t open that page. Try again.';
 
   @override
   String get signInTitle => 'What\'s your email?';
@@ -256,9 +261,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get errorDeviceNotVerified =>
       'We couldn\'t confirm this phone is running the Double Dat app. Update the app from the App Store or Google Play, then try again.';
-
-  @override
-  String get welcomeInvited => 'A friend invited me';
 
   @override
   String get tabDuos => 'Duos';

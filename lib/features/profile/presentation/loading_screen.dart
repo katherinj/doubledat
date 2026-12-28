@@ -1,42 +1,54 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/errors/failure.dart';
 import '../../../core/errors/failure_messages.dart';
 import '../../../core/theme/dd_spacing.dart';
+import '../../../core/theme/dd_sticker.dart';
 import '../../../core/theme/dd_typography.dart';
-import '../../../core/widgets/dd_logo.dart';
+import '../../../core/widgets/sticker/dd_heart_badge.dart';
+import '../../../core/widgets/sticker/dd_sticker_button.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/profile_repository.dart';
 
-/// Shown while sign-in state or the profile loads; offers a retry if loading fails.
+/// The splash: shown while sign-in state or the profile loads; offers a retry if loading fails.
+/// Its blue matches the native launch screens, so opening the app looks like one screen.
 class LoadingScreen extends ConsumerWidget {
   const LoadingScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final profile = ref.watch(myProfileProvider);
-    return Scaffold(
-      body: SafeArea(
-        child: Center(
-          child: Padding(
+    final failure = switch (ref.watch(myProfileProvider)) {
+      AsyncError(:final error, isLoading: false) => error is Failure ? error : const UnknownFailure(),
+      _ => null,
+    };
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.light,
+      child: Scaffold(
+        backgroundColor: DdSticker.blue,
+        body: Center(
+          child: SingleChildScrollView(
             padding: const EdgeInsets.all(DdSpace.s6),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const DdLogo(),
-                const SizedBox(height: DdSpace.s6),
-                if (profile case AsyncError(:final error, isLoading: false)) ...[
+                Semantics(
+                  image: true,
+                  label: failure == null ? l10n.loading : l10n.appName,
+                  child: DdHeartBadge(size: DdSticker.splashBadge, beating: failure == null),
+                ),
+                if (failure != null) ...[
+                  const SizedBox(height: DdSpace.s6),
                   Text(
-                    failureMessage(l10n, error is Failure ? error : const UnknownFailure()),
-                    style: DdText.bodyText,
+                    failureMessage(l10n, failure),
+                    style: DdText.bodyText.copyWith(color: DdSticker.onBlue),
                     textAlign: TextAlign.center,
                   ),
-                  const SizedBox(height: DdSpace.s4),
-                  OutlinedButton(onPressed: () => ref.invalidate(myProfileProvider), child: Text(l10n.tryAgain)),
-                ] else
-                  CircularProgressIndicator(semanticsLabel: l10n.loading),
+                  const SizedBox(height: DdSpace.s5),
+                  DdStickerButton.secondary(label: l10n.tryAgain, onPressed: () => ref.invalidate(myProfileProvider)),
+                ],
               ],
             ),
           ),

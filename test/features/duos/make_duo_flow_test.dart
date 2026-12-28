@@ -7,7 +7,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../helpers/fakes.dart';
-import '../../helpers/pump_app.dart';
 import '../../helpers/pump_routed.dart';
 
 MyDuo _active(String id, String color) => MyDuo(
@@ -209,14 +208,9 @@ void main() {
     });
 
     testWidgets('a code entered before sign-up is used once the profile exists', (tester) async {
-      holdStill(tester);
       final auth = FakeAuthRepository();
       final profiles = FakeProfileRepository();
-      final fakes = await pumpRouted(tester, auth: auth, profiles: profiles);
-      await tester.ensureVisible(find.text('A friend invited me'));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('A friend invited me'));
-      await tester.pumpAndSettle();
+      final fakes = await pumpRouted(tester, auth: auth, profiles: profiles, location: Routes.join);
       await tester.enterText(find.byType(TextField), 'XO482913');
       await tester.tap(find.text('Continue'));
       await tester.pumpAndSettle();

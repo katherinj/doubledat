@@ -6,7 +6,7 @@ Dec 13, 2026 · @Katherin
 | --- | --- |
 | Document ID | DD-UXD-001 |
 | Document type | UX/UI design specification |
-| Version | 2.3 |
+| Version | 2.4 |
 | Status | Draft, in review |
 | Owner | Katherin, founding engineer and designer |
 | Reviewers | Mobile engineer (to be named), accessibility reviewer (to be named) |
@@ -17,6 +17,7 @@ Dec 13, 2026 · @Katherin
 
 | Version | Date | Author | Changes |
 | --- | --- | --- | --- |
+| 2.4 | 2026-12-27 | Katherin | Sticker look for the splash and Welcome (D01): new section 6.5, bright blue background, sticker logo and buttons, new copy, and links to the Terms, Privacy and Cookies pages. "A friend invited me" leaves Welcome; friends enter their code from the Duos tab. Other screens keep the pastel look |
 | 2.3 | 2026-12-18 | Katherin | Location and distance: Discover (D06) asks for an approximate location before showing duos and suggests a wider distance when empty; Me (D14) sets the distance and can delete the location |
 | 2.2 | 2026-12-15 | Katherin | Report reasons (D12): added "Seems under 18" |
 | 2.1 | 2026-12-13 | Katherin | Mixed colors: named all 15 two-color mixes, made matching unlock the mix as a background, added mix background tints |
@@ -112,7 +113,7 @@ The app has 16 screens. D01–D08 and D15 are designed on the canvas's "Duos (v2
 
 | ID | Screen | Purpose | Key components | States | Goes to | Design status |
 | --- | --- | --- | --- | --- | --- | --- |
-| D01 | Welcome | First impression on white; start or join by invite | Logo, tilted "You two / Them two" cards with XO, heart badge, date ticket, sparkles, H1, primary + secondary button, log-in link | Default | D02, invite flow | Designed |
+| D01 | Welcome | First impression in the sticker look (6.5); create an account or sign in. The splash before it is the pink heart badge on the same blue | Sticker logo, 4 sparkles, tagline, pink "Create an account" and cream "Sign in" buttons, line linking to Terms, Privacy Policy and Cookies Policy | Default; splash: loading, failed to load (message and "Try again") | D02 | Designed |
 | D02 | Your profile | One personal profile per person | 3 photo slots, pronoun / identity / "interested in" chip groups, age-range slider, ink primary button | Default, chip selected, photo pending review | D03 | Designed |
 | D03 | Make a duo | Invite a friend, name the duo, pick its color | Friend status row, duo-name input, 6 color swatches, live duo preview card | Waiting for friend, friend joined, invite expired, 3-duo limit reached | D04 | Designed |
 | D04 | Color unlocked | Celebrate the unlock; offer it as background | Full-screen tint, lock-open badge, "1 of 3 colors" progress pill, two buttons | Default | D05 | Designed |
@@ -156,7 +157,7 @@ Pastel pink and baby blue are the brand pair; all text is dark navy on light pas
 | `color.success` | #2E7D5B | "Joined", confirmations | About 5:1 on white |
 | `color.danger` | #C0392B | Report, block, delete, errors | About 5:1 on white |
 
-Before a user unlocks any color, the app is white (`color.surface` as background) and every primary action uses `color.ink` fill with white text (about 13:1 contrast); selected chips and progress also use ink. The Welcome screen (D01) is the one exception: it previews the pastels to hint at what can be unlocked.
+Before a user unlocks any color, the app is white (`color.surface` as background) and every primary action uses `color.ink` fill with white text (about 13:1 contrast); selected chips and progress also use ink. The splash and Welcome (D01) are the exception: they use the sticker look (6.5).
 
 ### 6.2 Duo colors and the unlock system
 
@@ -228,6 +229,19 @@ Two mixes come out nearly gray because their colors sit opposite each other: Ros
 
 The app has no dark mode in v1.
 
+### 6.5 Sticker look (splash and Welcome)
+
+Bright fills, thick ink outlines and hard shadows with no blur. Source: "App screens (final)", #1 and #2, on the [sticker canvas](https://claude.ai/artifact/TNh9HrfPZG2zYKDK4A6Jyy). In code: `DdSticker`.
+
+| Token | Value | Use |
+| --- | --- | --- |
+| `sticker.blue` | #0A50FF | Background, native launch screens |
+| `sticker.pink` | #FF2E93 | Primary button, logo letters, badge |
+| `sticker.yellow` | #FFD23F | Logo outline, heart, sparkles |
+| `sticker.cream` | #FFF6EC | Secondary button, tagline, sparkles |
+| `sticker.ink` | #16172B | Outlines, shadows, button text |
+| Button | 56 tall, radius 18, 3 px outline, 4 px shadow | Moves 3 px into its shadow while pressed |
+
 ## 7. Typography
 
 Two Google Fonts carry the whole app: Fredoka (rounded, playful) for headings and buttons, Nunito (rounded, highly legible) for everything else. Both are free under the SIL Open Font License.
@@ -235,7 +249,7 @@ Two Google Fonts carry the whole app: Fredoka (rounded, playful) for headings an
 | Style | Font | Weight | Size / line height (pt) | Use |
 | --- | --- | --- | --- | --- |
 | Display | Fredoka | 700 | 40 / 44 | "It's a double!" |
-| H1 | Fredoka | 600 | 34 / 39 | Welcome headline |
+| H1 | Fredoka | 600 | 34 / 39 | Large headlines |
 | H2 | Fredoka | 600 | 28 / 32 | Onboarding and tab titles |
 | H3 | Fredoka | 600 | 24 / 28 | Duo names on cards |
 | Title | Fredoka | 600 | 17–20 / 24 | Card titles, chat header, tile values |
@@ -372,6 +386,7 @@ Motion is soft and quick: things float and settle, nothing bounces hard.
 | Match (D08) | The two duo cards slide in from opposite sides and tilt into place; the heart badge pops; the two color dots slide together and blend into the mix color | 900 ms total, staggered |
 | Chat open after match | Header color wipes from your color and their color into the mix | 500 ms |
 | Progress bar | Next segment fills left to right | 300 ms |
+| Splash heart | Two soft pulses, then rest; only the heart moves | 1.1 s loop |
 | Sparkles | Slow drift and twinkle in hero areas | 3–4 s loop |
 
 Color unlock (D04): the new color floods outward from the swatch the user picked, the lock icon springs open and sparkles burst once (900 ms). Changing the background in D15 cross-fades the whole app in 300 ms.
@@ -408,8 +423,8 @@ Double Dat sounds like a friend who's excited to set you up: warm, short, a litt
 
 Key strings:
 
-- Welcome H1: "Better dates come in pairs"
-- Welcome subtitle: "Grab a friend, match with another pair, and plan a night out together."
+- Welcome tagline: "Two Friends. Two Strangers / One Date"
+- Welcome buttons: "Create an account" / "Sign in"
 - Duo invite: "Your duo goes live as soon as your friend joins."
 - Color mix: "Your colors just mixed" / "When you match, your color blends with theirs to make your group chat's color."
 - Mix unlocked (D08): "New color unlocked: Cotton candy" / "It's yours to use as your background, too."

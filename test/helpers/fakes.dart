@@ -4,6 +4,7 @@ import 'dart:ui' show Rect;
 
 import 'package:double_dat/features/attestation/data/attestation_repository.dart';
 import 'package:double_dat/core/errors/failure.dart';
+import 'package:double_dat/core/links/link_opener.dart';
 import 'package:double_dat/core/telemetry/analytics.dart';
 import 'package:double_dat/features/account/data/account_repository.dart';
 import 'package:double_dat/features/account/data/export_sharer.dart';
@@ -693,4 +694,18 @@ class FakeAnalytics implements Analytics {
 List<AnalyticsEvent> trackedEvents(WidgetTester tester) {
   final analytics = ProviderScope.containerOf(tester.element(find.byType(MaterialApp).first)).read(analyticsProvider);
   return analytics is FakeAnalytics ? analytics.events : throw StateError('analytics is not faked');
+}
+
+/// Records the pages opened instead of leaving the app. Set [opens] to false to act as if none could be.
+class FakeLinkOpener implements LinkOpener {
+  FakeLinkOpener({this.opens = true});
+
+  final bool opens;
+  final opened = <Uri>[];
+
+  @override
+  Future<bool> open(Uri url) async {
+    opened.add(url);
+    return opens;
+  }
 }
