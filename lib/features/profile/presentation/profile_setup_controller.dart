@@ -1,59 +1,126 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/errors/failure.dart';
 import '../../../core/telemetry/analytics.dart';
 import '../../attestation/data/attestation_repository.dart';
+import '../../auth/data/auth_repository.dart';
+import '../../location/data/city_lookup.dart';
 import '../../photos/data/photos_repository.dart';
 import '../data/profile_repository.dart';
-import '../domain/profile.dart';
+import '../domain/profile_answers.dart';
+import '../domain/profile_checks.dart';
 import 'setup_photos_controller.dart';
 
+part 'profile_setup_controller.freezed.dart';
 part 'profile_setup_controller.g.dart';
 
-/// Age in whole years on [today].
-int ageOn(DateTime birthdate, DateTime today) {
-  var age = today.year - birthdate.year;
-  if (today.month < birthdate.month || (today.month == birthdate.month && today.day < birthdate.day)) age--;
-  return age;
+@freezed
+abstract class ProfileSetupState with _$ProfileSetupState {
+  const factory ProfileSetupState({
+    @Default(SetupStep.about) SetupStep step,
+
+    /// The height wheel starts at 5 ft 6 in.
+    @Default(ProfileAnswers(heightCm: 168)) ProfileAnswers answers,
+    @Default(false) bool busy,
+
+    /// The profile exists and only photos are left, so the answers can't change here anymore.
+    @Default(false) bool saved,
+    Failure? failure,
+  }) = _ProfileSetupState;
 }
 
-/// Checks the draft before sending it. The server checks everything again.
-Failure? validateDraft({
-  required String firstName,
-  required DateTime? birthdate,
-  required int ageMin,
-  required int ageMax,
-  required DateTime today,
-}) {
-  final name = firstName.trim();
-  if (name.isEmpty || name.length > 40) return const ValidationFailure(ProfileField.firstName);
-  if (birthdate == null || birthdate.isAfter(today)) return const ValidationFailure(ProfileField.birthday);
-  if (ageOn(birthdate, today) < 18) return const ValidationFailure(ProfileField.under18);
-  if (ageMin < 18 || ageMax > 99 || ageMax < ageMin) return const ValidationFailure(ProfileField.ageRange);
-  return null;
-}
-
+/// Setting up a profile, one step at a time. Answers stay on the phone until the last step saves them together.
 @riverpod
 class ProfileSetupController extends _$ProfileSetupController {
-  /// The profile row exists, so `profileCompleted` is not counted twice when only photos are retried.
-  var _profileSaved = false;
-
   @override
-  FutureOr<void> build() {}
+  ProfileSetupState build() {
+    // Keeps the chosen photos while other steps show, and clears "add 2 photos" once one is added.
+    ref.listen(setupPhotosControllerProvider, (_, _) {
+      if (state.step == SetupStep.photos) state = state.copyWith(failure: null);
+    });
+    return const ProfileSetupState();
+  }
 
-  /// Saves the profile, then uploads the photos chosen on D02 in order. On success the profile provider
-  /// refreshes and the router moves on. If a photo fails after the profile is saved, the screen stays so the
-  /// person can retry the remaining photos or [finish] without them.
-  Future<void> save(ProfileDraft draft) async {
-    state = const AsyncLoading();
+  void update(ProfileAnswers Function(ProfileAnswers answers) change) {
+    if (state.busy || state.saved) return;
+    state = state.copyWith(answers: change(state.answers), failure: null);
+  }
+
+  /// To the step before, keeping every answer. From the first step, signs out to use another account.
+  Future<void> back() async {
+    if (state.busy || state.saved) return;
+    if (state.step.index > 0) {
+      state = state.copyWith(step: SetupStep.values[state.step.index - 1], failure: null);
+      return;
+    }
     try {
-      if (!_profileSaved) await _attest();
-      await ref.read(profileRepositoryProvider).completeProfile(draft);
-      if (!_profileSaved) ref.read(analyticsProvider).track(AnalyticsEvent.profileCompleted);
-      _profileSaved = true;
-    } on Failure catch (failure, stack) {
+      await ref.read(authRepositoryProvider).signOut();
+    } on Failure catch (failure) {
+      if (ref.mounted) state = state.copyWith(failure: failure);
+    }
+  }
+
+  /// Checks this step, then moves to the next one, or saves everything after the last.
+  Future<void> next({required DateTime today}) async {
+    if (state.busy) return;
+    final failure = checkStep(
+      state.step,
+      state.answers,
+      today: today,
+      photos: ref.read(setupPhotosControllerProvider).photos.length,
+    );
+    // After the profile is saved, only the photos that didn't upload are left to retry.
+    if (failure != null && !state.saved) {
+      state = state.copyWith(failure: failure);
+      return;
+    }
+    if (state.step == SetupStep.goal) return _save();
+    if (state.step == SetupStep.location && !await _findCity()) return;
+    state = state.copyWith(step: SetupStep.values[state.step.index + 1], failure: null);
+  }
+
+  /// Moves on without lifestyle answers.
+  Future<void> skipLifestyle({required DateTime today}) {
+    update((a) => a.copyWith(lifestyle: const {}));
+    return next(today: today);
+  }
+
+  /// Looks up a typed city. False when it couldn't be found: the step shows why.
+  Future<bool> _findCity() async {
+    if (state.answers.coordinates != null) return true;
+    state = state.copyWith(busy: true, failure: null);
+    try {
+      final place = await ref.read(cityLookupProvider).find(state.answers.city.trim());
+      if (!ref.mounted) return false;
+      state = state.copyWith(
+        busy: false,
+        answers: state.answers.copyWith(city: place.name, coordinates: place.coordinates),
+      );
+      return true;
+    } on Failure catch (failure) {
+      if (ref.mounted) state = state.copyWith(busy: false, failure: failure);
+      return false;
+    }
+  }
+
+  /// Saves the profile, then uploads the chosen photos in order. If a photo fails after the profile is saved, the
+  /// screen stays so the person can retry the remaining photos or [finish] without them.
+  Future<void> _save() async {
+    state = state.copyWith(busy: true, failure: null);
+    try {
+      if (!state.saved) {
+        await _attest();
+        await ref.read(profileRepositoryProvider).setUpProfile(state.answers);
+        ref.read(analyticsProvider).track(AnalyticsEvent.profileCompleted);
+        if (!ref.mounted) return;
+        state = state.copyWith(saved: true);
+      }
+    } on Failure catch (failure) {
       if (!ref.mounted) return;
-      state = AsyncError(failure, stack);
+      // Back to the question the server refused, if it was about one.
+      final step = failure is ValidationFailure ? stepFor(failure.field) : null;
+      state = state.copyWith(busy: false, failure: failure, step: step ?? state.step);
       return;
     }
     try {
@@ -65,16 +132,15 @@ class ProfileSetupController extends _$ProfileSetupController {
         await upload.addPhoto(jpeg);
         if (ref.mounted) photos.dropFirst();
       }
-    } on Failure catch (failure, stack) {
-      if (!ref.mounted) return;
-      state = AsyncError(PhotosNotSavedFailure(failure), stack);
+    } on Failure catch (failure) {
+      if (ref.mounted) state = state.copyWith(busy: false, failure: PhotosNotSavedFailure(failure));
       return;
     }
     finish();
   }
 
   /// Proves this is a genuine device before the profile is made. The server decides whether that's required, so
-  /// a failed check doesn't stop here: if it's required, `complete_profile` refuses with [DeviceNotVerifiedFailure].
+  /// a failed check doesn't stop here: if it's required, `set_up_profile` refuses with [DeviceNotVerifiedFailure].
   /// A network failure stops here, because saving the profile would fail the same way.
   Future<void> _attest() async {
     try {
@@ -89,39 +155,7 @@ class ProfileSetupController extends _$ProfileSetupController {
   /// Leaves setup: the router moves on once the profile provider sees the saved profile.
   void finish() {
     if (!ref.mounted) return;
-    state = const AsyncData(null);
+    state = state.copyWith(busy: false, failure: null);
     ref.invalidate(myProfileProvider);
   }
-
-  void showFailure(Failure failure) => state = AsyncError(failure, StackTrace.current);
-}
-
-/// Checks an edit before sending it. The server checks everything again.
-Failure? validateEdit({required String firstName, required int ageMin, required int ageMax}) {
-  final name = firstName.trim();
-  if (name.isEmpty || name.length > 40) return const ValidationFailure(ProfileField.firstName);
-  if (ageMin < 18 || ageMax > 99 || ageMax < ageMin) return const ValidationFailure(ProfileField.ageRange);
-  return null;
-}
-
-/// Edit profile (from Me): saves through `update_profile`. Data(true) means saved.
-@riverpod
-class EditProfileController extends _$EditProfileController {
-  @override
-  FutureOr<bool> build() => false;
-
-  Future<void> save(ProfileEdit edit) async {
-    state = const AsyncLoading();
-    try {
-      await ref.read(profileRepositoryProvider).updateProfile(edit);
-      if (!ref.mounted) return;
-      ref.invalidate(myProfileProvider);
-      state = const AsyncData(true);
-    } on Failure catch (failure, stack) {
-      if (!ref.mounted) return;
-      state = AsyncError(failure, stack);
-    }
-  }
-
-  void showFailure(Failure failure) => state = AsyncError(failure, StackTrace.current);
 }

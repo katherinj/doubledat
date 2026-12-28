@@ -7,9 +7,15 @@
   "welcomeLegal": "By tapping Create an account or Sign in, you agree to our {terms}. Learn how we process your data in our {privacy} and {cookies}.",
   "@welcomeLegal": {
     "placeholders": {
-      "terms": {"type": "String"},
-      "privacy": {"type": "String"},
-      "cookies": {"type": "String"}
+      "terms": {
+        "type": "String"
+      },
+      "privacy": {
+        "type": "String"
+      },
+      "cookies": {
+        "type": "String"
+      }
     }
   },
   "welcomeTermsLink": "Terms",
@@ -17,11 +23,11 @@
   "welcomeCookiesLink": "Cookies Policy",
   "errorLinkNotOpened": "We couldn't open that page. Try again.",
   "signInTitle": "What's your email?",
-  "signInSubtitle": "We'll send you a 6-digit code. No passwords to remember.",
+  "signInSubtitle": "We'll send you a code to confirm it. We only email you about your account.",
   "signInEmailLabel": "Email",
-  "signInSendCode": "Send my code",
+  "signInSendCode": "Send code",
   "signInCodeTitle": "Check your email",
-  "signInCodeSubtitle": "Enter the 6-digit code we sent to {email}.",
+  "signInCodeSubtitle": "We sent a 6-digit code to {email}. Type it in below.",
   "@signInCodeSubtitle": {
     "placeholders": {
       "email": {
@@ -30,20 +36,14 @@
     }
   },
   "signInCodeLabel": "Code",
-  "signInVerify": "Continue",
-  "signInUseDifferentEmail": "Use a different email",
-  "signInResend": "Send a new code",
+  "signInVerify": "Verify",
+  "signInUseDifferentEmail": "Wrong email? Change it",
+  "signInResend": "Didn't get a code? Resend code",
   "signInCodeResent": "New code sent",
   "back": "Back",
-  "profileTitle": "Your profile",
-  "profileSubtitle": "This is just you. Every duo you join uses it.",
   "profileFirstName": "First name",
   "profileBirthday": "Birthday",
-  "profileBirthdayHint": "Pick your birthday",
-  "profileBirthdayHelp": "Only your age is shown. You need to be 18 or older.",
   "profilePronouns": "Pronouns",
-  "profileIAm": "I am",
-  "profileInterestedIn": "Interested in dating",
   "profileAgeRange": "Age range",
   "profileAgeRangeValue": "{min}–{max}",
   "@profileAgeRangeValue": {
@@ -57,17 +57,14 @@
     }
   },
   "profileAdd": "+ Add",
-  "profileSelfDescribe": "+ Self-describe",
   "profileAddPronounsTitle": "Add your pronouns",
   "profileSelfDescribeTitle": "Describe your gender",
   "profileAddDone": "Add",
   "profileCancel": "Cancel",
-  "profileSave": "Save profile",
   "profileSaved": "Profile saved",
   "profileBio": "About you",
   "profileBioHint": "A line or two about you. Optional.",
   "profileSkipPhotos": "Skip photos for now",
-  "profilePhotosHint": "Optional for now. Other duos see you two once you both have a photo.",
   "profileEditTitle": "Edit profile",
   "profileEditSubtitle": "Changes show on every duo you're in.",
   "profileEditSave": "Save changes",
@@ -87,7 +84,7 @@
   "datingWomen": "Women",
   "datingMen": "Men",
   "datingNonbinary": "Nonbinary people",
-  "datingEveryone": "Everyone",
+  "datingEveryone": "Open to everyone",
   "meTitle": "Me",
   "meEditProfile": "Edit profile",
   "meSignOut": "Sign out",
@@ -110,7 +107,7 @@
   "errorInvalidCode": "That code didn't work. Check it or send a new one.",
   "errorTooManyRequests": "Too many tries. Wait a minute, then try again.",
   "errorFirstName": "Enter your first name (up to 40 characters).",
-  "errorBirthday": "Pick your birthday.",
+  "errorBirthday": "Enter your birthday as month, day and year.",
   "errorUnder18": "You need to be 18 or older to use Double Dat.",
   "errorLabel": "Keep it between 1 and 40 characters.",
   "errorAgeRange": "Pick an age range between 18 and 99.",
@@ -730,7 +727,7 @@
   "photosEmptyHint": "Add at least one photo of you. Your duos show up in Discover once you and your friend both have one.",
   "photosMainHint": "Your main photo is the one shown first.",
   "photosRetry": "Try again",
-  "errorPhotoTooMany": "You already have 3 photos. Remove one to add another.",
+  "errorPhotoTooMany": "You already have 6 photos. Remove one to add another.",
   "errorPhotoLimit": "That's a lot of photos for one day. Try again tomorrow.",
   "errorPhotoInvalid": "That photo didn't work. Try a different one.",
   "errorPhotoGone": "That photo is already gone.",
@@ -853,5 +850,232 @@
   "stopLocationTitle": "Stop using your location?",
   "stopLocationBody": "We'll delete it, and you won't see duos in Discover until you share it again. You may need to wait 15 minutes to do that.",
   "stopLocationConfirm": "Stop using it",
-  "stopLocationDone": "Your location is deleted."
+  "stopLocationDone": "Your location is deleted.",
+  "signInPrivacy": "We never share your email, and your friend and matches can't see it.",
+  "signInEmailHint": "you@email.com",
+  "signInCodePrivacy": "Never share this code. Double Dat will never ask you for it.",
+  "signInCodeExpiry": "Codes expire after 10 minutes. Check your spam folder too.",
+  "signInCodeOnce": "Each code only works once.",
+  "signInResendIn": "Didn't get a code? Resend in {time}",
+  "@signInResendIn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "errorGender": "Pick at least one of Woman, Man or Nonbinary, so we know who to show you to.",
+  "errorHeight": "Pick your height.",
+  "errorCity": "Add your city.",
+  "errorSetupPhotos": "Add at least 2 photos.",
+  "errorInterests": "Pick up to 5 interests.",
+  "errorPrompts": "Answer at least 1 prompt.",
+  "errorMeet": "Pick who you'd like to meet.",
+  "errorLookingFor": "Pick what you're looking for.",
+  "errorLocationDenied": "Double Dat can't see your location. Type your city instead, or turn location on in Settings.",
+  "errorCityNotFound": "We couldn't find that city. Check the spelling and your connection, then try again.",
+  "or": "or",
+  "setupProgress": "Step {number} of {total}",
+  "@setupProgress": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "setupLookingForTag": "What you're looking for",
+  "setupUseAnotherAccount": "Use another account",
+  "setupContinue": "Continue",
+  "setupFinishProfile": "Finish profile",
+  "setupDone": "Done",
+  "setupSkip": "Skip for now",
+  "setupChangeLater": "You can change this anytime in Edit profile.",
+  "setupAboutTitle": "Tell us about you",
+  "setupAboutSubtitle": "This is how you'll show up to other duos.",
+  "setupAboutNote": "Only your age shows on your profile, never your birthday. You must be 18 or older.",
+  "setupAboutBirthdayFixed": "You can't change your birthday later, so double-check it.",
+  "birthdayMonth": "Birth month",
+  "birthdayDay": "Birth day",
+  "birthdayYear": "Birth year",
+  "birthdayMonthHint": "MM",
+  "birthdayDayHint": "DD",
+  "birthdayYearHint": "YYYY",
+  "setupGenderTitle": "How do you identify?",
+  "setupGenderSubtitle": "Pick what fits you best.",
+  "genderMore": "Add your own words",
+  "genderShow": "Show my gender on my profile",
+  "setupHeightTitle": "How tall are you?",
+  "setupHeightSubtitle": "Scroll to pick your height.",
+  "setupHeightNote": "Your height shows on your profile. You can change it later.",
+  "heightFeet": "Feet",
+  "heightInches": "Inches",
+  "heightCentimeters": "Centimeters",
+  "heightFt": "{feet} ft",
+  "@heightFt": {
+    "placeholders": {
+      "feet": {
+        "type": "int"
+      }
+    }
+  },
+  "heightIn": "{inches} in",
+  "@heightIn": {
+    "placeholders": {
+      "inches": {
+        "type": "int"
+      }
+    }
+  },
+  "heightCm": "{cm} cm",
+  "@heightCm": {
+    "placeholders": {
+      "cm": {
+        "type": "int"
+      }
+    }
+  },
+  "heightValue": "{feet} ft {inches} in · {cm} cm",
+  "@heightValue": {
+    "placeholders": {
+      "feet": {
+        "type": "int"
+      },
+      "inches": {
+        "type": "int"
+      },
+      "cm": {
+        "type": "int"
+      }
+    }
+  },
+  "heightNotSet": "Not set yet",
+  "heightUseCentimeters": "Use centimeters",
+  "heightUseFeet": "Use feet and inches",
+  "setupLocationTitle": "Where do you live?",
+  "setupLocationSubtitle": "We'll show you duos nearby.",
+  "setupLocationNote": "Only your city shows on your profile, never your exact location.",
+  "cityUseLocation": "Use my current location",
+  "cityLabel": "City",
+  "cityHint": "Enter your city",
+  "setupPhotosTitle": "Add your photos",
+  "setupPhotosSubtitle": "Add at least 2. Group pics are fine, just make sure one shows only you.",
+  "setupPhotosTip": "Tip: a pic with your duo bestie is a great way to show your vibe.",
+  "setupPhotosDrag": "Hold and drag photos to reorder. Your first photo is your main one.",
+  "setupPhotosMainTag": "Main",
+  "setupLifestyleTitle": "Your lifestyle",
+  "setupLifestyleSubtitle": "All optional. Pick what you want to share.",
+  "setupLifestyleNote": "Anything you skip stays off your profile.",
+  "lifestyleDrinking": "Drinking",
+  "lifestyleSmoking": "Smoking",
+  "lifestyleCannabis": "Cannabis",
+  "lifestyleExercise": "Working out",
+  "lifestyleKids": "Kids",
+  "lifestyleYes": "Yes",
+  "lifestyleSocially": "Socially",
+  "lifestyleNo": "No",
+  "lifestyleSometimes": "Sometimes",
+  "lifestyleOften": "Often",
+  "lifestyleRarely": "Rarely",
+  "lifestyleHaveKids": "Have kids",
+  "lifestyleWantKids": "Want someday",
+  "lifestyleNotSure": "Not sure",
+  "setupInterestsTitle": "What are you into?",
+  "setupInterestsSubtitle": "Pick up to 5. We use these to suggest double dates.",
+  "interestsPicked": "{count} of {max} picked",
+  "@interestsPicked": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "interestBrunch": "Brunch",
+  "interestTrivia": "Trivia night",
+  "interestKaraoke": "Karaoke",
+  "interestHiking": "Hiking",
+  "interestConcerts": "Concerts",
+  "interestWineBars": "Wine bars",
+  "interestBowling": "Bowling",
+  "interestMiniGolf": "Mini golf",
+  "interestCooking": "Cooking",
+  "interestGaming": "Gaming",
+  "interestDancing": "Dancing",
+  "interestCoffee": "Coffee",
+  "interestBeach": "Beach days",
+  "interestComedy": "Comedy shows",
+  "interestRoadTrips": "Road trips",
+  "interestThrifting": "Thrifting",
+  "interestYoga": "Yoga",
+  "interestSports": "Sports games",
+  "setupPromptsTitle": "Show some personality",
+  "setupPromptsSubtitle": "Answer up to 3 prompts so other duos get a feel for you.",
+  "setupPromptsNote": "Add at least 1 prompt to finish your profile.",
+  "promptPick": "Pick a prompt",
+  "promptEdit": "Edit",
+  "promptHint": "Your answer",
+  "promptDone": "Save answer",
+  "promptRemove": "Remove this prompt",
+  "promptLength": "{count} / {max}",
+  "@promptLength": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "promptIdealDoubleDate": "Our ideal double date is…",
+  "promptFriendDescribesMe": "My best friend would describe me as…",
+  "promptDuoKnownFor": "My duo is known for…",
+  "promptGoToKaraoke": "My go-to karaoke song is…",
+  "promptNeverSayNo": "I'll never say no to…",
+  "promptBestStory": "Ask me about the time I…",
+  "promptPerfectSunday": "My perfect Sunday looks like…",
+  "promptHiddenTalent": "My hidden talent is…",
+  "promptWinMeOver": "The way to win me over is…",
+  "promptDebateTopic": "I'll happily debate anyone about…",
+  "setupMeetTitle": "Who do you want to meet?",
+  "setupMeetSubtitle": "Pick everyone you're open to dating. Your duo picks for themselves.",
+  "setupMeetNote": "This is never shown on your profile.",
+  "setupRangeTitle": "Set your range",
+  "setupRangeSubtitle": "Who should show up in your matches?",
+  "setupRangeNote": "Your duo's settings are combined with yours when you match.",
+  "rangeDistance": "Max distance",
+  "rangeMiles": "{miles} miles",
+  "@rangeMiles": {
+    "placeholders": {
+      "miles": {
+        "type": "int"
+      }
+    }
+  },
+  "rangeLookFarther": "Show duos a little farther away if I run out",
+  "setupGoalTitle": "What are you looking for?",
+  "setupGoalSubtitle": "Be honest. It helps us match you with duos on the same page.",
+  "goalSerious": "Something serious",
+  "goalSeriousDetail": "A long-term relationship",
+  "goalFun": "Something fun",
+  "goalFunDetail": "Dates, no pressure",
+  "goalFriends": "New friends",
+  "goalFriendsDetail": "More people to hang with",
+  "goalUnsure": "Still figuring it out",
+  "goalUnsureDetail": "Open to seeing what happens",
+  "editHeight": "Height",
+  "editPrompts": "Your prompts",
+  "rangeAge": "Age {age}",
+  "@rangeAge": {
+    "placeholders": {
+      "age": {
+        "type": "int"
+      }
+    }
+  }
 }

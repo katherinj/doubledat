@@ -42,7 +42,7 @@ abstract final class DdSize {
   /// Discover card photo area (DD-UXD-001 section 9, Duo card (Discover)).
   static const photoSlot = 260.0;
 
-  /// One of the three photo slots on D02 Your profile.
+  /// One of my six photo slots on Me.
   static const profilePhotoSlot = 120.0;
 
   /// Discover pass button and heart button (section 9, Action button).

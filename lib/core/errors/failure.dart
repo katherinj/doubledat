@@ -26,7 +26,22 @@ final class TooManyRequestsFailure extends Failure {
 }
 
 /// A field the server rejected.
-enum ProfileField { firstName, birthday, under18, labels, ageRange, bio }
+enum ProfileField {
+  firstName,
+  birthday,
+  under18,
+  labels,
+  gender,
+  height,
+  city,
+  photos,
+  interests,
+  prompts,
+  meet,
+  ageRange,
+  lookingFor,
+  bio,
+}
 
 final class ValidationFailure extends Failure {
   const ValidationFailure(this.field, {this.wordNotAllowed = false});
@@ -94,6 +109,12 @@ enum LocationProblem {
 
   /// The location changed less than 15 minutes ago (`update_location` returned false).
   tooSoon,
+
+  /// The person said no to sharing it, or location is off for the phone.
+  denied,
+
+  /// No place has the city's name, or the lookup couldn't be reached.
+  cityNotFound,
 }
 
 final class LocationFailure extends Failure {
@@ -151,7 +172,7 @@ final class AccountFailure extends Failure {
 
 /// Something about a photo the device or the server refused (slice 10).
 enum PhotoProblem {
-  /// Already 3 photos (`23514`).
+  /// Already 6 photos (`23514`).
   tooMany,
 
   /// More than 20 uploads in a day (`54000`).

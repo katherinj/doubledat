@@ -214,15 +214,14 @@ void main() {
       await tester.enterText(find.byType(TextField), 'XO482913');
       await tester.tap(find.text('Continue'));
       await tester.pumpAndSettle();
-      expect(find.text("What's your email?"), findsOneWidget);
+      expect(find.bySemanticsLabel("What's your email?"), findsOneWidget);
 
       // Sign in, then the profile appears (as if set up): the join screen opens with the code.
       profiles.profile = kat;
       await tester.enterText(find.byType(EditableText), 'kat@example.test');
-      await tester.tap(find.text('Send my code'));
+      await tester.tap(find.text('Send code'));
       await tester.pumpAndSettle();
       await tester.enterText(find.byType(EditableText), FakeAuthRepository.validCode);
-      await tester.tap(find.text('Continue'));
       await tester.pumpAndSettle();
       expect(find.text('Join a duo'), findsOneWidget);
       expect(find.text('XO482913'), findsOneWidget);

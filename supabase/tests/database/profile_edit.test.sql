@@ -57,7 +57,7 @@ select is(
   'a person can edit their profile, and the name is trimmed'
 );
 select is(
-  (select row(pronouns, gender_identity, interested_in, age_min, age_max, bio)::text from public.profiles where id = :ann),
+  (select row(pronouns, gender_identity, interested_in, age_min, age_max, bio)::text from public.my_profile()),
   row('{she/they}'::text[], '{woman,nonbinary}'::text[], '{man,nonbinary}'::text[], 25, 35, 'Karaoke first, questions later')::text,
   'every edited field is saved, and the bio is trimmed'
 );

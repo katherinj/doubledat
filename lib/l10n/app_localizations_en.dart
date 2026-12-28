@@ -42,33 +42,33 @@ class AppLocalizationsEn extends AppLocalizations {
   String get signInTitle => 'What\'s your email?';
 
   @override
-  String get signInSubtitle => 'We\'ll send you a 6-digit code. No passwords to remember.';
+  String get signInSubtitle => 'We\'ll send you a code to confirm it. We only email you about your account.';
 
   @override
   String get signInEmailLabel => 'Email';
 
   @override
-  String get signInSendCode => 'Send my code';
+  String get signInSendCode => 'Send code';
 
   @override
   String get signInCodeTitle => 'Check your email';
 
   @override
   String signInCodeSubtitle(String email) {
-    return 'Enter the 6-digit code we sent to $email.';
+    return 'We sent a 6-digit code to $email. Type it in below.';
   }
 
   @override
   String get signInCodeLabel => 'Code';
 
   @override
-  String get signInVerify => 'Continue';
+  String get signInVerify => 'Verify';
 
   @override
-  String get signInUseDifferentEmail => 'Use a different email';
+  String get signInUseDifferentEmail => 'Wrong email? Change it';
 
   @override
-  String get signInResend => 'Send a new code';
+  String get signInResend => 'Didn\'t get a code? Resend code';
 
   @override
   String get signInCodeResent => 'New code sent';
@@ -77,31 +77,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get back => 'Back';
 
   @override
-  String get profileTitle => 'Your profile';
-
-  @override
-  String get profileSubtitle => 'This is just you. Every duo you join uses it.';
-
-  @override
   String get profileFirstName => 'First name';
 
   @override
   String get profileBirthday => 'Birthday';
 
   @override
-  String get profileBirthdayHint => 'Pick your birthday';
-
-  @override
-  String get profileBirthdayHelp => 'Only your age is shown. You need to be 18 or older.';
-
-  @override
   String get profilePronouns => 'Pronouns';
-
-  @override
-  String get profileIAm => 'I am';
-
-  @override
-  String get profileInterestedIn => 'Interested in dating';
 
   @override
   String get profileAgeRange => 'Age range';
@@ -113,9 +95,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profileAdd => '+ Add';
-
-  @override
-  String get profileSelfDescribe => '+ Self-describe';
 
   @override
   String get profileAddPronounsTitle => 'Add your pronouns';
@@ -130,9 +109,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profileCancel => 'Cancel';
 
   @override
-  String get profileSave => 'Save profile';
-
-  @override
   String get profileSaved => 'Profile saved';
 
   @override
@@ -143,9 +119,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profileSkipPhotos => 'Skip photos for now';
-
-  @override
-  String get profilePhotosHint => 'Optional for now. Other duos see you two once you both have a photo.';
 
   @override
   String get profileEditTitle => 'Edit profile';
@@ -186,7 +159,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get datingNonbinary => 'Nonbinary people';
 
   @override
-  String get datingEveryone => 'Everyone';
+  String get datingEveryone => 'Open to everyone';
 
   @override
   String get meTitle => 'Me';
@@ -227,7 +200,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errorFirstName => 'Enter your first name (up to 40 characters).';
 
   @override
-  String get errorBirthday => 'Pick your birthday.';
+  String get errorBirthday => 'Enter your birthday as month, day and year.';
 
   @override
   String get errorUnder18 => 'You need to be 18 or older to use Double Dat.';
@@ -1069,7 +1042,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get photosRetry => 'Try again';
 
   @override
-  String get errorPhotoTooMany => 'You already have 3 photos. Remove one to add another.';
+  String get errorPhotoTooMany => 'You already have 6 photos. Remove one to add another.';
 
   @override
   String get errorPhotoLimit => 'That\'s a lot of photos for one day. Try again tomorrow.';
@@ -1233,4 +1206,452 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stopLocationDone => 'Your location is deleted.';
+
+  @override
+  String get signInPrivacy => 'We never share your email, and your friend and matches can\'t see it.';
+
+  @override
+  String get signInEmailHint => 'you@email.com';
+
+  @override
+  String get signInCodePrivacy => 'Never share this code. Double Dat will never ask you for it.';
+
+  @override
+  String get signInCodeExpiry => 'Codes expire after 10 minutes. Check your spam folder too.';
+
+  @override
+  String get signInCodeOnce => 'Each code only works once.';
+
+  @override
+  String signInResendIn(String time) {
+    return 'Didn\'t get a code? Resend in $time';
+  }
+
+  @override
+  String get errorGender => 'Pick at least one of Woman, Man or Nonbinary, so we know who to show you to.';
+
+  @override
+  String get errorHeight => 'Pick your height.';
+
+  @override
+  String get errorCity => 'Add your city.';
+
+  @override
+  String get errorSetupPhotos => 'Add at least 2 photos.';
+
+  @override
+  String get errorInterests => 'Pick up to 5 interests.';
+
+  @override
+  String get errorPrompts => 'Answer at least 1 prompt.';
+
+  @override
+  String get errorMeet => 'Pick who you\'d like to meet.';
+
+  @override
+  String get errorLookingFor => 'Pick what you\'re looking for.';
+
+  @override
+  String get errorLocationDenied =>
+      'Double Dat can\'t see your location. Type your city instead, or turn location on in Settings.';
+
+  @override
+  String get errorCityNotFound =>
+      'We couldn\'t find that city. Check the spelling and your connection, then try again.';
+
+  @override
+  String get or => 'or';
+
+  @override
+  String setupProgress(int number, int total) {
+    return 'Step $number of $total';
+  }
+
+  @override
+  String get setupLookingForTag => 'What you\'re looking for';
+
+  @override
+  String get setupUseAnotherAccount => 'Use another account';
+
+  @override
+  String get setupContinue => 'Continue';
+
+  @override
+  String get setupFinishProfile => 'Finish profile';
+
+  @override
+  String get setupDone => 'Done';
+
+  @override
+  String get setupSkip => 'Skip for now';
+
+  @override
+  String get setupChangeLater => 'You can change this anytime in Edit profile.';
+
+  @override
+  String get setupAboutTitle => 'Tell us about you';
+
+  @override
+  String get setupAboutSubtitle => 'This is how you\'ll show up to other duos.';
+
+  @override
+  String get setupAboutNote => 'Only your age shows on your profile, never your birthday. You must be 18 or older.';
+
+  @override
+  String get setupAboutBirthdayFixed => 'You can\'t change your birthday later, so double-check it.';
+
+  @override
+  String get birthdayMonth => 'Birth month';
+
+  @override
+  String get birthdayDay => 'Birth day';
+
+  @override
+  String get birthdayYear => 'Birth year';
+
+  @override
+  String get birthdayMonthHint => 'MM';
+
+  @override
+  String get birthdayDayHint => 'DD';
+
+  @override
+  String get birthdayYearHint => 'YYYY';
+
+  @override
+  String get setupGenderTitle => 'How do you identify?';
+
+  @override
+  String get setupGenderSubtitle => 'Pick what fits you best.';
+
+  @override
+  String get genderMore => 'Add your own words';
+
+  @override
+  String get genderShow => 'Show my gender on my profile';
+
+  @override
+  String get setupHeightTitle => 'How tall are you?';
+
+  @override
+  String get setupHeightSubtitle => 'Scroll to pick your height.';
+
+  @override
+  String get setupHeightNote => 'Your height shows on your profile. You can change it later.';
+
+  @override
+  String get heightFeet => 'Feet';
+
+  @override
+  String get heightInches => 'Inches';
+
+  @override
+  String get heightCentimeters => 'Centimeters';
+
+  @override
+  String heightFt(int feet) {
+    return '$feet ft';
+  }
+
+  @override
+  String heightIn(int inches) {
+    return '$inches in';
+  }
+
+  @override
+  String heightCm(int cm) {
+    return '$cm cm';
+  }
+
+  @override
+  String heightValue(int feet, int inches, int cm) {
+    return '$feet ft $inches in · $cm cm';
+  }
+
+  @override
+  String get heightNotSet => 'Not set yet';
+
+  @override
+  String get heightUseCentimeters => 'Use centimeters';
+
+  @override
+  String get heightUseFeet => 'Use feet and inches';
+
+  @override
+  String get setupLocationTitle => 'Where do you live?';
+
+  @override
+  String get setupLocationSubtitle => 'We\'ll show you duos nearby.';
+
+  @override
+  String get setupLocationNote => 'Only your city shows on your profile, never your exact location.';
+
+  @override
+  String get cityUseLocation => 'Use my current location';
+
+  @override
+  String get cityLabel => 'City';
+
+  @override
+  String get cityHint => 'Enter your city';
+
+  @override
+  String get setupPhotosTitle => 'Add your photos';
+
+  @override
+  String get setupPhotosSubtitle => 'Add at least 2. Group pics are fine, just make sure one shows only you.';
+
+  @override
+  String get setupPhotosTip => 'Tip: a pic with your duo bestie is a great way to show your vibe.';
+
+  @override
+  String get setupPhotosDrag => 'Hold and drag photos to reorder. Your first photo is your main one.';
+
+  @override
+  String get setupPhotosMainTag => 'Main';
+
+  @override
+  String get setupLifestyleTitle => 'Your lifestyle';
+
+  @override
+  String get setupLifestyleSubtitle => 'All optional. Pick what you want to share.';
+
+  @override
+  String get setupLifestyleNote => 'Anything you skip stays off your profile.';
+
+  @override
+  String get lifestyleDrinking => 'Drinking';
+
+  @override
+  String get lifestyleSmoking => 'Smoking';
+
+  @override
+  String get lifestyleCannabis => 'Cannabis';
+
+  @override
+  String get lifestyleExercise => 'Working out';
+
+  @override
+  String get lifestyleKids => 'Kids';
+
+  @override
+  String get lifestyleYes => 'Yes';
+
+  @override
+  String get lifestyleSocially => 'Socially';
+
+  @override
+  String get lifestyleNo => 'No';
+
+  @override
+  String get lifestyleSometimes => 'Sometimes';
+
+  @override
+  String get lifestyleOften => 'Often';
+
+  @override
+  String get lifestyleRarely => 'Rarely';
+
+  @override
+  String get lifestyleHaveKids => 'Have kids';
+
+  @override
+  String get lifestyleWantKids => 'Want someday';
+
+  @override
+  String get lifestyleNotSure => 'Not sure';
+
+  @override
+  String get setupInterestsTitle => 'What are you into?';
+
+  @override
+  String get setupInterestsSubtitle => 'Pick up to 5. We use these to suggest double dates.';
+
+  @override
+  String interestsPicked(int count, int max) {
+    return '$count of $max picked';
+  }
+
+  @override
+  String get interestBrunch => 'Brunch';
+
+  @override
+  String get interestTrivia => 'Trivia night';
+
+  @override
+  String get interestKaraoke => 'Karaoke';
+
+  @override
+  String get interestHiking => 'Hiking';
+
+  @override
+  String get interestConcerts => 'Concerts';
+
+  @override
+  String get interestWineBars => 'Wine bars';
+
+  @override
+  String get interestBowling => 'Bowling';
+
+  @override
+  String get interestMiniGolf => 'Mini golf';
+
+  @override
+  String get interestCooking => 'Cooking';
+
+  @override
+  String get interestGaming => 'Gaming';
+
+  @override
+  String get interestDancing => 'Dancing';
+
+  @override
+  String get interestCoffee => 'Coffee';
+
+  @override
+  String get interestBeach => 'Beach days';
+
+  @override
+  String get interestComedy => 'Comedy shows';
+
+  @override
+  String get interestRoadTrips => 'Road trips';
+
+  @override
+  String get interestThrifting => 'Thrifting';
+
+  @override
+  String get interestYoga => 'Yoga';
+
+  @override
+  String get interestSports => 'Sports games';
+
+  @override
+  String get setupPromptsTitle => 'Show some personality';
+
+  @override
+  String get setupPromptsSubtitle => 'Answer up to 3 prompts so other duos get a feel for you.';
+
+  @override
+  String get setupPromptsNote => 'Add at least 1 prompt to finish your profile.';
+
+  @override
+  String get promptPick => 'Pick a prompt';
+
+  @override
+  String get promptEdit => 'Edit';
+
+  @override
+  String get promptHint => 'Your answer';
+
+  @override
+  String get promptDone => 'Save answer';
+
+  @override
+  String get promptRemove => 'Remove this prompt';
+
+  @override
+  String promptLength(int count, int max) {
+    return '$count / $max';
+  }
+
+  @override
+  String get promptIdealDoubleDate => 'Our ideal double date is…';
+
+  @override
+  String get promptFriendDescribesMe => 'My best friend would describe me as…';
+
+  @override
+  String get promptDuoKnownFor => 'My duo is known for…';
+
+  @override
+  String get promptGoToKaraoke => 'My go-to karaoke song is…';
+
+  @override
+  String get promptNeverSayNo => 'I\'ll never say no to…';
+
+  @override
+  String get promptBestStory => 'Ask me about the time I…';
+
+  @override
+  String get promptPerfectSunday => 'My perfect Sunday looks like…';
+
+  @override
+  String get promptHiddenTalent => 'My hidden talent is…';
+
+  @override
+  String get promptWinMeOver => 'The way to win me over is…';
+
+  @override
+  String get promptDebateTopic => 'I\'ll happily debate anyone about…';
+
+  @override
+  String get setupMeetTitle => 'Who do you want to meet?';
+
+  @override
+  String get setupMeetSubtitle => 'Pick everyone you\'re open to dating. Your duo picks for themselves.';
+
+  @override
+  String get setupMeetNote => 'This is never shown on your profile.';
+
+  @override
+  String get setupRangeTitle => 'Set your range';
+
+  @override
+  String get setupRangeSubtitle => 'Who should show up in your matches?';
+
+  @override
+  String get setupRangeNote => 'Your duo\'s settings are combined with yours when you match.';
+
+  @override
+  String get rangeDistance => 'Max distance';
+
+  @override
+  String rangeMiles(int miles) {
+    return '$miles miles';
+  }
+
+  @override
+  String get rangeLookFarther => 'Show duos a little farther away if I run out';
+
+  @override
+  String get setupGoalTitle => 'What are you looking for?';
+
+  @override
+  String get setupGoalSubtitle => 'Be honest. It helps us match you with duos on the same page.';
+
+  @override
+  String get goalSerious => 'Something serious';
+
+  @override
+  String get goalSeriousDetail => 'A long-term relationship';
+
+  @override
+  String get goalFun => 'Something fun';
+
+  @override
+  String get goalFunDetail => 'Dates, no pressure';
+
+  @override
+  String get goalFriends => 'New friends';
+
+  @override
+  String get goalFriendsDetail => 'More people to hang with';
+
+  @override
+  String get goalUnsure => 'Still figuring it out';
+
+  @override
+  String get goalUnsureDetail => 'Open to seeing what happens';
+
+  @override
+  String get editHeight => 'Height';
+
+  @override
+  String get editPrompts => 'Your prompts';
+
+  @override
+  String rangeAge(int age) {
+    return 'Age $age';
+  }
 }

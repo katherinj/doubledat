@@ -55,7 +55,9 @@ class SupabaseDuosRepository implements DuosRepository {
     final partnerIds = duos.map((d) => d.memberA == myId ? d.memberB : d.memberA).toSet().toList();
     final partners = partnerIds.isEmpty
         ? <Profile>[]
-        : (await _client.from('profiles').select().inFilter('id', partnerIds)).map(Profile.fromJson).toList();
+        : (await _client.from('profiles').select(sharedProfileColumns).inFilter('id', partnerIds))
+              .map(Profile.fromJson)
+              .toList();
     final byId = {for (final p in partners) p.id: p};
     return [
       for (final duo in duos)

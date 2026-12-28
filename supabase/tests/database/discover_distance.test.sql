@@ -97,7 +97,7 @@ select throws_ok('select * from public.my_discovery_settings()', '42501', 'compl
 -- ---------------------------------------------------------------------------
 :as_ana
 select throws_ok('select location from private.profile_sensitive', '42501', null, 'locations cannot be read directly');
-select results_eq('select * from public.my_discovery_settings()', 'values (false, 25)',
+select results_eq('select has_location, max_distance_miles from public.my_discovery_settings()', 'values (false, 25)',
   'the settings start with no location and 25 miles');
 select throws_ok(format('select * from public.discover_duos(%L)', :duo_a), '22023', 'location needed',
   'Discover needs a location');
@@ -115,7 +115,7 @@ select throws_ok($$select public.update_location('NaN', 0)$$, '22023', 'location
   'a location that isn''t a number is refused');
 
 select is(public.update_location(30.267153, -97.743057), true, 'a first location is saved');
-select results_eq('select * from public.my_discovery_settings()', 'values (true, 25)',
+select results_eq('select has_location, max_distance_miles from public.my_discovery_settings()', 'values (true, 25)',
   'the settings say there is a location, without the coordinates');
 :as_owner
 select is(
@@ -148,7 +148,7 @@ select results_eq(
   'within 25 miles: nearest first in whole miles, newest first when tied, and no duo without a location'
 );
 select lives_ok('select public.set_max_distance(5)', 'the distance can be changed');
-select results_eq('select * from public.my_discovery_settings()', 'values (true, 5)', 'and the settings show it');
+select results_eq('select has_location, max_distance_miles from public.my_discovery_settings()', 'values (true, 5)', 'and the settings show it');
 select set_eq(format('select duo_id from public.discover_duos(%L)', :duo_a),
   format('values (%L::uuid), (%L::uuid)', :duo_b, :duo_f), 'a shorter distance hides duos farther away');
 select lives_ok('select public.set_max_distance(100)', 'the longest distance works');
@@ -162,7 +162,7 @@ select throws_ok('select public.set_max_distance(null)', '22023', 'distance must
 
 -- The setting and location are each person's own, even within a duo.
 :as_ben
-select results_eq('select * from public.my_discovery_settings()', 'values (false, 25)',
+select results_eq('select has_location, max_distance_miles from public.my_discovery_settings()', 'values (false, 25)',
   'a duo partner has their own settings');
 select throws_ok(format('select * from public.discover_duos(%L)', :duo_a), '22023', 'location needed',
   'and needs their own location');

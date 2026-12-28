@@ -33,7 +33,7 @@ void main() {
       await pumpRouted(tester, auth: FakeAuthRepository());
       await tester.tap(find.text(button));
       await tester.pumpAndSettle();
-      expect(find.text("What's your email?"), findsOneWidget);
+      expect(find.bySemanticsLabel("What's your email?"), findsOneWidget);
     });
   }
 

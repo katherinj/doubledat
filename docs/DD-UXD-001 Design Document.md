@@ -6,7 +6,7 @@ Dec 13, 2026 · @Katherin
 | --- | --- |
 | Document ID | DD-UXD-001 |
 | Document type | UX/UI design specification |
-| Version | 2.4 |
+| Version | 2.5 |
 | Status | Draft, in review |
 | Owner | Katherin, founding engineer and designer |
 | Reviewers | Mobile engineer (to be named), accessibility reviewer (to be named) |
@@ -17,6 +17,7 @@ Dec 13, 2026 · @Katherin
 
 | Version | Date | Author | Changes |
 | --- | --- | --- | --- |
+| 2.5 | 2026-12-28 | Katherin | Profile setup (D02) follows the sticker canvas: sign-in by email code, eight profile steps, then three "what you're looking for" steps (section 5.1). New answers: height, lifestyle, interests, prompts and what you're looking for. 6 photo slots, at least 2 to finish setup. Pronouns and bio move to Edit profile. Gender can be hidden; who you want to meet and your age range are never shown |
 | 2.4 | 2026-12-27 | Katherin | Sticker look for the splash and Welcome (D01): new section 6.5, bright blue background, sticker logo and buttons, new copy, and links to the Terms, Privacy and Cookies pages. "A friend invited me" leaves Welcome; friends enter their code from the Duos tab. Other screens keep the pastel look |
 | 2.3 | 2026-12-18 | Katherin | Location and distance: Discover (D06) asks for an approximate location before showing duos and suggests a wider distance when empty; Me (D14) sets the distance and can delete the location |
 | 2.2 | 2026-12-15 | Katherin | Report reasons (D12): added "Seems under 18" |
@@ -114,7 +115,7 @@ The app has 16 screens. D01–D08 and D15 are designed on the canvas's "Duos (v2
 | ID | Screen | Purpose | Key components | States | Goes to | Design status |
 | --- | --- | --- | --- | --- | --- | --- |
 | D01 | Welcome | First impression in the sticker look (6.5); create an account or sign in. The splash before it is the pink heart badge on the same blue | Sticker logo, 4 sparkles, tagline, pink "Create an account" and cream "Sign in" buttons, line linking to Terms, Privacy Policy and Cookies Policy | Default; splash: loading, failed to load (message and "Try again") | D02 | Designed |
-| D02 | Your profile | One personal profile per person | 3 photo slots, pronoun / identity / "interested in" chip groups, age-range slider, ink primary button | Default, chip selected, photo pending review | D03 | Designed |
+| D02 | Your profile | One personal profile per person, set up once in small steps in the sticker look (5.1) | Email and code screens, 8 profile steps, 3 "looking for" steps, progress bar, back button; Edit profile shows the same questions on one page | Default, answer missing or invalid, code wrong or expired, city not found, saving, failed to save | D05 | Designed |
 | D03 | Make a duo | Invite a friend, name the duo, pick its color | Friend status row, duo-name input, 6 color swatches, live duo preview card | Waiting for friend, friend joined, invite expired, 3-duo limit reached | D04 | Designed |
 | D04 | Color unlocked | Celebrate the unlock; offer it as background | Full-screen tint, lock-open badge, "1 of 3 colors" progress pill, two buttons | Default | D05 | Designed |
 | D05 | Your duos | Manage up to 3 duos | Duo cards in their colors with stats, locked third slot, tab bar | 1, 2 or 3 duos; duo paused | D06, D03 | Designed |
@@ -129,6 +130,30 @@ The app has 16 screens. D01–D08 and D15 are designed on the canvas's "Duos (v2
 | D14 | Me and settings | Profile, privacy, duos, account | Profile card, settings rows (including the Discover distance: up to 5, 10, 25, 50 or 100 miles, 25 to start; and "Stop using my location"), toggles, leave-duo and delete actions | Default, profile paused | D02, D05, D15 | Adapt from S15 |
 | D15 | App background | Choose white or an unlocked color | Radio list with swatches in two groups (Duo colors, Mixes), locked slot, "still to discover" placeholders, "x of 15 mixes" counter, live background | White, duo color, mix | Back | Designed |
 | D16 | Date recap | Rate the night, plan another | Avatars, reaction chips, "double again?" chips, private note | Default, submitted | D10, D05 | Adapt from S16 |
+
+### 5.1 Sign-in and profile setup (D02)
+
+Source: "Final Flow", #6 to #18, on the [sticker canvas](https://claude.ai/artifact/TNh9HrfPZG2zYKDK4A6Jyy). Phone sign-in (#3 and #4) is not built yet. The password screen (#5) isn't either: DD-TDD-001 stores no passwords, so that needs a decision first.
+
+| Step | Asks | Rules |
+| --- | --- | --- |
+| Email, then code | Email address, 6-digit code | The code lasts 10 minutes and checks itself on the last digit; "Resend" after 60 seconds |
+| 1 | First name, birthday | 18 or over; the birthday can't be changed later; only the age is shown |
+| 2 | How you identify | Woman, man, nonbinary (at least one, because matching uses them), plus "Add your own words"; a checkbox shows or hides it on the profile |
+| 3 | Height | 3'0" to 7'11" |
+| 4 | Where you live | Current location, or a typed city that the phone can find; only the city is shown |
+| 5 | Photos | 6 slots, at least 2; hold and drag to reorder; the first is the main one |
+| 6 | Lifestyle | Drinking, smoking, cannabis, working out, kids; all optional, can be skipped, and skipped ones stay off the profile |
+| 7 | Interests | Up to 5 of 18 |
+| 8 | Prompts | 1 to 3 of 10, up to 150 characters each |
+| Looking for 1 | Who you want to meet | Men, women, nonbinary people, or everyone; never shown |
+| Looking for 2 | Age range, distance | 5, 10, 25, 50 or 100 miles; "Show duos a little farther away if I run out" looks one distance step farther when nobody is left, and never widens the age range |
+| Looking for 3 | What you're looking for | Something serious, something fun, new friends, still figuring it out; never shown |
+
+- Answers stay filled in when going back, and everything is saved together at the end. Closing the app before the end starts setup again.
+- Setup ends on Your duos (D05).
+- Edit profile has the same questions except the birthday, photos and distance, plus pronouns and bio. Photos and distance are changed on Me (D14).
+- Interests and what someone is looking for are saved but don't affect matching yet.
 
 ## 6. Color system
 
@@ -157,7 +182,7 @@ Pastel pink and baby blue are the brand pair; all text is dark navy on light pas
 | `color.success` | #2E7D5B | "Joined", confirmations | About 5:1 on white |
 | `color.danger` | #C0392B | Report, block, delete, errors | About 5:1 on white |
 
-Before a user unlocks any color, the app is white (`color.surface` as background) and every primary action uses `color.ink` fill with white text (about 13:1 contrast); selected chips and progress also use ink. The splash and Welcome (D01) are the exception: they use the sticker look (6.5).
+Before a user unlocks any color, the app is white (`color.surface` as background) and every primary action uses `color.ink` fill with white text (about 13:1 contrast); selected chips and progress also use ink. The splash, Welcome (D01), sign-in, profile setup and Edit profile (D02) are the exception: they use the sticker look (6.5).
 
 ### 6.2 Duo colors and the unlock system
 
@@ -229,9 +254,9 @@ Two mixes come out nearly gray because their colors sit opposite each other: Ros
 
 The app has no dark mode in v1.
 
-### 6.5 Sticker look (splash and Welcome)
+### 6.5 Sticker look (splash to profile setup)
 
-Bright fills, thick ink outlines and hard shadows with no blur. Source: "App screens (final)", #1 and #2, on the [sticker canvas](https://claude.ai/artifact/TNh9HrfPZG2zYKDK4A6Jyy). In code: `DdSticker`.
+Bright fills, thick ink outlines and hard shadows with no blur. Source: "App screens (final)", #1, #2 and #6 to #18, on the [sticker canvas](https://claude.ai/artifact/TNh9HrfPZG2zYKDK4A6Jyy). In code: `DdSticker`.
 
 | Token | Value | Use |
 | --- | --- | --- |
@@ -241,6 +266,7 @@ Bright fills, thick ink outlines and hard shadows with no blur. Source: "App scr
 | `sticker.cream` | #FFF6EC | Secondary button, tagline, sparkles |
 | `sticker.ink` | #16172B | Outlines, shadows, button text |
 | Button | 56 tall, radius 18, 3 px outline, 4 px shadow | Moves 3 px into its shadow while pressed |
+| Selected answer | `sticker.yellow` fill with a check mark, or a filled chip | Choices and chips; never color alone for screen readers, which hear the state |
 
 ## 7. Typography
 
@@ -439,7 +465,7 @@ Safety tools are one tap from every other duo, and sensitive identity details ar
 
 - **Verification:** 18+ check at sign-up and a selfie liveness check before a user can like or message; verified profiles show a small check badge.
 - **Two friends, one voice:** a like only counts after the partner's 24-hour veto window; either friend can pause or leave a duo instantly, which hides it everywhere.
-- **Identity privacy:** orientation is optional and hidden by default; pronouns and gender can each be hidden in Me and settings (D14). Compatibility is applied silently; the app never shows who is paired with whom.
+- **Identity privacy:** orientation is optional and hidden by default; gender can be hidden with a checkbox in setup and Edit profile (D02), and pronouns are optional. Who someone wants to meet, their age range and what they're looking for are never shown to anyone, duo partners included. Compatibility is applied silently; the app never shows who is paired with whom.
 - **Report and block (D12):** from any duo card, duo profile, chat header or long-pressed message. Reasons: seems under 18, fake profile, harassment or hate (including homophobic or transphobic messages), inappropriate content, safety concern, something else. Blocking a person hides every duo they are in, for all of your duos, without notifying them.
 - **Chat safety:** messages that look like slurs trigger an "Are you sure?" prompt before sending; the first meetup prompt in the planner suggests a public place.
 - **Location:** only approximate distance ("2 mi") is shown, never a map pin or neighborhood. Discover explains why it needs a location before the system prompt appears, asks for an approximate one only, and reads it only while the app is open. Me has "Stop using my location", which deletes it.

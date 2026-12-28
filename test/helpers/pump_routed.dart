@@ -41,6 +41,7 @@ pumpRouted(
   FakeNotificationsRepository? notifications,
   FakeDiscoverySettingsRepository? discovery,
   FakeDeviceLocation? device,
+  FakeCityLookup? cities,
   bool settle = true,
 }) async {
   final authFake = auth ?? FakeAuthRepository(signedInAs: FakeAuthRepository.userIdForEmail);
@@ -69,6 +70,7 @@ pumpRouted(
         notifications: notificationsFake,
         discovery: discovery,
         device: device,
+        cities: cities,
       ),
       child: const DoubleDatApp(),
     ),

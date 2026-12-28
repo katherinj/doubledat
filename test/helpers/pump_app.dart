@@ -8,6 +8,7 @@ import 'package:double_dat/features/attestation/data/attestation_repository.dart
 import 'package:double_dat/features/auth/data/auth_repository.dart';
 import 'package:double_dat/features/chat/data/chat_repository.dart';
 import 'package:double_dat/features/duos/data/duos_repository.dart';
+import 'package:double_dat/features/location/data/city_lookup.dart';
 import 'package:double_dat/features/location/data/device_location.dart';
 import 'package:double_dat/features/location/data/discovery_settings_repository.dart';
 import 'package:double_dat/features/matching/data/matching_repository.dart';
@@ -42,6 +43,7 @@ List<Override> fakeOverrides({
   FakeAttestationRepository? attestation,
   FakeDiscoverySettingsRepository? discovery,
   FakeDeviceLocation? device,
+  FakeCityLookup? cities,
 }) => [
   analyticsProvider.overrideWith((ref) => FakeAnalytics()),
   authRepositoryProvider.overrideWith((ref) => auth),
@@ -58,6 +60,7 @@ List<Override> fakeOverrides({
   attestationRepositoryProvider.overrideWith((ref) => attestation ?? FakeAttestationRepository()),
   discoverySettingsRepositoryProvider.overrideWith((ref) => discovery ?? FakeDiscoverySettingsRepository()),
   deviceLocationProvider.overrideWith((ref) => device ?? FakeDeviceLocation()),
+  cityLookupProvider.overrideWith((ref) => cities ?? FakeCityLookup()),
   // A blank in-memory image instead of a download.
   photoImageProvider.overrideWithValue((_) => MemoryImage(transparentPixel)),
 ];
@@ -89,6 +92,7 @@ Future<void> pumpScreen(
   FakeAttestationRepository? attestation,
   FakeDiscoverySettingsRepository? discovery,
   FakeDeviceLocation? device,
+  FakeCityLookup? cities,
   List<Override> extraOverrides = const [],
 }) async {
   await tester.pumpWidget(
@@ -110,6 +114,7 @@ Future<void> pumpScreen(
           attestation: attestation,
           discovery: discovery,
           device: device,
+          cities: cities,
         ),
         ...extraOverrides,
       ],

@@ -105,7 +105,14 @@ select throws_ok(format('select public.add_photo(%L)', :cal_folder), '22023', 'i
   'a file in someone else''s folder cannot be added');
 select throws_ok(format('select public.add_photo(%L)', :p1), '22023', 'photo already added', 'a file cannot be added twice');
 select lives_ok(format('select public.add_photo(%L), public.add_photo(%L)', :p2, :p3), 'a second and third photo fit');
-select throws_ok(format('select public.add_photo(%L)', :p4), '23514', 'too many photos', 'a fourth photo is refused');
+reset role;
+insert into public.photos (user_id, path, position)
+select :ana, :ana || '/' || gen_random_uuid()::text || '.jpg', slot from generate_series(4, 6) as slot;
+:as_ana
+select throws_ok(format('select public.add_photo(%L)', :p4), '23514', 'too many photos', 'a seventh photo is refused');
+reset role;
+delete from public.photos where user_id = :ana and position > 3;
+:as_ana
 select is((select count(*)::int from public.photos where user_id = :ana), 3, 'a person sees their own photos');
 
 -- ---------------------------------------------------------------------------

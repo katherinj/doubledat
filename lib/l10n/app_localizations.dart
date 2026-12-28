@@ -154,7 +154,7 @@ abstract class AppLocalizations {
   /// No description provided for @signInSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'We\'ll send you a 6-digit code. No passwords to remember.'**
+  /// **'We\'ll send you a code to confirm it. We only email you about your account.'**
   String get signInSubtitle;
 
   /// No description provided for @signInEmailLabel.
@@ -166,7 +166,7 @@ abstract class AppLocalizations {
   /// No description provided for @signInSendCode.
   ///
   /// In en, this message translates to:
-  /// **'Send my code'**
+  /// **'Send code'**
   String get signInSendCode;
 
   /// No description provided for @signInCodeTitle.
@@ -178,7 +178,7 @@ abstract class AppLocalizations {
   /// No description provided for @signInCodeSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Enter the 6-digit code we sent to {email}.'**
+  /// **'We sent a 6-digit code to {email}. Type it in below.'**
   String signInCodeSubtitle(String email);
 
   /// No description provided for @signInCodeLabel.
@@ -190,19 +190,19 @@ abstract class AppLocalizations {
   /// No description provided for @signInVerify.
   ///
   /// In en, this message translates to:
-  /// **'Continue'**
+  /// **'Verify'**
   String get signInVerify;
 
   /// No description provided for @signInUseDifferentEmail.
   ///
   /// In en, this message translates to:
-  /// **'Use a different email'**
+  /// **'Wrong email? Change it'**
   String get signInUseDifferentEmail;
 
   /// No description provided for @signInResend.
   ///
   /// In en, this message translates to:
-  /// **'Send a new code'**
+  /// **'Didn\'t get a code? Resend code'**
   String get signInResend;
 
   /// No description provided for @signInCodeResent.
@@ -217,18 +217,6 @@ abstract class AppLocalizations {
   /// **'Back'**
   String get back;
 
-  /// No description provided for @profileTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Your profile'**
-  String get profileTitle;
-
-  /// No description provided for @profileSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'This is just you. Every duo you join uses it.'**
-  String get profileSubtitle;
-
   /// No description provided for @profileFirstName.
   ///
   /// In en, this message translates to:
@@ -241,35 +229,11 @@ abstract class AppLocalizations {
   /// **'Birthday'**
   String get profileBirthday;
 
-  /// No description provided for @profileBirthdayHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Pick your birthday'**
-  String get profileBirthdayHint;
-
-  /// No description provided for @profileBirthdayHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Only your age is shown. You need to be 18 or older.'**
-  String get profileBirthdayHelp;
-
   /// No description provided for @profilePronouns.
   ///
   /// In en, this message translates to:
   /// **'Pronouns'**
   String get profilePronouns;
-
-  /// No description provided for @profileIAm.
-  ///
-  /// In en, this message translates to:
-  /// **'I am'**
-  String get profileIAm;
-
-  /// No description provided for @profileInterestedIn.
-  ///
-  /// In en, this message translates to:
-  /// **'Interested in dating'**
-  String get profileInterestedIn;
 
   /// No description provided for @profileAgeRange.
   ///
@@ -288,12 +252,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'+ Add'**
   String get profileAdd;
-
-  /// No description provided for @profileSelfDescribe.
-  ///
-  /// In en, this message translates to:
-  /// **'+ Self-describe'**
-  String get profileSelfDescribe;
 
   /// No description provided for @profileAddPronounsTitle.
   ///
@@ -319,12 +277,6 @@ abstract class AppLocalizations {
   /// **'Cancel'**
   String get profileCancel;
 
-  /// No description provided for @profileSave.
-  ///
-  /// In en, this message translates to:
-  /// **'Save profile'**
-  String get profileSave;
-
   /// No description provided for @profileSaved.
   ///
   /// In en, this message translates to:
@@ -348,12 +300,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Skip photos for now'**
   String get profileSkipPhotos;
-
-  /// No description provided for @profilePhotosHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Optional for now. Other duos see you two once you both have a photo.'**
-  String get profilePhotosHint;
 
   /// No description provided for @profileEditTitle.
   ///
@@ -430,7 +376,7 @@ abstract class AppLocalizations {
   /// No description provided for @datingEveryone.
   ///
   /// In en, this message translates to:
-  /// **'Everyone'**
+  /// **'Open to everyone'**
   String get datingEveryone;
 
   /// No description provided for @meTitle.
@@ -508,7 +454,7 @@ abstract class AppLocalizations {
   /// No description provided for @errorBirthday.
   ///
   /// In en, this message translates to:
-  /// **'Pick your birthday.'**
+  /// **'Enter your birthday as month, day and year.'**
   String get errorBirthday;
 
   /// No description provided for @errorUnder18.
@@ -1984,7 +1930,7 @@ abstract class AppLocalizations {
   /// No description provided for @errorPhotoTooMany.
   ///
   /// In en, this message translates to:
-  /// **'You already have 3 photos. Remove one to add another.'**
+  /// **'You already have 6 photos. Remove one to add another.'**
   String get errorPhotoTooMany;
 
   /// No description provided for @errorPhotoLimit.
@@ -2262,6 +2208,858 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your location is deleted.'**
   String get stopLocationDone;
+
+  /// No description provided for @signInPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'We never share your email, and your friend and matches can\'t see it.'**
+  String get signInPrivacy;
+
+  /// No description provided for @signInEmailHint.
+  ///
+  /// In en, this message translates to:
+  /// **'you@email.com'**
+  String get signInEmailHint;
+
+  /// No description provided for @signInCodePrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Never share this code. Double Dat will never ask you for it.'**
+  String get signInCodePrivacy;
+
+  /// No description provided for @signInCodeExpiry.
+  ///
+  /// In en, this message translates to:
+  /// **'Codes expire after 10 minutes. Check your spam folder too.'**
+  String get signInCodeExpiry;
+
+  /// No description provided for @signInCodeOnce.
+  ///
+  /// In en, this message translates to:
+  /// **'Each code only works once.'**
+  String get signInCodeOnce;
+
+  /// No description provided for @signInResendIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Didn\'t get a code? Resend in {time}'**
+  String signInResendIn(String time);
+
+  /// No description provided for @errorGender.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick at least one of Woman, Man or Nonbinary, so we know who to show you to.'**
+  String get errorGender;
+
+  /// No description provided for @errorHeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick your height.'**
+  String get errorHeight;
+
+  /// No description provided for @errorCity.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your city.'**
+  String get errorCity;
+
+  /// No description provided for @errorSetupPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least 2 photos.'**
+  String get errorSetupPhotos;
+
+  /// No description provided for @errorInterests.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick up to 5 interests.'**
+  String get errorInterests;
+
+  /// No description provided for @errorPrompts.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer at least 1 prompt.'**
+  String get errorPrompts;
+
+  /// No description provided for @errorMeet.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick who you\'d like to meet.'**
+  String get errorMeet;
+
+  /// No description provided for @errorLookingFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick what you\'re looking for.'**
+  String get errorLookingFor;
+
+  /// No description provided for @errorLocationDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Double Dat can\'t see your location. Type your city instead, or turn location on in Settings.'**
+  String get errorLocationDenied;
+
+  /// No description provided for @errorCityNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t find that city. Check the spelling and your connection, then try again.'**
+  String get errorCityNotFound;
+
+  /// No description provided for @or.
+  ///
+  /// In en, this message translates to:
+  /// **'or'**
+  String get or;
+
+  /// No description provided for @setupProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {number} of {total}'**
+  String setupProgress(int number, int total);
+
+  /// No description provided for @setupLookingForTag.
+  ///
+  /// In en, this message translates to:
+  /// **'What you\'re looking for'**
+  String get setupLookingForTag;
+
+  /// No description provided for @setupUseAnotherAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Use another account'**
+  String get setupUseAnotherAccount;
+
+  /// No description provided for @setupContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get setupContinue;
+
+  /// No description provided for @setupFinishProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish profile'**
+  String get setupFinishProfile;
+
+  /// No description provided for @setupDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get setupDone;
+
+  /// No description provided for @setupSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip for now'**
+  String get setupSkip;
+
+  /// No description provided for @setupChangeLater.
+  ///
+  /// In en, this message translates to:
+  /// **'You can change this anytime in Edit profile.'**
+  String get setupChangeLater;
+
+  /// No description provided for @setupAboutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us about you'**
+  String get setupAboutTitle;
+
+  /// No description provided for @setupAboutSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This is how you\'ll show up to other duos.'**
+  String get setupAboutSubtitle;
+
+  /// No description provided for @setupAboutNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Only your age shows on your profile, never your birthday. You must be 18 or older.'**
+  String get setupAboutNote;
+
+  /// No description provided for @setupAboutBirthdayFixed.
+  ///
+  /// In en, this message translates to:
+  /// **'You can\'t change your birthday later, so double-check it.'**
+  String get setupAboutBirthdayFixed;
+
+  /// No description provided for @birthdayMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Birth month'**
+  String get birthdayMonth;
+
+  /// No description provided for @birthdayDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Birth day'**
+  String get birthdayDay;
+
+  /// No description provided for @birthdayYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Birth year'**
+  String get birthdayYear;
+
+  /// No description provided for @birthdayMonthHint.
+  ///
+  /// In en, this message translates to:
+  /// **'MM'**
+  String get birthdayMonthHint;
+
+  /// No description provided for @birthdayDayHint.
+  ///
+  /// In en, this message translates to:
+  /// **'DD'**
+  String get birthdayDayHint;
+
+  /// No description provided for @birthdayYearHint.
+  ///
+  /// In en, this message translates to:
+  /// **'YYYY'**
+  String get birthdayYearHint;
+
+  /// No description provided for @setupGenderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How do you identify?'**
+  String get setupGenderTitle;
+
+  /// No description provided for @setupGenderSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick what fits you best.'**
+  String get setupGenderSubtitle;
+
+  /// No description provided for @genderMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your own words'**
+  String get genderMore;
+
+  /// No description provided for @genderShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show my gender on my profile'**
+  String get genderShow;
+
+  /// No description provided for @setupHeightTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How tall are you?'**
+  String get setupHeightTitle;
+
+  /// No description provided for @setupHeightSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scroll to pick your height.'**
+  String get setupHeightSubtitle;
+
+  /// No description provided for @setupHeightNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Your height shows on your profile. You can change it later.'**
+  String get setupHeightNote;
+
+  /// No description provided for @heightFeet.
+  ///
+  /// In en, this message translates to:
+  /// **'Feet'**
+  String get heightFeet;
+
+  /// No description provided for @heightInches.
+  ///
+  /// In en, this message translates to:
+  /// **'Inches'**
+  String get heightInches;
+
+  /// No description provided for @heightCentimeters.
+  ///
+  /// In en, this message translates to:
+  /// **'Centimeters'**
+  String get heightCentimeters;
+
+  /// No description provided for @heightFt.
+  ///
+  /// In en, this message translates to:
+  /// **'{feet} ft'**
+  String heightFt(int feet);
+
+  /// No description provided for @heightIn.
+  ///
+  /// In en, this message translates to:
+  /// **'{inches} in'**
+  String heightIn(int inches);
+
+  /// No description provided for @heightCm.
+  ///
+  /// In en, this message translates to:
+  /// **'{cm} cm'**
+  String heightCm(int cm);
+
+  /// No description provided for @heightValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{feet} ft {inches} in · {cm} cm'**
+  String heightValue(int feet, int inches, int cm);
+
+  /// No description provided for @heightNotSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set yet'**
+  String get heightNotSet;
+
+  /// No description provided for @heightUseCentimeters.
+  ///
+  /// In en, this message translates to:
+  /// **'Use centimeters'**
+  String get heightUseCentimeters;
+
+  /// No description provided for @heightUseFeet.
+  ///
+  /// In en, this message translates to:
+  /// **'Use feet and inches'**
+  String get heightUseFeet;
+
+  /// No description provided for @setupLocationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Where do you live?'**
+  String get setupLocationTitle;
+
+  /// No description provided for @setupLocationSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll show you duos nearby.'**
+  String get setupLocationSubtitle;
+
+  /// No description provided for @setupLocationNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Only your city shows on your profile, never your exact location.'**
+  String get setupLocationNote;
+
+  /// No description provided for @cityUseLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Use my current location'**
+  String get cityUseLocation;
+
+  /// No description provided for @cityLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'City'**
+  String get cityLabel;
+
+  /// No description provided for @cityHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your city'**
+  String get cityHint;
+
+  /// No description provided for @setupPhotosTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your photos'**
+  String get setupPhotosTitle;
+
+  /// No description provided for @setupPhotosSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least 2. Group pics are fine, just make sure one shows only you.'**
+  String get setupPhotosSubtitle;
+
+  /// No description provided for @setupPhotosTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Tip: a pic with your duo bestie is a great way to show your vibe.'**
+  String get setupPhotosTip;
+
+  /// No description provided for @setupPhotosDrag.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold and drag photos to reorder. Your first photo is your main one.'**
+  String get setupPhotosDrag;
+
+  /// No description provided for @setupPhotosMainTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Main'**
+  String get setupPhotosMainTag;
+
+  /// No description provided for @setupLifestyleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your lifestyle'**
+  String get setupLifestyleTitle;
+
+  /// No description provided for @setupLifestyleSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'All optional. Pick what you want to share.'**
+  String get setupLifestyleSubtitle;
+
+  /// No description provided for @setupLifestyleNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything you skip stays off your profile.'**
+  String get setupLifestyleNote;
+
+  /// No description provided for @lifestyleDrinking.
+  ///
+  /// In en, this message translates to:
+  /// **'Drinking'**
+  String get lifestyleDrinking;
+
+  /// No description provided for @lifestyleSmoking.
+  ///
+  /// In en, this message translates to:
+  /// **'Smoking'**
+  String get lifestyleSmoking;
+
+  /// No description provided for @lifestyleCannabis.
+  ///
+  /// In en, this message translates to:
+  /// **'Cannabis'**
+  String get lifestyleCannabis;
+
+  /// No description provided for @lifestyleExercise.
+  ///
+  /// In en, this message translates to:
+  /// **'Working out'**
+  String get lifestyleExercise;
+
+  /// No description provided for @lifestyleKids.
+  ///
+  /// In en, this message translates to:
+  /// **'Kids'**
+  String get lifestyleKids;
+
+  /// No description provided for @lifestyleYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get lifestyleYes;
+
+  /// No description provided for @lifestyleSocially.
+  ///
+  /// In en, this message translates to:
+  /// **'Socially'**
+  String get lifestyleSocially;
+
+  /// No description provided for @lifestyleNo.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get lifestyleNo;
+
+  /// No description provided for @lifestyleSometimes.
+  ///
+  /// In en, this message translates to:
+  /// **'Sometimes'**
+  String get lifestyleSometimes;
+
+  /// No description provided for @lifestyleOften.
+  ///
+  /// In en, this message translates to:
+  /// **'Often'**
+  String get lifestyleOften;
+
+  /// No description provided for @lifestyleRarely.
+  ///
+  /// In en, this message translates to:
+  /// **'Rarely'**
+  String get lifestyleRarely;
+
+  /// No description provided for @lifestyleHaveKids.
+  ///
+  /// In en, this message translates to:
+  /// **'Have kids'**
+  String get lifestyleHaveKids;
+
+  /// No description provided for @lifestyleWantKids.
+  ///
+  /// In en, this message translates to:
+  /// **'Want someday'**
+  String get lifestyleWantKids;
+
+  /// No description provided for @lifestyleNotSure.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sure'**
+  String get lifestyleNotSure;
+
+  /// No description provided for @setupInterestsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What are you into?'**
+  String get setupInterestsTitle;
+
+  /// No description provided for @setupInterestsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick up to 5. We use these to suggest double dates.'**
+  String get setupInterestsSubtitle;
+
+  /// No description provided for @interestsPicked.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {max} picked'**
+  String interestsPicked(int count, int max);
+
+  /// No description provided for @interestBrunch.
+  ///
+  /// In en, this message translates to:
+  /// **'Brunch'**
+  String get interestBrunch;
+
+  /// No description provided for @interestTrivia.
+  ///
+  /// In en, this message translates to:
+  /// **'Trivia night'**
+  String get interestTrivia;
+
+  /// No description provided for @interestKaraoke.
+  ///
+  /// In en, this message translates to:
+  /// **'Karaoke'**
+  String get interestKaraoke;
+
+  /// No description provided for @interestHiking.
+  ///
+  /// In en, this message translates to:
+  /// **'Hiking'**
+  String get interestHiking;
+
+  /// No description provided for @interestConcerts.
+  ///
+  /// In en, this message translates to:
+  /// **'Concerts'**
+  String get interestConcerts;
+
+  /// No description provided for @interestWineBars.
+  ///
+  /// In en, this message translates to:
+  /// **'Wine bars'**
+  String get interestWineBars;
+
+  /// No description provided for @interestBowling.
+  ///
+  /// In en, this message translates to:
+  /// **'Bowling'**
+  String get interestBowling;
+
+  /// No description provided for @interestMiniGolf.
+  ///
+  /// In en, this message translates to:
+  /// **'Mini golf'**
+  String get interestMiniGolf;
+
+  /// No description provided for @interestCooking.
+  ///
+  /// In en, this message translates to:
+  /// **'Cooking'**
+  String get interestCooking;
+
+  /// No description provided for @interestGaming.
+  ///
+  /// In en, this message translates to:
+  /// **'Gaming'**
+  String get interestGaming;
+
+  /// No description provided for @interestDancing.
+  ///
+  /// In en, this message translates to:
+  /// **'Dancing'**
+  String get interestDancing;
+
+  /// No description provided for @interestCoffee.
+  ///
+  /// In en, this message translates to:
+  /// **'Coffee'**
+  String get interestCoffee;
+
+  /// No description provided for @interestBeach.
+  ///
+  /// In en, this message translates to:
+  /// **'Beach days'**
+  String get interestBeach;
+
+  /// No description provided for @interestComedy.
+  ///
+  /// In en, this message translates to:
+  /// **'Comedy shows'**
+  String get interestComedy;
+
+  /// No description provided for @interestRoadTrips.
+  ///
+  /// In en, this message translates to:
+  /// **'Road trips'**
+  String get interestRoadTrips;
+
+  /// No description provided for @interestThrifting.
+  ///
+  /// In en, this message translates to:
+  /// **'Thrifting'**
+  String get interestThrifting;
+
+  /// No description provided for @interestYoga.
+  ///
+  /// In en, this message translates to:
+  /// **'Yoga'**
+  String get interestYoga;
+
+  /// No description provided for @interestSports.
+  ///
+  /// In en, this message translates to:
+  /// **'Sports games'**
+  String get interestSports;
+
+  /// No description provided for @setupPromptsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Show some personality'**
+  String get setupPromptsTitle;
+
+  /// No description provided for @setupPromptsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer up to 3 prompts so other duos get a feel for you.'**
+  String get setupPromptsSubtitle;
+
+  /// No description provided for @setupPromptsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least 1 prompt to finish your profile.'**
+  String get setupPromptsNote;
+
+  /// No description provided for @promptPick.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a prompt'**
+  String get promptPick;
+
+  /// No description provided for @promptEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get promptEdit;
+
+  /// No description provided for @promptHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answer'**
+  String get promptHint;
+
+  /// No description provided for @promptDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Save answer'**
+  String get promptDone;
+
+  /// No description provided for @promptRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this prompt'**
+  String get promptRemove;
+
+  /// No description provided for @promptLength.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} / {max}'**
+  String promptLength(int count, int max);
+
+  /// No description provided for @promptIdealDoubleDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Our ideal double date is…'**
+  String get promptIdealDoubleDate;
+
+  /// No description provided for @promptFriendDescribesMe.
+  ///
+  /// In en, this message translates to:
+  /// **'My best friend would describe me as…'**
+  String get promptFriendDescribesMe;
+
+  /// No description provided for @promptDuoKnownFor.
+  ///
+  /// In en, this message translates to:
+  /// **'My duo is known for…'**
+  String get promptDuoKnownFor;
+
+  /// No description provided for @promptGoToKaraoke.
+  ///
+  /// In en, this message translates to:
+  /// **'My go-to karaoke song is…'**
+  String get promptGoToKaraoke;
+
+  /// No description provided for @promptNeverSayNo.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'ll never say no to…'**
+  String get promptNeverSayNo;
+
+  /// No description provided for @promptBestStory.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask me about the time I…'**
+  String get promptBestStory;
+
+  /// No description provided for @promptPerfectSunday.
+  ///
+  /// In en, this message translates to:
+  /// **'My perfect Sunday looks like…'**
+  String get promptPerfectSunday;
+
+  /// No description provided for @promptHiddenTalent.
+  ///
+  /// In en, this message translates to:
+  /// **'My hidden talent is…'**
+  String get promptHiddenTalent;
+
+  /// No description provided for @promptWinMeOver.
+  ///
+  /// In en, this message translates to:
+  /// **'The way to win me over is…'**
+  String get promptWinMeOver;
+
+  /// No description provided for @promptDebateTopic.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'ll happily debate anyone about…'**
+  String get promptDebateTopic;
+
+  /// No description provided for @setupMeetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Who do you want to meet?'**
+  String get setupMeetTitle;
+
+  /// No description provided for @setupMeetSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick everyone you\'re open to dating. Your duo picks for themselves.'**
+  String get setupMeetSubtitle;
+
+  /// No description provided for @setupMeetNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This is never shown on your profile.'**
+  String get setupMeetNote;
+
+  /// No description provided for @setupRangeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set your range'**
+  String get setupRangeTitle;
+
+  /// No description provided for @setupRangeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Who should show up in your matches?'**
+  String get setupRangeSubtitle;
+
+  /// No description provided for @setupRangeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Your duo\'s settings are combined with yours when you match.'**
+  String get setupRangeNote;
+
+  /// No description provided for @rangeDistance.
+  ///
+  /// In en, this message translates to:
+  /// **'Max distance'**
+  String get rangeDistance;
+
+  /// No description provided for @rangeMiles.
+  ///
+  /// In en, this message translates to:
+  /// **'{miles} miles'**
+  String rangeMiles(int miles);
+
+  /// No description provided for @rangeLookFarther.
+  ///
+  /// In en, this message translates to:
+  /// **'Show duos a little farther away if I run out'**
+  String get rangeLookFarther;
+
+  /// No description provided for @setupGoalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What are you looking for?'**
+  String get setupGoalTitle;
+
+  /// No description provided for @setupGoalSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Be honest. It helps us match you with duos on the same page.'**
+  String get setupGoalSubtitle;
+
+  /// No description provided for @goalSerious.
+  ///
+  /// In en, this message translates to:
+  /// **'Something serious'**
+  String get goalSerious;
+
+  /// No description provided for @goalSeriousDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'A long-term relationship'**
+  String get goalSeriousDetail;
+
+  /// No description provided for @goalFun.
+  ///
+  /// In en, this message translates to:
+  /// **'Something fun'**
+  String get goalFun;
+
+  /// No description provided for @goalFunDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Dates, no pressure'**
+  String get goalFunDetail;
+
+  /// No description provided for @goalFriends.
+  ///
+  /// In en, this message translates to:
+  /// **'New friends'**
+  String get goalFriends;
+
+  /// No description provided for @goalFriendsDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'More people to hang with'**
+  String get goalFriendsDetail;
+
+  /// No description provided for @goalUnsure.
+  ///
+  /// In en, this message translates to:
+  /// **'Still figuring it out'**
+  String get goalUnsure;
+
+  /// No description provided for @goalUnsureDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Open to seeing what happens'**
+  String get goalUnsureDetail;
+
+  /// No description provided for @editHeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Height'**
+  String get editHeight;
+
+  /// No description provided for @editPrompts.
+  ///
+  /// In en, this message translates to:
+  /// **'Your prompts'**
+  String get editPrompts;
+
+  /// No description provided for @rangeAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Age {age}'**
+  String rangeAge(int age);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

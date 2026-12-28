@@ -6,7 +6,7 @@ Dec 13, 2026 · @Katherin
 | --- | --- |
 | Document ID | DD-TDD-001 |
 | Document type | Technical design document (backend and security) |
-| Version | 1.15 |
+| Version | 1.16 |
 | Status | Draft, in review |
 | Owner | Katherin, founding engineer |
 | Reviewers | Security reviewer (to be named), mobile engineer (to be named) |
@@ -17,6 +17,7 @@ Dec 13, 2026 · @Katherin
 
 | Version | Date | Author | Changes |
 | --- | --- | --- | --- |
+| 1.16 | 2026-12-28 | Katherin | Profile setup (DD-UXD-001 section 5.1): new profile answers, `set_up_profile`, `edit_profile` and `my_profile`; 6 photos per person. Gender, who someone wants to meet and their age range can no longer be read by partners or matches (threat T-02). `discover_duos` can look one distance step farther. Email codes last 10 minutes. The phone's own map service turns a city into a location |
 | 1.15 | 2026-12-18 | Katherin | Distance in Discover: `update_location`, `clear_location`, `set_max_distance` (5, 10, 25, 50 or 100 miles; 25 by default) and `my_discovery_settings`. `discover_duos` needs the caller's location and shows only duos within their distance; `complete_profile` no longer takes a location. The app asks for approximate location only |
 | 1.14 | 2026-12-17 | Katherin | Production releases: a `v*` tag on `main` reruns the tests, waits for approval, then applies migrations and deploys the waitlist functions (`docs/production.md`); threat T-19 |
 | 1.13 | 2026-12-17 | Katherin | Website waitlist: the three functions deploy to staging, with a script that checks the per-network limit there (`docs/staging.md`) |
@@ -145,10 +146,10 @@ Twenty-nine tables in two schemas: `public` (reachable from the app through RLS)
 
 | Table | Schema | Holds | Key rules |
 | --- | --- | --- | --- |
-| `profiles` | public | Name, pronouns, gender identity, who they're interested in, age range, bio, city, background color | One row per auth user; background changes only through `set_background()` |
+| `profiles` | public | Name, pronouns, gender identity, who they're interested in, age range, bio, city, height, lifestyle answers, interests, prompts, background color | One row per auth user; background changes only through `set_background()`. The API returns only the columns shown on a profile; gender identity, `show_gender`, who they're interested in, age range and `show_orientation` come back only to their owner, through `my_profile()` |
 | `colors` | public | All 22 colors: white, 6 duo colors, 15 named mixes (key, name, kind, hex, background tint, the two parent colors for a mix) | Read-only reference data, seeded by migration |
-| `profile_sensitive` | private | Birthdate, orientation, exact location (PostGIS point), verification status | Never exposed; age and distance computed server-side |
-| `photos` | public | Storage path, position, moderation status | Photos visible to others unless `rejected` |
+| `profile_sensitive` | private | Birthdate, orientation, exact location (PostGIS point), distance settings, what they're looking for, verification status | Never exposed; age and distance computed server-side |
+| `photos` | public | Storage path, position (1 to 6), moderation status | Photos visible to others unless `rejected` |
 | `duos` | public | Two members, name, color, status, group-hang flag | `member_a < member_b`; unique pair; max 3 active per user |
 | `duo_invites` | public | Hashed invite code, inviter, expiry, result | 7-day expiry, single use; a code is unique among open invites only |
 | `unlocked_colors` | public | User, color, the duo or match that unlocked it | One row per user and color; written only by `create_duo()` and match creation |
@@ -209,6 +210,11 @@ create table public.profiles (
   city text,
   background_color text not null default 'white' references public.colors(key),
   show_orientation boolean not null default false,
+  show_gender boolean not null default true,
+  height_cm int check (height_cm between 91 and 241),
+  drinking text, smoking text, cannabis text, exercise text, kids text, -- each checked against its fixed choices
+  interests text[] not null default '{}',   -- up to 5, from a fixed list
+  prompts jsonb not null default '[]',      -- up to 3 of {"prompt": key, "answer": up to 150 characters}
   created_at timestamptz not null default now(),
   deleted_at timestamptz
 );
@@ -220,6 +226,8 @@ create table private.profile_sensitive (
   location geography(point, 4326),
   location_updated_at timestamptz, -- kept when the location is cleared
   max_distance_miles int not null default 25 check (max_distance_miles in (5, 10, 25, 50, 100)),
+  look_farther boolean not null default false,
+  looking_for text check (looking_for in ('serious', 'fun', 'friends', 'unsure')),
   verified_at timestamptz
 );
 
@@ -347,7 +355,7 @@ language sql stable set search_path = '' as $$
 $$;
 ```
 
-The query also drops duos that are paused, already liked or passed, blocked by any of the four people, missing a photo for either person, or farther than the caller's distance (PostGIS `ST_DWithin` on the private location). A duo is as near as its nearer member, and one where neither person has a location isn't shown. Someone without a location of their own can't browse until they share one. Distance is returned rounded to whole miles. Results are ordered by those whole miles, then newest duo first, so the order doesn't give away finer distances. Distance limits only what Discover shows: existing likes, matches and chats don't change when someone moves.
+The query also drops duos that are paused, already liked or passed, blocked by any of the four people, missing a photo for either person, or farther than the caller's distance (PostGIS `ST_DWithin` on the private location). A duo is as near as its nearer member, and one where neither person has a location isn't shown. Someone without a location of their own can't browse until they share one. Distance is returned rounded to whole miles. Results are ordered by those whole miles, then newest duo first, so the order doesn't give away finer distances. If nobody is left within the caller's distance and they turned on `look_farther`, the query runs once more at the next fixed step (100 miles becomes 150). Distance limits only what Discover shows: existing likes, matches and chats don't change when someone moves.
 
 ## 7. API specification
 
@@ -357,12 +365,15 @@ The app gets plain reads through PostgREST under RLS; every write that touches m
 
 | Function | Does | Guards |
 | --- | --- | --- |
+| `set_up_profile(...)` | Saves every setup answer, the distance and the location in one transaction | Everything `complete_profile` checks, plus height, city, interests, 1 to 3 prompts and the fixed choices. The app, not the server, asks for 2 photos |
+| `edit_profile(...)` | Edits the profile and the setup answers in one transaction, with a new location when the city changed | Same checks; own profile only; never touches birthdate or orientation; 30 per day; the location limit below still applies |
+| `my_profile()` | Returns the caller's own profile with every field | Self only |
 | `complete_profile(...)` | Saves profile and private birthdate, orientation | Age 18+; a stored birthdate can't be changed; refuses a location (use `update_location`) |
 | `update_profile(...)` | Edits name, pronouns, gender identity, interested in, age range and bio | Own profile only; never touches birthdate, orientation or location; 30 per day |
 | `update_location(latitude, longitude)` | Saves the caller's location; returns false, changing nothing, when called too soon | Rounded to \~100 m before storing; at most every 15 minutes, even after `clear_location` |
 | `clear_location()` | Deletes the caller's stored location | Self only |
 | `set_max_distance(miles)` | Sets how far Discover looks | Must be 5, 10, 25, 50 or 100 |
-| `my_discovery_settings()` | Returns whether the caller has a location, and their distance | Self only; never the coordinates |
+| `my_discovery_settings()` | Returns whether the caller has a location, their distance, `look_farther` and what they're looking for | Self only; never the coordinates |
 | `create_invite()` | Returns a one-time duo invite code | 5 open invites per user; 20 per day |
 | `accept_invite(code)` | Creates a pending duo with the inviter; returns null for a code that matches no invite (or a blocked inviter), so the try still counts | 10 tries per hour per user (1 million codes, so guessing an open one is impractical); hash match, not expired, not used, not your own, not already a duo, both under 3 live duos, no block |
 | `create_duo(duo_id, name, color)` | Inviter names the duo and picks its color; activates it and unlocks the color for both | Inviter only; duo pending; one of the 6 duo colors; color not in another live duo of either friend |
@@ -419,7 +430,7 @@ Photos live in a private bucket. An uploaded photo is visible straight away, thr
 4. Other users only ever receive signed URLs that expire in 1 hour, generated by `discover_duos` and profile reads for people they are allowed to see.
 5. Each person in a duo needs at least 1 photo that isn't rejected for the duo to appear in Discover (face detection comes with automated moderation).
 
-Text moderation: first names, bios, cities, custom labels (pronouns, gender, who they date) and duo names pass a filter for slurs and explicit terms on save. It sees through accents, look-alike letters, digits for letters, stretched and spaced-out letters. Words people use for themselves and everyday swearing are allowed; the list is `private.blocked_terms` (`docs/moderation.md`). Orientation stays in `private` and isn't checked. Chat messages are checked asynchronously; a hit sends the sender an "Are you sure?" prompt next time and adds weight to any report. Open reports from 3 different people, or one under-18 report, auto-hide the target until reviewed. A report about a duo counts for both its members.
+Text moderation: first names, bios, cities, custom labels (pronouns, gender, who they date), prompt answers and duo names pass a filter for slurs and explicit terms on save. It sees through accents, look-alike letters, digits for letters, stretched and spaced-out letters. Words people use for themselves and everyday swearing are allowed; the list is `private.blocked_terms` (`docs/moderation.md`). Orientation stays in `private` and isn't checked. Chat messages are checked asynchronously; a hit sends the sender an "Are you sure?" prompt next time and adds weight to any report. Open reports from 3 different people, or one under-18 report, auto-hide the target until reviewed. A report about a duo counts for both its members.
 
 - **Hidden** people's duos leave Discover in both directions and can't match. Their existing chats keep working.
 - **Suspended** people are also signed out and banned, and their matches end.
@@ -432,7 +443,7 @@ Security rests on four layers: who you are (auth), what rows you can touch (RLS 
 
 ### Authentication
 
-- Sign in with Apple, Google, or a 6-digit email code; no passwords stored.
+- Sign in with Apple, Google, or a 6-digit email code that lasts 10 minutes; no passwords stored.
 - Access tokens (JWT) last 1 hour; refresh tokens rotate on every use and are revoked on reuse (Supabase refresh-token rotation + reuse detection on).
 - Tokens stored in iOS Keychain / Android Keystore via `flutter_secure_storage`, never in plain preferences.
 - Re-authentication required for: changing email, unlinking a duo partner, deleting the account.
@@ -481,7 +492,7 @@ RPC rules: every `security definer` function sets `search_path = ''`, checks `au
 | Data | Classification | Protection |
 | --- | --- | --- |
 | Orientation, gender identity, birthdate | Sensitive personal | `private` schema or owner-only columns; orientation never sent to other users unless `show_orientation` is on |
-| Exact location | Sensitive personal | Stored rounded to \~100 m; only distance in whole miles leaves the database; never logged |
+| Exact location | Sensitive personal | Stored rounded to \~100 m; only distance in whole miles leaves the database; never logged. During setup and Edit profile the phone's own service (Apple on iOS, Google on Android) looks up the city name or its position, so that city or position goes to them |
 | Photos | Personal | Private buckets, EXIF stripped, 1-hour signed URLs |
 | Messages | Personal | Encrypted at rest (AES-256 disk encryption), TLS 1.2+ in transit; not end-to-end in v1 so reports can be reviewed |
 | Verification images | Highly sensitive | Kept only by the verification vendor; we store pass/fail + timestamp |
@@ -506,8 +517,8 @@ The highest risks for a dating app are people, not servers: stalkers, catfish, h
 
 | ID | STRIDE category | Threat | Likelihood | Impact | Mitigation |
 | --- | --- | --- | --- | --- | --- |
-| T-01 | Information disclosure | Location stalking: repeated distance checks from fake locations to triangulate someone | Medium | High | Location rounded to \~100 m; distance in whole miles with a 1-mile floor, and results sorted by whole miles; fixed distance choices; 300 cards a day; location updates at most every 15 minutes |
-| T-02 | Information disclosure | Outing someone by reading their orientation or gender identity | Low | High | Orientation in `private` schema with opt-in display; no orientation in analytics, logs or push |
+| T-01 | Information disclosure | Location stalking: repeated distance checks from fake locations to triangulate someone | Medium | High | Location rounded to \~100 m; distance in whole miles with a 1-mile floor, and results sorted by whole miles; fixed distance choices; 300 cards a day; location updates at most every 15 minutes; `look_farther` only moves to the next fixed step |
+| T-02 | Information disclosure | Outing someone by reading their orientation or gender identity | Low | High | Orientation in `private` schema with opt-in display; column grants stop partners and matches reading gender identity, who someone wants to meet or their age range; none of it in analytics, logs or push |
 | T-03 | Information disclosure | Profile scraping by paging through all users | Medium | Medium | No open profile reads; Discover returns 20 at a time, 300 per day; photo URLs expire in 1 hour |
 | T-04 | Spoofing | Catfishing and bot accounts using stolen photos | High | High | Selfie liveness, face match to photos, App Attest / Play Integrity, new-account limits |
 | T-05 | Spoofing | Minor signs up claiming to be 18+ | Medium | High | Birthdate check, verification age match, moderation "likely minor" flag, immediate hold and review |

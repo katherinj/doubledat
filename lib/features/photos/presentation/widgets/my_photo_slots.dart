@@ -12,7 +12,7 @@ import '../my_photos_controller.dart';
 import 'person_photo.dart';
 import 'photo_slot_parts.dart';
 
-/// My three photo slots (D02 Your profile): the main photo, two more, and a + for the next free slot.
+/// My six photo slots: the main photo, five more, and a + for the next free slot.
 /// Tapping a photo offers "Make main photo" and "Remove"; tapping + offers camera or library.
 class MyPhotoSlots extends ConsumerWidget {
   const MyPhotoSlots({super.key});
@@ -26,7 +26,7 @@ class MyPhotoSlots extends ConsumerWidget {
       AsyncData(:final value) => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          PhotoSlotRow(
+          PhotoSlotRows(
             children: [
               for (var i = 0; i < maxPhotos; i++)
                 if (i < value.photos.length)
@@ -68,7 +68,16 @@ class MyPhotoSlots extends ConsumerWidget {
           TextButton(onPressed: () => ref.invalidate(myPhotosControllerProvider), child: Text(l10n.photosRetry)),
         ],
       ),
-      _ => const PhotoSlotRow(children: [BusyPhotoSlot(), EmptyPhotoSlot(), EmptyPhotoSlot()]),
+      _ => const PhotoSlotRows(
+        children: [
+          BusyPhotoSlot(),
+          EmptyPhotoSlot(),
+          EmptyPhotoSlot(),
+          EmptyPhotoSlot(),
+          EmptyPhotoSlot(),
+          EmptyPhotoSlot(),
+        ],
+      ),
     };
   }
 
