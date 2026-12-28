@@ -14,10 +14,13 @@ const prerenderPages: Plugin = {
     // Confirm and leave pages render in the browser: they do nothing without it.
     if (path.startsWith("/waitlist/")) return html;
     const isPrivacy = path.startsWith("/privacy/");
+    const isTerms = path.startsWith("/terms/");
+    const isCookies = path.startsWith("/cookies/");
     const isTrouble = path === "/404.html";
-    if (server && !isPrivacy && !isTrouble) return html;
+    if (server && !isPrivacy && !isTerms && !isCookies && !isTrouble) return html;
     const { module } = await runnerImport<typeof import("./src/prerender")>("./src/prerender.tsx");
     if (isTrouble) return module.prerenderTrouble(html);
+    if (isTerms || isCookies) return module.prerenderLegal(html, isTerms ? "terms" : "cookies");
     return isPrivacy ? module.prerenderPrivacy(html, module.isWaitlistOpen(env)) : module.prerender(html);
   },
 };
@@ -29,6 +32,8 @@ export default defineConfig({
       input: [
         "index.html",
         "privacy/index.html",
+        "terms/index.html",
+        "cookies/index.html",
         "waitlist/confirm/index.html",
         "waitlist/leave/index.html",
         "404.html",

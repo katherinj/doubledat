@@ -4,13 +4,23 @@ import privacyHtml from "../privacy/index.html?raw";
 import robots from "../public/robots.txt?raw";
 import manifest from "../public/site.webmanifest?raw";
 import sitemap from "../public/sitemap.xml?raw";
+import cookiesHtml from "../cookies/index.html?raw";
+import termsHtml from "../terms/index.html?raw";
 import confirmHtml from "../waitlist/confirm/index.html?raw";
 import leaveHtml from "../waitlist/leave/index.html?raw";
 import { closing, faq, footer, hero, promises, steps } from "./content";
 import { prerender } from "./prerender";
 
 const site = "https://doubledat.co/";
-const pages = { home: indexHtml, privacy: privacyHtml, confirm: confirmHtml, leave: leaveHtml, "404": notFoundHtml };
+const pages = {
+  home: indexHtml,
+  privacy: privacyHtml,
+  terms: termsHtml,
+  cookies: cookiesHtml,
+  confirm: confirmHtml,
+  leave: leaveHtml,
+  "404": notFoundHtml,
+};
 const parse = (html: string) => new DOMParser().parseFromString(html, "text/html");
 const doc = parse(indexHtml);
 const meta = (name: string) =>

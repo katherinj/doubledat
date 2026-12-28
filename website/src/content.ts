@@ -226,7 +226,9 @@ export const footer = {
     { label: "TikTok", href: "https://www.tiktok.com/@doubledatco" },
   ] as const,
   links: [
+    { label: "Terms", href: "/terms/" },
     { label: "Privacy", href: "/privacy/" },
+    { label: "Cookies", href: "/cookies/" },
     { label: "Contact", href: "mailto:privacy@doubledat.co" },
   ],
   copyright: (year: number) => `© ${year} Double Dat · Connections come in pairs`,
