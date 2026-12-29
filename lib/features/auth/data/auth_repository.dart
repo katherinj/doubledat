@@ -105,9 +105,9 @@ Failure mapAuthException(AuthException e, {required bool isVerify}) {
   if (code == ErrorCode.reauthenticationNeeded.code || code == ErrorCode.sessionNotFound.code) {
     return const SignInAgainFailure();
   }
-  if (isVerify && (code == ErrorCode.otpExpired.code || e.statusCode == '403' || e.statusCode == '400')) {
-    return const InvalidCodeFailure();
-  }
+  // The server gives a wrong code and an expired one the same answer.
+  if (isVerify && code == ErrorCode.otpExpired.code) return const InvalidCodeFailure();
+  if (isVerify && code == ErrorCode.userBanned.code) return const EmailUnavailableFailure();
   return unexpected(e);
 }
 

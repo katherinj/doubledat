@@ -261,6 +261,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errorInvalidCode => 'That code didn\'t work. Check it or send a new one.';
 
   @override
+  String get errorIncompleteCode => 'Fill in all 6 numbers.';
+
+  @override
+  String get errorEmailUnavailable =>
+      'This email can\'t be used right now. If you just deleted your account, try again in a day.';
+
+  @override
   String get errorTooManyRequests => 'Too many tries. Wait a minute, then try again.';
 
   @override

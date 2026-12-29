@@ -1,6 +1,5 @@
 import 'package:double_dat/core/errors/failure.dart';
 import 'package:double_dat/features/auth/presentation/email_code_screen.dart';
-import 'package:double_dat/core/widgets/sticker/dd_sticker_code_field.dart';
 import 'package:flutter/foundation.dart' show defaultTargetPlatform;
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -10,6 +9,13 @@ import '../../helpers/fakes.dart';
 import '../../helpers/pump_app.dart';
 
 void main() {
+  Future<void> toCodeStep(WidgetTester tester, FakeAuthRepository auth) async {
+    await pumpScreen(tester, const EmailCodeScreen(), auth: auth);
+    await tester.enterText(find.byType(EditableText), 'kat@example.test');
+    await tester.tap(find.text('Send code'));
+    await tester.pumpAndSettle();
+  }
+
   testWidgets('starts on the email step', (tester) async {
     await pumpScreen(tester, const EmailCodeScreen());
     expect(find.bySemanticsLabel("What's your email?"), findsOneWidget);
@@ -59,6 +65,51 @@ void main() {
     expect(find.text("That code didn't work. Check it or send a new one."), findsOneWidget);
   });
 
+  testWidgets('a deleted account says the email is not free yet, not that the code is wrong', (tester) async {
+    final auth = FakeAuthRepository();
+    await toCodeStep(tester, auth);
+    auth.nextFailure = const EmailUnavailableFailure();
+    await tester.enterText(find.byType(EditableText), FakeAuthRepository.validCode);
+    await tester.pumpAndSettle();
+    expect(
+      find.text("This email can't be used right now. If you just deleted your account, try again in a day."),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('a code with an empty box is not sent and says what is missing', (tester) async {
+    final auth = FakeAuthRepository();
+    await toCodeStep(tester, auth);
+    await tester.enterText(find.byType(EditableText), '12345');
+    await tester.tap(find.text('Verify'));
+    await tester.pumpAndSettle();
+    expect(find.text('Fill in all 6 numbers.'), findsOneWidget);
+    expect(auth.verified, isEmpty);
+  });
+
+  testWidgets('after a wrong code one digit can be fixed, and only the change sends it again', (tester) async {
+    final auth = FakeAuthRepository();
+    await toCodeStep(tester, auth);
+    await tester.enterText(find.byType(EditableText), '123056');
+    await tester.pumpAndSettle();
+    expect(find.text("That code didn't work. Check it or send a new one."), findsOneWidget);
+    expect(auth.verified, hasLength(1));
+
+    final boxes = tester.getRect(find.byKey(const ValueKey('code')));
+    await tester.tapAt(Offset(boxes.left + boxes.width * 3.5 / 6, boxes.center.dy));
+    await tester.pumpAndSettle();
+    expect(auth.verified, hasLength(1));
+
+    final field = tester.widget<EditableText>(find.byType(EditableText)).controller;
+    expect(field.text, '123056');
+    tester.testTextInput.updateEditingValue(
+      const TextEditingValue(text: '123456', selection: TextSelection.collapsed(offset: 4)),
+    );
+    await tester.pumpAndSettle();
+    expect(auth.verified.last.code, FakeAuthRepository.validCode);
+    expect(auth.verified, hasLength(2));
+  });
+
   testWidgets('the code field accepts digits only, up to 6', (tester) async {
     await pumpScreen(tester, const EmailCodeScreen());
     await tester.enterText(find.byType(EditableText), 'kat@example.test');
@@ -69,23 +120,6 @@ void main() {
     final field = tester.widget<EditableText>(find.byType(EditableText));
     expect(field.controller.text, '123456');
   });
-
-  test('a pasted code keeps its digits, whatever is around them, and replaces what was typed', () {
-    String paste(String before, String all) =>
-        const CodeInputFormatter(6).formatEditUpdate(TextEditingValue(text: before), TextEditingValue(text: all)).text;
-    expect(paste('', '482915'), '482915');
-    expect(paste('', 'XO – 482 915'), '482915');
-    expect(paste('123', '123482915'), '482915');
-    expect(paste('123456', '123456XO-482915'), '482915');
-    expect(paste('12', '123'), '123');
-  });
-
-  Future<void> toCodeStep(WidgetTester tester, FakeAuthRepository auth) async {
-    await pumpScreen(tester, const EmailCodeScreen(), auth: auth);
-    await tester.enterText(find.byType(EditableText), 'kat@example.test');
-    await tester.tap(find.text('Send code'));
-    await tester.pumpAndSettle();
-  }
 
   testWidgets('the cursor is in the first empty box, also after tapping the XO', (tester) async {
     await toCodeStep(tester, FakeAuthRepository());

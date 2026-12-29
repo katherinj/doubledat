@@ -565,6 +565,18 @@ abstract class AppLocalizations {
   /// **'That code didn\'t work. Check it or send a new one.'**
   String get errorInvalidCode;
 
+  /// No description provided for @errorIncompleteCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill in all 6 numbers.'**
+  String get errorIncompleteCode;
+
+  /// No description provided for @errorEmailUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This email can\'t be used right now. If you just deleted your account, try again in a day.'**
+  String get errorEmailUnavailable;
+
   /// No description provided for @errorTooManyRequests.
   ///
   /// In en, this message translates to:

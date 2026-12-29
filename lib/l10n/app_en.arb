@@ -140,6 +140,8 @@
   "errorNetwork": "We couldn't reach Double Dat. Check your connection and try again.",
   "errorInvalidEmail": "Enter an email like name@example.com.",
   "errorInvalidCode": "That code didn't work. Check it or send a new one.",
+  "errorIncompleteCode": "Fill in all 6 numbers.",
+  "errorEmailUnavailable": "This email can't be used right now. If you just deleted your account, try again in a day.",
   "errorTooManyRequests": "Too many tries. Wait a minute, then try again.",
   "errorFirstName": "Enter your first name (up to 40 characters).",
   "errorBirthday": "Enter your birthday as month, day and year.",
