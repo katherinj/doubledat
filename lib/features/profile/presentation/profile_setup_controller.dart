@@ -20,9 +20,12 @@ abstract class ProfileSetupState with _$ProfileSetupState {
   const factory ProfileSetupState({
     @Default(SetupStep.about) SetupStep step,
 
-    /// The height wheel starts at 5 ft 6 in.
+    /// The height ruler starts at 5 ft 6 in.
     @Default(ProfileAnswers(heightCm: 168)) ProfileAnswers answers,
     @Default(false) bool busy,
+
+    /// The birthday someone already said is theirs, so going back doesn't ask again.
+    DateTime? confirmedBirthdate,
 
     /// The profile exists and only photos are left, so the answers can't change here anymore.
     @Default(false) bool saved,
@@ -60,6 +63,15 @@ class ProfileSetupController extends _$ProfileSetupController {
       if (ref.mounted) state = state.copyWith(failure: failure);
     }
   }
+
+  /// The birthday to double-check before leaving the first step: valid, and not confirmed yet.
+  DateTime? birthdayToConfirm({required DateTime today}) {
+    final birthdate = state.answers.birthdate;
+    if (state.step != SetupStep.about || birthdate == state.confirmedBirthdate) return null;
+    return checkStep(state.step, state.answers, today: today, photos: 0) == null ? birthdate : null;
+  }
+
+  void confirmBirthday(DateTime birthdate) => state = state.copyWith(confirmedBirthdate: birthdate);
 
   /// Checks this step, then moves to the next one, or saves everything after the last.
   Future<void> next({required DateTime today}) async {

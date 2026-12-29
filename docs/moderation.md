@@ -80,3 +80,14 @@ The copy is deleted automatically after a year. The photo files aren't: remove t
 ```sql
 select * from private.audit_log order by id desc limit 50;
 ```
+
+## See why people delete their accounts
+
+Answers are optional and anonymous, and are deleted after a year.
+
+```sql
+select month, coalesce(reason, 'no reason picked') as reason, count(*) from private.deletion_feedback
+group by 1, 2 order by 1 desc, 3 desc;
+
+select month, reason, comment from private.deletion_feedback where comment is not null order by month desc;
+```

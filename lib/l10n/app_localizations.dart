@@ -1915,29 +1915,77 @@ abstract class AppLocalizations {
   /// **'You\'re signed out right away, and everything is gone within 30 days.'**
   String get deletePointTiming;
 
-  /// No description provided for @deleteSendCode.
+  /// No description provided for @deleteWhyTitle.
   ///
   /// In en, this message translates to:
-  /// **'Email me a code'**
-  String get deleteSendCode;
+  /// **'Why are you leaving?'**
+  String get deleteWhyTitle;
 
-  /// No description provided for @deleteCodeExplain.
+  /// No description provided for @deleteWhyBody.
   ///
   /// In en, this message translates to:
-  /// **'To make sure it\'s you, we\'ll send a code to {email}.'**
-  String deleteCodeExplain(String email);
+  /// **'Optional. We save your answer without your name or account.'**
+  String get deleteWhyBody;
 
-  /// No description provided for @deleteCodeTitle.
+  /// No description provided for @deleteReasonMetSomeone.
   ///
   /// In en, this message translates to:
-  /// **'Enter your code'**
-  String get deleteCodeTitle;
+  /// **'I met someone'**
+  String get deleteReasonMetSomeone;
 
-  /// No description provided for @deleteCodeSubtitle.
+  /// No description provided for @deleteReasonFewDuos.
   ///
   /// In en, this message translates to:
-  /// **'We sent a 6-digit code to {email}.'**
-  String deleteCodeSubtitle(String email);
+  /// **'Not enough duos near me'**
+  String get deleteReasonFewDuos;
+
+  /// No description provided for @deleteReasonMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'I didn\'t like my matches'**
+  String get deleteReasonMatches;
+
+  /// No description provided for @deleteReasonNotWorking.
+  ///
+  /// In en, this message translates to:
+  /// **'Something wasn\'t working'**
+  String get deleteReasonNotWorking;
+
+  /// No description provided for @deleteReasonPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy or safety'**
+  String get deleteReasonPrivacy;
+
+  /// No description provided for @deleteReasonBreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Taking a break'**
+  String get deleteReasonBreak;
+
+  /// No description provided for @deleteReasonOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Something else'**
+  String get deleteReasonOther;
+
+  /// No description provided for @deleteCommentLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything you\'d like to tell us?'**
+  String get deleteCommentLabel;
+
+  /// No description provided for @deleteWord.
+  ///
+  /// In en, this message translates to:
+  /// **'delete'**
+  String get deleteWord;
+
+  /// No description provided for @deleteTypeWord.
+  ///
+  /// In en, this message translates to:
+  /// **'Type {word} to confirm'**
+  String deleteTypeWord(String word);
 
   /// No description provided for @deleteConfirm.
   ///
@@ -1945,29 +1993,11 @@ abstract class AppLocalizations {
   /// **'Delete my account'**
   String get deleteConfirm;
 
-  /// No description provided for @deleteCodeResent.
-  ///
-  /// In en, this message translates to:
-  /// **'We sent a new code.'**
-  String get deleteCodeResent;
-
-  /// No description provided for @deleteResend.
-  ///
-  /// In en, this message translates to:
-  /// **'Send a new code'**
-  String get deleteResend;
-
   /// No description provided for @deleteKeep.
   ///
   /// In en, this message translates to:
   /// **'Keep my account'**
   String get deleteKeep;
-
-  /// No description provided for @errorReauthRequired.
-  ///
-  /// In en, this message translates to:
-  /// **'That code is too old now. Send a new one to finish.'**
-  String get errorReauthRequired;
 
   /// No description provided for @errorExportLimit.
   ///
@@ -2544,6 +2574,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'YYYY'**
   String get birthdayYearHint;
+
+  /// No description provided for @ageConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re {age}?'**
+  String ageConfirmTitle(int age);
+
+  /// No description provided for @ageConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Born {date}. You can\'t change this later.'**
+  String ageConfirmBody(String date);
+
+  /// No description provided for @ageConfirmYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, that\'s me'**
+  String get ageConfirmYes;
+
+  /// No description provided for @ageConfirmFix.
+  ///
+  /// In en, this message translates to:
+  /// **'Fix my birthday'**
+  String get ageConfirmFix;
 
   /// No description provided for @setupGenderTitle.
   ///

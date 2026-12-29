@@ -15,8 +15,9 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$ProfileSetupState {
 
- SetupStep get step;/// The height wheel starts at 5 ft 6 in.
- ProfileAnswers get answers; bool get busy;/// The profile exists and only photos are left, so the answers can't change here anymore.
+ SetupStep get step;/// The height ruler starts at 5 ft 6 in.
+ ProfileAnswers get answers; bool get busy;/// The birthday someone already said is theirs, so going back doesn't ask again.
+ DateTime? get confirmedBirthdate;/// The profile exists and only photos are left, so the answers can't change here anymore.
  bool get saved; Failure? get failure;
 /// Create a copy of ProfileSetupState
 /// with the given fields replaced by the non-null parameter values.
@@ -29,20 +30,20 @@ $ProfileSetupStateCopyWith<ProfileSetupState> get copyWith => _$ProfileSetupStat
 @override
 bool operator ==(Object other) {
   final _this = this as ProfileSetupState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProfileSetupState&&(identical(other.step, _this.step) || other.step == _this.step)&&(identical(other.answers, _this.answers) || other.answers == _this.answers)&&(identical(other.busy, _this.busy) || other.busy == _this.busy)&&(identical(other.saved, _this.saved) || other.saved == _this.saved)&&(identical(other.failure, _this.failure) || other.failure == _this.failure));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProfileSetupState&&(identical(other.step, _this.step) || other.step == _this.step)&&(identical(other.answers, _this.answers) || other.answers == _this.answers)&&(identical(other.busy, _this.busy) || other.busy == _this.busy)&&(identical(other.confirmedBirthdate, _this.confirmedBirthdate) || other.confirmedBirthdate == _this.confirmedBirthdate)&&(identical(other.saved, _this.saved) || other.saved == _this.saved)&&(identical(other.failure, _this.failure) || other.failure == _this.failure));
 }
 
 
 @override
 int get hashCode {
   final _this = this as ProfileSetupState;
-  return Object.hash(runtimeType,_this.step,_this.answers,_this.busy,_this.saved,_this.failure);
+  return Object.hash(runtimeType,_this.step,_this.answers,_this.busy,_this.confirmedBirthdate,_this.saved,_this.failure);
 }
 
 @override
 String toString() {
   final _this = this as ProfileSetupState;
-  return 'ProfileSetupState(step: ${_this.step}, answers: ${_this.answers}, busy: ${_this.busy}, saved: ${_this.saved}, failure: ${_this.failure})';
+  return 'ProfileSetupState(step: ${_this.step}, answers: ${_this.answers}, busy: ${_this.busy}, confirmedBirthdate: ${_this.confirmedBirthdate}, saved: ${_this.saved}, failure: ${_this.failure})';
 }
 
 
@@ -53,7 +54,7 @@ abstract mixin class $ProfileSetupStateCopyWith<$Res>  {
   factory $ProfileSetupStateCopyWith(ProfileSetupState value, $Res Function(ProfileSetupState) _then) = _$ProfileSetupStateCopyWithImpl;
 @useResult
 $Res call({
- SetupStep step, ProfileAnswers answers, bool busy, bool saved, Failure? failure
+ SetupStep step, ProfileAnswers answers, bool busy, DateTime? confirmedBirthdate, bool saved, Failure? failure
 });
 
 
@@ -70,12 +71,13 @@ class _$ProfileSetupStateCopyWithImpl<$Res>
 
 /// Create a copy of ProfileSetupState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? step = null,Object? answers = null,Object? busy = null,Object? saved = null,Object? failure = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? step = null,Object? answers = null,Object? busy = null,Object? confirmedBirthdate = freezed,Object? saved = null,Object? failure = freezed,}) {
   return _then(ProfileSetupState(
 step: null == step ? _self.step : step // ignore: cast_nullable_to_non_nullable
 as SetupStep,answers: null == answers ? _self.answers : answers // ignore: cast_nullable_to_non_nullable
 as ProfileAnswers,busy: null == busy ? _self.busy : busy // ignore: cast_nullable_to_non_nullable
-as bool,saved: null == saved ? _self.saved : saved // ignore: cast_nullable_to_non_nullable
+as bool,confirmedBirthdate: freezed == confirmedBirthdate ? _self.confirmedBirthdate : confirmedBirthdate // ignore: cast_nullable_to_non_nullable
+as DateTime?,saved: null == saved ? _self.saved : saved // ignore: cast_nullable_to_non_nullable
 as bool,failure: freezed == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
 as Failure?,
   ));
@@ -171,10 +173,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( SetupStep step,  ProfileAnswers answers,  bool busy,  bool saved,  Failure? failure)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( SetupStep step,  ProfileAnswers answers,  bool busy,  DateTime? confirmedBirthdate,  bool saved,  Failure? failure)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ProfileSetupState() when $default != null:
-return $default(_that.step,_that.answers,_that.busy,_that.saved,_that.failure);case _:
+return $default(_that.step,_that.answers,_that.busy,_that.confirmedBirthdate,_that.saved,_that.failure);case _:
   return orElse();
 
 }
@@ -192,10 +194,10 @@ return $default(_that.step,_that.answers,_that.busy,_that.saved,_that.failure);c
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( SetupStep step,  ProfileAnswers answers,  bool busy,  bool saved,  Failure? failure)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( SetupStep step,  ProfileAnswers answers,  bool busy,  DateTime? confirmedBirthdate,  bool saved,  Failure? failure)  $default,) {final _that = this;
 switch (_that) {
 case _ProfileSetupState():
-return $default(_that.step,_that.answers,_that.busy,_that.saved,_that.failure);case _:
+return $default(_that.step,_that.answers,_that.busy,_that.confirmedBirthdate,_that.saved,_that.failure);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -212,10 +214,10 @@ return $default(_that.step,_that.answers,_that.busy,_that.saved,_that.failure);c
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( SetupStep step,  ProfileAnswers answers,  bool busy,  bool saved,  Failure? failure)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( SetupStep step,  ProfileAnswers answers,  bool busy,  DateTime? confirmedBirthdate,  bool saved,  Failure? failure)?  $default,) {final _that = this;
 switch (_that) {
 case _ProfileSetupState() when $default != null:
-return $default(_that.step,_that.answers,_that.busy,_that.saved,_that.failure);case _:
+return $default(_that.step,_that.answers,_that.busy,_that.confirmedBirthdate,_that.saved,_that.failure);case _:
   return null;
 
 }
@@ -227,13 +229,15 @@ return $default(_that.step,_that.answers,_that.busy,_that.saved,_that.failure);c
 
 
 class _ProfileSetupState implements ProfileSetupState {
-  const _ProfileSetupState({this.step = SetupStep.about, this.answers = const ProfileAnswers(heightCm: 168), this.busy = false, this.saved = false, this.failure});
+  const _ProfileSetupState({this.step = SetupStep.about, this.answers = const ProfileAnswers(heightCm: 168), this.busy = false, this.confirmedBirthdate, this.saved = false, this.failure});
   
 
 @override@JsonKey() final  SetupStep step;
-/// The height wheel starts at 5 ft 6 in.
+/// The height ruler starts at 5 ft 6 in.
 @override@JsonKey() final  ProfileAnswers answers;
 @override@JsonKey() final  bool busy;
+/// The birthday someone already said is theirs, so going back doesn't ask again.
+@override final  DateTime? confirmedBirthdate;
 /// The profile exists and only photos are left, so the answers can't change here anymore.
 @override@JsonKey() final  bool saved;
 @override final  Failure? failure;
@@ -248,18 +252,18 @@ _$ProfileSetupStateCopyWith<_ProfileSetupState> get copyWith => __$ProfileSetupS
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProfileSetupState&&(identical(other.step, step) || other.step == step)&&(identical(other.answers, answers) || other.answers == answers)&&(identical(other.busy, busy) || other.busy == busy)&&(identical(other.saved, saved) || other.saved == saved)&&(identical(other.failure, failure) || other.failure == failure));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProfileSetupState&&(identical(other.step, step) || other.step == step)&&(identical(other.answers, answers) || other.answers == answers)&&(identical(other.busy, busy) || other.busy == busy)&&(identical(other.confirmedBirthdate, confirmedBirthdate) || other.confirmedBirthdate == confirmedBirthdate)&&(identical(other.saved, saved) || other.saved == saved)&&(identical(other.failure, failure) || other.failure == failure));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,step,answers,busy,saved,failure);
+    return Object.hash(runtimeType,step,answers,busy,confirmedBirthdate,saved,failure);
 }
 
 @override
 String toString() {
-    return 'ProfileSetupState(step: $step, answers: $answers, busy: $busy, saved: $saved, failure: $failure)';
+    return 'ProfileSetupState(step: $step, answers: $answers, busy: $busy, confirmedBirthdate: $confirmedBirthdate, saved: $saved, failure: $failure)';
 }
 
 
@@ -270,7 +274,7 @@ abstract mixin class _$ProfileSetupStateCopyWith<$Res> implements $ProfileSetupS
   factory _$ProfileSetupStateCopyWith(_ProfileSetupState value, $Res Function(_ProfileSetupState) _then) = __$ProfileSetupStateCopyWithImpl;
 @override @useResult
 $Res call({
- SetupStep step, ProfileAnswers answers, bool busy, bool saved, Failure? failure
+ SetupStep step, ProfileAnswers answers, bool busy, DateTime? confirmedBirthdate, bool saved, Failure? failure
 });
 
 
@@ -287,12 +291,13 @@ class __$ProfileSetupStateCopyWithImpl<$Res>
 
 /// Create a copy of ProfileSetupState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? step = null,Object? answers = null,Object? busy = null,Object? saved = null,Object? failure = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? step = null,Object? answers = null,Object? busy = null,Object? confirmedBirthdate = freezed,Object? saved = null,Object? failure = freezed,}) {
   return _then(_ProfileSetupState(
 step: null == step ? _self.step : step // ignore: cast_nullable_to_non_nullable
 as SetupStep,answers: null == answers ? _self.answers : answers // ignore: cast_nullable_to_non_nullable
 as ProfileAnswers,busy: null == busy ? _self.busy : busy // ignore: cast_nullable_to_non_nullable
-as bool,saved: null == saved ? _self.saved : saved // ignore: cast_nullable_to_non_nullable
+as bool,confirmedBirthdate: freezed == confirmedBirthdate ? _self.confirmedBirthdate : confirmedBirthdate // ignore: cast_nullable_to_non_nullable
+as DateTime?,saved: null == saved ? _self.saved : saved // ignore: cast_nullable_to_non_nullable
 as bool,failure: freezed == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
 as Failure?,
   ));

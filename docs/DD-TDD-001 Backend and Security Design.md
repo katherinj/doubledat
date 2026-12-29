@@ -6,7 +6,7 @@ Dec 13, 2026 · @Katherin
 | --- | --- |
 | Document ID | DD-TDD-001 |
 | Document type | Technical design document (backend and security) |
-| Version | 1.16 |
+| Version | 1.18 |
 | Status | Draft, in review |
 | Owner | Katherin, founding engineer |
 | Reviewers | Security reviewer (to be named), mobile engineer (to be named) |
@@ -17,6 +17,7 @@ Dec 13, 2026 · @Katherin
 
 | Version | Date | Author | Changes |
 | --- | --- | --- | --- |
+| 1.18 | 2026-12-29 | Katherin | Deleting an account asks the person to type "delete" instead of an email code, and can save an anonymous reason (sections 10 to 12, threat T-06) |
 | 1.17 | 2026-12-29 | Katherin | Accounts have a password, set right after the email code (section 10, threat T-06) |
 | 1.16 | 2026-12-28 | Katherin | Profile setup (DD-UXD-001 section 5.1): new profile answers, `set_up_profile`, `edit_profile` and `my_profile`; 6 photos per person. Gender, who someone wants to meet and their age range can no longer be read by partners or matches (threat T-02). `discover_duos` can look one distance step farther. Email codes last 10 minutes. The phone's own map service turns a city into a location |
 | 1.15 | 2026-12-18 | Katherin | Distance in Discover: `update_location`, `clear_location`, `set_max_distance` (5, 10, 25, 50 or 100 miles; 25 by default) and `my_discovery_settings`. `discover_duos` needs the caller's location and shows only duos within their distance; `complete_profile` no longer takes a location. The app asks for approximate location only |
@@ -166,6 +167,7 @@ Twenty-nine tables in two schemas: `public` (reachable from the app through RLS)
 | `account_holds` | private | Who is hidden or suspended, and whether reports did it automatically | Staff functions and `report()` only; never shown |
 | `blocked_terms` | private | Words and phrases the text filter refuses | Staff edit it; never shown |
 | `evidence` | private | A preserved copy of an account, for legal reports | Staff only; outlives the account; deleted after 1 year |
+| `deletion_feedback` | private | Why people deleted their accounts: a reason, a comment and the month | Staff only; no user id or exact time; deleted after 1 year |
 | `audit_log` | private | Security-relevant events, including every staff decision | Append-only |
 | `waitlist_signups` | private | Website visitors' email, area, optional phone and referral source, status and dates | `join_waitlist` (service role) only; keeps only a keyed hash once someone leaves; deleted on the schedule in `docs/waitlist.md` |
 | `waitlist_consents` | private | Consent given, confirmed, withdrawn or suppressed, with the notice version | Never edited; deleted with the signup |
@@ -388,7 +390,7 @@ The app gets plain reads through PostgREST under RLS; every write that touches m
 | `block_user(user_id)` | Blocks across all duos, ends shared matches | Self only |
 | `report(target_type, target_id, reason, details)` | Files a report into `private.reports` | 10 per day; details 1,000 characters |
 | `create_plan`, `add_plan_option`, `vote_plan` | Planning screen | Match members only |
-| `request_account_deletion()` | Starts deletion | Self only; re-auth required |
+| `request_account_deletion(reason, comment)` | Starts deletion; saves the optional reason and comment anonymously | Self only; known reasons; comment up to 500 characters |
 
 ### Edge Functions (server-only keys)
 
@@ -452,7 +454,8 @@ Security rests on four layers: who you are (auth), what rows you can touch (RLS 
 - The app marks accounts that have a password in their own metadata. People can edit that, so it only picks the next screen and never grants access.
 - Access tokens (JWT) last 1 hour; refresh tokens rotate on every use and are revoked on reuse (Supabase refresh-token rotation + reuse detection on).
 - Tokens stored in iOS Keychain / Android Keystore via `flutter_secure_storage`, never in plain preferences.
-- Re-authentication required for: changing email, unlinking a duo partner, deleting the account.
+- Re-authentication required for: changing email, unlinking a duo partner.
+- Deleting the account needs only the word "delete" typed in the app. That stops accidents, not someone holding an unlocked phone or a stolen session: they could delete the account for good. Accepted so leaving is easy.
 - Selfie liveness verification required before a user can like or message; age from the verification provider must match the stated birthdate within 1 year or the account is held for review.
 
 ### Authorization (Row Level Security)
@@ -528,7 +531,7 @@ The highest risks for a dating app are people, not servers: stalkers, catfish, h
 | T-03 | Information disclosure | Profile scraping by paging through all users | Medium | Medium | No open profile reads; Discover returns 20 at a time, 300 per day; photo URLs expire in 1 hour |
 | T-04 | Spoofing | Catfishing and bot accounts using stolen photos | High | High | Selfie liveness, face match to photos, App Attest / Play Integrity, new-account limits |
 | T-05 | Spoofing | Minor signs up claiming to be 18+ | Medium | High | Birthdate check, verification age match, moderation "likely minor" flag, immediate hold and review |
-| T-06 | Spoofing | Account takeover via stolen email or SIM swap | Low | High | Email confirmed by code before a password counts, 8-character minimum, common passwords refused, sign-in rate limits, refresh-token rotation with reuse detection, new-device email, re-auth for sensitive actions |
+| T-06 | Spoofing | Account takeover via stolen email or SIM swap | Low | High | Email confirmed by code before a password counts, 8-character minimum, common passwords refused, sign-in rate limits, refresh-token rotation with reuse detection, new-device email, re-auth for sensitive actions, except deleting the account (accepted, section 10) |
 | T-07 | Spoofing / Tampering | Forged billing webhook grants a free subscription | Low | Medium | Signature check, idempotency keys, entitlement re-check against RevenueCat |
 | T-08 | Tampering | Modified app writes rows directly (fake match, unearned color or mix unlock, background set to a locked color) | Medium | Medium | Direct writes revoked; all state changes only through guarded RPCs; `set_background()` checks `unlocked_colors` |
 | T-09 | Repudiation | User denies sending an abusive message under review | Medium | Medium | Messages immutable to senders except soft delete; reported content kept until the case closes; `audit_log` of safety actions |
@@ -550,6 +553,7 @@ Double Dat collects sensitive data (sexual orientation, gender identity, precise
 - **Consent:** orientation is optional and collected with a separate, explicit consent toggle; location permission is requested only from Discover, after a screen that explains why, with "while using the app" scope and approximate accuracy (`ACCESS_COARSE_LOCATION` on Android, `NSLocationDefaultAccuracyReduced` on iOS). The app rounds it to \~100 m before sending it. "Stop using my location" in Me deletes it. iOS builds for the App Store set `BYPASS_PERMISSION_LOCATION_ALWAYS=1`, so the `geolocator` plugin leaves out the "always" permission the app never uses.
 - **Data minimization:** no contacts upload, no background location, no advertising IDs, no third-party ad SDKs.
 - **User rights:** in-app "Download my data" (JSON export by email within 7 days) and "Delete my account" (personal data erased within 30 days; backups age out within 30 days).
+- **Why people leave:** answering is optional. Answers are kept for a year in `private.deletion_feedback`, with only the month, so they can't be tied to an account. Comments are free text, so someone may still name themselves.
 - **Duo data on deletion:** the deleted person's messages are replaced with "Deleted user"; their duos dissolve; partners keep their unlocked colors.
 - **US state privacy laws:** treat orientation, gender identity and precise location as sensitive data under laws like California's CPRA, and honor opt-out and limit-use requests.
 - **App Store and Google Play:** privacy nutrition labels and data-safety forms filled from this document; Sign in with Apple offered; in-app account deletion required; 17+/Mature age rating; user-generated content rules require report, block and a published moderation contact.

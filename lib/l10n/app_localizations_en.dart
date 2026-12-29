@@ -1033,35 +1033,48 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deletePointTiming => 'You\'re signed out right away, and everything is gone within 30 days.';
 
   @override
-  String get deleteSendCode => 'Email me a code';
+  String get deleteWhyTitle => 'Why are you leaving?';
 
   @override
-  String deleteCodeExplain(String email) {
-    return 'To make sure it\'s you, we\'ll send a code to $email.';
-  }
+  String get deleteWhyBody => 'Optional. We save your answer without your name or account.';
 
   @override
-  String get deleteCodeTitle => 'Enter your code';
+  String get deleteReasonMetSomeone => 'I met someone';
 
   @override
-  String deleteCodeSubtitle(String email) {
-    return 'We sent a 6-digit code to $email.';
+  String get deleteReasonFewDuos => 'Not enough duos near me';
+
+  @override
+  String get deleteReasonMatches => 'I didn\'t like my matches';
+
+  @override
+  String get deleteReasonNotWorking => 'Something wasn\'t working';
+
+  @override
+  String get deleteReasonPrivacy => 'Privacy or safety';
+
+  @override
+  String get deleteReasonBreak => 'Taking a break';
+
+  @override
+  String get deleteReasonOther => 'Something else';
+
+  @override
+  String get deleteCommentLabel => 'Anything you\'d like to tell us?';
+
+  @override
+  String get deleteWord => 'delete';
+
+  @override
+  String deleteTypeWord(String word) {
+    return 'Type $word to confirm';
   }
 
   @override
   String get deleteConfirm => 'Delete my account';
 
   @override
-  String get deleteCodeResent => 'We sent a new code.';
-
-  @override
-  String get deleteResend => 'Send a new code';
-
-  @override
   String get deleteKeep => 'Keep my account';
-
-  @override
-  String get errorReauthRequired => 'That code is too old now. Send a new one to finish.';
 
   @override
   String get errorExportLimit => 'You can download your data 3 times a day. Try again tomorrow.';
@@ -1384,6 +1397,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get birthdayYearHint => 'YYYY';
+
+  @override
+  String ageConfirmTitle(int age) {
+    return 'You\'re $age?';
+  }
+
+  @override
+  String ageConfirmBody(String date) {
+    return 'Born $date. You can\'t change this later.';
+  }
+
+  @override
+  String get ageConfirmYes => 'Yes, that\'s me';
+
+  @override
+  String get ageConfirmFix => 'Fix my birthday';
 
   @override
   String get setupGenderTitle => 'How do you identify?';

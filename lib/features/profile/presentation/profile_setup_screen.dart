@@ -11,6 +11,7 @@ import '../../../l10n/app_localizations.dart';
 import '../domain/profile_answers.dart';
 import '../domain/profile_checks.dart';
 import 'profile_setup_controller.dart';
+import 'widgets/age_dialog.dart';
 import 'widgets/questions/about_question.dart';
 import 'widgets/questions/chip_questions.dart';
 import 'widgets/questions/choice_questions.dart';
@@ -57,7 +58,7 @@ class ProfileSetupScreen extends ConsumerWidget {
           _ => l10n.setupContinue,
         },
         loading: state.busy,
-        onAction: () => controller.next(today: clock()),
+        onAction: () => _next(context, controller),
         error: switch (state.failure) {
           final failure? => failureMessage(l10n, failure),
           null => null,
@@ -76,6 +77,17 @@ class ProfileSetupScreen extends ConsumerWidget {
         children: _questions(l10n, state, controller.update),
       ),
     );
+  }
+
+  /// Moves on, after checking that the birthday gives the right age.
+  Future<void> _next(BuildContext context, ProfileSetupController controller) async {
+    final today = clock();
+    if (controller.birthdayToConfirm(today: today) case final birthdate?) {
+      final right = await confirmAge(context, age: ageOn(birthdate, today), birthdate: birthdate);
+      if (!right || !context.mounted) return;
+      controller.confirmBirthday(birthdate);
+    }
+    await controller.next(today: today);
   }
 
   List<Widget> _questions(AppLocalizations l10n, ProfileSetupState state, UpdateAnswers update) {

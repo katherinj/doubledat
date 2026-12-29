@@ -6,7 +6,7 @@ Dec 13, 2026 · @Katherin
 | --- | --- |
 | Document ID | DD-UXD-001 |
 | Document type | UX/UI design specification |
-| Version | 2.6 |
+| Version | 2.7 |
 | Status | Draft, in review |
 | Owner | Katherin, founding engineer and designer |
 | Reviewers | Mobile engineer (to be named), accessibility reviewer (to be named) |
@@ -17,6 +17,7 @@ Dec 13, 2026 · @Katherin
 
 | Version | Date | Author | Changes |
 | --- | --- | --- | --- |
+| 2.7 | 2026-12-29 | Katherin | The birthday step asks if the age is right (5.1); deleting an account asks to type "delete" and, if they like, why, with no email code (D14) |
 | 2.6 | 2026-12-29 | Katherin | The splash stays for at least one heartbeat, then fades into the next screen; the Welcome sparkles twinkle and drift; text boxes keep the same ink outline and shadow while typing (6.5); the code email uses the sticker look, with the XO sticker before the digits. Accounts have a password (#5): sign-up is email, code, password, profile, and signing in uses email and password. Selected answers and setup progress are pink; height is picked on a ruler that slides sideways; example text in a text box goes away while typing there (5.1, 6.5) |
 | 2.5 | 2026-12-28 | Katherin | Profile setup (D02) follows the sticker canvas: sign-in by email code, eight profile steps, then three "what you're looking for" steps (section 5.1). New answers: height, lifestyle, interests, prompts and what you're looking for. 6 photo slots, at least 2 to finish setup. Pronouns and bio move to Edit profile. Gender can be hidden; who you want to meet and your age range are never shown |
 | 2.4 | 2026-12-27 | Katherin | Sticker look for the splash and Welcome (D01): new section 6.5, bright blue background, sticker logo and buttons, new copy, and links to the Terms, Privacy and Cookies pages. "A friend invited me" leaves Welcome; friends enter their code from the Duos tab. Other screens keep the pastel look |
@@ -140,7 +141,7 @@ Source: "Final Flow", #6 to #18, on the [sticker canvas](https://claude.ai/artif
 | --- | --- | --- |
 | Email, then code | Email address, 6-digit code | The code lasts 10 minutes and checks itself on the last digit; "Resend" after 60 seconds. "XO –" is a sticker, not part of the code: the cursor starts in the first empty box, and pasting keeps only the digits |
 | Password | Password, typed twice | At least 8 characters, not a common one, and both match; an eye button shows it. Going back signs out |
-| 1 | First name, birthday | 18 or over; the birthday can't be changed later; only the age is shown |
+| 1 | First name, birthday | 18 or over; a pop-up ("You're 28?") confirms the age, once per birthday, because it can't be changed later; only the age is shown |
 | 2 | How you identify | Woman, man, nonbinary (at least one, because matching uses them), plus "Add your own words"; a checkbox shows or hides it on the profile |
 | 3 | Height | 3'0" to 7'11", on a ruler that slides sideways ("Height options", F), in feet and inches or centimeters |
 | 4 | Where you live | Current location, or a typed city that the phone can find; only the city is shown |
@@ -476,7 +477,7 @@ Safety tools are one tap from every other duo, and sensitive identity details ar
 - **Report and block (D12):** from any duo card, duo profile, chat header or long-pressed message. Reasons: seems under 18, fake profile, harassment or hate (including homophobic or transphobic messages), inappropriate content, safety concern, something else. Blocking a person hides every duo they are in, for all of your duos, without notifying them.
 - **Chat safety:** messages that look like slurs trigger an "Are you sure?" prompt before sending; the first meetup prompt in the planner suggests a public place.
 - **Location:** only approximate distance ("2 mi") is shown, never a map pin or neighborhood. Discover explains why it needs a location before the system prompt appears, asks for an approximate one only, and reads it only while the app is open. Me has "Stop using my location", which deletes it.
-- **Data deletion:** delete account in Me and settings removes that person; their duos dissolve and their friends keep any unlocked colors.
+- **Data deletion:** the delete button works once someone types "delete". Saying why they're leaving is optional and anonymous. Delete account in Me and settings removes that person; their duos dissolve and their friends keep any unlocked colors.
 
 ## 15. Engineering handoff
 

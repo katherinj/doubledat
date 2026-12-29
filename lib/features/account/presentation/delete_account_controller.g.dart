@@ -8,14 +8,14 @@ part of 'delete_account_controller.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// D14 delete account: explain, email a fresh code to prove it's you, then delete.
+/// D14 delete account.
 
 @ProviderFor(DeleteAccountController)
 final deleteAccountControllerProvider = DeleteAccountControllerProvider._();
 
-/// D14 delete account: explain, email a fresh code to prove it's you, then delete.
+/// D14 delete account.
 final class DeleteAccountControllerProvider extends $NotifierProvider<DeleteAccountController, DeleteAccountState> {
-  /// D14 delete account: explain, email a fresh code to prove it's you, then delete.
+  /// D14 delete account.
   DeleteAccountControllerProvider._()
     : super(
         from: null,
@@ -40,9 +40,9 @@ final class DeleteAccountControllerProvider extends $NotifierProvider<DeleteAcco
   }
 }
 
-String _$deleteAccountControllerHash() => r'034f754355ed53745c21f1ceb89062078c04a228';
+String _$deleteAccountControllerHash() => r'615ae0e71c1631f44fc1f018597d485e130354ba';
 
-/// D14 delete account: explain, email a fresh code to prove it's you, then delete.
+/// D14 delete account.
 
 abstract class _$DeleteAccountController extends $Notifier<DeleteAccountState> {
   DeleteAccountState build();

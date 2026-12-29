@@ -7,6 +7,7 @@ import 'package:double_dat/core/errors/failure.dart';
 import 'package:double_dat/core/links/link_opener.dart';
 import 'package:double_dat/core/telemetry/analytics.dart';
 import 'package:double_dat/features/account/data/account_repository.dart';
+import 'package:double_dat/features/account/domain/deletion_reason.dart';
 import 'package:double_dat/features/account/data/export_sharer.dart';
 import 'package:double_dat/features/auth/data/auth_repository.dart';
 import 'package:double_dat/features/chat/data/chat_repository.dart';
@@ -35,10 +36,7 @@ import 'package:material_ui/material_ui.dart' show MaterialApp;
 
 /// In-memory auth. Tests set [nextFailure] to make the next call fail.
 class FakeAuthRepository implements AuthRepository {
-  FakeAuthRepository({String? signedInAs, this.currentEmail = 'kat@example.test'}) : _userId = signedInAs;
-
-  @override
-  String? currentEmail;
+  FakeAuthRepository({String? signedInAs}) : _userId = signedInAs;
 
   final _changes = StreamController<String?>.broadcast();
   String? _userId;
@@ -578,6 +576,7 @@ class FakeSafetyRepository implements SafetyRepository {
 class FakeAccountRepository implements AccountRepository {
   Failure? nextFailure;
   int deletions = 0;
+  (DeletionReason?, String)? feedback;
   int exports = 0;
   String exportJson = '{"format_version": 1}';
 
@@ -588,8 +587,9 @@ class FakeAccountRepository implements AccountRepository {
   }
 
   @override
-  Future<void> deleteAccount() async {
+  Future<void> deleteAccount({DeletionReason? reason, String comment = ''}) async {
     _failIfSet();
+    feedback = (reason, comment);
     deletions++;
   }
 
