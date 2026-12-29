@@ -6,13 +6,15 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/errors/failure.dart';
 import '../../../core/telemetry/error_reporter.dart';
+import '../domain/deletion_reason.dart';
 
 part 'account_repository.g.dart';
 
 /// Delete my account and download my data (DD-TDD-001 section 12, FR-11).
 abstract interface class AccountRepository {
-  /// Deletes the signed-in account (`request_account_deletion`). Needs a sign-in within the last 10 minutes.
-  Future<void> deleteAccount();
+  /// Deletes the signed-in account (`request_account_deletion`). The [reason] and [comment] are optional and kept
+  /// anonymously.
+  Future<void> deleteAccount({DeletionReason? reason, String comment = ''});
 
   /// Everything stored about the signed-in person, as indented JSON (`export_my_data`).
   Future<String> exportData();
@@ -24,7 +26,9 @@ class SupabaseAccountRepository implements AccountRepository {
   final SupabaseClient _client;
 
   @override
-  Future<void> deleteAccount() => _guard(() => _client.rpc<void>('request_account_deletion'));
+  Future<void> deleteAccount({DeletionReason? reason, String comment = ''}) => _guard(
+    () => _client.rpc<void>('request_account_deletion', params: {'p_reason': reason?.wire, 'p_comment': comment}),
+  );
 
   @override
   Future<String> exportData() => _guard(() async {
@@ -47,12 +51,10 @@ class SupabaseAccountRepository implements AccountRepository {
   }
 }
 
-/// Converts an account RPC error into a typed failure. The messages are the guard messages raised in
-/// supabase/migrations/20261216000000_account_deletion.sql.
-Failure mapAccountException(PostgrestException e) => switch ((e.code, e.message)) {
-  ('42501', 'recent sign-in required') => const AccountFailure(AccountProblem.reauthRequired),
-  ('42501', _) => const NotSignedInFailure(),
-  ('54000', _) => const AccountFailure(AccountProblem.dailyExportLimit),
+/// Converts an account RPC error into a typed failure.
+Failure mapAccountException(PostgrestException e) => switch (e.code) {
+  '42501' => const NotSignedInFailure(),
+  '54000' => const AccountFailure(AccountProblem.dailyExportLimit),
   _ => unexpected(e),
 };
 

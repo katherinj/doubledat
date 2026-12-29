@@ -40,7 +40,7 @@ final class ProfileSetupControllerProvider extends $NotifierProvider<ProfileSetu
   }
 }
 
-String _$profileSetupControllerHash() => r'b50ae8d482c010787fa3116c317c914a354312d4';
+String _$profileSetupControllerHash() => r'7e2ce008a11eaa4bf44f5a612adbf732feedccef';
 
 /// Setting up a profile, one step at a time. Answers stay on the phone until the last step saves them together.
 

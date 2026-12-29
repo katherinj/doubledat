@@ -72,6 +72,7 @@ class _Setup {
     await _type(tester, 'firstName', ' Kat ');
     await birthday('12', '14', '2001');
     await next();
+    await _tapText(tester, "Yes, that's me");
   }
 
   Future<void> toHeight() async {
@@ -194,6 +195,53 @@ void main() {
   });
 
   group('about you', () {
+    testWidgets('a valid birthday asks if the age is right, once per birthday', (tester) async {
+      final setup = _Setup(tester);
+      await setup.open();
+      await _type(tester, 'firstName', 'Kat');
+      await setup.birthday('12', '14', '2001');
+      await setup.next();
+      // Their birthday is tomorrow, so they're still 24.
+      _seesHeading("You're 24?");
+      expect(find.text("Born Dec 14, 2001. You can't change this later."), findsOneWidget);
+
+      await _tapText(tester, 'Fix my birthday');
+      _seesHeading('Tell us about you');
+      await setup.birthday('12', '13', '2001');
+      await setup.next();
+      _seesHeading("You're 25?");
+      await _tapText(tester, "Yes, that's me");
+      _seesHeading('How do you identify?');
+
+      await _tap(tester, find.byTooltip('Back'));
+      await setup.next();
+      _seesHeading('How do you identify?');
+    });
+
+    testWidgets('someone under 18 sees the age rule, not the question', (tester) async {
+      final setup = _Setup(tester);
+      await setup.open();
+      await _type(tester, 'firstName', 'Kat');
+      await setup.birthday('12', '14', '2008');
+      await setup.next();
+      expect(find.text("Yes, that's me"), findsNothing);
+      _seesHeading('Tell us about you');
+    });
+
+    testWidgets('the age question fits a small phone at 200% text size', (tester) async {
+      final setup = _Setup(tester);
+      await setup.open();
+      await _type(tester, 'firstName', 'Kat');
+      await setup.birthday('12', '14', '2001');
+      tester.view.physicalSize = const Size(1080, 1920);
+      tester.platformDispatcher.textScaleFactorTestValue = 2;
+      addTearDown(tester.platformDispatcher.clearAllTestValues);
+      await tester.pumpAndSettle();
+      await setup.next();
+      expect(find.text("Yes, that's me"), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
     testWidgets('continuing without a name shows the name error and stays', (tester) async {
       final setup = _Setup(tester);
       await setup.open();

@@ -718,29 +718,27 @@
   "deletePointDuos": "Your duos end, along with their matches and likes.",
   "deletePointFriends": "Your friends keep the colors you unlocked together.",
   "deletePointTiming": "You're signed out right away, and everything is gone within 30 days.",
-  "deleteSendCode": "Email me a code",
-  "deleteCodeExplain": "To make sure it's you, we'll send a code to {email}.",
-  "@deleteCodeExplain": {
+  "deleteWhyTitle": "Why are you leaving?",
+  "deleteWhyBody": "Optional. We save your answer without your name or account.",
+  "deleteReasonMetSomeone": "I met someone",
+  "deleteReasonFewDuos": "Not enough duos near me",
+  "deleteReasonMatches": "I didn't like my matches",
+  "deleteReasonNotWorking": "Something wasn't working",
+  "deleteReasonPrivacy": "Privacy or safety",
+  "deleteReasonBreak": "Taking a break",
+  "deleteReasonOther": "Something else",
+  "deleteCommentLabel": "Anything you'd like to tell us?",
+  "deleteWord": "delete",
+  "deleteTypeWord": "Type {word} to confirm",
+  "@deleteTypeWord": {
     "placeholders": {
-      "email": {
-        "type": "String"
-      }
-    }
-  },
-  "deleteCodeTitle": "Enter your code",
-  "deleteCodeSubtitle": "We sent a 6-digit code to {email}.",
-  "@deleteCodeSubtitle": {
-    "placeholders": {
-      "email": {
+      "word": {
         "type": "String"
       }
     }
   },
   "deleteConfirm": "Delete my account",
-  "deleteCodeResent": "We sent a new code.",
-  "deleteResend": "Send a new code",
   "deleteKeep": "Keep my account",
-  "errorReauthRequired": "That code is too old now. Send a new one to finish.",
   "errorExportLimit": "You can download your data 3 times a day. Try again tomorrow.",
   "photosTitle": "Your photos",
   "photosMain": "Main photo",
@@ -938,6 +936,24 @@
   "birthdayMonthHint": "MM",
   "birthdayDayHint": "DD",
   "birthdayYearHint": "YYYY",
+  "ageConfirmTitle": "You're {age}?",
+  "@ageConfirmTitle": {
+    "placeholders": {
+      "age": {
+        "type": "int"
+      }
+    }
+  },
+  "ageConfirmBody": "Born {date}. You can't change this later.",
+  "@ageConfirmBody": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "ageConfirmYes": "Yes, that's me",
+  "ageConfirmFix": "Fix my birthday",
   "setupGenderTitle": "How do you identify?",
   "setupGenderSubtitle": "Pick what fits you best.",
   "genderMore": "Add your own words",

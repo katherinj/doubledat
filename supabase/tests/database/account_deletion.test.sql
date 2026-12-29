@@ -1,7 +1,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(42);
+select plan(48);
 
 -- ---------------------------------------------------------------------------
 -- Fixtures.
@@ -22,10 +22,8 @@ select plan(42);
 \set match_ab '''e7000000-0000-0000-0000-0000000000ab'''
 \set match_ac '''e7000000-0000-0000-0000-0000000000ac'''
 
--- Signed in just now, signed in 20 minutes ago, and a token with no sign-in time at all.
-\set as_ana_fresh 'reset role; select set_config(''request.jwt.claims'', json_build_object(''sub'', ''70000000-0000-0000-0000-000000000001'', ''amr'', json_build_array(json_build_object(''method'', ''otp'', ''timestamp'', extract(epoch from now())::bigint)))::text, true); set local role authenticated;'
-\set as_ana_stale 'reset role; select set_config(''request.jwt.claims'', json_build_object(''sub'', ''70000000-0000-0000-0000-000000000001'', ''amr'', json_build_array(json_build_object(''method'', ''otp'', ''timestamp'', extract(epoch from now() - interval ''20 minutes'')::bigint)))::text, true); set local role authenticated;'
-\set as_ana_no_amr 'reset role; select set_config(''request.jwt.claims'', ''{"sub":"70000000-0000-0000-0000-000000000001"}'', true); set local role authenticated;'
+\set as_ana 'reset role; select set_config(''request.jwt.claims'', ''{"sub":"70000000-0000-0000-0000-000000000001"}'', true); set local role authenticated;'
+\set as_zed 'reset role; select set_config(''request.jwt.claims'', ''{"sub":"70000000-0000-0000-0000-000000000009"}'', true); set local role authenticated;'
 \set as_dee 'reset role; select set_config(''request.jwt.claims'', ''{"sub":"70000000-0000-0000-0000-000000000004"}'', true); set local role authenticated;'
 \set as_anon 'reset role; select set_config(''request.jwt.claims'', null, true); set local role anon;'
 \set as_owner 'reset role;'
@@ -81,7 +79,7 @@ select ok(not has_table_privilege('authenticated', 'private.audit_log', 'select,
   'signed-in people have no access to the audit log');
 select ok(not has_table_privilege('authenticated', 'private.account_deletions', 'select,insert,update,delete'),
   'signed-in people have no access to the deletion queue');
-select ok(not has_function_privilege('anon', 'public.request_account_deletion()', 'execute'),
+select ok(not has_function_privilege('anon', 'public.request_account_deletion(text, text)', 'execute'),
   'signed-out callers cannot delete an account');
 select ok(not has_function_privilege('anon', 'public.export_my_data()', 'execute'),
   'signed-out callers cannot export data');
@@ -89,15 +87,20 @@ select ok(not has_function_privilege('authenticated', 'private.erase_deleted_acc
   'nobody signed in can run the erase job');
 
 -- ---------------------------------------------------------------------------
--- Deletion needs a recent sign-in
+-- Feedback is checked before anything is deleted
 -- ---------------------------------------------------------------------------
-:as_ana_no_amr
-select throws_ok('select public.request_account_deletion()', '42501', 'recent sign-in required',
-  'a token without a sign-in time cannot delete the account');
+select ok((select relrowsecurity and relforcerowsecurity from pg_class where oid = 'private.deletion_feedback'::regclass),
+  'deletion_feedback has row level security enabled and forced');
+select ok(not has_table_privilege('authenticated', 'private.deletion_feedback', 'select,insert,update,delete'),
+  'signed-in people have no access to deletion feedback');
+select columns_are('private', 'deletion_feedback', array['id', 'reason', 'comment', 'month'],
+  'feedback has nothing that says whose it was');
 
-:as_ana_stale
-select throws_ok('select public.request_account_deletion()', '42501', 'recent sign-in required',
-  'a sign-in from 20 minutes ago cannot delete the account');
+:as_ana
+select throws_ok($$select public.request_account_deletion('spite')$$, '22023', 'unknown reason',
+  'an unknown reason is refused');
+select throws_ok($$select public.request_account_deletion('other', repeat('x', 501))$$, '22023', 'comment too long',
+  'a comment over 500 characters is refused');
 
 :as_owner
 select is((select deleted_at from public.profiles where id = :ana), null, 'a refused deletion changes nothing');
@@ -105,10 +108,14 @@ select is((select deleted_at from public.profiles where id = :ana), null, 'a ref
 -- ---------------------------------------------------------------------------
 -- Requesting deletion takes effect at once
 -- ---------------------------------------------------------------------------
-:as_ana_fresh
-select lives_ok('select public.request_account_deletion()', 'a person who just signed in can delete their account');
+:as_ana
+select lives_ok($$select public.request_account_deletion('met_someone', '  Thanks!  ')$$,
+  'a person can delete their account without signing in again');
 
 :as_owner
+select results_eq('select reason, comment, month from private.deletion_feedback',
+  $$values ('met_someone', 'Thanks!', date_trunc('month', now())::date)$$,
+  'their reason and trimmed comment are kept, with only the month');
 select isnt((select deleted_at from public.profiles where id = :ana), null, 'the profile is marked deleted');
 select is((select status::text from public.duos where id = :duo_a), 'dissolved', 'their duo dissolves');
 select is((select count(*)::int from public.duos where id in (:duo_b, :duo_c) and status = 'active'), 2,
@@ -129,7 +136,7 @@ select ok((select isfinite(banned_until) and banned_until > now() + interval '99
 select is((select action from private.audit_log where subject = :ana), 'account_deletion_requested',
   'the request is written to the audit log');
 
-:as_ana_fresh
+:as_ana
 select throws_ok('select public.request_account_deletion()', '42501', null, 'a deleted account cannot be deleted twice');
 select throws_ok('select public.export_my_data()', '42501', null, 'a deleted account cannot export data');
 
@@ -178,6 +185,11 @@ select results_eq(
 select lives_ok('select public.export_my_data()', 'a second export the same day works');
 select lives_ok('select public.export_my_data()', 'a third export the same day works');
 select throws_ok('select public.export_my_data()', '54000', 'too many exports today', 'a fourth export the same day is refused');
+
+:as_zed
+select lives_ok($$select public.request_account_deletion(null, '   ')$$, 'a person can delete without saying why');
+:as_owner
+select is((select count(*)::int from private.deletion_feedback), 1, 'no answer saves no feedback');
 
 select * from finish();
 rollback;

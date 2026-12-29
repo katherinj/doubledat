@@ -10,9 +10,10 @@ import '../../../core/theme/dd_spacing.dart';
 import '../../../core/theme/dd_typography.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../safety/presentation/widgets/report_controls.dart';
+import '../domain/deletion_reason.dart';
 import 'delete_account_controller.dart';
 
-/// D14 delete account: what happens, then a fresh email code, then the deletion.
+/// D14 delete account: what happens, why they're leaving (optional), then typing "delete" to confirm.
 class DeleteAccountScreen extends ConsumerStatefulWidget {
   const DeleteAccountScreen({super.key});
 
@@ -21,24 +22,27 @@ class DeleteAccountScreen extends ConsumerStatefulWidget {
 }
 
 class _DeleteAccountScreenState extends ConsumerState<DeleteAccountScreen> {
-  final _code = TextEditingController();
+  final _comment = TextEditingController();
+  final _word = TextEditingController();
+  DeletionReason? _reason;
 
   @override
   void dispose() {
-    _code.dispose();
+    _comment.dispose();
+    _word.dispose();
     super.dispose();
   }
 
   void _close() => context.canPop() ? context.pop() : context.goNamed(RouteNames.me);
 
+  void _delete() =>
+      ref.read(deleteAccountControllerProvider.notifier).delete(reason: _reason, comment: _comment.text.trim());
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final state = ref.watch(deleteAccountControllerProvider);
-    final controller = ref.read(deleteAccountControllerProvider.notifier);
-    final email = controller.email ?? '';
-    final failure = state.failure;
-    final isCode = state.step == DeleteStep.code;
+    final confirmed = confirmsDeletion(_word.text, l10n.deleteWord);
 
     return Scaffold(
       appBar: AppBar(
@@ -46,35 +50,13 @@ class _DeleteAccountScreenState extends ConsumerState<DeleteAccountScreen> {
         leading: IconButton(icon: const Icon(Icons.arrow_back), tooltip: l10n.back, onPressed: _close),
       ),
       body: SafeArea(
-        child: ListView(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: DdSpace.s5, vertical: DdSpace.s4),
-          children: [
-            Semantics(header: true, child: Text(isCode ? l10n.deleteCodeTitle : l10n.deleteTitle, style: DdText.h2)),
-            const SizedBox(height: DdSpace.s3),
-            if (isCode) ...[
-              Text(l10n.deleteCodeSubtitle(email), style: DdText.bodyText.copyWith(color: DdColors.inkMuted)),
-              const SizedBox(height: DdSpace.s6),
-              Text(l10n.signInCodeLabel, style: DdText.label),
-              const SizedBox(height: DdSpace.s2),
-              TextField(
-                key: const ValueKey('deleteCode'),
-                controller: _code,
-                autofocus: true,
-                enabled: !state.verified,
-                keyboardType: TextInputType.number,
-                autofillHints: const [AutofillHints.oneTimeCode],
-                inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(6)],
-                style: DdText.bodyText,
-                decoration: InputDecoration(
-                  errorText: failure == null ? null : failureMessage(l10n, failure),
-                  errorMaxLines: 3,
-                ),
-              ),
-              if (state.codeResent) ...[
-                const SizedBox(height: DdSpace.s2),
-                Semantics(liveRegion: true, child: Text(l10n.deleteCodeResent, style: DdText.caption)),
-              ],
-            ] else ...[
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Semantics(header: true, child: Text(l10n.deleteTitle, style: DdText.h2)),
+              const SizedBox(height: DdSpace.s3),
               Text(l10n.deleteBody, style: DdText.bodyText),
               const SizedBox(height: DdSpace.s4),
               for (final point in [
@@ -85,35 +67,104 @@ class _DeleteAccountScreenState extends ConsumerState<DeleteAccountScreen> {
               ])
                 _Point(text: point),
               const SizedBox(height: DdSpace.s4),
-              Text(l10n.deleteCodeExplain(email), style: DdText.bodyText.copyWith(color: DdColors.inkMuted)),
-              if (failure != null) ...[
+              _Feedback(
+                reason: _reason,
+                comment: _comment,
+                // Tapping the picked reason again clears it, since answering is optional.
+                onReason: state.busy ? null : (reason) => setState(() => _reason = reason == _reason ? null : reason),
+              ),
+              const SizedBox(height: DdSpace.s6),
+              Text(l10n.deleteTypeWord(l10n.deleteWord), style: DdText.label),
+              const SizedBox(height: DdSpace.s2),
+              Semantics(
+                label: l10n.deleteTypeWord(l10n.deleteWord),
+                child: TextField(
+                  key: const ValueKey('deleteWord'),
+                  controller: _word,
+                  autocorrect: false,
+                  enableSuggestions: false,
+                  textCapitalization: TextCapitalization.none,
+                  // Scrolls far enough that the delete button shows above the keyboard.
+                  scrollPadding: const EdgeInsets.only(bottom: DdSpace.s4 + DdSize.buttonHeight + DdSpace.s4),
+                  style: DdText.bodyText,
+                  onChanged: (_) => setState(() {}),
+                ),
+              ),
+              if (state.failure case final failure?) ...[
                 const SizedBox(height: DdSpace.s3),
                 Semantics(
                   liveRegion: true,
                   child: Text(failureMessage(l10n, failure), style: DdText.bodyText.copyWith(color: DdColors.danger)),
                 ),
               ],
+              const SizedBox(height: DdSpace.s4),
+              DangerButton(label: l10n.deleteConfirm, loading: state.busy, onPressed: confirmed ? _delete : null),
+              const SizedBox(height: DdSpace.s2),
+              TextButton(onPressed: state.busy ? null : _close, child: Text(l10n.deleteKeep)),
+              const SizedBox(height: DdSpace.s8),
             ],
-            const SizedBox(height: DdSpace.s6),
-            DangerButton(
-              label: isCode ? l10n.deleteConfirm : l10n.deleteSendCode,
-              loading: state.busy,
-              onPressed: () => isCode ? controller.confirm(_code.text) : controller.sendCode(),
-            ),
-            const SizedBox(height: DdSpace.s2),
-            if (isCode && !state.verified)
-              TextButton(
-                onPressed: state.busy ? null : () => controller.sendCode(resend: true),
-                child: Text(l10n.deleteResend),
-              ),
-            TextButton(onPressed: state.busy ? null : _close, child: Text(l10n.deleteKeep)),
-            const SizedBox(height: DdSpace.s8),
-          ],
+          ),
         ),
       ),
     );
   }
 }
+
+/// "Why are you leaving?": reasons to pick from and a comment, both optional.
+class _Feedback extends StatelessWidget {
+  const _Feedback({required this.reason, required this.comment, required this.onReason});
+
+  final DeletionReason? reason;
+  final TextEditingController comment;
+  final ValueChanged<DeletionReason>? onReason;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final onReason = this.onReason;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Semantics(header: true, child: Text(l10n.deleteWhyTitle, style: DdText.h3)),
+        const SizedBox(height: DdSpace.s1),
+        Text(l10n.deleteWhyBody, style: DdText.bodySmall.copyWith(color: DdColors.inkMuted)),
+        const SizedBox(height: DdSpace.s2),
+        for (final option in DeletionReason.values)
+          ReasonRow(
+            label: deletionReasonLabel(l10n, option),
+            selected: option == reason,
+            onTap: onReason == null ? null : () => onReason(option),
+          ),
+        const SizedBox(height: DdSpace.s4),
+        Text(l10n.deleteCommentLabel, style: DdText.label),
+        const SizedBox(height: DdSpace.s2),
+        Semantics(
+          label: l10n.deleteCommentLabel,
+          child: TextField(
+            key: const ValueKey('deleteComment'),
+            controller: comment,
+            enabled: onReason != null,
+            minLines: 2,
+            maxLines: 5,
+            textCapitalization: TextCapitalization.sentences,
+            inputFormatters: [LengthLimitingTextInputFormatter(maxDeletionComment)],
+            style: DdText.bodyText,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+String deletionReasonLabel(AppLocalizations l10n, DeletionReason reason) => switch (reason) {
+  DeletionReason.metSomeone => l10n.deleteReasonMetSomeone,
+  DeletionReason.fewDuosNearby => l10n.deleteReasonFewDuos,
+  DeletionReason.notMyMatches => l10n.deleteReasonMatches,
+  DeletionReason.notWorking => l10n.deleteReasonNotWorking,
+  DeletionReason.privacySafety => l10n.deleteReasonPrivacy,
+  DeletionReason.takingABreak => l10n.deleteReasonBreak,
+  DeletionReason.other => l10n.deleteReasonOther,
+};
 
 class _Point extends StatelessWidget {
   const _Point({required this.text});
