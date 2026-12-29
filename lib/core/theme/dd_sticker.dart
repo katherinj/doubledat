@@ -13,7 +13,23 @@ abstract final class DdSticker {
   static const onBlue = Color(0xFFFFFFFF);
 
   /// A picked choice, chip, progress step or slider thumb.
-  static const selected = Color(0xFFFFCC24);
+  static const selected = pink;
+
+  /// Small emphasis text on the blue, and the shadow of what the keyboard is on.
+  static const highlight = Color(0xFFFFCC24);
+
+  /// The ruler: small ticks, and the ticks fading out toward both ends.
+  static const faintTick = Color(0x5916172B);
+  static const rulerFade = LinearGradient(
+    colors: [Color(0x00000000), Color(0xFF000000), Color(0xFF000000), Color(0x00000000)],
+    stops: [0, 0.22, 0.78, 1],
+  );
+
+  /// Behind both sides of a two-way switch on the blue.
+  static const switchTrack = Color(0x2EFFFFFF);
+
+  /// The check beside a password rule that's met.
+  static const done = Color(0xFF22B573);
 
   /// A chip that can't be picked right now.
   static const dimmed = Color(0xFF9FB6F2);
@@ -30,20 +46,34 @@ abstract final class DdSticker {
   static const fieldRadius = 16.0;
   static const digitRadius = 12.0;
   static const checkRadius = 7.0;
-  static const wheelRadius = 22.0;
-  static const bandRadius = 14.0;
+  static const rulerRadius = 22.0;
 
   static const fieldHeight = 58.0;
   static const backButton = 42.0;
   static const progressHeight = 10.0;
   static const checkbox = 24.0;
   static const mark = 22.0;
+  static const ruleMark = 18.0;
   static const plus = 34.0;
   static const chipHeight = 38.0;
-  static const wheelHeight = 230.0;
-  static const wheelRow = 44.0;
+  static const rulerHeight = 110.0;
+  static const rulerGap = 13.0;
+  static const rulerLabelWidth = 96.0;
+  static const tickWidth = 2.5;
+  static const tick = 20.0;
+  static const tallTick = 34.0;
+  static const needleWidth = 5.0;
+  static const needleHeight = 48.0;
+  static const switchSide = 72.0;
   static const thumb = 26.0;
   static const headingTilt = -3.0;
+
+  /// The "XO" sticker in front of a code, and the cursor in its boxes.
+  static const codePrefixWidth = 60.0;
+  static const codePrefixTilt = -6.0;
+  static const codePrefixShadow = Offset(2.5, 2.5);
+  static const cursorWidth = 2.0;
+  static const cursorHeight = 24.0;
   static const photoRatio = 3 / 4;
 
   /// How far a button's hard shadow sits down and to the right, at rest and while pressed.
@@ -99,12 +129,20 @@ abstract final class DdSticker {
     fontSize: 13,
     letterSpacing: 0.5,
     height: 18 / 13,
-    color: selected,
+    color: highlight,
   );
-  static const wheel = TextStyle(
+  static const bigNumber = TextStyle(
     fontFamily: DdText.display,
     fontWeight: FontWeight.w700,
-    fontSize: 30,
+    fontSize: 68,
+    letterSpacing: 0,
+    height: 1.1,
+    color: onBlue,
+  );
+  static const rulerLabel = TextStyle(
+    fontFamily: DdText.display,
+    fontWeight: FontWeight.w600,
+    fontSize: 16,
     letterSpacing: 0,
     height: 1.2,
     color: ink,
@@ -118,6 +156,13 @@ abstract final class DdSticker {
     letterSpacing: 0,
     height: 1.2,
     color: ink,
+  );
+  static const codePrefix = TextStyle(
+    fontFamily: DdText.display,
+    fontWeight: FontWeight.w700,
+    fontSize: 31,
+    letterSpacing: 0,
+    height: 1.2,
   );
   static const subtitle = TextStyle(
     fontFamily: DdText.body,
@@ -182,7 +227,8 @@ abstract final class DdSticker {
     decorationColor: onBlue,
   );
 
-  /// A filled shape with the ink outline and hard shadow. [focused] adds a white ring for keyboard focus.
+  /// A filled shape with the ink outline and hard shadow. While [focused], the shadow turns yellow,
+  /// so the shape stays the same.
   static BoxDecoration box({
     Color color = cream,
     double radius = buttonRadius,
@@ -193,10 +239,7 @@ abstract final class DdSticker {
     color: color,
     border: Border.all(color: ink, width: border),
     borderRadius: BorderRadius.circular(radius),
-    boxShadow: [
-      if (focused) const BoxShadow(color: onBlue, spreadRadius: borderWidth),
-      BoxShadow(color: ink, offset: shadow),
-    ],
+    boxShadow: [BoxShadow(color: focused ? highlight : ink, offset: shadow)],
   );
 
   /// A text field's own look: none, because [box] around it is the look. The app theme's outlines are switched off.

@@ -44,6 +44,15 @@ class FakeAuthRepository implements AuthRepository {
   String? _userId;
   Failure? nextFailure;
   final sentCodesTo = <String>[];
+
+  /// The addresses in [sentCodesTo] that may not become new accounts.
+  final codesForExistingOnly = <String>[];
+
+  /// The account's password; setting one means it no longer needs one.
+  String? password;
+
+  @override
+  bool needsPassword = false;
   final verified = <({String email, String code})>[];
 
   /// The code verifyCode accepts.
@@ -63,8 +72,9 @@ class FakeAuthRepository implements AuthRepository {
   }
 
   @override
-  Future<void> sendCode(String email) async {
+  Future<void> sendCode(String email, {bool createAccount = true}) async {
     _failIfSet();
+    if (!createAccount) codesForExistingOnly.add(email);
     sentCodesTo.add(email);
   }
 
@@ -75,6 +85,21 @@ class FakeAuthRepository implements AuthRepository {
     if (code != validCode) throw const InvalidCodeFailure();
     _userId = userIdForEmail;
     _changes.add(_userId);
+  }
+
+  @override
+  Future<void> signIn({required String email, required String password}) async {
+    _failIfSet();
+    if (password != this.password) throw const WrongPasswordFailure();
+    _userId = userIdForEmail;
+    _changes.add(_userId);
+  }
+
+  @override
+  Future<void> setPassword(String password) async {
+    _failIfSet();
+    this.password = password;
+    needsPassword = false;
   }
 
   @override

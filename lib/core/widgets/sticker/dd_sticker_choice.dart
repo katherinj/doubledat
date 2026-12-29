@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../theme/dd_spacing.dart';
 import '../../theme/dd_sticker.dart';
 
-/// A full-width row to pick: yellow with a check when chosen. One of several ([single]) or any number.
+/// A full-width row to pick: pink with a check when chosen. One of several ([single]) or any number.
 class DdStickerChoice extends StatelessWidget {
   const DdStickerChoice({
     super.key,
@@ -64,7 +64,7 @@ class DdStickerChoice extends StatelessWidget {
   );
 }
 
-/// A small pill to pick, yellow when chosen. The tap area is at least 44 tall.
+/// A small pill to pick, pink when chosen. The tap area is at least 44 tall.
 class DdStickerChip extends StatelessWidget {
   const DdStickerChip({super.key, required this.label, required this.selected, required this.onTap});
 

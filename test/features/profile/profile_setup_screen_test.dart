@@ -142,6 +142,22 @@ class _Setup {
 }
 
 void main() {
+  testWidgets('the birthday is typed from the left, and its example text goes away only while in the box', (
+    tester,
+  ) async {
+    final setup = _Setup(tester);
+    await setup.open();
+    final month = find.descendant(of: find.byKey(const ValueKey('birthMonth')), matching: find.byType(EditableText));
+    expect(tester.widget<EditableText>(month).textAlign, TextAlign.start);
+    expect(find.text('MM'), findsOneWidget);
+    await _tap(tester, month);
+    expect(find.text('MM'), findsNothing);
+    expect(find.text('DD'), findsOneWidget);
+    FocusManager.instance.primaryFocus?.unfocus();
+    await tester.pumpAndSettle();
+    expect(find.text('MM'), findsOneWidget);
+  });
+
   testWidgets('answering every step saves them all together at the end', (tester) async {
     final setup = _Setup(tester);
     await setup.toLifestyle();
@@ -250,18 +266,35 @@ void main() {
   });
 
   group('height', () {
-    testWidgets('scrolling the wheels changes the height, in either unit', (tester) async {
+    testWidgets('sliding the ruler changes the height, in either unit', (tester) async {
       final setup = _Setup(tester);
       await setup.toHeight();
-      expect(find.text('5 ft 6 in · 168 cm'), findsOneWidget);
-      await tester.drag(find.byKey(const ValueKey('inches')), const Offset(0, -88));
+      expect(find.text('5′ 6″'), findsOneWidget);
+      expect(find.text('168 cm'), findsOneWidget);
+      // Enough past the touch slop for two ticks.
+      await tester.drag(find.byKey(const ValueKey('inches')), const Offset(-26, 0), touchSlopX: 0);
       await tester.pumpAndSettle();
-      expect(find.text('5 ft 8 in · 173 cm'), findsOneWidget);
+      expect(find.text('5′ 8″'), findsOneWidget);
+      expect(find.text('173 cm'), findsOneWidget);
 
-      await _tapText(tester, 'Use centimeters');
-      await tester.drag(find.byKey(const ValueKey('cm')), const Offset(0, -44));
+      await _tapText(tester, 'cm');
+      expect(find.text('173 cm'), findsOneWidget, reason: 'switching units keeps the height');
+      await tester.drag(find.byKey(const ValueKey('cm')), const Offset(13, 0), touchSlopX: 0);
       await tester.pumpAndSettle();
-      expect(find.textContaining('174 cm'), findsWidgets);
+      expect(find.text('172 cm'), findsOneWidget);
+      expect(find.text('5 ft 8 in'), findsOneWidget);
+    });
+
+    testWidgets('screen readers hear the height and change it by one', (tester) async {
+      final semantics = tester.ensureSemantics();
+      final setup = _Setup(tester);
+      await setup.toHeight();
+      final ruler = tester.getSemantics(find.bySemanticsLabel('Height'));
+      expect(ruler, isSemantics(value: '5 ft 6 in', hasIncreaseAction: true, hasDecreaseAction: true));
+      tester.semantics.increase(find.semantics.byLabel('Height'));
+      await tester.pumpAndSettle();
+      expect(find.text('5′ 7″'), findsOneWidget);
+      semantics.dispose();
     });
   });
 

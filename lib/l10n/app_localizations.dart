@@ -145,6 +145,132 @@ abstract class AppLocalizations {
   /// **'We couldn\'t open that page. Try again.'**
   String get errorLinkNotOpened;
 
+  /// No description provided for @passwordSignInTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back'**
+  String get passwordSignInTitle;
+
+  /// No description provided for @passwordSignInSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with your email and password.'**
+  String get passwordSignInSubtitle;
+
+  /// No description provided for @passwordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get passwordLabel;
+
+  /// No description provided for @passwordConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm password'**
+  String get passwordConfirm;
+
+  /// No description provided for @passwordShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get passwordShow;
+
+  /// No description provided for @passwordHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get passwordHide;
+
+  /// No description provided for @passwordForgot.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot your password?'**
+  String get passwordForgot;
+
+  /// No description provided for @passwordForgotSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll send you a code, then you can pick a new password.'**
+  String get passwordForgotSubtitle;
+
+  /// No description provided for @passwordForgotCodeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'If {email} has an account, we sent it a 6-digit code. Type it in below.'**
+  String passwordForgotCodeSubtitle(String email);
+
+  /// No description provided for @passwordSetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a password'**
+  String get passwordSetTitle;
+
+  /// No description provided for @passwordSetSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ll use it with your email to sign in.'**
+  String get passwordSetSubtitle;
+
+  /// No description provided for @passwordRuleLength.
+  ///
+  /// In en, this message translates to:
+  /// **'At least {count} characters'**
+  String passwordRuleLength(int count);
+
+  /// No description provided for @passwordRuleCommon.
+  ///
+  /// In en, this message translates to:
+  /// **'Not a common password'**
+  String get passwordRuleCommon;
+
+  /// No description provided for @passwordRuleMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords match'**
+  String get passwordRuleMatch;
+
+  /// No description provided for @passwordPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Double Dat will never ask for your password by text, email or DM.'**
+  String get passwordPrivacy;
+
+  /// No description provided for @passwordTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Tip: use a password you don\'t use for any other app.'**
+  String get passwordTip;
+
+  /// No description provided for @errorWrongPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'That email and password don\'t match. Try again, or tap Forgot your password.'**
+  String get errorWrongPassword;
+
+  /// No description provided for @errorPasswordRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Your password needs to check off everything on the list.'**
+  String get errorPasswordRules;
+
+  /// No description provided for @errorWeakPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'That password is too easy to guess. Try a different one.'**
+  String get errorWeakPassword;
+
+  /// No description provided for @errorSamePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'That\'s already your password. Pick a new one.'**
+  String get errorSamePassword;
+
+  /// No description provided for @errorSignInAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s been a while since you signed in. Go back and get a new code.'**
+  String get errorSignInAgain;
+
   /// No description provided for @signInTitle.
   ///
   /// In en, this message translates to:
@@ -2452,7 +2578,7 @@ abstract class AppLocalizations {
   /// No description provided for @setupHeightSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Scroll to pick your height.'**
+  /// **'Slide the ruler to your height.'**
   String get setupHeightSubtitle;
 
   /// No description provided for @setupHeightNote.
@@ -2461,35 +2587,17 @@ abstract class AppLocalizations {
   /// **'Your height shows on your profile. You can change it later.'**
   String get setupHeightNote;
 
-  /// No description provided for @heightFeet.
+  /// No description provided for @heightMarks.
   ///
   /// In en, this message translates to:
-  /// **'Feet'**
-  String get heightFeet;
+  /// **'{feet}′ {inches}″'**
+  String heightMarks(int feet, int inches);
 
-  /// No description provided for @heightInches.
+  /// No description provided for @heightWords.
   ///
   /// In en, this message translates to:
-  /// **'Inches'**
-  String get heightInches;
-
-  /// No description provided for @heightCentimeters.
-  ///
-  /// In en, this message translates to:
-  /// **'Centimeters'**
-  String get heightCentimeters;
-
-  /// No description provided for @heightFt.
-  ///
-  /// In en, this message translates to:
-  /// **'{feet} ft'**
-  String heightFt(int feet);
-
-  /// No description provided for @heightIn.
-  ///
-  /// In en, this message translates to:
-  /// **'{inches} in'**
-  String heightIn(int inches);
+  /// **'{feet} ft {inches} in'**
+  String heightWords(int feet, int inches);
 
   /// No description provided for @heightCm.
   ///
@@ -2497,29 +2605,35 @@ abstract class AppLocalizations {
   /// **'{cm} cm'**
   String heightCm(int cm);
 
-  /// No description provided for @heightValue.
-  ///
-  /// In en, this message translates to:
-  /// **'{feet} ft {inches} in · {cm} cm'**
-  String heightValue(int feet, int inches, int cm);
-
   /// No description provided for @heightNotSet.
   ///
   /// In en, this message translates to:
   /// **'Not set yet'**
   String get heightNotSet;
 
-  /// No description provided for @heightUseCentimeters.
+  /// No description provided for @heightUnitFeet.
   ///
   /// In en, this message translates to:
-  /// **'Use centimeters'**
-  String get heightUseCentimeters;
+  /// **'ft / in'**
+  String get heightUnitFeet;
+
+  /// No description provided for @heightUnitCm.
+  ///
+  /// In en, this message translates to:
+  /// **'cm'**
+  String get heightUnitCm;
 
   /// No description provided for @heightUseFeet.
   ///
   /// In en, this message translates to:
   /// **'Use feet and inches'**
   String get heightUseFeet;
+
+  /// No description provided for @heightUseCentimeters.
+  ///
+  /// In en, this message translates to:
+  /// **'Use centimeters'**
+  String get heightUseCentimeters;
 
   /// No description provided for @setupLocationTitle.
   ///

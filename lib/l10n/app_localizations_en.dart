@@ -39,6 +39,73 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errorLinkNotOpened => 'We couldn\'t open that page. Try again.';
 
   @override
+  String get passwordSignInTitle => 'Welcome back';
+
+  @override
+  String get passwordSignInSubtitle => 'Sign in with your email and password.';
+
+  @override
+  String get passwordLabel => 'Password';
+
+  @override
+  String get passwordConfirm => 'Confirm password';
+
+  @override
+  String get passwordShow => 'Show password';
+
+  @override
+  String get passwordHide => 'Hide password';
+
+  @override
+  String get passwordForgot => 'Forgot your password?';
+
+  @override
+  String get passwordForgotSubtitle => 'We\'ll send you a code, then you can pick a new password.';
+
+  @override
+  String passwordForgotCodeSubtitle(String email) {
+    return 'If $email has an account, we sent it a 6-digit code. Type it in below.';
+  }
+
+  @override
+  String get passwordSetTitle => 'Set a password';
+
+  @override
+  String get passwordSetSubtitle => 'You\'ll use it with your email to sign in.';
+
+  @override
+  String passwordRuleLength(int count) {
+    return 'At least $count characters';
+  }
+
+  @override
+  String get passwordRuleCommon => 'Not a common password';
+
+  @override
+  String get passwordRuleMatch => 'Passwords match';
+
+  @override
+  String get passwordPrivacy => 'Double Dat will never ask for your password by text, email or DM.';
+
+  @override
+  String get passwordTip => 'Tip: use a password you don\'t use for any other app.';
+
+  @override
+  String get errorWrongPassword => 'That email and password don\'t match. Try again, or tap Forgot your password.';
+
+  @override
+  String get errorPasswordRules => 'Your password needs to check off everything on the list.';
+
+  @override
+  String get errorWeakPassword => 'That password is too easy to guess. Try a different one.';
+
+  @override
+  String get errorSamePassword => 'That\'s already your password. Pick a new one.';
+
+  @override
+  String get errorSignInAgain => 'It\'s been a while since you signed in. Go back and get a new code.';
+
+  @override
   String get signInTitle => 'What\'s your email?';
 
   @override
@@ -1334,28 +1401,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get setupHeightTitle => 'How tall are you?';
 
   @override
-  String get setupHeightSubtitle => 'Scroll to pick your height.';
+  String get setupHeightSubtitle => 'Slide the ruler to your height.';
 
   @override
   String get setupHeightNote => 'Your height shows on your profile. You can change it later.';
 
   @override
-  String get heightFeet => 'Feet';
-
-  @override
-  String get heightInches => 'Inches';
-
-  @override
-  String get heightCentimeters => 'Centimeters';
-
-  @override
-  String heightFt(int feet) {
-    return '$feet ft';
+  String heightMarks(int feet, int inches) {
+    return '$feet′ $inches″';
   }
 
   @override
-  String heightIn(int inches) {
-    return '$inches in';
+  String heightWords(int feet, int inches) {
+    return '$feet ft $inches in';
   }
 
   @override
@@ -1364,18 +1422,19 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String heightValue(int feet, int inches, int cm) {
-    return '$feet ft $inches in · $cm cm';
-  }
-
-  @override
   String get heightNotSet => 'Not set yet';
 
   @override
-  String get heightUseCentimeters => 'Use centimeters';
+  String get heightUnitFeet => 'ft / in';
+
+  @override
+  String get heightUnitCm => 'cm';
 
   @override
   String get heightUseFeet => 'Use feet and inches';
+
+  @override
+  String get heightUseCentimeters => 'Use centimeters';
 
   @override
   String get setupLocationTitle => 'Where do you live?';

@@ -73,7 +73,7 @@ class InterestsQuestion extends StatelessWidget {
           liveRegion: true,
           child: Text(
             l10n.interestsPicked(picked.length, maxInterests),
-            style: DdSticker.label.copyWith(color: DdSticker.selected),
+            style: DdSticker.label.copyWith(color: DdSticker.highlight),
           ),
         ),
         const SizedBox(height: DdSpace.s2),

@@ -130,7 +130,6 @@ class _BirthdayQuestionState extends State<BirthdayQuestion> {
     hint: hint,
     focusNode: focus,
     keyboardType: TextInputType.number,
-    textAlign: TextAlign.center,
     inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(length)],
     onChanged: (text) => _changed(text, full: length, next: next),
   );

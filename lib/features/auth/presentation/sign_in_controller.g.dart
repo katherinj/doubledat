@@ -37,7 +37,7 @@ final class SignInControllerProvider extends $NotifierProvider<SignInController,
   }
 }
 
-String _$signInControllerHash() => r'507442c83f3935bc9ce2a9fef79347b8807212cb';
+String _$signInControllerHash() => r'2c25265086b5e44beca415006c65f8ba30f104f3';
 
 abstract class _$SignInController extends $Notifier<SignInState> {
   SignInState build();

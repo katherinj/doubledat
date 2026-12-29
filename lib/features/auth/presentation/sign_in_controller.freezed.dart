@@ -15,8 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$SignInState {
 
- SignInStep get step; String get email; bool get busy; bool get codeResent;/// How many codes went out, so the resend wait starts over with each.
- int get codesSent; Failure? get failure;
+ bool get busy; Failure? get failure;
 /// Create a copy of SignInState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,20 +27,20 @@ $SignInStateCopyWith<SignInState> get copyWith => _$SignInStateCopyWithImpl<Sign
 @override
 bool operator ==(Object other) {
   final _this = this as SignInState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SignInState&&(identical(other.step, _this.step) || other.step == _this.step)&&(identical(other.email, _this.email) || other.email == _this.email)&&(identical(other.busy, _this.busy) || other.busy == _this.busy)&&(identical(other.codeResent, _this.codeResent) || other.codeResent == _this.codeResent)&&(identical(other.codesSent, _this.codesSent) || other.codesSent == _this.codesSent)&&(identical(other.failure, _this.failure) || other.failure == _this.failure));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SignInState&&(identical(other.busy, _this.busy) || other.busy == _this.busy)&&(identical(other.failure, _this.failure) || other.failure == _this.failure));
 }
 
 
 @override
 int get hashCode {
   final _this = this as SignInState;
-  return Object.hash(runtimeType,_this.step,_this.email,_this.busy,_this.codeResent,_this.codesSent,_this.failure);
+  return Object.hash(runtimeType,_this.busy,_this.failure);
 }
 
 @override
 String toString() {
   final _this = this as SignInState;
-  return 'SignInState(step: ${_this.step}, email: ${_this.email}, busy: ${_this.busy}, codeResent: ${_this.codeResent}, codesSent: ${_this.codesSent}, failure: ${_this.failure})';
+  return 'SignInState(busy: ${_this.busy}, failure: ${_this.failure})';
 }
 
 
@@ -52,7 +51,7 @@ abstract mixin class $SignInStateCopyWith<$Res>  {
   factory $SignInStateCopyWith(SignInState value, $Res Function(SignInState) _then) = _$SignInStateCopyWithImpl;
 @useResult
 $Res call({
- SignInStep step, String email, bool busy, bool codeResent, int codesSent, Failure? failure
+ bool busy, Failure? failure
 });
 
 
@@ -69,14 +68,10 @@ class _$SignInStateCopyWithImpl<$Res>
 
 /// Create a copy of SignInState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? step = null,Object? email = null,Object? busy = null,Object? codeResent = null,Object? codesSent = null,Object? failure = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? busy = null,Object? failure = freezed,}) {
   return _then(SignInState(
-step: null == step ? _self.step : step // ignore: cast_nullable_to_non_nullable
-as SignInStep,email: null == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
-as String,busy: null == busy ? _self.busy : busy // ignore: cast_nullable_to_non_nullable
-as bool,codeResent: null == codeResent ? _self.codeResent : codeResent // ignore: cast_nullable_to_non_nullable
-as bool,codesSent: null == codesSent ? _self.codesSent : codesSent // ignore: cast_nullable_to_non_nullable
-as int,failure: freezed == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
+busy: null == busy ? _self.busy : busy // ignore: cast_nullable_to_non_nullable
+as bool,failure: freezed == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
 as Failure?,
   ));
 }
@@ -162,10 +157,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( SignInStep step,  String email,  bool busy,  bool codeResent,  int codesSent,  Failure? failure)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool busy,  Failure? failure)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _SignInState() when $default != null:
-return $default(_that.step,_that.email,_that.busy,_that.codeResent,_that.codesSent,_that.failure);case _:
+return $default(_that.busy,_that.failure);case _:
   return orElse();
 
 }
@@ -183,10 +178,10 @@ return $default(_that.step,_that.email,_that.busy,_that.codeResent,_that.codesSe
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( SignInStep step,  String email,  bool busy,  bool codeResent,  int codesSent,  Failure? failure)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool busy,  Failure? failure)  $default,) {final _that = this;
 switch (_that) {
 case _SignInState():
-return $default(_that.step,_that.email,_that.busy,_that.codeResent,_that.codesSent,_that.failure);case _:
+return $default(_that.busy,_that.failure);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -203,10 +198,10 @@ return $default(_that.step,_that.email,_that.busy,_that.codeResent,_that.codesSe
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( SignInStep step,  String email,  bool busy,  bool codeResent,  int codesSent,  Failure? failure)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool busy,  Failure? failure)?  $default,) {final _that = this;
 switch (_that) {
 case _SignInState() when $default != null:
-return $default(_that.step,_that.email,_that.busy,_that.codeResent,_that.codesSent,_that.failure);case _:
+return $default(_that.busy,_that.failure);case _:
   return null;
 
 }
@@ -218,15 +213,10 @@ return $default(_that.step,_that.email,_that.busy,_that.codeResent,_that.codesSe
 
 
 class _SignInState implements SignInState {
-  const _SignInState({this.step = SignInStep.email, this.email = '', this.busy = false, this.codeResent = false, this.codesSent = 0, this.failure});
+  const _SignInState({this.busy = false, this.failure});
   
 
-@override@JsonKey() final  SignInStep step;
-@override@JsonKey() final  String email;
 @override@JsonKey() final  bool busy;
-@override@JsonKey() final  bool codeResent;
-/// How many codes went out, so the resend wait starts over with each.
-@override@JsonKey() final  int codesSent;
 @override final  Failure? failure;
 
 /// Create a copy of SignInState
@@ -239,18 +229,18 @@ _$SignInStateCopyWith<_SignInState> get copyWith => __$SignInStateCopyWithImpl<_
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SignInState&&(identical(other.step, step) || other.step == step)&&(identical(other.email, email) || other.email == email)&&(identical(other.busy, busy) || other.busy == busy)&&(identical(other.codeResent, codeResent) || other.codeResent == codeResent)&&(identical(other.codesSent, codesSent) || other.codesSent == codesSent)&&(identical(other.failure, failure) || other.failure == failure));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SignInState&&(identical(other.busy, busy) || other.busy == busy)&&(identical(other.failure, failure) || other.failure == failure));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,step,email,busy,codeResent,codesSent,failure);
+    return Object.hash(runtimeType,busy,failure);
 }
 
 @override
 String toString() {
-    return 'SignInState(step: $step, email: $email, busy: $busy, codeResent: $codeResent, codesSent: $codesSent, failure: $failure)';
+    return 'SignInState(busy: $busy, failure: $failure)';
 }
 
 
@@ -261,7 +251,7 @@ abstract mixin class _$SignInStateCopyWith<$Res> implements $SignInStateCopyWith
   factory _$SignInStateCopyWith(_SignInState value, $Res Function(_SignInState) _then) = __$SignInStateCopyWithImpl;
 @override @useResult
 $Res call({
- SignInStep step, String email, bool busy, bool codeResent, int codesSent, Failure? failure
+ bool busy, Failure? failure
 });
 
 
@@ -278,14 +268,10 @@ class __$SignInStateCopyWithImpl<$Res>
 
 /// Create a copy of SignInState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? step = null,Object? email = null,Object? busy = null,Object? codeResent = null,Object? codesSent = null,Object? failure = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? busy = null,Object? failure = freezed,}) {
   return _then(_SignInState(
-step: null == step ? _self.step : step // ignore: cast_nullable_to_non_nullable
-as SignInStep,email: null == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
-as String,busy: null == busy ? _self.busy : busy // ignore: cast_nullable_to_non_nullable
-as bool,codeResent: null == codeResent ? _self.codeResent : codeResent // ignore: cast_nullable_to_non_nullable
-as bool,codesSent: null == codesSent ? _self.codesSent : codesSent // ignore: cast_nullable_to_non_nullable
-as int,failure: freezed == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
+busy: null == busy ? _self.busy : busy // ignore: cast_nullable_to_non_nullable
+as bool,failure: freezed == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
 as Failure?,
   ));
 }

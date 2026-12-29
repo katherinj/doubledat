@@ -21,6 +21,31 @@ final class InvalidCodeFailure extends Failure {
   const InvalidCodeFailure();
 }
 
+/// The email and password don't go together. Never says which one is wrong.
+final class WrongPasswordFailure extends Failure {
+  const WrongPasswordFailure();
+}
+
+/// A new password that doesn't meet every rule on the screen (checked before sending).
+final class PasswordRulesFailure extends Failure {
+  const PasswordRulesFailure();
+}
+
+/// The server found a new password too weak, or on a list of leaked ones.
+final class WeakPasswordFailure extends Failure {
+  const WeakPasswordFailure();
+}
+
+/// The new password is the one they already have.
+final class SamePasswordFailure extends Failure {
+  const SamePasswordFailure();
+}
+
+/// They signed in too long ago to change a password.
+final class SignInAgainFailure extends Failure {
+  const SignInAgainFailure();
+}
+
 final class TooManyRequestsFailure extends Failure {
   const TooManyRequestsFailure();
 }

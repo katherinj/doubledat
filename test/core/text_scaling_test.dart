@@ -1,5 +1,7 @@
 import 'package:double_dat/core/errors/failure.dart';
 import 'package:double_dat/core/router/routes.dart';
+import 'package:double_dat/features/auth/presentation/email_code_screen.dart';
+import 'package:double_dat/features/auth/presentation/set_password_screen.dart';
 import 'package:double_dat/features/auth/presentation/sign_in_screen.dart';
 import 'package:double_dat/features/duos/presentation/widgets/invite_code_tiles.dart';
 import 'package:double_dat/features/profile/domain/profile.dart';
@@ -35,7 +37,9 @@ class _SetupAt extends ProfileSetupController {
 /// Text must scale to 200% on a small phone without overflowing (DD-UXD-001 section 7).
 void main() {
   for (final (name, screen) in [
-    ('sign-in', const SignInScreen() as Widget),
+    ('email code', const EmailCodeScreen() as Widget),
+    ('sign-in', const SignInScreen()),
+    ('set password', const SetPasswordScreen()),
     ('edit profile', const EditProfileScreen()),
   ]) {
     testWidgets('$name fits a small phone at 200% text size', (tester) async {
