@@ -29,6 +29,10 @@ select private.restore_person('USER_ID', 'why');           -- undo a hide or sus
 
 Restoring a suspended person brings their duos back, but not their ended matches.
 
+If someone who is hidden or under an open report deletes their account, their email is kept only until the nightly job at 03:41 UTC. Run `private.keep_evidence` before then if you need the email. After it, they can sign up again with the same email, even if the report is still open or you suspended them after they deleted.
+
+Anyone else's email is erased as soon as they delete their account. Suspended people can't delete theirs.
+
 ## 3. Close the report
 
 ```sql

@@ -6,7 +6,7 @@ Dec 13, 2026 · @Katherin
 | --- | --- |
 | Document ID | DD-TDD-001 |
 | Document type | Technical design document (backend and security) |
-| Version | 1.18 |
+| Version | 1.19 |
 | Status | Draft, in review |
 | Owner | Katherin, founding engineer |
 | Reviewers | Security reviewer (to be named), mobile engineer (to be named) |
@@ -17,6 +17,7 @@ Dec 13, 2026 · @Katherin
 
 | Version | Date | Author | Changes |
 | --- | --- | --- | --- |
+| 1.19 | 2026-12-29 | Katherin | Deleting an account frees its email at once, except for people who are hidden or under an open report, who wait for the nightly job (sections 10 to 12, threats T-06, T-09 and T-13) |
 | 1.18 | 2026-12-29 | Katherin | Deleting an account asks the person to type "delete" instead of an email code, and can save an anonymous reason (sections 10 to 12, threat T-06) |
 | 1.17 | 2026-12-29 | Katherin | Accounts have a password, set right after the email code (section 10, threat T-06) |
 | 1.16 | 2026-12-28 | Katherin | Profile setup (DD-UXD-001 section 5.1): new profile answers, `set_up_profile`, `edit_profile` and `my_profile`; 6 photos per person. Gender, who someone wants to meet and their age range can no longer be read by partners or matches (threat T-02). `discover_duos` can look one distance step farther. Email codes last 10 minutes. The phone's own map service turns a city into a location |
@@ -390,7 +391,7 @@ The app gets plain reads through PostgREST under RLS; every write that touches m
 | `block_user(user_id)` | Blocks across all duos, ends shared matches | Self only |
 | `report(target_type, target_id, reason, details)` | Files a report into `private.reports` | 10 per day; details 1,000 characters |
 | `create_plan`, `add_plan_option`, `vote_plan` | Planning screen | Match members only |
-| `request_account_deletion(reason, comment)` | Starts deletion; saves the optional reason and comment anonymously | Self only; known reasons; comment up to 500 characters |
+| `request_account_deletion(reason, comment)` | Starts deletion and frees the email, unless the caller is hidden or under an open report; saves the optional reason and comment anonymously | Self only; known reasons; comment up to 500 characters |
 
 ### Edge Functions (server-only keys)
 
@@ -456,6 +457,8 @@ Security rests on four layers: who you are (auth), what rows you can touch (RLS 
 - Tokens stored in iOS Keychain / Android Keystore via `flutter_secure_storage`, never in plain preferences.
 - Re-authentication required for: changing email, unlinking a duo partner.
 - Deleting the account needs only the word "delete" typed in the app. That stops accidents, not someone holding an unlocked phone or a stolen session: they could delete the account for good. Accepted so leaving is easy.
+- Deleting bans the old account and frees its email, phone and Apple or Google sign-in at once, so the person can sign up again straight away as a new, empty account. The nightly job erases the rest.
+- Someone who is hidden or under an open report also loses access at once, but their email is freed only by the nightly job. Until then they can't sign up again with it, and staff can still keep evidence that includes it. Suspending them after they delete doesn't make the wait longer. Suspended people can't delete their account, so their email stays banned.
 - Selfie liveness verification required before a user can like or message; age from the verification provider must match the stated birthdate within 1 year or the account is held for review.
 
 ### Authorization (Row Level Security)
@@ -531,14 +534,14 @@ The highest risks for a dating app are people, not servers: stalkers, catfish, h
 | T-03 | Information disclosure | Profile scraping by paging through all users | Medium | Medium | No open profile reads; Discover returns 20 at a time, 300 per day; photo URLs expire in 1 hour |
 | T-04 | Spoofing | Catfishing and bot accounts using stolen photos | High | High | Selfie liveness, face match to photos, App Attest / Play Integrity, new-account limits |
 | T-05 | Spoofing | Minor signs up claiming to be 18+ | Medium | High | Birthdate check, verification age match, moderation "likely minor" flag, immediate hold and review |
-| T-06 | Spoofing | Account takeover via stolen email or SIM swap | Low | High | Email confirmed by code before a password counts, 8-character minimum, common passwords refused, sign-in rate limits, refresh-token rotation with reuse detection, new-device email, re-auth for sensitive actions, except deleting the account (accepted, section 10) |
+| T-06 | Spoofing | Account takeover via stolen email or SIM swap | Low | High | Email confirmed by code before a password counts, 8-character minimum, common passwords refused, sign-in rate limits, refresh-token rotation with reuse detection, new-device email, re-auth for sensitive actions, except deleting the account (accepted, section 10); deleting voids codes already sent and never gives the old account back |
 | T-07 | Spoofing / Tampering | Forged billing webhook grants a free subscription | Low | Medium | Signature check, idempotency keys, entitlement re-check against RevenueCat |
 | T-08 | Tampering | Modified app writes rows directly (fake match, unearned color or mix unlock, background set to a locked color) | Medium | Medium | Direct writes revoked; all state changes only through guarded RPCs; `set_background()` checks `unlocked_colors` |
-| T-09 | Repudiation | User denies sending an abusive message under review | Medium | Medium | Messages immutable to senders except soft delete; reported content kept until the case closes; `audit_log` of safety actions |
+| T-09 | Repudiation | User denies sending an abusive message under review | Medium | Medium | Messages immutable to senders except soft delete; reported content kept until the case closes; the email of someone hidden or under an open report is kept until the nightly job (a report made after a deletion may find no email); `audit_log` of safety actions |
 | T-10 | Denial of service | Flood of RPC calls or sign-ups | Medium | Medium | Per-user rate limits, auth rate limits, Cloudflare on the invite domain, attestation on sign-up |
 | T-11 | Elevation of privilege | Reading another match's chat by guessing IDs | Low | High | RLS on every table, UUIDs, membership checks in RPCs, pgTAP tests in CI |
 | T-12 | Elevation of privilege | Leaked service-role key | Low | Critical | Secret scanning, keys only in managed secrets, 90-day rotation, alerts on unusual service-role use |
-| T-13 | Abuse (beyond STRIDE) | Harassment, slurs or threats in chat | High | High | No image sending in v1, report and block everywhere, slur detection, auto-hide on repeated reports |
+| T-13 | Abuse (beyond STRIDE) | Harassment, slurs or threats in chat | High | High | No image sending in v1, report and block everywhere, slur detection, auto-hide on repeated reports. Accepted: someone who deletes their account can sign up again as a new person, at once or after the nightly job if hidden or reported, and old blocks and limits don't follow them |
 | T-14 | Abuse (beyond STRIDE) | A friend refuses to leave a duo after a fallout | Medium | Low | Either member can leave instantly; leaving hides the duo everywhere |
 | T-15 | Information disclosure | Finding out whether someone is on the waitlist of a dating app | Medium | High | `join_waitlist` returns nothing and public answers never differ; list in `private`; addresses kept as keyed hashes after leaving |
 | T-16 | Denial of service / Abuse | Using the waitlist form to flood someone with email, or to run up cost | Medium | Medium | At most one request per address every 10 minutes and 5 until it is confirmed, enforced under a row lock; Turnstile check and 20 signups an hour per network (`take_waitlist_slot`, which stores only a daily keyed hash of the address); at most 500 emails an hour in all, the rest wait |
@@ -552,7 +555,7 @@ Double Dat collects sensitive data (sexual orientation, gender identity, precise
 
 - **Consent:** orientation is optional and collected with a separate, explicit consent toggle; location permission is requested only from Discover, after a screen that explains why, with "while using the app" scope and approximate accuracy (`ACCESS_COARSE_LOCATION` on Android, `NSLocationDefaultAccuracyReduced` on iOS). The app rounds it to \~100 m before sending it. "Stop using my location" in Me deletes it. iOS builds for the App Store set `BYPASS_PERMISSION_LOCATION_ALWAYS=1`, so the `geolocator` plugin leaves out the "always" permission the app never uses.
 - **Data minimization:** no contacts upload, no background location, no advertising IDs, no third-party ad SDKs.
-- **User rights:** in-app "Download my data" (JSON export by email within 7 days) and "Delete my account" (personal data erased within 30 days; backups age out within 30 days).
+- **User rights:** in-app "Download my data" (JSON export by email within 7 days) and "Delete my account" (personal data erased within 30 days; backups age out within 30 days). The email is erased at once, or by the nightly job for someone hidden or under an open report.
 - **Why people leave:** answering is optional. Answers are kept for a year in `private.deletion_feedback`, with only the month, so they can't be tied to an account. Comments are free text, so someone may still name themselves.
 - **Duo data on deletion:** the deleted person's messages are replaced with "Deleted user"; their duos dissolve; partners keep their unlocked colors.
 - **US state privacy laws:** treat orientation, gender identity and precise location as sensitive data under laws like California's CPRA, and honor opt-out and limit-use requests.
