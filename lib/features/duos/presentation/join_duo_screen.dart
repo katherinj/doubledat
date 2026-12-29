@@ -55,7 +55,7 @@ class _JoinDuoScreenState extends ConsumerState<JoinDuoScreen> {
       ref.read(joinDuoControllerProvider.notifier).join(code);
     } else {
       ref.read(pendingInviteCodeProvider.notifier).save(code);
-      context.goNamed(RouteNames.signIn);
+      context.goNamed(RouteNames.createAccount);
     }
   }
 

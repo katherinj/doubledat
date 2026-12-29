@@ -84,7 +84,8 @@ void main() {
     expect(find.text('25–35'), findsOneWidget);
     expect(selected(tester, 'she/her'), isTrue);
     expect(selected(tester, 'he/him'), isFalse);
-    expect(find.text('5 ft 8 in · 173 cm'), findsOneWidget);
+    expect(find.text('5′ 8″'), findsOneWidget);
+    expect(find.text('173 cm'), findsOneWidget);
     expect(find.widgetWithText(TextField, 'Austin, TX'), findsOneWidget);
     expect(selected(tester, 'Socially'), isTrue);
     expect(selected(tester, 'Karaoke'), isTrue);

@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/errors/failure.dart';
 import '../../../core/errors/failure_messages.dart';
+import '../../../core/router/opening_beat.dart';
 import '../../../core/theme/dd_spacing.dart';
 import '../../../core/theme/dd_sticker.dart';
 import '../../../core/theme/dd_typography.dart';
@@ -13,7 +14,7 @@ import '../../../l10n/app_localizations.dart';
 import '../data/profile_repository.dart';
 
 /// The splash: shown while sign-in state or the profile loads; offers a retry if loading fails.
-/// Its blue matches the native launch screens, so opening the app looks like one screen.
+/// When the app opens it stays for at least one full heartbeat. Its blue matches the native launch screens, so opening the app looks like one screen.
 class LoadingScreen extends ConsumerWidget {
   const LoadingScreen({super.key});
 
@@ -37,7 +38,11 @@ class LoadingScreen extends ConsumerWidget {
                 Semantics(
                   image: true,
                   label: failure == null ? l10n.loading : l10n.appName,
-                  child: DdHeartBadge(size: DdSticker.splashBadge, beating: failure == null),
+                  child: DdHeartBadge(
+                    size: DdSticker.splashBadge,
+                    beating: failure == null,
+                    onBeat: ref.read(openingBeatProvider.notifier).finish,
+                  ),
                 ),
                 if (failure != null) ...[
                   const SizedBox(height: DdSpace.s6),

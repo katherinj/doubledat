@@ -17,6 +17,7 @@ Dec 13, 2026 · @Katherin
 
 | Version | Date | Author | Changes |
 | --- | --- | --- | --- |
+| 1.17 | 2026-12-29 | Katherin | Accounts have a password, set right after the email code (section 10, threat T-06) |
 | 1.16 | 2026-12-28 | Katherin | Profile setup (DD-UXD-001 section 5.1): new profile answers, `set_up_profile`, `edit_profile` and `my_profile`; 6 photos per person. Gender, who someone wants to meet and their age range can no longer be read by partners or matches (threat T-02). `discover_duos` can look one distance step farther. Email codes last 10 minutes. The phone's own map service turns a city into a location |
 | 1.15 | 2026-12-18 | Katherin | Distance in Discover: `update_location`, `clear_location`, `set_max_distance` (5, 10, 25, 50 or 100 miles; 25 by default) and `my_discovery_settings`. `discover_duos` needs the caller's location and shows only duos within their distance; `complete_profile` no longer takes a location. The app asks for approximate location only |
 | 1.14 | 2026-12-17 | Katherin | Production releases: a `v*` tag on `main` reruns the tests, waits for approval, then applies migrations and deploys the waitlist functions (`docs/production.md`); threat T-19 |
@@ -77,7 +78,7 @@ Non-goals for v1: multi-region failover, end-to-end encrypted chat, a custom bac
 
 | ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-01 | Users sign in with Apple, Google or an email code | Must |
+| FR-01 | Users sign up with Apple, Google or an email code plus a password, and sign in with Apple, Google or the password | Must |
 | FR-02 | Users keep one personal profile: photos, pronouns, gender identity, who they date, age range | Must |
 | FR-03 | A user forms a duo with a friend through a single-use invite; at most 3 active duos per user | Must |
 | FR-04 | Creating a duo unlocks its color; a match between two different-colored duos unlocks their named mix for all four members; the app background is white or any unlocked color | Must |
@@ -443,7 +444,12 @@ Security rests on four layers: who you are (auth), what rows you can touch (RLS 
 
 ### Authentication
 
-- Sign in with Apple, Google, or a 6-digit email code that lasts 10 minutes; no passwords stored.
+- Sign in with Apple, Google, or an email and password. Every email account starts with a 6-digit email code that lasts 10 minutes, then sets a password.
+- Supabase Auth stores only a hash of the password. It needs 8 characters or more; the app also refuses common ones, and Supabase can refuse leaked ones where the plan allows it.
+- Email confirmation is on, so a password set on someone else's address never works: confirming the address by code erases it.
+- A forgotten password is replaced after a new email code. Changing a password signs out the other devices, and needs a sign-in from the last 24 hours.
+- Neither signing in nor "Forgot your password?" says whether an address has an account.
+- The app marks accounts that have a password in their own metadata. People can edit that, so it only picks the next screen and never grants access.
 - Access tokens (JWT) last 1 hour; refresh tokens rotate on every use and are revoked on reuse (Supabase refresh-token rotation + reuse detection on).
 - Tokens stored in iOS Keychain / Android Keystore via `flutter_secure_storage`, never in plain preferences.
 - Re-authentication required for: changing email, unlinking a duo partner, deleting the account.
@@ -522,7 +528,7 @@ The highest risks for a dating app are people, not servers: stalkers, catfish, h
 | T-03 | Information disclosure | Profile scraping by paging through all users | Medium | Medium | No open profile reads; Discover returns 20 at a time, 300 per day; photo URLs expire in 1 hour |
 | T-04 | Spoofing | Catfishing and bot accounts using stolen photos | High | High | Selfie liveness, face match to photos, App Attest / Play Integrity, new-account limits |
 | T-05 | Spoofing | Minor signs up claiming to be 18+ | Medium | High | Birthdate check, verification age match, moderation "likely minor" flag, immediate hold and review |
-| T-06 | Spoofing | Account takeover via stolen email or SIM swap | Low | High | No passwords, refresh-token rotation with reuse detection, new-device email, re-auth for sensitive actions |
+| T-06 | Spoofing | Account takeover via stolen email or SIM swap | Low | High | Email confirmed by code before a password counts, 8-character minimum, common passwords refused, sign-in rate limits, refresh-token rotation with reuse detection, new-device email, re-auth for sensitive actions |
 | T-07 | Spoofing / Tampering | Forged billing webhook grants a free subscription | Low | Medium | Signature check, idempotency keys, entitlement re-check against RevenueCat |
 | T-08 | Tampering | Modified app writes rows directly (fake match, unearned color or mix unlock, background set to a locked color) | Medium | Medium | Direct writes revoked; all state changes only through guarded RPCs; `set_background()` checks `unlocked_colors` |
 | T-09 | Repudiation | User denies sending an abusive message under review | Medium | Medium | Messages immutable to senders except soft delete; reported content kept until the case closes; `audit_log` of safety actions |

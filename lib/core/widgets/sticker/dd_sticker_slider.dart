@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../theme/dd_sticker.dart';
 
-/// The sticker slider look: an outlined white track, pink where it's filled, and yellow outlined thumbs.
+/// The sticker slider look: an outlined white track, pink where it's filled, and pink outlined thumbs.
 SliderThemeData ddStickerSliderTheme(BuildContext context) => SliderTheme.of(context).copyWith(
   trackHeight: DdSticker.progressHeight,
   activeTrackColor: DdSticker.pink,

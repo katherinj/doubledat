@@ -32,11 +32,23 @@ Do these in order. Never paste tokens or keys into chat, issues or files in the 
    ```
 
    It shows what it will change and asks first. Run it again any time to replace the push secret.
-7. **Sign-in emails.** The app signs in with a 6-digit code, and hosted projects send a link by default. In the dashboard, Authentication > Emails > Templates, set both **Magic link** and **Confirm signup** to:
+7. **Sign-in emails.** New accounts and forgotten passwords use a 6-digit code, and hosted projects send a link by default. In the dashboard, Authentication > Emails > Templates, set both **Magic link** and **Confirm signup** to:
    - subject: `Your Double Dat code`
    - body: the contents of `supabase/templates/sign_in_code.html`
 
-   Then Authentication > Sign In / Providers > Email: check the email OTP length is 6.
+   Set **Invite user** (only sent by hand, from the dashboard) to:
+   - subject: `You’re invited to Double Dat`
+   - body: the contents of `supabase/templates/invite_user.html`
+
+   Their pictures come from `website/public/email/`, so put the website live first.
+
+   Then Authentication > Sign In / Providers > Email:
+   - Confirm email: on
+   - Secure password change: on
+   - Prevent use of leaked passwords: on, if the plan has it
+   - Minimum password length: 8
+   - Email OTP expiration: 600 seconds
+   - Email OTP length: 6
 8. **The app.** Copy `.env.staging.example.json` to `.env.staging.json` (gitignored), fill in the URL and the publishable key (Project Settings > API Keys), then:
 
    ```bash

@@ -1,11 +1,41 @@
 <!doctype html>
 <html lang="en">
-  <body style="margin:0;padding:24px;background:#FFF8FB;font-family:Nunito,Arial,sans-serif;color:#2B2D42;">
-    <p style="font-size:16px;line-height:24px;margin:0 0 16px;">Here's your Double Dat code:</p>
-    <p style="font-size:32px;line-height:40px;font-weight:700;letter-spacing:6px;margin:0 0 16px;">{{ .Token }}</p>
-    <p style="font-size:14px;line-height:20px;color:#5C5F73;margin:0;">
-      Enter it in the app to sign in. It works once and expires in 10 minutes.
-      If you didn't ask for it, you can ignore this email.
-    </p>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Double Dat code</title>
+</head>
+<body style="margin:0;padding:0;background:#fff6ec;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#fff6ec"
+    style="width:100%;border-collapse:collapse;color:#16172b;font-family:Nunito,Arial,sans-serif;">
+    <tr><td align="center" bgcolor="#2f6bff" style="padding:26px 0 12px;border-bottom:3px solid #16172b;">
+      <img src="https://doubledat.co/email/logo.png" width="212" height="56" alt="Double Dat"
+        style="display:block;color:#ffffff;font-size:24px;font-weight:bold;">
+      <img src="https://doubledat.co/email/envelope.png" width="144" height="90" alt=""
+        style="display:block;margin-top:10px;">
+    </td></tr>
+    <tr><td align="center" style="padding:32px 24px 24px;">
+      <h1 style="margin:0 0 12px;font:700 32px/38px Fredoka,'Arial Rounded MT Bold',Arial,sans-serif;letter-spacing:-1px;">Here’s your code</h1>
+      <p style="margin:0 auto;max-width:600px;font-size:16px;line-height:24px;">Type it into the Double Dat app to confirm it’s you.</p>
+      <!-- The XO is a picture, so copying the code copies only its digits. The app shows it the same way. -->
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:0 auto;">
+        <tr>
+          <td valign="middle" style="padding:24px 0 20px;">
+            <img src="https://doubledat.co/email/xo.png" width="72" height="56" alt="XO"
+              style="display:block;color:#16172b;font-size:24px;font-weight:bold;">
+          </td>
+          <td valign="middle" style="padding:24px 6px 20px 2px;font:700 26px/44px Fredoka,'Arial Rounded MT Bold',Arial,sans-serif;">–</td>
+          <td valign="middle" style="padding:24px 0 20px;">
+            <!-- The extra 6px on the left balances the letter spacing after the last digit. -->
+            <div style="display:inline-block;background:#ffffff;color:#16172b;border:3px solid #16172b;border-radius:18px;box-shadow:3px 5px #16172b;padding:10px 10px 10px 16px;font:700 30px/40px Fredoka,'Arial Rounded MT Bold',Arial,sans-serif;letter-spacing:6px;white-space:nowrap;">{{ .Token }}</div>
+          </td>
+        </tr>
+      </table>
+      <p style="margin:0;color:#4a4c63;font-size:14px;line-height:21px;">It works once and expires in 10 minutes.</p>
+    </td></tr>
+    <tr><td align="center" style="border-top:1px solid #e4d9ce;padding:18px 22px;color:#4a4c63;font-size:14px;line-height:22px;">
+      Didn’t ask for this? You can ignore this email.
+    </td></tr>
+  </table>
+</body>
 </html>

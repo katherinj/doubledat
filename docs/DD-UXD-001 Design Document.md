@@ -6,7 +6,7 @@ Dec 13, 2026 · @Katherin
 | --- | --- |
 | Document ID | DD-UXD-001 |
 | Document type | UX/UI design specification |
-| Version | 2.5 |
+| Version | 2.6 |
 | Status | Draft, in review |
 | Owner | Katherin, founding engineer and designer |
 | Reviewers | Mobile engineer (to be named), accessibility reviewer (to be named) |
@@ -17,6 +17,7 @@ Dec 13, 2026 · @Katherin
 
 | Version | Date | Author | Changes |
 | --- | --- | --- | --- |
+| 2.6 | 2026-12-29 | Katherin | The splash stays for at least one heartbeat, then fades into the next screen; the Welcome sparkles twinkle and drift; text boxes keep the same ink outline and shadow while typing (6.5); the code email uses the sticker look, with the XO sticker before the digits. Accounts have a password (#5): sign-up is email, code, password, profile, and signing in uses email and password. Selected answers and setup progress are pink; height is picked on a ruler that slides sideways; example text in a text box goes away while typing there (5.1, 6.5) |
 | 2.5 | 2026-12-28 | Katherin | Profile setup (D02) follows the sticker canvas: sign-in by email code, eight profile steps, then three "what you're looking for" steps (section 5.1). New answers: height, lifestyle, interests, prompts and what you're looking for. 6 photo slots, at least 2 to finish setup. Pronouns and bio move to Edit profile. Gender can be hidden; who you want to meet and your age range are never shown |
 | 2.4 | 2026-12-27 | Katherin | Sticker look for the splash and Welcome (D01): new section 6.5, bright blue background, sticker logo and buttons, new copy, and links to the Terms, Privacy and Cookies pages. "A friend invited me" leaves Welcome; friends enter their code from the Duos tab. Other screens keep the pastel look |
 | 2.3 | 2026-12-18 | Katherin | Location and distance: Discover (D06) asks for an approximate location before showing duos and suggests a wider distance when empty; Me (D14) sets the distance and can delete the location |
@@ -133,14 +134,15 @@ The app has 16 screens. D01–D08 and D15 are designed on the canvas's "Duos (v2
 
 ### 5.1 Sign-in and profile setup (D02)
 
-Source: "Final Flow", #6 to #18, on the [sticker canvas](https://claude.ai/artifact/TNh9HrfPZG2zYKDK4A6Jyy). Phone sign-in (#3 and #4) is not built yet. The password screen (#5) isn't either: DD-TDD-001 stores no passwords, so that needs a decision first.
+Source: "Final Flow", #6 to #18, on the [sticker canvas](https://claude.ai/artifact/TNh9HrfPZG2zYKDK4A6Jyy). Phone sign-up (#3 and #4) is put off because text messages cost money, so an email code takes its place. The password screen (#5) says "with your email" instead of "with your number".
 
 | Step | Asks | Rules |
 | --- | --- | --- |
-| Email, then code | Email address, 6-digit code | The code lasts 10 minutes and checks itself on the last digit; "Resend" after 60 seconds |
+| Email, then code | Email address, 6-digit code | The code lasts 10 minutes and checks itself on the last digit; "Resend" after 60 seconds. "XO –" is a sticker, not part of the code: the cursor starts in the first empty box, and pasting keeps only the digits |
+| Password | Password, typed twice | At least 8 characters, not a common one, and both match; an eye button shows it. Going back signs out |
 | 1 | First name, birthday | 18 or over; the birthday can't be changed later; only the age is shown |
 | 2 | How you identify | Woman, man, nonbinary (at least one, because matching uses them), plus "Add your own words"; a checkbox shows or hides it on the profile |
-| 3 | Height | 3'0" to 7'11" |
+| 3 | Height | 3'0" to 7'11", on a ruler that slides sideways ("Height options", F), in feet and inches or centimeters |
 | 4 | Where you live | Current location, or a typed city that the phone can find; only the city is shown |
 | 5 | Photos | 6 slots, at least 2; hold and drag to reorder; the first is the main one |
 | 6 | Lifestyle | Drinking, smoking, cannabis, working out, kids; all optional, can be skipped, and skipped ones stay off the profile |
@@ -150,6 +152,7 @@ Source: "Final Flow", #6 to #18, on the [sticker canvas](https://claude.ai/artif
 | Looking for 2 | Age range, distance | 5, 10, 25, 50 or 100 miles; "Show duos a little farther away if I run out" looks one distance step farther when nobody is left, and never widens the age range |
 | Looking for 3 | What you're looking for | Something serious, something fun, new friends, still figuring it out; never shown |
 
+- Signing in asks for the email and password. "Forgot your password?" sends a code, then asks for a new password. It never says whether an email has an account.
 - Answers stay filled in when going back, and everything is saved together at the end. Closing the app before the end starts setup again.
 - Setup ends on Your duos (D05).
 - Edit profile has the same questions except the birthday, photos and distance, plus pronouns and bio. Photos and distance are changed on Me (D14).
@@ -261,12 +264,15 @@ Bright fills, thick ink outlines and hard shadows with no blur. Source: "App scr
 | Token | Value | Use |
 | --- | --- | --- |
 | `sticker.blue` | #0A50FF | Background, native launch screens (with the heart badge; Android 12 and later show the app icon instead) |
-| `sticker.pink` | #FF2E93 | Primary button, logo letters, badge |
+| `sticker.pink` | #FF2E93 | Primary button, logo letters, badge, selected answers, setup progress, cursor |
 | `sticker.yellow` | #FFD23F | Logo outline, heart, sparkles |
 | `sticker.cream` | #FFF6EC | Secondary button, tagline, sparkles |
 | `sticker.ink` | #16172B | Outlines, shadows, button text |
 | Button | 56 tall, radius 18, 3 px outline, 4 px shadow | Moves 3 px into its shadow while pressed |
-| Selected answer | `sticker.yellow` fill with a check mark, or a filled chip | Choices and chips; never color alone for screen readers, which hear the state |
+| Focus | The hard shadow turns #FFCC24; the ink outline stays | Keyboard focus on buttons and choices only. Text boxes keep the ink outline and shadow; the cursor and keyboard show where typing goes |
+| Text box example text | Shown while empty, hidden while typing there | Comes back if the box is left empty; typing starts on the left |
+| Ruler | Cream card, 110 tall, a tick every 13 px, `sticker.pink` needle in the middle, ends faded | Height; big numbers above it, and a ft/cm switch below |
+| Selected answer | `sticker.pink` fill with a check mark, or a filled chip | Choices and chips; never color alone for screen readers, which hear the state |
 
 ## 7. Typography
 
@@ -412,8 +418,9 @@ Motion is soft and quick: things float and settle, nothing bounces hard.
 | Match (D08) | The two duo cards slide in from opposite sides and tilt into place; the heart badge pops; the two color dots slide together and blend into the mix color | 900 ms total, staggered |
 | Chat open after match | Header color wipes from your color and their color into the mix | 500 ms |
 | Progress bar | Next segment fills left to right | 300 ms |
-| Splash heart | Two soft pulses, then rest; only the heart moves | 1.1 s loop |
-| Sparkles | Slow drift and twinkle in hero areas | 3–4 s loop |
+| Splash heart | Two soft pulses, then rest; only the heart moves. Opening the app always shows at least one full loop | 1.1 s loop |
+| Splash to the next screen | The splash fades into Welcome, profile setup or the tabs; nothing slides | 450 ms, ease-out |
+| Sparkles | Very slight twinkle (5%) and up-and-down drift (1 px) in hero areas, each at its own pace, without turning (Welcome) | 7–9 s loop |
 
 Color unlock (D04): the new color floods outward from the swatch the user picked, the lock icon springs open and sparkles burst once (900 ms). Changing the background in D15 cross-fades the whole app in 300 ms.
 

@@ -23,6 +23,15 @@ void main() {
       );
     });
 
+    test('password problems become their own failures', () {
+      Failure map(String code) => mapAuthException(AuthException('x', code: code, statusCode: '400'), isVerify: false);
+      expect(map('invalid_credentials'), isA<WrongPasswordFailure>());
+      expect(map('email_not_confirmed'), isA<WrongPasswordFailure>());
+      expect(map('weak_password'), isA<WeakPasswordFailure>());
+      expect(map('same_password'), isA<SamePasswordFailure>());
+      expect(map('reauthentication_needed'), isA<SignInAgainFailure>());
+    });
+
     test('other errors become unknown and never expose the raw message', () {
       expect(
         mapAuthException(const AuthException('db exploded', statusCode: '500'), isVerify: false),

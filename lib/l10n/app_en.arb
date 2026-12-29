@@ -22,6 +22,41 @@
   "welcomePrivacyLink": "Privacy Policy",
   "welcomeCookiesLink": "Cookies Policy",
   "errorLinkNotOpened": "We couldn't open that page. Try again.",
+  "passwordSignInTitle": "Welcome back",
+  "passwordSignInSubtitle": "Sign in with your email and password.",
+  "passwordLabel": "Password",
+  "passwordConfirm": "Confirm password",
+  "passwordShow": "Show password",
+  "passwordHide": "Hide password",
+  "passwordForgot": "Forgot your password?",
+  "passwordForgotSubtitle": "We'll send you a code, then you can pick a new password.",
+  "passwordForgotCodeSubtitle": "If {email} has an account, we sent it a 6-digit code. Type it in below.",
+  "@passwordForgotCodeSubtitle": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "passwordSetTitle": "Set a password",
+  "passwordSetSubtitle": "You'll use it with your email to sign in.",
+  "passwordRuleLength": "At least {count} characters",
+  "@passwordRuleLength": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "passwordRuleCommon": "Not a common password",
+  "passwordRuleMatch": "Passwords match",
+  "passwordPrivacy": "Double Dat will never ask for your password by text, email or DM.",
+  "passwordTip": "Tip: use a password you don't use for any other app.",
+  "errorWrongPassword": "That email and password don't match. Try again, or tap Forgot your password.",
+  "errorPasswordRules": "Your password needs to check off everything on the list.",
+  "errorWeakPassword": "That password is too easy to guess. Try a different one.",
+  "errorSamePassword": "That's already your password. Pick a new one.",
+  "errorSignInAgain": "It's been a while since you signed in. Go back and get a new code.",
   "signInTitle": "What's your email?",
   "signInSubtitle": "We'll send you a code to confirm it. We only email you about your account.",
   "signInEmailLabel": "Email",
@@ -908,22 +943,25 @@
   "genderMore": "Add your own words",
   "genderShow": "Show my gender on my profile",
   "setupHeightTitle": "How tall are you?",
-  "setupHeightSubtitle": "Scroll to pick your height.",
+  "setupHeightSubtitle": "Slide the ruler to your height.",
   "setupHeightNote": "Your height shows on your profile. You can change it later.",
-  "heightFeet": "Feet",
-  "heightInches": "Inches",
-  "heightCentimeters": "Centimeters",
-  "heightFt": "{feet} ft",
-  "@heightFt": {
+  "heightMarks": "{feet}′ {inches}″",
+  "@heightMarks": {
     "placeholders": {
       "feet": {
+        "type": "int"
+      },
+      "inches": {
         "type": "int"
       }
     }
   },
-  "heightIn": "{inches} in",
-  "@heightIn": {
+  "heightWords": "{feet} ft {inches} in",
+  "@heightWords": {
     "placeholders": {
+      "feet": {
+        "type": "int"
+      },
       "inches": {
         "type": "int"
       }
@@ -937,23 +975,11 @@
       }
     }
   },
-  "heightValue": "{feet} ft {inches} in · {cm} cm",
-  "@heightValue": {
-    "placeholders": {
-      "feet": {
-        "type": "int"
-      },
-      "inches": {
-        "type": "int"
-      },
-      "cm": {
-        "type": "int"
-      }
-    }
-  },
   "heightNotSet": "Not set yet",
-  "heightUseCentimeters": "Use centimeters",
+  "heightUnitFeet": "ft / in",
+  "heightUnitCm": "cm",
   "heightUseFeet": "Use feet and inches",
+  "heightUseCentimeters": "Use centimeters",
   "setupLocationTitle": "Where do you live?",
   "setupLocationSubtitle": "We'll show you duos nearby.",
   "setupLocationNote": "Only your city shows on your profile, never your exact location.",

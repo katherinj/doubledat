@@ -11,15 +11,13 @@ import '../../../l10n/app_localizations.dart';
 import 'widgets/welcome_legal.dart';
 import 'widgets/welcome_sparkles.dart';
 
-/// D01 Welcome. Creating an account and signing in both use the email code, so both go to sign-in.
+/// D01 Welcome: create an account, starting with an email code, or sign in with a password.
 class WelcomeScreen extends StatelessWidget {
   const WelcomeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    void toSignIn() => context.goNamed(RouteNames.signIn);
-
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.light,
       child: Scaffold(
@@ -50,9 +48,15 @@ class WelcomeScreen extends StatelessWidget {
                             ),
                           ),
                           const SizedBox(height: DdSpace.s8),
-                          DdStickerButton.primary(label: l10n.welcomeCreateAccount, onPressed: toSignIn),
+                          DdStickerButton.primary(
+                            label: l10n.welcomeCreateAccount,
+                            onPressed: () => context.goNamed(RouteNames.createAccount),
+                          ),
                           const SizedBox(height: DdSpace.s4),
-                          DdStickerButton.secondary(label: l10n.welcomeSignIn, onPressed: toSignIn),
+                          DdStickerButton.secondary(
+                            label: l10n.welcomeSignIn,
+                            onPressed: () => context.goNamed(RouteNames.signIn),
+                          ),
                           const SizedBox(height: DdSpace.s4),
                           const WelcomeLegal(),
                         ],

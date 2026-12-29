@@ -1,5 +1,6 @@
 import 'package:double_dat/app.dart';
 import 'package:double_dat/core/router/app_router.dart';
+import 'package:double_dat/core/theme/dd_motion.dart';
 import 'package:double_dat/features/profile/domain/profile.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -45,6 +46,8 @@ pumpRouted(
   bool settle = true,
 }) async {
   final authFake = auth ?? FakeAuthRepository(signedInAs: FakeAuthRepository.userIdForEmail);
+  // Welcome's sparkles never stop moving, so tests that start there couldn't settle.
+  if (authFake.currentUserId == null) holdStill(tester);
   final profilesFake = profiles ?? FakeProfileRepository(profile: kat);
   final duosFake = duos ?? FakeDuosRepository(profiles: profilesFake);
   final matchingFake = matching ?? FakeMatchingRepository();
@@ -79,7 +82,10 @@ pumpRouted(
     await tester.pumpAndSettle();
   } else {
     await tester.pump();
+    // The splash stays for one heartbeat.
+    await tester.pump(DdMotion.heartbeat + const Duration(milliseconds: 100));
     await tester.pump();
+    await tester.pump(DdMotion.screenFade);
   }
   if (location != null) {
     ProviderScope.containerOf(tester.element(find.byType(DoubleDatApp))).read(appRouterProvider).go(location);

@@ -2,6 +2,9 @@
 abstract final class Routes {
   static const welcome = '/';
   static const signIn = '/sign-in';
+  static const createAccount = '/create-account';
+  static const forgotPassword = '/forgot-password';
+  static const setPassword = '/set-password';
   static const loading = '/loading';
   static const profileSetup = '/profile/setup';
   static const join = '/join';
@@ -27,18 +30,21 @@ abstract final class Routes {
 
   static String chatFor(String matchId) => '/chat/$matchId';
 
-  static const signedOutOnly = {welcome, signIn};
+  static const signedOutOnly = {welcome, signIn, createAccount, forgotPassword};
 
   /// Screens anyone can open, signed in or not.
   static const open = {join};
 
   /// Onboarding screens a signed-in person with a profile never stays on.
-  static const onboarding = {welcome, signIn, loading, profileSetup};
+  static const onboarding = {...signedOutOnly, setPassword, loading, profileSetup};
 }
 
 abstract final class RouteNames {
   static const welcome = 'welcome';
   static const signIn = 'signIn';
+  static const createAccount = 'createAccount';
+  static const forgotPassword = 'forgotPassword';
+  static const setPassword = 'setPassword';
   static const loading = 'loading';
   static const profileSetup = 'profileSetup';
   static const join = 'join';
