@@ -139,7 +139,7 @@ Source: "Final Flow", #6 to #18, on the [sticker canvas](https://claude.ai/artif
 
 | Step | Asks | Rules |
 | --- | --- | --- |
-| Email, then code | Email address, 6-digit code | The code lasts 10 minutes and checks itself on the last digit; "Resend" after 60 seconds. "XO –" is a sticker, not part of the code: the cursor starts in the first empty box, and pasting keeps only the digits |
+| Email, then code | Email address, 6-digit code | The code lasts 10 minutes and checks itself on the last digit; "Resend" after 60 seconds. "XO –" is a sticker, not part of the code: the cursor starts in the first empty box, and pasting keeps only the digits. Tapping a box moves the cursor there. Backspace empties a box, then the one before; the other digits stay put. After a wrong code the digits stay, and it's sent again only once one changes |
 | Password | Password, typed twice | At least 8 characters, not a common one, and both match; an eye button shows it. Going back signs out |
 | 1 | First name, birthday | 18 or over; a pop-up ("You're 28?") confirms the age, once per birthday, because it can't be changed later; only the age is shown |
 | 2 | How you identify | Woman, man, nonbinary (at least one, because matching uses them), plus "Add your own words"; a checkbox shows or hides it on the profile |

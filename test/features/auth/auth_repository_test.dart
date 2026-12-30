@@ -23,6 +23,19 @@ void main() {
       );
     });
 
+    test('a deleted or suspended account is not called a wrong code', () {
+      expect(
+        mapAuthException(const AuthException('User is banned', code: 'user_banned', statusCode: '403'), isVerify: true),
+        isA<EmailUnavailableFailure>(),
+      );
+    });
+
+    test('only a refused code is called a wrong code when verifying', () {
+      Failure map(String status) => mapAuthException(AuthException('x', statusCode: status), isVerify: true);
+      expect(map('400'), isA<UnknownFailure>());
+      expect(map('403'), isA<UnknownFailure>());
+    });
+
     test('password problems become their own failures', () {
       Failure map(String code) => mapAuthException(AuthException('x', code: code, statusCode: '400'), isVerify: false);
       expect(map('invalid_credentials'), isA<WrongPasswordFailure>());

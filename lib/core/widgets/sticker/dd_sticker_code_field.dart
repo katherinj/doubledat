@@ -1,21 +1,23 @@
+import 'dart:async';
 import 'dart:math' as math;
 
-import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../theme/dd_spacing.dart';
 import '../../theme/dd_sticker.dart';
+import 'code_input_formatter.dart';
 import 'dd_sticker_text.dart';
 
 /// Six boxes for a sign-in code after an "XO –" sticker. One invisible text field covers the boxes, so pasting, the
-/// keyboard's code suggestion and screen readers all work as usual. The cursor is drawn in the next empty box.
+/// keyboard's code suggestion and screen readers all work as usual. The cursor is drawn in the box it's in: the next
+/// empty one, or the one that was tapped. [CodeInputFormatter] says what typing and deleting do there.
 class DdStickerCodeField extends StatefulWidget {
   const DdStickerCodeField({super.key, required this.controller, required this.label, required this.onCompleted});
 
   final TextEditingController controller;
   final String label;
 
-  /// Called with the code once all six digits are in.
+  /// Called with the code each time a change leaves all six boxes filled.
   final ValueChanged<String> onCompleted;
 
   static const length = 6;
@@ -26,45 +28,78 @@ class DdStickerCodeField extends StatefulWidget {
 
 class _DdStickerCodeFieldState extends State<DdStickerCodeField> {
   final _focus = FocusNode();
+  final _boxesKey = GlobalKey();
+  final _formatter = CodeInputFormatter(DdStickerCodeField.length);
+  TextSelection _selection = const TextSelection.collapsed(offset: 0);
+
+  /// The box under a finger that is down. The hidden text doesn't line up with the boxes, so this decides instead.
+  int? _touched;
 
   @override
   void initState() {
     super.initState();
     _focus.addListener(_refresh);
-    widget.controller.addListener(_keepCursorLast);
+    widget.controller.addListener(_keepCursorInBox);
   }
 
   @override
   void didUpdateWidget(DdStickerCodeField oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.controller == widget.controller) return;
-    oldWidget.controller.removeListener(_keepCursorLast);
-    widget.controller.addListener(_keepCursorLast);
+    oldWidget.controller.removeListener(_keepCursorInBox);
+    widget.controller.addListener(_keepCursorInBox);
   }
 
   @override
   void dispose() {
-    widget.controller.removeListener(_keepCursorLast);
+    widget.controller.removeListener(_keepCursorInBox);
     _focus.dispose();
     super.dispose();
   }
 
   void _refresh() => setState(() {});
 
-  /// Wherever someone taps, typing goes on from the next empty box.
-  void _keepCursorLast() {
+  /// The text box moves its cursor between characters; here it's always in one of the boxes.
+  void _keepCursorInBox() {
     final value = widget.controller.value;
-    final end = TextSelection.collapsed(offset: value.text.length);
-    if (value.selection != end) widget.controller.value = value.copyWith(selection: end);
-    _refresh();
+    final selection = _boxSelection(value);
+    _selection = selection;
+    if (value.selection != selection) {
+      widget.controller.value = value.copyWith(selection: selection);
+    } else {
+      _refresh();
+    }
   }
 
+  TextSelection _boxSelection(TextEditingValue value) {
+    final TextEditingValue(:text, :selection) = value;
+    if (_touched case final box?) return CodeInputFormatter.selectBox(box, text);
+    if (!selection.isValid) return CodeInputFormatter.selectBox(text.length, text);
+    if (selection.end - selection.start == 1) return selection;
+    // Several boxes can't have the cursor at once.
+    if (!selection.isCollapsed) return CodeInputFormatter.selectBox(_selection.start, text);
+    // Moving left from a box first stops at its own left edge.
+    final movedLeft = !_selection.isCollapsed && selection.start == _selection.start;
+    return CodeInputFormatter.selectBox(movedLeft ? math.max(0, selection.start - 1) : selection.start, text);
+  }
+
+  void _touchDown(PointerDownEvent event) {
+    final width = _boxesKey.currentContext?.size?.width ?? 0;
+    if (width == 0) return;
+    final box = event.localPosition.dx * DdStickerCodeField.length ~/ width;
+    _touched = box.clamp(0, DdStickerCodeField.length - 1);
+  }
+
+  /// After the text box has handled the tap.
+  void _touchEnd(PointerEvent _) => scheduleMicrotask(() => _touched = null);
+
   void _changed(String value) {
-    if (value.length == DdStickerCodeField.length) widget.onCompleted(value);
+    if (CodeInputFormatter.isComplete(value, DdStickerCodeField.length)) widget.onCompleted(value);
   }
 
   /// Puts the cursor in and, on iOS, offers Paste. On Android that's press and hold, as in its other text boxes.
   void _tapped() {
+    if (_touched != null) _keepCursorInBox();
     _focus.requestFocus();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) _focus.context?.findAncestorStateOfType<EditableTextState>()?.showToolbar();
@@ -99,6 +134,7 @@ class _DdStickerCodeFieldState extends State<DdStickerCodeField> {
         ),
         Expanded(
           child: Stack(
+            key: _boxesKey,
             children: [
               ExcludeSemantics(
                 child: Row(
@@ -106,63 +142,59 @@ class _DdStickerCodeFieldState extends State<DdStickerCodeField> {
                     for (var i = 0; i < DdStickerCodeField.length; i++) ...[
                       if (i > 0) const SizedBox(width: DdSpace.s2 - 2),
                       Expanded(
-                        child: _Box(text: i < text.length ? text[i] : '', cursor: _focus.hasFocus && i == text.length),
+                        child: _Box(
+                          text: i < text.length ? text[i].trim() : '',
+                          cursor: _focus.hasFocus && i == _selection.start,
+                        ),
                       ),
                     ],
                   ],
                 ),
               ),
-              Positioned.fill(
-                child: Semantics(
-                  label: widget.label,
-                  child: TextField(
-                    key: const ValueKey('code'),
-                    controller: widget.controller,
-                    focusNode: _focus,
-                    autofocus: true,
-                    expands: true,
-                    maxLines: null,
-                    keyboardType: TextInputType.number,
-                    autofillHints: const [AutofillHints.oneTimeCode],
-                    inputFormatters: const [CodeInputFormatter(DdStickerCodeField.length)],
-                    showCursor: false,
-                    style: DdSticker.digit.copyWith(color: Colors.transparent),
-                    decoration: DdSticker.fieldDecoration(),
-                    contextMenuBuilder: _pasteMenu,
-                    onTap: _tapped,
-                    onChanged: _changed,
-                  ),
-                ),
-              ),
+              Positioned.fill(child: _field()),
             ],
           ),
         ),
       ],
     );
   }
+
+  Widget _field() => Listener(
+    onPointerDown: _touchDown,
+    onPointerUp: _touchEnd,
+    onPointerCancel: _touchEnd,
+    child: Semantics(
+      label: widget.label,
+      // The box with the cursor is selected, but only the drawn cursor should show.
+      child: TextSelectionTheme(
+        data: const TextSelectionThemeData(selectionColor: Colors.transparent),
+        child: TextField(
+          key: const ValueKey('code'),
+          controller: widget.controller,
+          focusNode: _focus,
+          autofocus: true,
+          expands: true,
+          maxLines: null,
+          keyboardType: TextInputType.number,
+          autofillHints: const [AutofillHints.oneTimeCode],
+          inputFormatters: [_formatter],
+          showCursor: false,
+          selectionControls: _noHandles,
+          style: DdSticker.digit.copyWith(color: Colors.transparent),
+          decoration: DdSticker.fieldDecoration(),
+          contextMenuBuilder: _pasteMenu,
+          onTap: _tapped,
+          onChanged: _changed,
+        ),
+      ),
+    ),
+  );
 }
 
-/// Keeps the digits of what's typed or pasted, up to [length], so "XO – 123 456" works too. Pasting a whole code
-/// replaces what was there.
-class CodeInputFormatter extends TextInputFormatter {
-  const CodeInputFormatter(this.length);
+/// Leaves out the drag handles but keeps the Paste menu, which needs the mixin.
+class _NoHandles extends EmptyTextSelectionControls with TextSelectionHandleControls {}
 
-  final int length;
-
-  static final _notDigits = RegExp(r'\D');
-
-  @override
-  TextEditingValue formatEditUpdate(TextEditingValue oldValue, TextEditingValue newValue) {
-    var digits = newValue.text.replaceAll(_notDigits, '');
-    final before = oldValue.text;
-    if (digits.length >= before.length + length && digits.startsWith(before)) digits = digits.substring(before.length);
-    digits = digits.substring(0, math.min(digits.length, length));
-    return TextEditingValue(
-      text: digits,
-      selection: TextSelection.collapsed(offset: digits.length),
-    );
-  }
-}
+final _noHandles = _NoHandles();
 
 /// "XO" as a small tilted sticker, the way every code starts.
 class _Prefix extends StatelessWidget {
@@ -215,13 +247,18 @@ class _Box extends StatelessWidget {
     height: DdSticker.fieldHeight,
     alignment: Alignment.center,
     decoration: DdSticker.box(radius: DdSticker.digitRadius, shadow: DdSticker.smallShadowOffset),
-    child: cursor
-        ? const _Cursor()
-        // Shrinks with large text instead of spilling out of its box.
-        : FittedBox(
-            fit: BoxFit.scaleDown,
-            child: Text(text, style: DdSticker.digit),
-          ),
+    // Shrinks with large text instead of spilling out of its box.
+    child: FittedBox(
+      fit: BoxFit.scaleDown,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (text.isNotEmpty) Text(text, style: DdSticker.digit),
+          if (text.isNotEmpty && cursor) const SizedBox(width: DdSpace.s1),
+          if (cursor) const _Cursor(),
+        ],
+      ),
+    ),
   );
 }
 

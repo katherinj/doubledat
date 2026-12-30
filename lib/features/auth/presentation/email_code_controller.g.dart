@@ -54,7 +54,7 @@ final class EmailCodeControllerProvider extends $NotifierProvider<EmailCodeContr
   }
 }
 
-String _$emailCodeControllerHash() => r'f346004502f76f0288316e64c41d62fcb3ce5d3d';
+String _$emailCodeControllerHash() => r'3d26e3f80398cccced4b2a56fda0bfbdae933b19';
 
 final class EmailCodeControllerFamily extends $Family
     with $ClassFamilyOverride<EmailCodeController, EmailCodeState, EmailCodeState, EmailCodeState, EmailCodePurpose> {

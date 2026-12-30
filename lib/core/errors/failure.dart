@@ -21,6 +21,16 @@ final class InvalidCodeFailure extends Failure {
   const InvalidCodeFailure();
 }
 
+/// Some of the code's boxes are empty (checked before sending).
+final class IncompleteCodeFailure extends Failure {
+  const IncompleteCodeFailure();
+}
+
+/// The account is suspended, or was deleted and its email isn't free until the nightly erase. Never says which.
+final class EmailUnavailableFailure extends Failure {
+  const EmailUnavailableFailure();
+}
+
 /// The email and password don't go together. Never says which one is wrong.
 final class WrongPasswordFailure extends Failure {
   const WrongPasswordFailure();

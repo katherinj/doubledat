@@ -69,7 +69,7 @@ class EmailCodeController extends _$EmailCodeController {
     if (state.busy) return;
     final code = rawCode.replaceAll(RegExp(r'\s'), '');
     if (!_codePattern.hasMatch(code)) {
-      state = state.copyWith(failure: const InvalidCodeFailure());
+      state = state.copyWith(failure: const IncompleteCodeFailure());
       return;
     }
     state = state.copyWith(busy: true, failure: null, codeResent: false);
